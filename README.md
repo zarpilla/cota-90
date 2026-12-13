@@ -1,4 +1,4 @@
-# Resclosa (nom provisional)
+# Resclosa Kessel
 
 Joc de puzles de pantalla fixa al món d'Aigua Verne i Vesper: 2D per jugar, diorama 3D per mirar. L'Iri i la Vet entren per
 separat en una instal·lació de la Kessel ([guio/argument.md](guio/argument.md)). Ara hi ha 15 sales, 12 de les quals són noves
