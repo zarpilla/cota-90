@@ -83,6 +83,7 @@ export class Vista {
   private penjats: { o: THREE.Object3D; f: number }[] = [];
   private bombetes: { mat: Std; llum: THREE.PointLight; e: number; i: number }[] = []; private agulles: THREE.Object3D[] = []; private herbes: { o: THREE.Object3D; f: number }[] = []; private vida = new Vida();
   sona: Sona = () => {};                 // el so de les coses que es mouen soles
+  private bufs: { o: THREE.Sprite; vx: number; vy: number; k: number; dura: number; mida: number }[] = []; private marca!: THREE.Mesh; private marcada = 0;
   private gotes: { o: THREE.Object3D; y0: number; y1: number; f: number }[] = [];
   private pols!: THREE.Points;
   private focus: THREE.SpotLight; private hemi: THREE.HemisphereLight; private contra: THREE.DirectionalLight;
@@ -137,6 +138,10 @@ export class Vista {
     gr.addColorStop(0, '#fff'); gr.addColorStop(1, '#fff0'); x.fillStyle = gr; x.fillRect(0, 0, 32, 32);
     this.pols = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.045, map: new THREE.CanvasTexture(cv), transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending, color: '#ffe9c4' }));
     this.escena.add(this.pols);
+    // La pols que aixequen les caixes i els peus, i la marca de qui es porta quan són dues
+    const fum = new THREE.CanvasTexture(cv);
+    for (let i = 0; i < 22; i++) { const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: fum, color: '#b8a88c', transparent: true, opacity: 0, depthWrite: false })); o.visible = false; this.escena.add(o); this.bufs.push({ o, vx: 0, vy: 0, k: 1, dura: 1, mida: 0.3 }); }
+    this.marca = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.13, 4), new THREE.MeshBasicMaterial({ color: '#ffe2a8', transparent: true, fog: false })); this.marca.rotation.x = Math.PI; this.marca.visible = false; this.escena.add(this.marca);
   }
 
   /** Les textures d'un ambient: es baixen el primer cop que surt. */
@@ -484,7 +489,7 @@ export class Vista {
     }
     for (const q of this.elles) this.escena.remove(q.suport);
     this.elles = m.cossos().map((c) => { const suport = new THREE.Group(), jo = this.persones[c.qui]!; suport.add(jo.grup); this.escena.add(suport); return { jo, suport }; });
-    this.capgirada = 0; this.gest = 0; this.toca = null;
+    this.capgirada = 0; this.gest = 0; this.toca = null; this.marcada = m.e.altra ? 2.5 : 0; for (const b of this.bufs) b.k = 1;
     this.elles.forEach((q) => { const c = m.cossos().find((o) => o.qui === q.jo.qui)!; q.jo.teletransporta(this.estatDe(m, c)); });
     this.r.shadowMap.needsUpdate = true;
   }
@@ -515,20 +520,32 @@ export class Vista {
   }
   /** Ha fet anar una roda o una palanca: la mà hi va. */
   haTocat(x: number, y: number): void { this.gest = 0.45; this.toca = [x + 0.5, y + 0.55]; }
+  /** Ara es porta l'altra. */
+  haCanviat(): void { this.marcada = 2.5; }
+  /** Una mica de pols a terra: `quant`, de 0 a 1. */
+  polseguera(x: number, y: number, quant: number, ample = 0.5): void {
+    for (let i = 0; i < Math.ceil(2 + quant * 5); i++) {
+      const b = this.bufs.find((q) => q.k >= 1); if (!b) return; const s = Math.random() < 0.5 ? -1 : 1;
+      b.k = 0; b.dura = 0.5 + Math.random() * 0.5; b.mida = 0.16 + quant * 0.3; b.vx = s * (0.3 + Math.random() * 0.9) * (0.4 + quant); b.vy = 0.1 + Math.random() * 0.35 * quant; b.o.visible = true; b.o.position.set(x + s * ample * Math.random(), y + 0.06, 0.2 + Math.random() * 0.5); (b.o.material as THREE.SpriteMaterial).opacity = 0;
+    }
+  }
   cop(q: number): void { this.sacseja = Math.max(this.sacseja, q); }
 
   pinta(m: Mon, dt: number): void {
     const e = m.e; this.t += dt; this.gest = Math.max(0, this.gest - dt);
     const corrent = m.corrent(), raigs = m.raigs(corrent), actives = m.actives(corrent, raigs);
     e.blocs.forEach((b, i) => {
-      const { o, coure } = this.blocs[i], n = m.aigua(b.x + 0.5), sura = MATERIALS[b.material].sura && n !== null && n > b.y + 0.1 && b.desti === null;
+      const { o, coure } = this.blocs[i], n = m.aigua(b.x + 0.5, b.y), sura = MATERIALS[b.material].sura && n !== null && n > b.y + 0.1 && b.desti === null;
       o.position.set(b.x + 0.5, m.mon(b.y, 1) + 0.5 + (sura ? Math.sin(this.t * 2 + i) * 0.015 : 0), 0);
-      o.rotation.z = sura ? Math.sin(this.t * 1.4 + i) * 0.014 : 0;
+      // (passat el cantell, la caixa es tomba una mica abans de caure; i en arrencar, s'inclina)
+      const s = Math.sign(b.vx), mig = b.desti !== null ? 1 - Math.abs(b.desti - b.x) : 0, buit = b.desti !== null && b.material !== 'plat' && !m.massis(b.desti, Math.floor(b.y - 0.5)) && !e.blocs.some((c) => c !== b && Math.abs(c.x - b.desti!) < 0.5 && Math.abs(c.y + 1 - b.y) < 0.3);
+      const tomba = sura ? Math.sin(this.t * 1.4 + i) * 0.014 : buit ? -s * Math.max(0, mig - 0.5) * 0.2 : b.desti !== null ? -s * 0.012 * Math.min(1, Math.abs(b.vx)) + Math.sin(this.t * 37 + i) * 0.003 : 0;
+      o.rotation.z += (tomba - o.rotation.z) * Math.min(1, dt * (b.vy < -1 ? 5 : 16)); o.position.y -= Math.abs(o.rotation.z) * (buit ? 0.35 : 0);
       if (coure) { const viu = b.desti === null && corrent.has(Math.round(m.mon(b.y, 1)) * W + Math.round(b.x)); coure.emissiveIntensity = viu ? 0.5 + Math.random() * 0.12 : 0; }
     });
     for (const c of this.cadenes) { const b = e.blocs[c.i], y0 = b.y + 0.9, y1 = H - 0.5; c.m.position.set(b.x + 0.5 + c.m.userData.s * 0.42, (y0 + y1) / 2, -0.95); c.m.scale.y = y1 - y0; }
     m.sala.basses.forEach((b, i) => {
-      let fons = 0; while (fons < H && m.tiles[fons][b.x0]) fons++;
+      let fons = b.fons ?? 0; while (fons < H && m.tiles[fons][b.x0]) fons++;
       const { m: o, u } = this.aigues[i], alt = e.nivells[i] - fons; o.visible = alt > 0.02; o.position.y = fons; o.scale.y = Math.max(0.01, alt);
       u.t.value = this.t; u.nivell.value = e.nivells[i]; u.fons.value = fons; u.mou.value += ((m.aiguaQuieta() ? 0 : 1) - u.mou.value) * Math.min(1, dt * 3);
     });
@@ -558,6 +575,8 @@ export class Vista {
     for (; k < this.raigs.length; k++) this.raigs[k].nucli.visible = this.raigs[k].halo.visible = false;
     for (const g of this.gotes) { const q = (this.t * 0.45 + g.f) % 1; g.o.position.y = g.y0 - (g.y0 - g.y1) * Math.min(1, q * 2.2) ** 2; g.o.visible = q < 0.455; }
     for (const p of this.penjats) p.o.rotation.z = Math.sin(this.t * 0.9 + p.f) * 0.05;
+    for (const b of this.bufs) { if (b.k >= 1) { b.o.visible = false; continue; } b.k += dt / b.dura; b.vx *= 1 - dt * 3; b.o.position.x += b.vx * dt; b.o.position.y += b.vy * dt; b.o.scale.setScalar(b.mida * (0.5 + b.k * 1.6)); b.o.material.opacity = 0.2 * Math.sin(Math.min(1, b.k) ** 0.6 * Math.PI); }
+    this.marcada = Math.max(0, this.marcada - dt); this.marca.visible = !!e.altra; if (e.altra) { const s = e.girat ? -1 : 1; this.marca.position.set(e.x, m.mon(e.y, 0.9) + 0.45 + s * (0.72 + Math.sin(this.t * 3.5) * 0.03), 0.1); this.marca.rotation.set(e.girat ? 0 : Math.PI, this.t * 1.5, 0); (this.marca.material as THREE.MeshBasicMaterial).opacity = 0.35 + Math.min(1, this.marcada) * 0.65; this.marca.scale.setScalar(1 + Math.max(0, this.marcada - 1.9) * 1.6); }
     for (const h of this.herbes) h.o.rotation.z = Math.sin(this.t * 0.7 + h.f) * 0.035 + Math.sin(this.t * 1.9 + h.f * 2) * 0.012;
     this.agulles.forEach((a, i) => { a.rotation.z = a.userData.z + Math.sin(this.t * 1.3 + i) * 0.12 + (m.quiet() ? 0 : Math.sin(this.t * 31 + i) * 0.16); });
     this.vida.pinta(this.t, dt);

@@ -25,7 +25,7 @@ const SEU: Gestet = { dura: 1e9, fa: (s) => ({ seu: 1, E: [0.72, 0.72, 0.1, 0.6]
 /** Els gestos de cadascuna: `s`, segons que fa que dura; `u`, quina part (0..1). */
 const GESTOS: Record<string, Record<string, Gestet>> = {
   iri: {
-    xiula: { dura: 6.2, so: 'xiula', fa: (s) => ({ E: MALUCS, D: MALUCS, cap: [0.16, 0.25 + sin(s * 1.6) * 0.18, sin(s * 3.1) * 0.06], boca: 1, taloneja: max(0, sin(s * 6.5)) * 0.5 }) },
+    xiula: { dura: 7.4, so: 'xiula', fa: (s) => ({ E: MALUCS, D: MALUCS, cap: [0.16, 0.25 + sin(s * 1.6) * 0.18, sin(s * 3.1) * 0.06], boca: 1, taloneja: max(0, sin(s * 6.5)) * 0.5 }) },
     trena: { dura: 4.6, fa: (s) => ({ D: [0.72 + sin(s * 5) * 0.06, 2.1 + sin(s * 5 + 1) * 0.1, 0.12, 0.45], E: [0.5 + sin(s * 5 + 2) * 0.05, 1.8, 0.08, 0.8], cap: [-0.34, 0.5, 0.18], trena: 1 }) },
     estira: { dura: 3.6, fa: (s, u) => { const k = sin(PI * min(1, u * 1.15)); return { E: [0.4 + 2.55 * k, 0.5 - 0.2 * k, 0.1 + 0.16 * k], D: [0.4 + 2.5 * k, 0.55 - 0.2 * k, 0.1 + 0.16 * k], cap: [0.45 * k, 0], tronc: [0.22 * k, sin(s * 1.8) * 0.1 * k], puntes: k }; } },
     guaita: { dura: 4.2, fa: (s) => ({ D: [1.95, 2.0, 0.3, 0.75], E: BUTXACA, cap: [0.05, sin(s * 1.5) * 1.1], tronc: [-0.12, 0] }) },
@@ -33,7 +33,7 @@ const GESTOS: Record<string, Record<string, Gestet>> = {
   vet: {
     ulleres: { dura: 3.4, fa: (s) => { const t = sin(s * 9) * 0.07 * (s < 2.4 ? 1 : 0); return { E: [2.0 + t, 2.05, 0.02, 0.3], D: [2.0 - t, 2.05, 0.02, 0.3], cap: [-0.1 + t * 0.6, 0.1, t] }; } },
     clau: { dura: 5.4, so: 'clau', fa: (s) => { const v = (s % 1.35) / 1.35, puja = v < 0.12 ? sin((v / 0.12) * PI) * 0.22 : v > 0.8 ? -sin(((v - 0.8) / 0.2) * PI) * 0.14 : 0; return { D: [0.42 + puja, 1.35 + puja, 0.1, 0.15], E: BUTXACA, clau: v < 0.12 || v > 0.82 ? 0.001 : (v - 0.12) / 0.7, cap: [v > 0.12 && v < 0.8 ? 0.1 + sin(((v - 0.12) / 0.7) * PI) * 0.25 : -0.12, 0.15] }; } },
-    taloneja: { dura: 6, so: 'taralleja', fa: (s) => ({ E: BUTXACA, D: BUTXACA, puntes: max(0, sin(s * 2.6)) * 0.55, tronc: [sin(s * 2.6) * -0.05, 0], cap: [0.12, sin(s * 0.9) * 0.5, sin(s * 2.6) * 0.07], boca: 0.35 }) },
+    taloneja: { dura: 7.6, so: 'taralleja', fa: (s) => ({ E: BUTXACA, D: BUTXACA, puntes: max(0, sin(s * 2.6)) * 0.55, tronc: [sin(s * 2.6) * -0.05, 0], cap: [0.12, sin(s * 0.9) * 0.5, sin(s * 2.6) * 0.07], boca: 0.35 }) },
     clatell: { dura: 4, fa: (s) => ({ D: [2.35, 2.35, 0.5, 0.2], E: MALUCS, cap: [-0.28 + sin(s * 2.4) * 0.16, cos2(s), sin(s * 2.4) * 0.22], tronc: [0.06, 0] }) },
   },
 };
@@ -65,6 +65,7 @@ export class Persona {
   /** Ha posat un peu a terra (amb quina força), o fa un gest que se sent: ho escolta el so. */
   trepitja: (quant: number) => void = () => {};
   sona: (gest: string) => void = () => {};
+  calla: () => void = () => {};
   private trena = [0, 0, 0, 0]; private trenaV = [0, 0, 0, 0];
 
   private constructor(gltf: THREE.Group, public qui: string) {
@@ -232,7 +233,7 @@ export class Persona {
   private enPuja(a: number, b: number): number { const k = this.ultimaPuja?.k ?? 0; return k < a || k > b ? 0 : sin(((k - a) / (b - a)) * PI); }
 
   private triaGest(g: Gest, dt: number): void {
-    if (this.quieta === 0 || g.vora || g.toca) { this.gest = null; this.proxim = (g.espera ? 2 : 4) + Math.random() * 3; }
+    if (this.quieta === 0 || g.vora || g.toca) { if (this.gest?.so) this.calla(); this.gest = null; this.proxim = (g.espera ? 2 : 4) + Math.random() * 3; }
     else if (this.gest) { this.gestT += dt; if (this.gestT > this.gest.dura) { this.gest = null; this.proxim = this.quieta + 2.5 + Math.random() * 4; } }
     else if (this.quieta > (g.espera ? 24 : 45)) this.fesSeu();
     else if (this.quieta > this.proxim) { const noms = Object.keys(GESTOS[this.qui]).filter((n) => n !== this.gestNom), q = this.quieta; this.fesGest(noms[Math.floor(Math.random() * noms.length)]); this.quieta = q; }

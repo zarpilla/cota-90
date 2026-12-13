@@ -1,0 +1,65 @@
+{
+  "nom": "Passa'm la llum",
+  "qui": "iri+vet",
+  "ambient": "maquines",
+  "vida": [
+    "turbina",
+    "vapor"
+  ],
+  "mapa": [
+    "####################",
+    "#.............G....#",
+    "#.............G....#",
+    "R.......P..N.sG..X.#",
+    "######.##%##########",
+    "#.............H.####",
+    "#.............HX####",
+    "#............#######",
+    "L.SM.........#######",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "L": {
+      "tipus": "raig",
+      "mena": "llum",
+      "cap": "dreta"
+    },
+    "R": {
+      "tipus": "receptor",
+      "obre": [
+        "G",
+        "H"
+      ]
+    },
+    "G": {
+      "tipus": "reixa"
+    },
+    "H": {
+      "tipus": "reixa"
+    },
+    "M": {
+      "tipus": "bloc",
+      "material": "mirall"
+    },
+    "N": {
+      "tipus": "bloc",
+      "material": "mirall2"
+    },
+    "P": {
+      "tipus": "bloc",
+      "material": "pedra"
+    }
+  },
+  "basses": [],
+  "pistes": [
+    "Cadascuna té un mirall, i la llum ha de passar pels dos.",
+    "La pedra que fa nosa a la Vet, a l'Iri li va bé.",
+    "Què ha de passar primer pel terra de baix: la pedra o el mirall?"
+  ],
+  "sense_solucio_si_falta": [
+    "M",
+    "N",
+    "P"
+  ]
+}

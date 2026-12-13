@@ -1,0 +1,66 @@
+{
+  "nom": "Aigua per a tu",
+  "qui": "vet+iri",
+  "ambient": "bombes",
+  "vida": [
+    "peixos",
+    "regalim"
+  ],
+  "mapa": [
+    "####################",
+    "########...........#",
+    "########VSF......X.#",
+    "############...#####",
+    "####....####...#####",
+    "####.......#...#####",
+    "#...........########",
+    "#.sF........X#######",
+    "#####...############",
+    "#####...############",
+    "#####...############"
+  ],
+  "peces": {
+    "V": {
+      "tipus": "roda",
+      "mou": [
+        "dalt",
+        "baix"
+      ]
+    },
+    "F": {
+      "tipus": "bloc",
+      "material": "fusta"
+    }
+  },
+  "basses": [
+    {
+      "id": "dalt",
+      "x0": 12,
+      "x1": 15,
+      "fons": 5,
+      "nivells": [
+        7.95,
+        5
+      ]
+    },
+    {
+      "id": "baix",
+      "x0": 5,
+      "x1": 8,
+      "fons": 0,
+      "nivells": [
+        0,
+        2.95
+      ]
+    }
+  ],
+  "pistes": [
+    "L'aigua que surt d'una bassa va a parar a l'altra.",
+    "Si la Vet passa primer, qui obrirà l'aigua a l'Iri?",
+    "La caixa sura, però només si hi ha aigua."
+  ],
+  "sense_solucio_si_falta": [
+    "V",
+    "F"
+  ]
+}

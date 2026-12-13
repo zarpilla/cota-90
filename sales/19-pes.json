@@ -1,0 +1,47 @@
+{
+  "nom": "Puja tu, baixo jo",
+  "qui": "iri+vet",
+  "ambient": "poble",
+  "vida": [
+    "plancton",
+    "rata"
+  ],
+  "mapa": [
+    "####################",
+    "#.........##.......#",
+    "#.........##.....X.#",
+    "#.........##..######",
+    "#.........##..######",
+    "#.S.F.....##....s..#",
+    "######A#####B#######",
+    "#......#####.#######",
+    "#......#####.#######",
+    "#.X....#####.#######",
+    "####################"
+  ],
+  "peces": {
+    "A": {
+      "tipus": "plat",
+      "parella": "B",
+      "puja": -3
+    },
+    "B": {
+      "tipus": "plat",
+      "parella": "A",
+      "puja": 3
+    },
+    "F": {
+      "tipus": "bloc",
+      "material": "fusta"
+    }
+  },
+  "basses": [],
+  "pistes": [
+    "Els dos plats pengen del mateix cable.",
+    "La Vet pesa igual que l'Iri. Fa falta una mica més de pes.",
+    "Una caixa, i tu a sobre."
+  ],
+  "sense_solucio_si_falta": [
+    "F"
+  ]
+}

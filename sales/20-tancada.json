@@ -1,0 +1,56 @@
+{
+  "nom": "Tancada",
+  "qui": "vet+iri",
+  "ambient": "nucli",
+  "vida": [
+    "giratori",
+    "llum_falla"
+  ],
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#..............#####",
+    "#..............#...#",
+    "#..............G...#",
+    "#..............G...#",
+    "#..S........B..GKsX#",
+    "######....AA########",
+    "######......########",
+    "######......########",
+    "####################"
+  ],
+  "peces": {
+    "A": {
+      "tipus": "plataforma",
+      "recorregut": [
+        -4,
+        0
+      ]
+    },
+    "K": {
+      "tipus": "palanca",
+      "mou": [
+        "A"
+      ]
+    },
+    "B": {
+      "tipus": "placa",
+      "obre": [
+        "G"
+      ]
+    },
+    "G": {
+      "tipus": "reixa"
+    }
+  },
+  "basses": [],
+  "pistes": [
+    "L'Iri no pot sortir, però té una palanca.",
+    "La reixa només és oberta mentre algú trepitja la placa.",
+    "Una reixa no es tanca mai a sobre de ningú."
+  ],
+  "sense_solucio_si_falta": [
+    "K",
+    "B"
+  ]
+}

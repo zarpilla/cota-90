@@ -1,0 +1,51 @@
+{
+  "nom": "Una i l'altra",
+  "qui": "iri+vet",
+  "ambient": "servei",
+  "vida": [
+    "peixos",
+    "llum_falla"
+  ],
+  "mapa": [
+    "####################",
+    "#..........G.......#",
+    "#..........G.......#",
+    "#.s........G...B..X#",
+    "####################",
+    "####################",
+    "#..........H.......#",
+    "#..........H.......#",
+    "#.S....A...H.....X.#",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "A": {
+      "tipus": "placa",
+      "obre": [
+        "G"
+      ]
+    },
+    "B": {
+      "tipus": "placa",
+      "obre": [
+        "H"
+      ]
+    },
+    "G": {
+      "tipus": "reixa"
+    },
+    "H": {
+      "tipus": "reixa"
+    }
+  },
+  "basses": [],
+  "pistes": [
+    "Amb la Q canvies d'una a l'altra. La que deixes es queda on és.",
+    "La reixa d'una s'obre amb la placa de l'altra."
+  ],
+  "sense_solucio_si_falta": [
+    "A",
+    "B"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "nom": "Juntes",
+  "qui": "iri+vet",
+  "ambient": "bombes",
+  "vida": [
+    "ombra",
+    "ventilador"
+  ],
+  "mapa": [
+    "####################",
+    "####...........G.H.#",
+    "####...........G.H.#",
+    "####...B.....V.G.HX#",
+    "#########.##########",
+    "###.......##########",
+    "###.......##########",
+    "###V.SsF..##########",
+    "#########A##########",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "A": {
+      "tipus": "plataforma",
+      "recorregut": [
+        0,
+        4
+      ]
+    },
+    "V": {
+      "tipus": "palanca",
+      "mou": [
+        "A"
+      ]
+    },
+    "B": {
+      "tipus": "placa",
+      "obre": [
+        "G",
+        "H"
+      ]
+    },
+    "G": {
+      "tipus": "reixa"
+    },
+    "H": {
+      "tipus": "reixa"
+    },
+    "F": {
+      "tipus": "bloc",
+      "material": "fusta"
+    }
+  },
+  "basses": [],
+  "pistes": [
+    "L'ascensor només hi va amb la palanca, i la palanca és lluny.",
+    "Una a dalt i una a baix.",
+    "La caixa també ha de pujar, i a dalt algú l'ha d'empènyer."
+  ],
+  "sense_solucio_si_falta": [
+    "F",
+    "B",
+    "V"
+  ]
+}

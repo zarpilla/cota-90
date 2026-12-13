@@ -116,7 +116,7 @@ const COSES: Record<string, (l: Lloc, sona: Sona) => Viu | null> = {
     const p = paret(l, 1.2, 1.2, 5.5); if (!p) return null;
     const g = new THREE.Group(); g.position.set(p[0], p[1], -l.fons + 0.12); l.pare.add(g); const peu = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.2, 0.2, 16), l.mats.fosc); peu.rotation.x = Math.PI / 2; g.add(peu);
     const v = new THREE.MeshStandardMaterial({ color: '#3a1a05', emissive: '#ff8a1e', emissiveIntensity: 2 }), bola = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 12), v); bola.position.z = 0.16; g.add(bola);
-    const f = [0, Math.PI].map((a) => { const o = feix(5, 0.8, '#ff8a1e', 0.3); o.position.z = 0.1; g.add(o); return { o, a }; });
+    const f = [0, Math.PI].map((a) => { const o = feix(5, 0.8, '#ff8a1e', 0.17); o.position.z = 0.1; g.add(o); return { o, a }; });
     return (t) => { for (const { o, a } of f) o.rotation.z = t * 2.1 + a; v.emissiveIntensity = 2 + Math.max(0, Math.sin(t * 4.2)) * 2.5; };
   },
   regalim(l) {                              // aigua que regalima per la paret

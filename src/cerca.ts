@@ -31,21 +31,32 @@ export function fes(m: Mon, nom: string): Pas[] | null {
   let quieta = 0;
   for (let k = 0; k < 60 && be() && quieta < 3; k++) { const d = Math.floor(m.e.x) + 0.5 - m.e.x, x = m.e.x; p(Math.abs(d) < 0.04 + m.e.vx ** 2 / (2 * FRE) ? 0 : Math.sign(d)); quieta = m.e.x === x ? quieta + 1 : 0; }
   for (let k = 0; k < 3 && be(); k++) p(0);
+  n = 0; while (be() && (!m.quiet() || !m.e.terra) && n++ < 600) p(0);      // (potser ara pesa en un plat)
   return m.e.mal ? null : out;
 }
 const clau = (e: Estat) => [e.altra ? e.qui : '', Math.round(e.x * 4), Math.round(e.y * 4), e.altra ? [Math.round(e.altra.x * 4), Math.round(e.altra.y * 4)] : '', e.fases, e.obertes, e.girat, e.apagats, e.mogudes, e.plats.map((d) => Math.round(d * 4)), ...e.blocs.map((b) => `${Math.round(b.x)},${Math.round(b.y * 4)}`)].join('|');
 
+/** Amb dues jugadores, caminar l'una i després l'altra dona el mateix en qualsevol ordre: només val la pena canviar si, des
+ *  que porta aquesta, ha canviat alguna cosa de la sala, ha passat a un altre tros, o és a la sortida o damunt d'alguna cosa. */
+function signe(m: Mon): string {
+  const e = m.e, on = (xs: number[]) => xs.filter((x) => x < e.x).length;
+  return [e.fases, e.obertes, e.girat, e.apagats, e.mogudes, e.plats.map((d) => Math.round(d * 4)), ...e.blocs.map((b) => `${Math.round(b.x)},${Math.round(b.y * 4)}`)].join('|')
+    + `#${on(m.reixes.map((r) => r.x))},${on(m.sala.basses.map((b) => b.x0))},${on(m.plataformes.map((p) => p.x))},${Math.round(e.y)},${m.aLaSortida(e)},${e.sobre}`;
+}
+
 export function resol(sala: Sala): { passos: string[]; entrades: Pas[]; estats: number } | { estats: number } {
   const m = new Mon(sala); for (let i = 0; i < 3; i++) m.pas({ dir: 0, salta: false, usa: false });
-  const cua: { e: Estat; de: number; nom: string; ent: Pas[] }[] = [{ e: m.copia(), de: -1, nom: '', ent: [[0, 0, 0], [0, 0, 0], [0, 0, 0]] }];
+  const cua: { e: Estat; de: number; nom: string; ref: string; ent: Pas[] }[] = [{ e: m.copia(), de: -1, nom: '', ref: '', ent: [[0, 0, 0], [0, 0, 0], [0, 0, 0]] }];
   const vist = new Set([clau(m.e)]);
-  for (let i = 0; i < cua.length && i < 150000; i++) for (const nom of MACROS) {
+  for (let i = 0; i < cua.length && i < 500000; i++) for (const nom of MACROS) {
     m.e = cua[i].e; m.e = m.copia();
+    if (nom === 'canvia' && (!m.e.altra || signe(m) === cua[i].ref)) continue;
     const ent = fes(m, nom);
     if (!ent) continue;
-    const k = clau(m.e);
+    const ref = !m.e.altra ? '' : nom === 'canvia' ? signe(m) : cua[i].ref;
+    const k = clau(m.e) + (m.e.altra && signe(m) === ref ? '=' : '');
     if (!m.e.fet && vist.has(k)) continue;
-    vist.add(k); cua.push({ e: m.copia(), de: i, nom, ent });
+    vist.add(k); cua.push({ e: m.copia(), de: i, nom, ref, ent });
     if (m.e.fet) {
       const passos: string[] = [], entrades: Pas[][] = [];
       for (let j = cua.length - 1; j >= 0; j = cua[j].de) { if (cua[j].nom) passos.unshift(cua[j].nom); entrades.unshift(cua[j].ent); }

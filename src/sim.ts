@@ -50,7 +50,7 @@ export interface Sala {
   mapa: string[];                // # massís, % reixeta (massís, però hi passa la llum), - cable dins del massís, = cable a
                                  // l'aire, . buit, S entrada, X sortida (n'hi pot haver més d'una); la resta de lletres, a `peces`
   peces: Record<string, Peca>;
-  basses: { id: string; x0: number; x1: number; nivells: number[] }[];   // comença al primer nivell
+  basses: { id: string; x0: number; x1: number; fons?: number; nivells: number[] }[];   // comença al primer nivell; fons: cal si n'hi ha una a sobre de l'altra
   vida: string[];                // el que s'hi mou sol: els noms són a src/vida.ts
   pistes: string[];
   sense_caigudes?: boolean;      // aquí es cau a poc a poc i ningú no es fa mal (sales amb gravetat)
@@ -90,7 +90,8 @@ export class Mon {
   sortides: [number, number][] = [];
   e: Estat;
   sala: Sala;
-  succeeix: (s: So, quant?: number) => void = () => {};
+  succeeix: (s: So, quant?: number, bloc?: number) => void = () => {};
+  private lletres: string[] = [];
   private obridors = new Map<string, Fixa[]>();
 
   constructor(sala: Sala) {
@@ -141,6 +142,7 @@ export class Mon {
       if (p.tipus === 'palanca' && p.gravetat && this.plataformes.length) falla('gravetat i plataformes no poden anar juntes');
       if (p.tipus === 'palanca') for (const m of p.mou ?? []) if (sala.peces[m]?.tipus !== 'plataforma') falla(`«${m}» no és cap plataforma`);
     }
+    this.lletres = [...new Set(this.reixes.map((r) => r.lletra))];
     const noms = sala.qui.split('+') as Qui[];
     if ((noms.length > 1) !== (s2 !== null)) falla('si hi juguen totes dues, al mapa hi ha d\'haver una S i una s');
     const cos = (qui: Qui, [x, y]: [number, number]): Cos => ({ qui, x: x + 0.5, y, vx: 0, vy: 0, cara: 1, terra: true, sobre: -1, coiot: 0, cim: y, empeny: 0, alerta: 0, prepara: 0, pausa: 0, puja: null, duu: -1 });
@@ -156,7 +158,7 @@ export class Mon {
   /** Totes les que hi ha a la sala: primer la que porta qui juga. */
   cossos(): Cos[] { return this.e.altra ? [this.e, this.e.altra] : [this.e]; }
   /** Les dues canvien de lloc dins de l'estat: ara `e` és l'altra. */
-  private canvia(): void { const e = this.e as unknown as Record<string, unknown>, o = this.e.altra as unknown as Record<string, unknown>; if (o) for (const k of COS) [e[k], o[k]] = [o[k], e[k]]; }
+  private canvia(): void { const e = this.e as unknown as Record<string, unknown>, o = this.e.altra as unknown as Record<string, unknown>; if (o) for (const k of COS) { const v = e[k]; e[k] = o[k]; o[k] = v; } }
 
   /** D'una y de l'estat a la de pantalla, per a una cosa d'aquesta alçada (o al revés: és el mateix). */
   mon(y: number, alt: number): number { return this.e.girat ? H - y - alt : y; }
@@ -168,9 +170,9 @@ export class Mon {
     return this.tiles[y][cx] !== '' || this.tancada(cx, y);
   }
 
-  /** El nivell de l'aigua a la x, o null si allà no hi ha cap bassa. */
-  aigua(x: number): number | null {
-    const i = this.sala.basses.findIndex((b) => x >= b.x0 && x < b.x1);
+  /** El nivell de l'aigua de la bassa que hi ha a la x, a aquesta alçada o per sota; null si no n'hi ha cap. */
+  aigua(x: number, y: number): number | null {
+    let i = -1; this.sala.basses.forEach((b, k) => { if (x >= b.x0 && x < b.x1 && y > (b.fons ?? 0) - 0.5 && (i < 0 || (b.fons ?? 0) > (this.sala.basses[i].fons ?? 0))) i = k; });
     return i < 0 ? null : this.e.nivells[i];
   }
   aiguaQuieta(): boolean { return this.sala.basses.every((b, i) => Math.abs(this.e.nivells[i] - b.nivells[this.e.fases[i]]) < EPS); }
@@ -195,7 +197,7 @@ export class Mon {
       if (this.cables[y][x]) return true;
       if (this.fixes.some((f) => { const t = this.sala.peces[f.lletra]; return f.x === x && f.y === y && (t.tipus === 'motor' || (t.tipus === 'raig' && t.corrent)); })) return true;
       if (this.e.blocs.some((b) => b.desti === null && MATERIALS[b.material].condueix && Math.abs(b.x - x) < 0.1 && Math.abs(this.mon(b.y, 1) - y) < 0.2)) return true;
-      const n = this.aigua(x + 0.5);
+      const n = this.aigua(x + 0.5, y);
       return n !== null && n > y + 0.6 && this.tiles[y][x] === '';
     };
     while (cua.length) {
@@ -299,7 +301,7 @@ export class Mon {
     const e = this.e;
     this.mouPlataformes();
     // Els contrapesos: baixa el que pesa més. Una caixa compta fins que n'ha sortit del tot
-    const pes = (i: number): number => e.blocs.reduce((s, c, j) => (j !== i && Math.abs(c.x - e.blocs[i].x) < 1 - EPS && Math.abs(c.y - e.blocs[i].y - 1) < 0.1 ? s + MATERIALS[c.material].pes + pes(j) : s), this.cossos().filter((o) => o.sobre === i).length * PES_JO);
+    const pes = (i: number): number => e.blocs.reduce((s, c, j) => (j !== i && Math.abs(c.x - e.blocs[i].x) < 1 - EPS && Math.abs(c.y - e.blocs[i].y - 1) < 0.1 ? s + MATERIALS[c.material].pes + pes(j) : s), this.cossos().filter((o) => o.sobre === i || (!o.terra && !o.puja && Math.abs(o.x - e.blocs[i].x - 0.5) < 0.5 && o.y > e.blocs[i].y + 1 && o.y < e.blocs[i].y + 1.9)).length * PES_JO);   // (saltant-hi a sobre, pesa igual)
     this.parelles.forEach((p, k) => {
       const dif = pes(p.b) - pes(p.a), d = Math.min(p.puja, Math.max(0, e.plats[k] + Math.sign(dif) * VEL_PLAT * DT)), v = (d - e.plats[k]) / DT;
       e.plats[k] = d;
@@ -324,12 +326,12 @@ export class Mon {
         if (j === i || Math.abs(c.x - b.x) >= 1 - EPS) return;
         if (c.y < b.y) terra = Math.max(terra, c.y + 1); else if (c.y < b.y + 1.05) carregat = true;
       });
-      const n = this.aigua(b.x + 0.5), m = MATERIALS[b.material], sura = m.sura && !carregat && n !== null ? n - (m.calat ?? 0.3) : -Infinity;
+      const n = this.aigua(b.x + 0.5, b.y), m = MATERIALS[b.material], sura = m.sura && !carregat && n !== null ? n - (m.calat ?? 0.3) : -Infinity;
       const repos = Math.max(terra, sura);
       if (b.y > repos + EPS) {
         // (si és l'aigua o un contrapès que baixa, el segueix; si cau, accelera)
         if (b.y - repos < 0.05 && b.vy > -2) { b.y = repos; b.vy = 0; }
-        else { b.vy -= G * DT; b.y += b.vy * DT; if (b.y <= repos) { if (b.vy < -1.5) this.succeeix('cop', -b.vy * m.pes); b.y = repos; b.vy = 0; } }
+        else { b.vy -= G * DT; b.y += b.vy * DT; if (b.y <= repos) { if (b.vy < -1.5) this.succeeix('cop', -b.vy, i); b.y = repos; b.vy = 0; } }
       } else { b.y = Math.min(repos, b.y + 2 * DT); b.vy = 0; }
     });
   }
@@ -376,7 +378,7 @@ export class Mon {
     // 3 · El que obre les reixes (que no es tanquen mentre hi hagi algú a sota)
     const corrent = this.corrent();
     let raigs = this.raigs(corrent);
-    for (const l of new Set(this.reixes.map((r) => r.lletra))) {
+    for (const l of this.lletres) {
       const p = this.sala.peces[l], qui = this.obridors.get(l) ?? [];
       const oberta = e.obertes.includes(l), si = (f: Fixa) => this.activa(f, corrent, raigs);
       const obre = qui.length > 0 && (p.tipus === 'reixa' && p.cal === 'tot' ? qui.every(si) : qui.some(si));
@@ -389,10 +391,14 @@ export class Mon {
     }
     // 4 · Cadascuna
     this.mouCos(t, raigs);
-    if (e.altra) { this.canvia(); this.mouCos({ dir: 0, salta: false, usa: false }, raigs); this.canvia(); }
+    if (e.altra && !this.reposa(e.altra, raigs)) { this.canvia(); this.mouCos({ dir: 0, salta: false, usa: false }, raigs); this.canvia(); }
     e.fet = !e.mal && this.cossos().every((o) => this.aLaSortida(o));
   }
 
+  /** La que s'espera no fa res ni li passa res: no cal calcular-la. */
+  private reposa(o: Cos, raigs: Raig[]): boolean {
+    return o.terra && !o.vx && !o.vy && !o.puja && o.duu < 0 && !o.pausa && !o.prepara && !o.empeny && !o.alerta && this.aiguaQuieta() && (this.aigua(o.x, o.y) ?? -1) < o.y && !raigs.some((r) => r.mena === 'camera') && this.xoca(o.x, o.y - 0.005) !== null;
+  }
   aLaSortida(o: Cos): boolean { return o.terra && this.sortides.some(([x, y]) => Math.abs(o.x - x - 0.5) < 0.3 && Math.abs(o.y - this.mon(y, 1)) < 0.1); }
 
   /** La vora on es pot agafar, cap aquí i no més amunt que això: on posarà els peus, i de quin bloc és (o -1). */
@@ -469,7 +475,7 @@ export class Mon {
       } else e.vy = 0;
     }
     // L'aigua i les càmeres
-    const n = this.aigua(e.x);
+    const n = this.aigua(e.x, e.y);
     if (n !== null && n - e.y > FONDARIA) e.mal = 'aigua';
     const y0 = this.mon(e.y, ALT) + 0.05, y1 = y0 + ALT - 0.1, x0 = e.x - AMPLE / 2 + 0.05, x1 = e.x + AMPLE / 2 - 0.05;
     for (const r of raigs) if (r.mena === 'camera') for (const s of r.trams)
@@ -502,5 +508,5 @@ export class Mon {
   }
 
   /** Un moment on es pot tornar sense por de tornar a caure al mateix lloc. */
-  segur(): boolean { return !this.e.mal && this.quiet() && this.cossos().every((o) => o.terra && (this.aigua(o.x) ?? -1) < o.y); }
+  segur(): boolean { return !this.e.mal && this.quiet() && this.cossos().every((o) => o.terra && (this.aigua(o.x, o.y) ?? -1) < o.y); }
 }
