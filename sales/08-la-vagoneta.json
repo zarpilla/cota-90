@@ -2,6 +2,7 @@
   "nom": "La vagoneta",
   "qui": "vet",
   "ambient": "maquines",
+  "vida": ["turbina", "giratori"],
   "mapa": [
     "####################",
     "#..................#",

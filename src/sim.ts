@@ -51,6 +51,7 @@ export interface Sala {
                                  // l'aire, . buit, S entrada, X sortida (n'hi pot haver més d'una); la resta de lletres, a `peces`
   peces: Record<string, Peca>;
   basses: { id: string; x0: number; x1: number; nivells: number[] }[];   // comença al primer nivell
+  vida: string[];                // el que s'hi mou sol: els noms són a src/vida.ts
   pistes: string[];
   sense_caigudes?: boolean;      // aquí es cau a poc a poc i ningú no es fa mal (sales amb gravetat)
   sense_solucio_si_falta: string[];   // peces imprescindibles: ho comprova eines/comprova.ts

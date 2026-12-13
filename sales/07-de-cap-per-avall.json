@@ -2,6 +2,7 @@
   "nom": "De cap per avall",
   "qui": "iri",
   "ambient": "bombes",
+  "vida": ["vapor", "peixos"],
   "mapa": [
     "####################",
     "####################",

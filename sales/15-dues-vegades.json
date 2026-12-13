@@ -2,6 +2,7 @@
   "nom": "Dues vegades",
   "qui": "iri",
   "ambient": "poble",
+  "vida": ["plancton", "ombra"],
   "mapa": [
     "####################",
     "#..K.........#######",

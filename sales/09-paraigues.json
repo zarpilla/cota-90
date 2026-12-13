@@ -2,6 +2,7 @@
   "nom": "Paraigües",
   "qui": "iri",
   "ambient": "bombes",
+  "vida": ["ombra", "bombolles"],
   "mapa": [
     "######C#####C#######",
     "#..................#",

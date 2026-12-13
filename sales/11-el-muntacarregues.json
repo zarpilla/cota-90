@@ -2,6 +2,7 @@
   "nom": "El muntacàrregues",
   "qui": "iri",
   "ambient": "bombes",
+  "vida": ["ventilador", "ganxo", "peixos"],
   "mapa": [
     "####################",
     "#.................X#",

@@ -2,6 +2,7 @@
   "nom": "Fusta i pedra",
   "qui": "vet",
   "ambient": "servei",
+  "vida": ["ventilador", "llum_falla"],
   "mapa": [
     "####################",
     "#.............#....#",

@@ -2,6 +2,7 @@
   "nom": "El reflex",
   "qui": "vet",
   "ambient": "maquines",
+  "vida": ["turbina", "vapor"],
   "mapa": [
     "####################",
     "#..............#...#",
