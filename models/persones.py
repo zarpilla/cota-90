@@ -57,6 +57,7 @@ def peca(nom, objs, color, vox=.0075, suau=4, cares=1400, rug=.85, arruga=0):
 OSSOS = {  # nom: (pare, cap, cua)
     'maluc': (None, (0, 0, .50), (0, 0, .57)), 'tronc': ('maluc', (0, 0, .57), (0, 0, .67)), 'pit': ('tronc', (0, 0, .67), (0, .005, .80)),
     'coll': ('pit', (0, .008, .80), (0, 0, .85)), 'cap': ('coll', (0, 0, .85), (0, 0, .98)),
+    'ulls': ('cap', (0, -.0635, .917), (0, -.0635, .94)), 'boca': ('cap', (0, -.064, .8855), (0, -.064, .90)),   # s'escalen: parpellejar, xiular
 }
 for s, n in ((1, 'E'), (-1, 'D')):
     OSSOS |= {
@@ -108,7 +109,8 @@ def fes(qui):
     # El cap: volum net, ulls petits i foscos. De prop és sobri; de lluny es llegeix bé de perfil
     P.append((peca('coll', tub((0, .008, .79, .030), (0, .002, .87, .028)), pell, cares=250, rug=.6), ['pit', 'coll', 'cap']))
     P.append((peca('cara', [esfera((0, .006, .925), (.060, .070, .066)), esfera((0, -.020, .888), (.043, .046, .036)), esfera((0, -.050, .872), (.018, .014, .013)), esfera((0, -.036, .912), (.046, .034, .030))] + tub((0, -.062, .922, .008), (0, -.074, .902, .0095)) + [esfera((s*.060, .012, .908), (.010, .015, .020)) for s in (1, -1)], pell, vox=.005, suau=3, cares=1500, rug=.55), ['cap']))
-    for s in (1, -1): P.append((peca('ull.%d' % s, [esfera((s*.024, -.0635, .917), (.0085, .006, .0095))], '#17110e', vox=.003, suau=1, cares=80, rug=.2), ['cap']))
+    for s in (1, -1): P.append((peca('ull.%d' % s, [esfera((s*.024, -.0635, .917), (.0085, .006, .0095))], '#17110e', vox=.003, suau=1, cares=80, rug=.2), ['ulls']))
+    P.append((peca('boca', [esfera((0, -.0655, .8855), (.0135, .006, .0038))], '#6e3a2c' if iri else '#5a2c22', vox=.002, suau=1, cares=90, rug=.6), ['boca']))
     for s in (1, -1): P.append((peca('cella.%d' % s, tub((s*.012, -.068, .936, .0038), (s*.036, -.060, .937, .0032)), cabell, vox=.0025, suau=1, cares=80), ['cap']))
     closca = [esfera((0, .016, .942), (.067, .072, .064)), esfera((0, .046, .915), (.060, .050, .062))] + [esfera((s*.052, .012, .930), (.017, .040, .038)) for s in (1, -1)]
     closca += tub((-.046, -.038, .958, .016), (0, -.050, .972, .018), (.046, -.038, .958, .016))

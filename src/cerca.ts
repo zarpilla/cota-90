@@ -1,39 +1,45 @@
 /** Prova tot el que pot fer la jugadora, amb les regles de debò. Ho fan servir el comprovador de sales i l'avís d'«atrapada». */
 import { Mon, type Entrada, type Estat, type Sala } from './sim.ts';
 
-export type Pas = [dir: -1 | 0 | 1, salta: 0 | 1, usa: 0 | 1];
-const MACROS = ['←', '→', 'salt←', 'salt→', 'saltllarg←', 'saltllarg→', 'roda'] as const;
+export type Pas = [dir: -1 | 0 | 1, salta: 0 | 1, usa: 0 | 1, canvia?: 0 | 1];
+const MACROS = ['←', '→', 'salt←', 'salt→', 'saltllarg←', 'saltllarg→', 'roda', 'canvia'] as const;
+const FRE = 26;                         // com de pressa s'atura (FRENA, a sim.ts)
 
 export function fes(m: Mon, nom: string): Pas[] | null {
   const out: Pas[] = [];
   const p = (dir: number, salta = false, usa = false) => { out.push([dir as Pas[0], salta ? 1 : 0, usa ? 1 : 0]); m.pas({ dir, salta, usa } as Entrada); };
   const be = () => !m.e.mal && !m.e.fet;
   const dir = nom.endsWith('←') ? -1 : 1;
-  if (nom === 'roda') {
+  if (nom === 'canvia') {
+    if (!m.e.altra) return null;
+    out.push([0, 0, 0, 1]); m.pas({ dir: 0, salta: false, usa: false, canvia: true });
+  } else if (nom === 'roda') {
     if (!m.aMa()) return null;
     p(0, false, true);
   } else if (nom === '←' || nom === '→') {
     const meta = Math.floor(m.e.x) + 0.5 + dir; let encallat = 0;
-    while (be() && (meta - m.e.x) * dir > 0.03 && encallat < 45) { const x = m.e.x; p(dir); encallat = Math.abs(m.e.x - x) < 1e-6 ? encallat + 1 : 0; if (!m.e.terra) break; }
+    while (be() && (meta - m.e.x) * dir > 0.03 + m.e.vx ** 2 / (2 * FRE) && encallat < 45) { const x = m.e.x; p(dir); encallat = Math.abs(m.e.x - x) < 1e-6 ? encallat + 1 : 0; if (!m.e.terra && !m.e.puja) break; }
   } else {
     if (nom.startsWith('saltllarg')) { let n = 0; while (be() && m.e.terra && n++ < 40) p(dir); if (m.e.terra) return null; for (let i = 0; i < 2; i++) p(dir); }
     p(dir, true);
-    if (m.e.vy <= 0) return null;
+    if (m.e.vy <= 0 && !m.e.prepara && !m.e.puja) return null;
+    while (be() && m.e.prepara > 0) p(dir);
     let n = 0; while (be() && !m.e.terra && n++ < 120) p(dir);
   }
   // deixa que tot s'aturi i posa't al mig de la casella
   let n = 0; while (be() && (!m.quiet() || !m.e.terra) && n++ < 600) p(0);
-  for (let k = 0; k < 20 && be(); k++) { const d = Math.floor(m.e.x) + 0.5 - m.e.x; if (Math.abs(d) < 0.04) break; const x = m.e.x; p(Math.sign(d)); if (m.e.x === x) break; }
+  let quieta = 0;
+  for (let k = 0; k < 60 && be() && quieta < 3; k++) { const d = Math.floor(m.e.x) + 0.5 - m.e.x, x = m.e.x; p(Math.abs(d) < 0.04 + m.e.vx ** 2 / (2 * FRE) ? 0 : Math.sign(d)); quieta = m.e.x === x ? quieta + 1 : 0; }
   for (let k = 0; k < 3 && be(); k++) p(0);
   return m.e.mal ? null : out;
 }
-const clau = (e: Estat) => [Math.round(e.x * 4), Math.round(e.y * 4), e.fases, e.obertes, e.girat, e.apagats, e.mogudes, e.plats.map((d) => Math.round(d * 4)), ...e.blocs.map((b) => `${Math.round(b.x)},${Math.round(b.y * 4)}`)].join('|');
+const clau = (e: Estat) => [e.altra ? e.qui : '', Math.round(e.x * 4), Math.round(e.y * 4), e.altra ? [Math.round(e.altra.x * 4), Math.round(e.altra.y * 4)] : '', e.fases, e.obertes, e.girat, e.apagats, e.mogudes, e.plats.map((d) => Math.round(d * 4)), ...e.blocs.map((b) => `${Math.round(b.x)},${Math.round(b.y * 4)}`)].join('|');
 
 export function resol(sala: Sala): { passos: string[]; entrades: Pas[]; estats: number } | { estats: number } {
   const m = new Mon(sala); for (let i = 0; i < 3; i++) m.pas({ dir: 0, salta: false, usa: false });
   const cua: { e: Estat; de: number; nom: string; ent: Pas[] }[] = [{ e: m.copia(), de: -1, nom: '', ent: [[0, 0, 0], [0, 0, 0], [0, 0, 0]] }];
   const vist = new Set([clau(m.e)]);
-  for (let i = 0; i < cua.length && i < 60000; i++) for (const nom of MACROS) {
+  for (let i = 0; i < cua.length && i < 150000; i++) for (const nom of MACROS) {
     m.e = cua[i].e; m.e = m.copia();
     const ent = fes(m, nom);
     if (!ent) continue;
