@@ -38,7 +38,8 @@ començar), M (so).
   - `plataforma` (`recorregut`) i `plat` (contrapès: `parella`, `puja`)
   - `placa`, `motor` i `receptor` (`obre`: reixes), `reixa` (`cal`: `una` o `tot`)
   - `font` (corrent) i `raig` (`mena`: `llum` o `camera`, `cap`, `corrent`)
-- `basses`: de la columna `x0` a la `x1` (sense incloure-la), i els `nivells` per on passa l'aigua; comença al primer.
+- `basses`: de la columna `x0` a la `x1` (sense incloure-la), i els `nivells` per on passa l'aigua; comença al primer. Si n'hi ha una a sobre de
+  l'altra, cadascuna ha de dir el seu `fons` (la y de baix de tot).
 - `vida`: com a mínim una cosa de `src/vida.ts` que es mogui. `comprova` es queixa si no n'hi ha cap.
 - `pistes`: surten una a una amb el botó.
 - `sense_caigudes`: en aquesta sala ningú no es fa mal en caure (les de gravetat).

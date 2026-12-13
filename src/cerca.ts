@@ -1,5 +1,5 @@
 /** Prova tot el que pot fer la jugadora, amb les regles de debò. Ho fan servir el comprovador de sales i l'avís d'«atrapada». */
-import { Mon, type Entrada, type Estat, type Sala } from './sim.ts';
+import { Mon, type Cos, type Entrada, type Estat, type Sala } from './sim.ts';
 
 export type Pas = [dir: -1 | 0 | 1, salta: 0 | 1, usa: 0 | 1, canvia?: 0 | 1];
 const MACROS = ['←', '→', 'salt←', 'salt→', 'saltllarg←', 'saltllarg→', 'roda', 'canvia'] as const;
@@ -44,6 +44,15 @@ function signe(m: Mon): string {
     + `#${on(m.reixes.map((r) => r.x))},${on(m.sala.basses.map((b) => b.x0))},${on(m.plataformes.map((p) => p.x))},${Math.round(e.y)},${m.aLaSortida(e)},${e.sobre}`;
 }
 
+/** A quin tros de la sala és la que s'espera. Dins d'un mateix tros tant li fa on sigui (hi pot anar quan vulgui), tret de
+ *  si és damunt d'alguna cosa, al pas d'una reixa, en una placa o a la sortida: llavors compta la casella justa. */
+function tros(m: Mon, o: Cos): string {
+  const y = Math.round(m.mon(o.y, 1)), c = Math.floor(o.x), on = (xs: number[]) => xs.filter((x) => x < o.x).length;
+  if (o.sobre >= 0 || m.aLaSortida(o) || m.fixes.some((f) => f.x === c && Math.abs(f.y - y) < 1)) return `${c},${Math.round(o.y * 4)}`;
+  let forats = 0; for (let x = 0; x < c; x++) if (!m.tiles[y - 1]?.[x]) forats++;
+  return `~${Math.round(o.y)},${forats},${on(m.reixes.map((q) => q.x))},${on(m.plataformes.map((q) => q.x))},${on(m.sala.basses.map((b) => b.x0))},${on(m.e.blocs.filter((b) => Math.abs(b.y - o.y) < 0.6).map((b) => b.x))}`;
+}
+
 export function resol(sala: Sala): { passos: string[]; entrades: Pas[]; estats: number } | { estats: number } {
   const m = new Mon(sala); for (let i = 0; i < 3; i++) m.pas({ dir: 0, salta: false, usa: false });
   const cua: { e: Estat; de: number; nom: string; ref: string; ent: Pas[] }[] = [{ e: m.copia(), de: -1, nom: '', ref: '', ent: [[0, 0, 0], [0, 0, 0], [0, 0, 0]] }];
@@ -54,7 +63,7 @@ export function resol(sala: Sala): { passos: string[]; entrades: Pas[]; estats: 
     const ent = fes(m, nom);
     if (!ent) continue;
     const ref = !m.e.altra ? '' : nom === 'canvia' ? signe(m) : cua[i].ref;
-    const k = clau(m.e) + (m.e.altra && signe(m) === ref ? '=' : '');
+    const k = m.e.altra ? clau({ ...m.e, altra: null }) + m.e.qui + tros(m, m.e.altra) + (signe(m) === ref ? '=' : '') : clau(m.e);
     if (!m.e.fet && vist.has(k)) continue;
     vist.add(k); cua.push({ e: m.copia(), de: i, nom, ref, ent });
     if (m.e.fet) {
