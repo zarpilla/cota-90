@@ -1,0 +1,33 @@
+{
+  "nom": "Terra i sostre",
+  "qui": "vet",
+  "ambient": "nucli",
+  "mapa": [
+    "####################",
+    "####################",
+    "####################",
+    "#....B.K.......G...#",
+    "#..............G...#",
+    "#..............G...#",
+    "#..............G...#",
+    "#..............G..X#",
+    "#SK.P.K...##.F.#####",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "K": { "tipus": "palanca", "gravetat": true },
+    "B": { "tipus": "placa", "obre": ["G"] },
+    "G": { "tipus": "reixa" },
+    "P": { "tipus": "bloc", "material": "pedra" },
+    "F": { "tipus": "bloc", "material": "fusta" }
+  },
+  "basses": [],
+  "pistes": [
+    "La placa vol pes mentre ets al sostre.",
+    "La pedra i la fusta no són al mateix costat del graó. Quina va a la placa?",
+    "Tot el que és a terra serà al sostre, a la mateixa columna."
+  ],
+  "sense_caigudes": true,
+  "sense_solucio_si_falta": ["P", "F", "B"]
+}

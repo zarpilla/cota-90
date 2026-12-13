@@ -1,0 +1,32 @@
+{
+  "nom": "El pont",
+  "qui": "vet",
+  "ambient": "servei",
+  "mapa": [
+    "####################",
+    "#..............#...#",
+    "#..............#...#",
+    "#..............#...#",
+    "#....M.........#...#",
+    "#S..###........G...#",
+    "###....F.......G.X.#",
+    "E--------.-----T####",
+    "#########.##########",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "E": { "tipus": "font" },
+    "T": { "tipus": "motor", "obre": ["G"] },
+    "G": { "tipus": "reixa" },
+    "F": { "tipus": "bloc", "material": "fusta" },
+    "M": { "tipus": "bloc", "material": "metall" }
+  },
+  "basses": [],
+  "pistes": [
+    "El cable es talla al forat.",
+    "El metall deixa passar el corrent. La fusta, no.",
+    "El forat fa dues caixes de fondària."
+  ],
+  "sense_solucio_si_falta": ["F", "M"]
+}

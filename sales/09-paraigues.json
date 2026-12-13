@@ -1,0 +1,30 @@
+{
+  "nom": "Paraigües",
+  "qui": "iri",
+  "ambient": "bombes",
+  "mapa": [
+    "######C#####C#######",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#.S.P.....P.......X#",
+    "#.%%%%%..%%%%%..####",
+    "#..F............####",
+    "####################",
+    "####################",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "C": { "tipus": "raig", "mena": "camera", "cap": "avall" },
+    "F": { "tipus": "bloc", "material": "fusta" },
+    "P": { "tipus": "bloc", "material": "pedra" }
+  },
+  "basses": [],
+  "pistes": [
+    "Les càmeres miren a través de la reixeta, però no a través de les caixes.",
+    "El que poses a dalt et fa ombra a baix.",
+    "La caixa de baix et serveix dues vegades d'escala."
+  ],
+  "sense_solucio_si_falta": ["F", "P"]
+}

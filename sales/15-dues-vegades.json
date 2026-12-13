@@ -1,0 +1,33 @@
+{
+  "nom": "Dues vegades",
+  "qui": "iri",
+  "ambient": "poble",
+  "mapa": [
+    "####################",
+    "#..K.........#######",
+    "#............B...G.#",
+    "#................G.#",
+    "#................G.#",
+    "#................G.#",
+    "#................G.#",
+    "#.K..............G.#",
+    "#S#..F.K..P......GX#",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "K": { "tipus": "palanca", "gravetat": true },
+    "B": { "tipus": "placa", "obre": ["G"] },
+    "G": { "tipus": "reixa" },
+    "P": { "tipus": "bloc", "material": "pedra" },
+    "F": { "tipus": "bloc", "material": "fusta" }
+  },
+  "basses": [],
+  "pistes": [
+    "Cada caixa ha de ser al lloc just abans de girar.",
+    "Una caixa pot fer de graó al sostre.",
+    "Mira quina columna té la placa i compta des de terra."
+  ],
+  "sense_caigudes": true,
+  "sense_solucio_si_falta": ["P", "F", "B"]
+}

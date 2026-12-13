@@ -1,0 +1,33 @@
+{
+  "nom": "Tall de llum",
+  "qui": "vet",
+  "ambient": "servei",
+  "mapa": [
+    "########--C#########",
+    "#.......=......#...#",
+    "#.......=......#...#",
+    "#.......=......#...#",
+    "#.......=......#...#",
+    "#.......=......G...#",
+    "#.S...=M=.P=.=.G.X.#",
+    "######E##.#E#--T####",
+    "####################",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "E": { "tipus": "font" },
+    "T": { "tipus": "motor", "obre": ["G"] },
+    "G": { "tipus": "reixa" },
+    "C": { "tipus": "raig", "mena": "camera", "cap": "avall", "corrent": true },
+    "M": { "tipus": "bloc", "material": "metall" },
+    "P": { "tipus": "bloc", "material": "pedra" }
+  },
+  "basses": [],
+  "pistes": [
+    "La càmera també viu del corrent.",
+    "La caixa de metall és el que la té encesa.",
+    "La mateixa caixa pot encendre una altra cosa."
+  ],
+  "sense_solucio_si_falta": ["M", "P"]
+}

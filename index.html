@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%232f7f93'/><rect x='2' y='1' width='4' height='4' fill='%238a6038'/></svg>">
+<title>Resclosa</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0b0c0e;color:#d9d6cf;font:16px/1.4 system-ui,sans-serif;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+  #dalt{position:fixed;top:max(10px,env(safe-area-inset-top));left:16px;right:16px;display:flex;gap:8px;align-items:center}
+  #nom{flex:1;opacity:.8}
+  button{background:#15171bcc;color:inherit;border:1px solid #ffffff2e;border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
+  button:focus-visible{outline:2px solid #e8934a}
+  #ajuda{position:fixed;bottom:12px;left:0;right:0;text-align:center;opacity:.65;font-size:14px;pointer-events:none}
+  #pista{position:fixed;top:60px;left:50%;transform:translateX(-50%);max-width:min(560px,86vw);background:#15171bee;border-radius:8px;padding:10px 16px;text-align:center}
+  #avis{position:fixed;top:38%;left:50%;transform:translate(-50%,-50%);background:#15171bee;border:1px solid #5aa7c9;border-radius:10px;padding:12px 20px;text-align:center;pointer-events:none}
+  #avis .dit{display:none}
+  @media (pointer:coarse){#avis .tecla{display:none}#avis .dit{display:inline}}
+  #carrega{position:fixed;inset:0;display:grid;place-content:center;background:#0b0c0e;z-index:5;opacity:.8}
+  #vel{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .3s}
+  #fi{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#0b0c0eee;text-align:center;padding:20px}
+  #fi h1{margin:0;font-weight:500}
+  #enrere{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 140px #5aa7c9aa;opacity:0;transition:opacity .15s}
+  [hidden]{display:none!important}
+  #tactil{display:none}
+  @media (pointer:coarse){
+    #ajuda{display:none}
+    #tactil{display:block}
+    #tactil button{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));width:68px;height:68px;border-radius:50%;padding:0;font-size:15px;background:#15171b99}
+    #tactil button.on{background:#e8934a99}
+    #t-esq{left:18px}#t-dre{left:100px}#t-salt{right:18px}#t-usa{right:100px}#t-enr{right:18px;bottom:96px!important}
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="carrega">Carregant…</div>
+<div id="enrere"></div>
+<div id="dalt"><span id="nom"></span><button id="b-pista">Pista</button><button id="b-torna">Torna a començar</button></div>
+<div id="pista" hidden></div>
+<div id="avis" role="status" hidden>D'aquí no se'n surt. Mantén premut <b class="tecla">Z</b><b class="dit">Enrere</b> per tornar enrere.</div>
+<div id="ajuda">← → caminar i empènyer · Espai saltar · E rodes i palanques · Z (mantén premut) anar enrere en el temps</div>
+<div id="tactil">
+  <button id="t-esq" aria-label="Esquerra">←</button><button id="t-dre" aria-label="Dreta">→</button>
+  <button id="t-usa">Usa</button><button id="t-salt">Salta</button><button id="t-enr">Enrere</button>
+</div>
+<div id="vel"></div>
+<div id="fi" hidden><h1>Fi del prototip</h1><p id="fi-text"></p><button id="b-fi">Torna a jugar</button></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

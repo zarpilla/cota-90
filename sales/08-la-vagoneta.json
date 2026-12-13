@@ -1,0 +1,31 @@
+{
+  "nom": "La vagoneta",
+  "qui": "vet",
+  "ambient": "maquines",
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#.................X#",
+    "######............##",
+    "#S..F...V....V....C#",
+    "########AA.....#####",
+    "########.......#####",
+    "########.......#####",
+    "####################"
+  ],
+  "peces": {
+    "A": { "tipus": "plataforma", "recorregut": [5, 0] },
+    "V": { "tipus": "palanca", "mou": ["A"] },
+    "C": { "tipus": "raig", "mena": "camera", "cap": "esquerra" },
+    "F": { "tipus": "bloc", "material": "fusta" }
+  },
+  "basses": [],
+  "pistes": [
+    "La càmera mira tot el fossat.",
+    "La caixa també pot viatjar.",
+    "No deixis mai de tenir la caixa al davant."
+  ],
+  "sense_solucio_si_falta": ["F", "V"]
+}

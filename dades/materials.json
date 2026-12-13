@@ -1,0 +1,8 @@
+{
+  "fusta":  { "sura": true,  "pes": 1, "calat": 0.3, "color": "#8a6038" },
+  "pedra":  { "sura": false, "pes": 2, "color": "#77797d" },
+  "metall": { "sura": false, "pes": 2, "condueix": true, "color": "#b87445" },
+  "mirall": { "sura": false, "pes": 1, "reflecteix": "/", "color": "#a9c4cc" },
+  "mirall2": { "sura": false, "pes": 1, "reflecteix": "\\", "color": "#a9c4cc" },
+  "plat":   { "sura": false, "pes": 0, "color": "#4d5257" }
+}

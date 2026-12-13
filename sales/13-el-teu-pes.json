@@ -1,0 +1,31 @@
+{
+  "nom": "El teu pes",
+  "qui": "iri",
+  "ambient": "poble",
+  "mapa": [
+    "####################",
+    "#...............#.##",
+    "#...............#.##",
+    "#...............#.##",
+    "#...............#.##",
+    "#.S.F....P......#.##",
+    "######.#####B####.##",
+    "############.####.##",
+    "########.....####F##",
+    "########.X...####A##",
+    "############.#######"
+  ],
+  "peces": {
+    "A": { "tipus": "plat", "parella": "B", "puja": 4 },
+    "B": { "tipus": "plat", "parella": "A", "puja": -4 },
+    "F": { "tipus": "bloc", "material": "fusta" },
+    "P": { "tipus": "bloc", "material": "pedra" }
+  },
+  "basses": [],
+  "pistes": [
+    "A l'altra banda del cable hi ha una caixa que pesa com tu.",
+    "La pedra baixa massa de pressa: no hi ets a temps.",
+    "Tu i una caixa peseu més que una caixa."
+  ],
+  "sense_solucio_si_falta": ["P"]
+}

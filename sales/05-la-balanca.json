@@ -1,0 +1,30 @@
+{
+  "nom": "La balança",
+  "qui": "iri",
+  "ambient": "galeries",
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#................X.#",
+    "#......#############",
+    "#..................#",
+    "#.S...P...P........#",
+    "######A######B######",
+    "#############.######",
+    "#############.######",
+    "#############.######",
+    "####################"
+  ],
+  "peces": {
+    "A": { "tipus": "plat", "parella": "B", "puja": 3 },
+    "B": { "tipus": "plat", "parella": "A", "puja": -3 },
+    "P": { "tipus": "bloc", "material": "pedra" }
+  },
+  "basses": [],
+  "pistes": [
+    "Els dos plats pengen del mateix cable.",
+    "Tu peses menys que una pedra.",
+    "Amb una pedra a cada banda no es mou res. I si en treus una?"
+  ],
+  "sense_solucio_si_falta": ["P"]
+}

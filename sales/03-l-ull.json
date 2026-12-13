@@ -1,0 +1,30 @@
+{
+  "nom": "L'ull",
+  "qui": "iri",
+  "ambient": "galeries",
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#..S..P...........X#",
+    "#..######.......####",
+    "#....F..........C###",
+    "#########.##########",
+    "####################",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "C": { "tipus": "raig", "mena": "camera", "cap": "esquerra" },
+    "F": { "tipus": "bloc", "material": "fusta" },
+    "P": { "tipus": "bloc", "material": "pedra" }
+  },
+  "basses": [],
+  "pistes": [
+    "La càmera no veu a través de les caixes.",
+    "Si la caixa cau al forat, et quedes sense ombra.",
+    "Què pot tapar el forat abans?"
+  ],
+  "sense_solucio_si_falta": ["F", "P"]
+}

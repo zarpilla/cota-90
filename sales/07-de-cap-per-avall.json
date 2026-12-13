@@ -1,0 +1,32 @@
+{
+  "nom": "De cap per avall",
+  "qui": "iri",
+  "ambient": "bombes",
+  "mapa": [
+    "####################",
+    "####################",
+    "#.......B....G.K...#",
+    "#............G.....#",
+    "#............G.....#",
+    "#.........####.....#",
+    "#.........####.....#",
+    "#.........####.....#",
+    "#SK..P....####...X.#",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "K": { "tipus": "palanca", "gravetat": true },
+    "B": { "tipus": "placa", "obre": ["G"] },
+    "G": { "tipus": "reixa" },
+    "P": { "tipus": "bloc", "material": "pedra" }
+  },
+  "basses": [],
+  "pistes": [
+    "Quan gires la palanca, tot cau cap a l'altra banda.",
+    "La placa és al sostre.",
+    "Les caixes cauen rectes."
+  ],
+  "sense_caigudes": true,
+  "sense_solucio_si_falta": ["P"]
+}

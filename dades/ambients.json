@@ -1,0 +1,44 @@
+{
+  "galeries": {
+    "nom": "Les galeries", "paret": ["old_stone_wall", "#a89a86", 0.16], "mur": ["stone_brick_wall_001", "#b3a894", 0.2],
+    "focus": ["#ffc98a", 1250], "cel": "#7d8f86", "boira": "#1a1c17", "contra": ["#ffb36b", 0.35],
+    "finestres": ["arc", 2], "fora": { "que": "poble", "cel": ["#6fa79a", "#3a716c", "#1b4241", "#0c1d1d"], "cases": ["#2b5750", "#193b38", "#0c2120"] },
+    "tall": 0.6, "llum": "fanal", "decor": ["voltes", "arrels", "degoteig"], "retol": false
+  },
+  "bombes": {
+    "nom": "La sala de bombes", "paret": ["concrete_wall_004", "#8c9390", 0.2], "mur": ["dirty_concrete", "#b9b2a4", 0.22],
+    "focus": ["#ffdcaa", 1500], "cel": "#93aeb0", "boira": "#16282d", "contra": ["#7fd0d6", 0.55],
+    "finestres": ["ull", 3], "fora": { "que": "poble", "cel": ["#8cc4bb", "#4c8c8a", "#234f52", "#0d2226"], "cases": ["#2a5a5a", "#183b3d", "#0b2023"] },
+    "llum": "penjat", "decor": ["pilars", "canonades", "cables", "diposits"], "retol": true
+  },
+  "poble": {
+    "nom": "El poble", "paret": ["white_rough_plaster", "#8e9c92", 0.16], "mur": ["castle_wall_slates", "#9aa79c", 0.2],
+    "focus": ["#c6e6d6", 1150], "cel": "#79aaa4", "boira": "#123231", "contra": ["#8ff0dc", 0.8],
+    "finestres": ["cases", 4], "fora": { "que": "poble", "cel": ["#79c4b0", "#3f8f86", "#1c5855", "#0a2827"], "cases": ["#2c6a62", "#184843", "#0c2b29"] },
+    "tall": 0.34, "llum": "fanal", "decor": ["algues", "teulades"], "retol": false
+  },
+  "servei": {
+    "nom": "Els passadissos tècnics", "paret": ["long_white_tiles", "#b4bfbf", 0.28], "mur": ["dirty_concrete", "#c3ccce", 0.22],
+    "focus": ["#dfeef0", 1250], "cel": "#a5c6cf", "boira": "#1b2a30", "contra": ["#b8e4f0", 0.4],
+    "finestres": ["tira", 2], "fora": { "que": "poble", "cel": ["#a3cfd0", "#5f9ea3", "#2c5a63", "#10262c"], "cases": ["#356a70", "#1f454b", "#10282d"] },
+    "llum": "fluorescent", "decor": ["safates", "cables", "socol"], "retol": true
+  },
+  "maquines": {
+    "nom": "La sala de màquines", "paret": ["metal_plate_02", "#9aa3a6", 0.18], "mur": ["dirty_concrete", "#9fa5a6", 0.22],
+    "focus": ["#ffd9b8", 1250], "cel": "#8aa2b0", "boira": "#241a16", "contra": ["#ff7a45", 0.7],
+    "finestres": ["tira", 3], "fora": { "que": "turbines", "cel": ["#6b3a22", "#4a2a1d", "#2a1a15", "#120c0b"], "cases": ["#5a3422", "#35221a", "#1b1311"] },
+    "llum": "penjat", "decor": ["canonades", "diposits", "safates", "manometres"], "retol": true
+  },
+  "nucli": {
+    "nom": "El nucli", "paret": ["blue_metal_plate", "#7f8c98", 0.2], "mur": ["worn_tile_floor", "#a3a8ad", 0.24],
+    "focus": ["#d5dcff", 1150], "cel": "#8f97c4", "boira": "#15142a", "contra": ["#ff4a3a", 0.75],
+    "finestres": ["tira", 2], "fora": { "que": "turbines", "cel": ["#5a2030", "#3a1830", "#1e1230", "#0b0918"], "cases": ["#4a2038", "#2a1630", "#150d20"] },
+    "llum": "fluorescent", "decor": ["servidors", "cables", "socol"], "retol": true
+  },
+  "alba": {
+    "nom": "Fora, a l'alba", "paret": ["concrete_wall_004", "#b59f8c", 0.2], "mur": ["castle_wall_slates", "#b8a794", 0.2],
+    "focus": ["#ffc48a", 1900], "cel": "#d8b5a8", "boira": "#5a4650", "contra": ["#ffb070", 1.3],
+    "finestres": ["arc", 4], "fora": { "que": "poble", "cel": ["#7f9fc4", "#e0a58c", "#ffcf94", "#a8705a"], "cases": ["#b08078", "#7a5560", "#46323f"] },
+    "tall": 0.34, "llum": "cap", "decor": ["arrels", "algues"], "retol": false
+  }
+}

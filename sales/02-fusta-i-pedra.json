@@ -1,0 +1,35 @@
+{
+  "nom": "Fusta i pedra",
+  "qui": "vet",
+  "ambient": "servei",
+  "mapa": [
+    "####################",
+    "#.............#....#",
+    "#.............#....#",
+    "#.............#....#",
+    "#.............#....#",
+    "#.............G....#",
+    "#VS.F...P.....G..X.#",
+    "######B###...#######",
+    "##########...#######",
+    "##########...#######",
+    "####################"
+  ],
+  "peces": {
+    "V": { "tipus": "roda", "mou": ["rasa", "fossat"] },
+    "F": { "tipus": "bloc", "material": "fusta" },
+    "P": { "tipus": "bloc", "material": "pedra" },
+    "B": { "tipus": "placa", "obre": ["G"] },
+    "G": { "tipus": "reixa" }
+  },
+  "basses": [
+    { "id": "rasa", "x0": 6, "x1": 7, "nivells": [3, 3.95] },
+    { "id": "fossat", "x0": 10, "x1": 13, "nivells": [1, 3.95] }
+  ],
+  "pistes": [
+    "La reixa s'obre mentre hi hagi pes a la placa.",
+    "Què fa la caixa de la rasa quan puja l'aigua?",
+    "El que tapa un forat també fa de terra."
+  ],
+  "sense_solucio_si_falta": ["V", "F", "P"]
+}

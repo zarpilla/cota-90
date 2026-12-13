@@ -1,0 +1,32 @@
+{
+  "nom": "El reflex",
+  "qui": "vet",
+  "ambient": "maquines",
+  "mapa": [
+    "####################",
+    "#..............#...#",
+    "#..............#...#",
+    "#..............G...#",
+    "R............M.G.X.#",
+    "#.....#####%########",
+    "#SF.M..............L",
+    "####################",
+    "####################",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "L": { "tipus": "raig", "mena": "llum", "cap": "esquerra" },
+    "R": { "tipus": "receptor", "obre": ["G"] },
+    "G": { "tipus": "reixa" },
+    "M": { "tipus": "bloc", "material": "mirall2" },
+    "F": { "tipus": "bloc", "material": "fusta" }
+  },
+  "basses": [],
+  "pistes": [
+    "La llum ha d'arribar a l'ull de vidre de la paret.",
+    "A la passarel·la només hi ha un tros de reixeta.",
+    "Un mirall a baix i l'altre a dalt, a la mateixa columna."
+  ],
+  "sense_solucio_si_falta": ["M", "F"]
+}

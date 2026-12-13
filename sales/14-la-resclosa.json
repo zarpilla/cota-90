@@ -1,0 +1,34 @@
+{
+  "nom": "La resclosa",
+  "qui": "vet",
+  "ambient": "nucli",
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#................X.#",
+    "#VSP...........#####",
+    "#####F####...W.#####",
+    "##########.....#####",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "V": { "tipus": "roda", "mou": ["pou", "resclosa"] },
+    "W": { "tipus": "roda", "mou": ["pou", "resclosa"] },
+    "F": { "tipus": "bloc", "material": "fusta" },
+    "P": { "tipus": "bloc", "material": "pedra" }
+  },
+  "basses": [
+    { "id": "pou", "x0": 5, "x1": 6, "nivells": [3, 3.95] },
+    { "id": "resclosa", "x0": 10, "x1": 15, "nivells": [3.95, 2] }
+  ],
+  "pistes": [
+    "Quan un costat s'omple, l'altre es buida.",
+    "La caixa es pot moure per sobre de l'aigua i també pel fons.",
+    "Al fons hi ha una altra roda. On has de ser quan la facis girar?"
+  ],
+  "sense_solucio_si_falta": ["V", "W", "F", "P"]
+}
