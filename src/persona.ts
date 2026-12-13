@@ -1,6 +1,8 @@
 /**
  * L'Iri i la Vet: el model és a public/models i els moviments es calculen aquí, sense animacions gravades. Així els peus
  * toquen on toca (el pas va amb el que avança de debò), les mans van a la caixa o a la palanca, i la trena penja.
+ * Quan fa una estona que no fa res, fa una de les seves (GESTOS): l'Iri xiula, es toca la trena, s'estira, guaita; la Vet es
+ * posa bé les ulleres, llança la clau anglesa, taloneja, es frega el clatell. Si l'espera és llarga, totes dues s'asseuen.
  * Unitats del cos: alçada 1 (ESCALA el porta a les caselles). Al model, +Z és endavant i +Y amunt.
  */
 import * as THREE from 'three';
@@ -10,10 +12,35 @@ const ESCALA = 0.93;
 export interface Gest {
   x: number; y: number; cara: 1 | -1; terra: boolean; vy: number; empeny: boolean; vora: boolean; girat: boolean;
   mal: '' | 'aigua' | 'caiguda' | 'vista'; mira: [number, number] | null; toca: [number, number] | null;
+  prepara: boolean; pes: number;                                    // s'ajup per saltar; quant pesa el que empeny
+  puja: { k: number; x: number; y: number; alt: number } | null;    // enfilant-se: quina part, la vora on s'agafa i quant puja
+  espera: boolean;                                                  // és la que s'espera: fa gestos més sovint
 }
+type Bra = [endavant: number, plega: number, obre: number, endins?: number];
+interface Posat { E?: Bra; D?: Bra; cap?: [amunt: number, gir: number, tomba?: number]; tronc?: [number, number]; puntes?: number; taloneja?: number; seu?: number; boca?: number; clau?: number; trena?: number }
+interface Gestet { dura: number; so?: string; fa: (s: number, u: number) => Posat }
+const { sin, PI, abs, max, min } = Math;
+const MALUCS: Bra = [-0.5, 1.75, 0.62, 1.15], BUTXACA: Bra = [-0.12, 0.42, 0.2, 0.5];
+const SEU: Gestet = { dura: 1e9, fa: (s) => ({ seu: 1, E: [0.72, 0.72, 0.1, 0.6], D: [0.66, 0.8, 0.1, 0.6], cap: [sin(s * 0.35) * 0.12 - 0.05, sin(s * 0.22) * 0.7] }) };
+/** Els gestos de cadascuna: `s`, segons que fa que dura; `u`, quina part (0..1). */
+const GESTOS: Record<string, Record<string, Gestet>> = {
+  iri: {
+    xiula: { dura: 6.2, so: 'xiula', fa: (s) => ({ E: MALUCS, D: MALUCS, cap: [0.16, 0.25 + sin(s * 1.6) * 0.18, sin(s * 3.1) * 0.06], boca: 1, taloneja: max(0, sin(s * 6.5)) * 0.5 }) },
+    trena: { dura: 4.6, fa: (s) => ({ D: [0.72 + sin(s * 5) * 0.06, 2.1 + sin(s * 5 + 1) * 0.1, 0.12, 0.45], E: [0.5 + sin(s * 5 + 2) * 0.05, 1.8, 0.08, 0.8], cap: [-0.34, 0.5, 0.18], trena: 1 }) },
+    estira: { dura: 3.6, fa: (s, u) => { const k = sin(PI * min(1, u * 1.15)); return { E: [0.4 + 2.55 * k, 0.5 - 0.2 * k, 0.1 + 0.16 * k], D: [0.4 + 2.5 * k, 0.55 - 0.2 * k, 0.1 + 0.16 * k], cap: [0.45 * k, 0], tronc: [0.22 * k, sin(s * 1.8) * 0.1 * k], puntes: k }; } },
+    guaita: { dura: 4.2, fa: (s) => ({ D: [1.95, 2.0, 0.3, 0.75], E: BUTXACA, cap: [0.05, sin(s * 1.5) * 1.1], tronc: [-0.12, 0] }) },
+  },
+  vet: {
+    ulleres: { dura: 3.4, fa: (s) => { const t = sin(s * 9) * 0.07 * (s < 2.4 ? 1 : 0); return { E: [2.0 + t, 2.05, 0.02, 0.3], D: [2.0 - t, 2.05, 0.02, 0.3], cap: [-0.1 + t * 0.6, 0.1, t] }; } },
+    clau: { dura: 5.4, so: 'clau', fa: (s) => { const v = (s % 1.35) / 1.35, puja = v < 0.12 ? sin((v / 0.12) * PI) * 0.22 : v > 0.8 ? -sin(((v - 0.8) / 0.2) * PI) * 0.14 : 0; return { D: [0.42 + puja, 1.35 + puja, 0.1, 0.15], E: BUTXACA, clau: v < 0.12 || v > 0.82 ? 0.001 : (v - 0.12) / 0.7, cap: [v > 0.12 && v < 0.8 ? 0.1 + sin(((v - 0.12) / 0.7) * PI) * 0.25 : -0.12, 0.15] }; } },
+    taloneja: { dura: 6, so: 'taralleja', fa: (s) => ({ E: BUTXACA, D: BUTXACA, puntes: max(0, sin(s * 2.6)) * 0.55, tronc: [sin(s * 2.6) * -0.05, 0], cap: [0.12, sin(s * 0.9) * 0.5, sin(s * 2.6) * 0.07], boca: 0.35 }) },
+    clatell: { dura: 4, fa: (s) => ({ D: [2.35, 2.35, 0.5, 0.2], E: MALUCS, cap: [-0.28 + sin(s * 2.4) * 0.16, cos2(s), sin(s * 2.4) * 0.22], tronc: [0.06, 0] }) },
+  },
+};
+function cos2(s: number): number { return Math.cos(s * 2.4) * 0.35; }
 type Os = { os: THREE.Bone; repos: THREE.Quaternion; pare: THREE.Quaternion; inv: THREE.Quaternion };
 const X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1);
-const D = new THREE.Quaternion(), T = new THREE.Quaternion();
+const X1 = new THREE.Vector3(), D = new THREE.Quaternion(), T = new THREE.Quaternion();
 const MALUC = 0.49, TURMELL = 0.065, CUIXA = 0.221, CAMA = 0.206, BRAC = 0.1475, AVANT = 0.175;
 const suau = (a: number, b: number, v: number, dt: number) => a + (b - a) * (1 - Math.exp(-v * dt));
 
@@ -32,9 +59,15 @@ export class Persona {
   private fase = 0; private t = 0; private gir = Math.PI / 2; private cap = 0; private quieta = 0;
   private corre = 0; private push = 0; private aire = 0; private cau = 0; private ajup = 0; private balanc = 0; private ma = 0; private salta = 0; private ofega = 0; private alto = 0; private vora = 0;
   private xAbans = 0; private vel = 0; private terraAbans = true; private vyAbans = 0;
+  private prep = 0; private puja = 0; private esforc = 0; private acc = 0; private ultimaPuja: Gest['puja'] = null;
+  private gest: Gestet | null = null; private gestT = 0; private gestNom = ''; private g = 0; private proxim = 4; private p: Posat = {};
+  private parpella = 2; private tancat = 0; private clau: THREE.Group | null = null;
+  /** Ha posat un peu a terra (amb quina força), o fa un gest que se sent: ho escolta el so. */
+  trepitja: (quant: number) => void = () => {};
+  sona: (gest: string) => void = () => {};
   private trena = [0, 0, 0, 0]; private trenaV = [0, 0, 0, 0];
 
-  private constructor(gltf: THREE.Group) {
+  private constructor(gltf: THREE.Group, public qui: string) {
     this.cos.add(gltf); this.cos.scale.setScalar(ESCALA); this.grup.add(this.cos);
     gltf.updateMatrixWorld(true);
     gltf.traverse((o) => {
@@ -48,7 +81,18 @@ export class Persona {
       this.ossos.set(o.name, { os: o, repos: o.quaternion.clone(), pare, inv: pare.clone().invert() });
     });
   }
-  static async carrega(qui: string): Promise<Persona> { return new Persona((await new GLTFLoader().loadAsync(`models/${qui}.glb`)).scene); }
+  static async carrega(qui: string): Promise<Persona> { const p = new Persona((await new GLTFLoader().loadAsync(`models/${qui}.glb`)).scene, qui); if (qui === 'vet') p.feClau(); return p; }
+
+  /** La clau anglesa de la Vet: només es veu quan la treu. */
+  private feClau(): void {
+    const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: '#aab4b8', metalness: 0.7, roughness: 0.35, emissive: '#6a7478', emissiveIntensity: 0.25 });
+    const b = (w: number, h: number, x: number, y: number, r = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.016), m); o.position.set(x, y, 0); o.rotation.z = r; o.castShadow = true; g.add(o); };
+    b(0.022, 0.15, 0, 0); b(0.05, 0.02, 0, 0.078); b(0.016, 0.034, -0.02, 0.098); b(0.016, 0.034, 0.02, 0.098); b(0.034, 0.03, 0, -0.078);
+    g.visible = false; this.clau = g; this.cos.add(g);
+  }
+  /** Fa un gest ara mateix (per a les proves). */
+  fesGest(nom: string): void { this.gest = nom === 'seu' ? SEU : GESTOS[this.qui][nom]; this.gestNom = nom; this.gestT = 0; this.quieta = 5; if (this.gest.so) this.sona(this.gest.so); }
+  static gestos(qui: string): string[] { return [...Object.keys(GESTOS[qui]), 'seu']; }
 
   /** Gira un os respecte del seu repòs, amb els eixos del model: endavant (X), de costat (Z) i sobre si mateix (Y). */
   private posa(nom: string, endavant: number, costat = 0, volta = 0): void {
@@ -59,30 +103,39 @@ export class Persona {
     o.os.quaternion.copy(o.inv).multiply(D).multiply(o.pare).multiply(o.repos);
   }
 
-  teletransporta(g: Gest): void { this.xAbans = g.x; this.vel = 0; this.gir = (g.cara * Math.PI) / 2; this.terraAbans = g.terra; this.ajup = 0; }
+  teletransporta(g: Gest): void { this.xAbans = g.x; this.vel = 0; this.gir = (g.cara * Math.PI) / 2; this.terraAbans = g.terra; this.ajup = 0; this.puja = 0; this.gest = null; this.g = 0; this.quieta = 0; this.proxim = 3 + Math.random() * 3; }
 
   anima(g: Gest, dt: number): void {
     if (dt <= 0) return;
     this.t += dt;
-    const dx = g.x - this.xAbans; this.xAbans = g.x;
-    this.vel = suau(this.vel, Math.abs(dx) > 1 ? 0 : dx / dt, 22, dt);
+    const dx = g.x - this.xAbans; this.xAbans = g.x; const velAbans = this.vel;
+    this.vel = suau(this.vel, Math.abs(dx) > 1 || g.puja ? 0 : dx / dt, 26, dt);
+    this.acc = suau(this.acc, g.terra ? THREE.MathUtils.clamp(((this.vel - velAbans) / dt) * g.cara, -22, 22) : 0, 12, dt);
     const v = Math.abs(this.vel), mou = g.terra && v > 0.25;
-    if (g.terra && !this.terraAbans) this.ajup = Math.min(1, 0.35 + Math.abs(this.vyAbans) * 0.07);
+    if (g.terra && !this.terraAbans) this.ajup = this.puja > 0.3 ? 0.5 : min(1.5, 0.3 + abs(this.vyAbans) * 0.13);
     if (!g.terra && this.terraAbans && g.vy > 2) this.salta = this.salta > 0.5 ? 0 : 1;
     this.terraAbans = g.terra; this.vyAbans = g.vy;
-    const a = (k: 'corre' | 'push' | 'aire' | 'cau' | 'balanc' | 'ma' | 'ofega' | 'alto' | 'vora', meta: number, r = 16) => { this[k] = suau(this[k], meta, r, dt); return this[k]; };
+    if (g.puja) this.ultimaPuja = g.puja;
+    const a = (k: 'prep' | 'puja' | 'esforc' | 'g' | 'corre' | 'push' | 'aire' | 'cau' | 'balanc' | 'ma' | 'ofega' | 'alto' | 'vora', meta: number, r = 16) => { this[k] = suau(this[k], meta, r, dt); return this[k]; };
     const corre = a('corre', mou && !g.empeny ? Math.min(1, v / 2.6) : 0), push = a('push', g.empeny ? 1 : 0, 13);
-    const aire = a('aire', g.terra ? 0 : 1, 20), cau = a('cau', !g.terra && g.vy < -1 ? 1 : 0, 9), ofega = a('ofega', g.mal === 'aigua' ? 1 : 0, 6), alto = a('alto', g.mal === 'vista' ? 1 : 0, 14);
+    const aire = a('aire', g.terra || g.puja ? 0 : 1, 20), cau = a('cau', !g.terra && !g.puja && g.vy < -1 ? 1 : 0, 9), ofega = a('ofega', g.mal === 'aigua' ? 1 : 0, 6), alto = a('alto', g.mal === 'vista' ? 1 : 0, 14);
     const ma = a('ma', g.toca && g.terra ? 1 : 0, 14), vora = a('vora', g.vora ? 1 : 0, 10);
     this.ajup = suau(this.ajup, g.mal === 'caiguda' ? 1.5 : 0, g.mal === 'caiguda' ? 20 : 7, dt);
-    this.quieta = mou || !g.terra || g.empeny ? 0 : this.quieta + dt;
-    const repos = Math.min(1, this.quieta * 2) * (1 - ma);
+    const prep = a('prep', g.prepara ? 1 : 0, g.prepara ? 24 : 12), puja = a('puja', g.puja ? 1 : 0, g.puja ? 30 : 16);
+    const esforc = a('esforc', g.empeny ? (v < 0.3 ? 1 : 0.45 + 0.25 * g.pes) : 0, 8);                     // (el primer cop, i si pesa, hi posa tot el cos)
+    this.quieta = mou || !g.terra || g.empeny || g.prepara || g.mal ? 0 : this.quieta + dt;
+    this.triaGest(g, dt);
+    const gg = this.g, P = this.p;
+    const repos = Math.min(1, this.quieta * 2) * (1 - ma), faseAbans = this.fase;
     this.fase = (this.fase + (v * dt) / ESCALA / (push > 0.5 ? 0.62 : 1.34)) % 1;
-    const f = this.fase * Math.PI * 2, respira = Math.sin(this.t * 1.9);
+    if ((corre > 0.3 || push > 0.5) && g.terra && Math.floor(faseAbans * 2) !== Math.floor(this.fase * 2)) this.trepitja(push > 0.5 ? 0.6 : corre);
+    const f = this.fase * Math.PI * 2, respira = Math.sin(this.t * 1.9), seu = gg * (P.seu ?? 0), puntes = gg * (P.puntes ?? 0);
 
     // --- Maluc: puja i baixa amb el pas, s'ajup en caure a terra ---
-    const baixa = corre * (0.032 + 0.022 * Math.cos(f * 2 + 0.6)) + push * 0.055 + this.ajup * 0.13 + aire * 0.01 + repos * (0.006 + 0.003 * respira) + vora * 0.03 + alto * 0.02;
-    const inclina = corre * 0.2 + push * 0.4 - vora * 0.22 + this.ajup * 0.4 + aire * (0.12 - cau * 0.2) - alto * 0.08 + ma * 0.12;
+    const baixa = corre * (0.032 + 0.022 * Math.cos(f * 2 + 0.6)) + push * 0.055 + this.ajup * 0.13 + aire * 0.01 + repos * (0.006 + 0.003 * respira) + vora * 0.03 + alto * 0.02
+      + prep * 0.10 + esforc * push * 0.035 + seu * 0.405 - puntes * 0.035 + puja * this.enPuja(0.62, 1) * 0.12 * (1 - seu);
+    const inclina = corre * 0.2 + push * 0.4 - vora * 0.22 + this.ajup * 0.4 + aire * (0.12 - cau * 0.2) - alto * 0.08 + ma * 0.12
+      + THREE.MathUtils.clamp(this.acc * 0.013, -0.2, 0.2) * (1 - push) + prep * 0.5 + esforc * push * 0.2 + puja * (0.25 + 0.75 * this.enPuja(0.3, 0.8)) + seu * 0.1 - gg * (P.tronc?.[0] ?? 0);
     this.grup.position.set(g.x, g.y, 0);
     this.cos.position.y = -baixa * ESCALA;
     // --- Cames ---
@@ -99,6 +152,14 @@ export class Persona {
       x += (pf - x) * push; y += (ph - y) * push; r += (-0.25 - r) * push;
       x += ((n === 'E' ? 0.1 : -0.06) - x) * vora; y *= 1 - vora;
       x += (ax - x) * aire; y += (ah - y) * aire; r += (-0.5 - r) * aire;
+      // ajupida per saltar, asseguda, de puntetes, o marcant el compàs amb un peu
+      r += (n === 'D' ? gg * (P.taloneja ?? 0) : 0) - puntes * 0.55; if (puntes) y += puntes * 0.035;
+      x += ((n === 'E' ? 0.33 : 0.27) - x) * seu; r += (0.1 - r) * seu;
+      if (puja > 0.01 && this.ultimaPuja) {                         // enfilant-se: un genoll busca la vora i l'altra cama empeny des de sota
+        const u = this.ultimaPuja, vy = (u.y - g.y) / ESCALA, k = u.k, meu = n === 'D', gr = Math.sin(this.t * 13 + (meu ? 0 : 2)) * 0.05 * (1 - k);
+        const puny = THREE.MathUtils.smoothstep(k, meu ? 0.3 : 0.62, meu ? 0.58 : 0.9), vx = THREE.MathUtils.clamp(((u.x - g.x) * g.cara) / ESCALA + 0.1, 0.02, 0.3);
+        x += ((0.06 + gr) * (1 - puny) + vx * puny - x) * puja; y += ((0.1 + gr) * (1 - puny) + max(0, vy) * puny - y) * puja; r += (-0.6 * (1 - puny) - r) * puja;
+      }
       const xut = ofega * Math.sin(this.t * 14 + (n === 'E' ? 0 : Math.PI)) * 0.12;
       const [c, g2] = dosOssos(x + xut, MALUC - TURMELL - baixa - y, CUIXA, CAMA, 1);
       const obre = (n === 'E' ? 1 : -1) * (0.05 + this.ajup * 0.15) * (1 - corre);
@@ -115,11 +176,12 @@ export class Persona {
     const inc = inclina * 1.1;
     let mirada = 0, amunt = 0;
     if (g.mira && repos > 0.2) { const mx = (g.mira[0] - g.x) * g.cara, my = g.mira[1] - g.y - 0.8; mirada = mx < -0.2 ? 1.0 : 0; amunt = THREE.MathUtils.clamp(Math.atan2(my, Math.abs(mx) + 0.4), -0.6, 0.6); }
-    if (this.quieta > 5) { mirada += Math.sin(this.t * 0.5) * 0.55; amunt += Math.sin(this.t * 0.33) * 0.15; }
+    if (this.quieta > 2.5) { mirada += Math.sin(this.t * 0.5) * 0.55 + Math.sin(this.t * 1.13) * 0.2; amunt += Math.sin(this.t * 0.33) * 0.15; }
+    const pc = P.cap ?? [0, 0, 0]; mirada += (pc[1] - mirada) * gg; amunt += (pc[0] - amunt) * gg; const tomba = (pc[2] ?? 0) * gg;
     this.cap = suau(this.cap, mirada, 5, dt);
     this.balanc = suau(this.balanc, amunt, 6, dt);
-    this.posa('coll', inc * 0.35 + this.balanc * 0.3, 0, this.cap * 0.35 * g.cara);
-    this.posa('cap', inc * 0.5 + this.balanc * 0.6 - cau * 0.3 - push * 0.15 + corre * 0.03 * Math.cos(f * 2), 0, this.cap * 0.55 * g.cara);
+    this.posa('coll', inc * 0.35 + this.balanc * 0.3, tomba * 0.5, this.cap * 0.35 * g.cara);
+    this.posa('cap', inc * 0.5 + this.balanc * 0.6 - cau * 0.3 - push * 0.15 + esforc * push * 0.22 - puja * 0.55 + corre * 0.03 * Math.cos(f * 2), tomba * 0.7, this.cap * 0.55 * g.cara);
     // --- Braços ---
     const espatlla = 0.775 - baixa, alS = Math.sin(inclina * 0.85) * 0.3;
     const brac = (n: 'E' | 'D') => {
@@ -127,26 +189,55 @@ export class Persona {
       let b = repos * 0.03 * respira + 0.03 + corre * (osc * 0.75 - 0.1), c = 0.16 + corre * (1.25 + osc * 0.3), o = 0.07 + corre * 0.07;
       const mescla = (k: number, B: number, C: number, O: number) => { b += (B - b) * k; c += (C - c) * k; o += (O - o) * k; };
       mescla(aire, 0.75 + cau * 0.9 + s * 0.25, 0.85 - cau * 0.35, 0.3 + cau * 0.45);
-      mescla(Math.min(1, this.ajup), 0.35, 0.9, 0.25);
+      mescla(Math.min(1, this.ajup), 0.35 + max(0, this.ajup - 0.8) * 0.5, 0.9 - max(0, this.ajup - 0.8) * 0.7, 0.3);
+      mescla(prep, -0.75, 0.25, 0.12);                              // braços enrere, per agafar embranzida
+      mescla(max(0, -this.acc / 22) * corre * 0.6, 0.25, 0.8, 0.35);
       mescla(vora, 0.6 + Math.sin(this.t * 11 + s) * 0.5, 0.3, 1.1);
       if (push > 0.01) { const [B, C] = dosOssos(0.262 - alS, espatlla - 0.64 - push * 0.02, BRAC, AVANT, -1); mescla(push, B + inclina, C, 0.02); }
+      if (puja > 0.01 && this.ultimaPuja) {                         // les mans a la vora fins que hi té el cos a sobre
+        const u = this.ultimaPuja, [B, C] = dosOssos(THREE.MathUtils.clamp(((u.x - g.x) * g.cara) / ESCALA + 0.04 - alS, 0.02, 0.3), espatlla - (u.y - g.y) / ESCALA - 0.02, BRAC, AVANT, -1); mescla(puja * (1 - THREE.MathUtils.smoothstep(u.k, 0.72, 0.95)), B + inclina, C, 0.06);
+      }
       if (ma > 0.01 && n === 'D' && g.toca) { const [B, C] = dosOssos(THREE.MathUtils.clamp(((g.toca[0] - g.x) * g.cara) / ESCALA, 0.08, 0.32), espatlla - (g.toca[1] - g.y) / ESCALA, BRAC, AVANT, -1); mescla(ma, B + inclina, C, 0.05); }
       mescla(ofega, 2.5 + Math.sin(this.t * 10 + s) * 0.4, 0.5, 0.3);
       mescla(alto, 2.2, 1.3, 0.45);
-      this.posa('brac' + n, b, s * o); this.posa('avant' + n, c); this.posa('ma' + n, push * -1.1 + ma * -0.3);
+      const q = P[n]; let endins = 0; if (q && gg > 0.001) { mescla(gg, q[0], q[1], q[2]); endins = (q[3] ?? 0) * gg; }
+      this.posa('brac' + n, b, s * o, -s * endins); this.posa('avant' + n, c); this.posa('ma' + n, push * -1.1 + ma * -0.3);
     };
     brac('E'); brac('D');
     // --- Girar-se: per davant, de cara a qui juga ---
-    const meta = g.cara * (Math.PI / 2 - repos * 0.42 * (g.vora ? 0 : g.girat ? -1 : 1));
-    this.gir = suau(this.gir, meta, 15, dt);
+    const meta = g.cara * (Math.PI / 2 - (repos * 0.42 + gg * 0.3) * (g.vora ? 0 : g.girat ? -1 : 1));
+    this.gir = suau(this.gir, meta, g.terra ? 11 : 7, dt);
     this.grup.rotation.set(0, this.gir, 0);
     // --- La trena: quatre trossos que pengen i van tard ---
     const empenta = THREE.MathUtils.clamp(v * 0.28 - g.vy * 0.07, -0.5, 1.3);
     for (let i = 0; i < 4; i++) {
-      const obj = i ? this.trena[i - 1] : -empenta - inclina * 0.3;
+      const obj = i ? this.trena[i - 1] : -empenta - inclina * 0.3 + gg * (P.trena ?? 0) * 0.5;
       this.trenaV[i] += ((obj - this.trena[i]) * (150 - i * 22) - this.trenaV[i] * 13) * dt;
       this.trena[i] += this.trenaV[i] * dt;
       this.posa(`trena${i + 1}`, (i ? this.trena[i] - this.trena[i - 1] : this.trena[0]) * (i ? 1 : 0.75), Math.sin(f) * 0.07 * corre);
     }
+    // --- Els ulls i la boca ---
+    this.parpella -= dt; if (this.parpella < 0) { this.tancat = 0.15; this.parpella = Math.random() < 0.2 ? 0.28 : 1.8 + Math.random() * 3.6; }
+    this.tancat = max(0, this.tancat - dt);
+    const ulls = this.ossos.get('ulls')?.os, boca = this.ossos.get('boca')?.os, rodona = gg * (P.boca ?? 0);
+    if (ulls) ulls.scale.y = this.tancat > 0 || ofega > 0.5 ? 0.12 : 1 - 0.45 * max(esforc * push, puja * 0.6) + alto * 0.35;
+    if (boca) boca.scale.set(1 - rodona * 0.55, 1 + rodona * 1.7 + max(alto, ofega, cau * 0.4) * 2.4 + esforc * push * 0.5, 1 + rodona * 0.8);
+    // --- La clau: a la mà, o fent tombs a l'aire ---
+    if (this.clau) {
+      const vol = P.clau ?? 0, te = P.clau !== undefined && gg > 0.5; this.clau.visible = te;
+      if (te) { const m = this.ossos.get('maD')!.os; this.grup.updateMatrixWorld(true); m.getWorldPosition(X1); this.cos.worldToLocal(X1); this.clau.position.copy(X1); this.clau.position.y += 0.05 + (vol > 0.01 ? 4 * vol * (1 - vol) * 0.42 : 0); this.clau.rotation.set(0, PI / 2, vol > 0.01 ? vol * PI * 4 : 0); }
+    }
   }
+  /** Quina part de l'enfilada, entre dos moments (0..1..): per ajupir-se just en arribar a dalt. */
+  private enPuja(a: number, b: number): number { const k = this.ultimaPuja?.k ?? 0; return k < a || k > b ? 0 : sin(((k - a) / (b - a)) * PI); }
+
+  private triaGest(g: Gest, dt: number): void {
+    if (this.quieta === 0 || g.vora || g.toca) { this.gest = null; this.proxim = (g.espera ? 2 : 4) + Math.random() * 3; }
+    else if (this.gest) { this.gestT += dt; if (this.gestT > this.gest.dura) { this.gest = null; this.proxim = this.quieta + 2.5 + Math.random() * 4; } }
+    else if (this.quieta > (g.espera ? 24 : 45)) this.fesSeu();
+    else if (this.quieta > this.proxim) { const noms = Object.keys(GESTOS[this.qui]).filter((n) => n !== this.gestNom), q = this.quieta; this.fesGest(noms[Math.floor(Math.random() * noms.length)]); this.quieta = q; }
+    this.g = suau(this.g, this.gest && this.gestT < this.gest.dura - 0.25 ? 1 : 0, this.gest ? (this.gest === SEU ? 3.5 : 7) : 14, dt);
+    if (this.gest) this.p = this.gest.fa(this.gestT, this.gestT / this.gest.dura); else if (this.g < 0.02) this.p = {};
+  }
+  private fesSeu(): void { this.gest = SEU; this.gestNom = 'seu'; this.gestT = 0; }
 }

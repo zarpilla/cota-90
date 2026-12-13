@@ -11,7 +11,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import ambients from '../dades/ambients.json' with { type: 'json' };
-import { H, MATERIALS, W, type Bloc, type Mon } from './sim.ts';
+import { H, MATERIALS, W, type Bloc, type Cos, type Mon } from './sim.ts';
 import { Persona } from './persona.ts';
 
 const FONS = 2.6, DAVANT = 1.0;          // la sala va de z = -FONS a z = DAVANT; es juga a z = 0
@@ -82,9 +82,10 @@ export class Vista {
   private gotes: { o: THREE.Object3D; y0: number; y1: number; f: number }[] = [];
   private pols!: THREE.Points;
   private focus: THREE.SpotLight; private hemi: THREE.HemisphereLight; private contra: THREE.DirectionalLight;
-  private persones: Partial<Record<'iri' | 'vet', Persona>> = {};
-  private jo!: Persona; private suport = new THREE.Group(); private capgirada = 0;
+  persones: Partial<Record<'iri' | 'vet', Persona>> = {};
+  private elles: { jo: Persona; suport: THREE.Group }[] = []; private capgirada = 0;
   private t = 0; private gir = 0; private mal = 0; private sacseja = 0; private d = 30;
+  lupa = 0;                              // (per a les proves: la càmera, a aquesta distància de la jugadora)
   gest = 0;                              // segons que fa que ha tocat una palanca (el braç hi va)
   private toca: [number, number] | null = null;
 
@@ -101,7 +102,7 @@ export class Vista {
     this.focus.castShadow = true; this.focus.shadow.mapSize.set(2048, 2048); this.focus.shadow.bias = -0.0004; this.focus.shadow.normalBias = 0.035; this.focus.shadow.radius = 4;
     this.focus.shadow.camera.near = 8; this.focus.shadow.camera.far = 40;
     this.contra = new THREE.DirectionalLight('#7fd0d6', 0.55); this.contra.position.set(6, 6, -12);
-    this.escena.add(this.hemi, this.focus, this.focus.target, this.contra, this.sala, this.suport);
+    this.escena.add(this.hemi, this.focus, this.focus.target, this.contra, this.sala);
     this.comp = new EffectComposer(this.r, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }));
     this.bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), 0.42, 0.55, 0.9);
     this.grau = new ShaderPass(GRAU);
@@ -221,7 +222,8 @@ export class Vista {
     const r = atzar(num * 977 + 13), A = this.amb, M = this.mats, te = (d: string) => A.decor.includes(d);
     const lliure = (x0: number, x1: number, y0: number, y1: number) => { let n = 0, t = 0; for (let y = Math.floor(y0); y < y1; y++) for (let x = Math.floor(x0); x < x1; x++) { t++; if (m.tiles[y]?.[x] === '') n++; } return n / t; };
     const sostre = (x: number) => { for (let y = H - 1; y >= 0; y--) if (m.tiles[y][Math.floor(x)] === '') return y + 1; return H; };
-    const [sx, sy] = [m.sortida[0] + 0.5, m.sortida[1] + 0.8];
+    const portes = m.sortides.map(([x, y]) => [x + 0.5, y + 0.8]), altaP = Math.max(...m.sortides.map((q) => q[1]));
+    const aPorta = (x: number, y: number, mx: number, my: number) => portes.some(([a, b]) => Math.abs(a - x) < mx && Math.abs(b - y) < my);
     // --- Finestres ---
     const [mena, quantes] = A.finestres;
     const contorn = (x: number, y: number, w: number, h: number): [number, number][] => {
@@ -234,7 +236,7 @@ export class Vista {
       const R = 1.05 + r() * 0.7, w = mena === 'tira' ? R * 1.75 : mena === 'cases' ? 0.42 + r() * 0.12 : mena === 'arc' ? R * 0.72 : R, h = mena === 'tira' ? 0.62 : mena === 'cases' ? 0.62 : mena === 'arc' ? R * 1.15 : R;
       const x = 1.5 + w + r() * (W - 3 - 2 * w), y = 4.2 + r() * 4.8;
       if (lliure(x - w, x + w, y - h, y + h) < 0.9 || forats.some((f) => Math.abs(f.x - x) < f.w + w + 0.7 && Math.abs(f.y - y) < f.h + h + 0.7)) continue;
-      if (Math.abs(sx - x) < w + 1 && Math.abs(sy - y) < h + 1.05) continue;
+      if (aPorta(x, y, w + 1, h + 1.05)) continue;
       forats.push({ x, y, w, h });
     }
     const tapa = (x: number, marge: number) => forats.some((f) => Math.abs(f.x - x) < f.w + marge);
@@ -278,8 +280,8 @@ export class Vista {
       const o = new THREE.Mesh(new THREE.ShapeGeometry(s), new THREE.MeshBasicMaterial({ color: A.fora.cases[capa], fog: false })); o.position.z = z; this.sala.add(o);
     });
     // --- Decoració ---
-    const lloc = A.retol ? [...Array(80)].map(() => [2.6 + r() * 14, 5.2 + r() * 3.4]).find(([x, y]) => lliure(x - 1.2, x + 1.2, y - 0.7, y + 0.7) === 1 && !forats.some((f) => Math.abs(f.x - x) < f.w + 1.5 && Math.abs(f.y - y) < f.h + 0.8) && !(Math.abs(sx - x) < 2.2 && Math.abs(sy - y) < 1.8)) : undefined;
-    const net = (x: number, marge: number) => !tapa(x, marge) && Math.abs((lloc?.[0] ?? -9) - x) > 1.5 && Math.abs(sx - x) > 1;
+    const lloc = A.retol ? [...Array(80)].map(() => [2.6 + r() * 14, 5.2 + r() * 3.4]).find(([x, y]) => lliure(x - 1.2, x + 1.2, y - 0.7, y + 0.7) === 1 && !forats.some((f) => Math.abs(f.x - x) < f.w + 1.5 && Math.abs(f.y - y) < f.h + 0.8) && !aPorta(x, y, 2.2, 1.8)) : undefined;
+    const net = (x: number, marge: number) => !tapa(x, marge) && Math.abs((lloc?.[0] ?? -9) - x) > 1.5 && !aPorta(x, 0, 1, 99);
     if (te('pilars')) for (let x = 0.2 + r() * 2; x < W; x += 4 + r() * 2.5) if (net(x, 0.4)) this.caixa(0.5, H, 0.3, M.paret, x, H / 2, -FONS + 0.13);
     if (te('voltes')) for (let x = 1.5 + r() * 1.5; x < W; x += 4.4) {        // arcs de pedra que aguanten la volta
       if (net(x, 0.35)) this.blanc(this.caixa(0.55, H, 0.42, M.mur, x, H / 2, -FONS + 0.2));
@@ -287,7 +289,7 @@ export class Vista {
     }
     if (te('canonades')) {
       for (let k = 0; k < 2; k++) {
-        const y = 9.55 - k * 0.36 - r() * 0.2, rr = 0.09 + r() * 0.07; if (!lliure(1, W - 1, y, y + 0.5) || m.sortida[1] > 7) continue;
+        const y = 9.55 - k * 0.36 - r() * 0.2, rr = 0.09 + r() * 0.07; if (!lliure(1, W - 1, y, y + 0.5) || altaP > 7) continue;
         this.cilindre(rr, W, M.ferro, W / 2, y, -FONS + 0.45, 'x'); for (let x = 1 + r() * 2; x < W; x += 2.6) this.cilindre(rr + 0.05, 0.12, M.fosc, x, y, -FONS + 0.45, 'x').castShadow = false;
       }
       for (let k = 0; k < 3; k++) { const x = 1.6 + r() * 16.5; if (net(x, 0.35)) this.cilindre(0.07 + r() * 0.06, H, M.ferro, x, H / 2, -FONS + 0.3); }
@@ -298,7 +300,7 @@ export class Vista {
       n++; const h = 2 + r() * 0.8; const c = this.cilindre(R, h, M.ferro, x, y + h / 2 + 0.15, -FONS + 0.25); c.scale.z = 0.8; const q = new THREE.Mesh(new THREE.SphereGeometry(R, 22, 10, 0, 7, 0, Math.PI / 2), M.ferro); q.position.set(x, y + h + 0.15, -FONS + 0.25); q.scale.set(1, 0.45, 0.8); q.castShadow = true; this.sala.add(q);
       for (const a of [0.25, 0.75]) this.cilindre(R + 0.03, 0.07, M.fosc, x, y + 0.15 + h * a, -FONS + 0.25).scale.z = 0.8; this.cilindre(0.07, H, M.ferro, x, y + h + H / 2, -FONS + 0.25);
     }
-    if (te('safates')) { const y = 8.6 + r() * 0.6; if (m.sortida[1] <= 7) { this.caixa(W, 0.04, 0.5, M.cantell, W / 2, y, -FONS + 0.4); this.caixa(W, 0.14, 0.03, M.cantell, W / 2, y + 0.06, -FONS + 0.66); for (let k = 0; k < 4; k++) this.cilindre(0.035, W, k % 2 ? M.negre : M.ferro, W / 2, y + 0.07, -FONS + 0.28 + k * 0.1, 'x').castShadow = false; for (let x = 1; x < W; x += 2.4) this.caixa(0.04, H - y, 0.04, M.fosc, x, (H + y) / 2, -FONS + 0.62); } }
+    if (te('safates')) { const y = 8.6 + r() * 0.6; if (altaP <= 7) { this.caixa(W, 0.04, 0.5, M.cantell, W / 2, y, -FONS + 0.4); this.caixa(W, 0.14, 0.03, M.cantell, W / 2, y + 0.06, -FONS + 0.66); for (let k = 0; k < 4; k++) this.cilindre(0.035, W, k % 2 ? M.negre : M.ferro, W / 2, y + 0.07, -FONS + 0.28 + k * 0.1, 'x').castShadow = false; for (let x = 1; x < W; x += 2.4) this.caixa(0.04, H - y, 0.04, M.fosc, x, (H + y) / 2, -FONS + 0.62); } }
     if (te('cables')) for (let k = 0; k < 3; k++) {
       const x = 1.5 + r() * 14, l = 2 + r() * 3, y = sostre(x), c = new THREE.QuadraticBezierCurve3(new THREE.Vector3(x, y, -1.9), new THREE.Vector3(x + l / 2, y - 1.8 - r() * 0.9, -1.9), new THREE.Vector3(x + l, y, -2));
       if (x + l > W - 1 || [0.25, 0.5, 0.75, 1].some((q) => sostre(x + l * q) !== y)) continue;
@@ -312,7 +314,7 @@ export class Vista {
       for (let q = 0; q < 9; q++) { const on = r() < 0.75; this.caixa(0.08 + r() * 0.4, 0.035, 0.01, new THREE.MeshStandardMaterial({ color: '#111', emissive: r() < 0.25 ? '#ff5640' : '#7fd0ff', emissiveIntensity: on ? 1.6 : 0.1 }), x - 0.15, y + 0.3 + q * 0.23, -FONS + 0.51).castShadow = false; }
     }
     const penja = (n: number, color: string, l0: number, l1: number, gruix: number) => { const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.95 }); for (let k = 0; k < n; k++) {
-      const x = 1.2 + r() * 17.4, y = sostre(x), l = l0 + r() * (l1 - l0), z = -0.9 - r() * 1.5; if (Math.abs(sx - x) < 0.9 && y - l < sy + 1) continue;
+      const x = 1.2 + r() * 17.4, y = sostre(x), l = l0 + r() * (l1 - l0), z = -0.9 - r() * 1.5; if (portes.some(([a, b]) => Math.abs(a - x) < 0.9 && y - l < b + 1)) continue;
       const p = [...Array(6)].map((_, i) => new THREE.Vector3(x + Math.sin(i * 1.3 + k) * 0.09 * i * 0.6, y - (i / 5) * l, z + Math.cos(i + k) * 0.06)); const o = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p), 14, gruix * (0.6 + r() * 0.8), 5), mat); o.castShadow = true; this.sala.add(o);
     } };
     if (te('arrels')) penja(26, '#3d2e20', 0.4, 2.1, 0.03);
@@ -446,13 +448,15 @@ export class Vista {
       }
     }
     // La sortida: una porta amb llum
-    const [sx, sy] = m.sortida, X = sx + 0.5;
+    for (const [sx, sy] of m.sortides) {
+    const X = sx + 0.5;
     this.caixa(1.3, 1.62, 0.16, M.ferro, X, sy + 0.8, -FONS + 0.06);
     const b = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.36), new THREE.MeshBasicMaterial({ color: new THREE.Color('#e9a85a').multiplyScalar(0.8), fog: false })); b.position.set(X, sy + 0.69, -FONS + 0.16); this.sala.add(b);
     for (const s of [-1, 1]) this.caixa(0.1, 1.5, 0.3, M.fosc, X + s * 0.5, sy + 0.75, -FONS + 0.2); this.caixa(1.14, 0.12, 0.34, M.fosc, X, sy + 1.46, -FONS + 0.2);
     const v = led('#8dff9a'); v.emissiveIntensity = 2.5; this.caixa(0.34, 0.07, 0.05, v, X, sy + 1.46, -FONS + 0.39);
     const l = new THREE.PointLight('#ffb65c', 11, 6.5, 1.7); l.position.set(X, sy + 0.8, -1.5); this.sala.add(l);
     const terra = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 2.2), new THREE.MeshBasicMaterial({ color: '#ffb65c', transparent: true, opacity: 0.10, blending: THREE.AdditiveBlending, depthWrite: false })); terra.rotation.x = -Math.PI / 2; terra.position.set(X, sy + 0.012, -1.45); this.sala.add(terra);
+    }
   }
 
   munta(m: Mon, num: number): void {
@@ -471,17 +475,21 @@ export class Vista {
       const fa = (op: number) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); o.visible = false; o.renderOrder = 4; this.sala.add(o); return o; };
       this.raigs.push({ nucli: fa(0.95), halo: fa(0.2) });
     }
-    this.jo = this.persones[m.sala.qui]!; this.suport.clear(); this.suport.add(this.jo.grup);
+    for (const q of this.elles) this.escena.remove(q.suport);
+    this.elles = m.cossos().map((c) => { const suport = new THREE.Group(), jo = this.persones[c.qui]!; suport.add(jo.grup); this.escena.add(suport); return { jo, suport }; });
     this.capgirada = 0; this.gest = 0; this.toca = null;
-    this.jo.teletransporta(this.estatJo(m));
+    this.elles.forEach((q) => { const c = m.cossos().find((o) => o.qui === q.jo.qui)!; q.jo.teletransporta(this.estatDe(m, c)); });
     this.r.shadowMap.needsUpdate = true;
   }
 
-  private estatJo(m: Mon) {
-    const e = m.e, ma = m.aMa();
+  private estatDe(m: Mon, e: Cos) {
+    const jo = e === m.e, ma = jo ? m.aMa() : null, p = e.puja, b = p && p.bloc >= 0 ? m.e.blocs[p.bloc] : null, dir = p ? (p.x1 + (b?.x ?? 0) > p.x0 ? 1 : -1) : 1;
     let mira: [number, number] | null = ma ? [ma.x + 0.5, ma.y + 0.6] : null;
     if (!mira) { const r = this.rodes.filter((q) => Math.abs(q.x - e.x) < 3 && Math.abs(q.y - e.y) < 2.5)[0]; if (r) mira = [r.x, r.y]; }
-    return { x: e.x, y: e.y, cara: e.cara, terra: e.terra, vy: e.vy, empeny: e.empeny > 0.04 && e.terra, vora: e.alerta !== 0 && e.terra && e.empeny === 0 && e.vx === 0, girat: e.girat, mal: e.mal, mira, toca: this.gest > 0 ? this.toca : null };
+    return {
+      prepara: e.prepara > 0, espera: !jo, pes: e.duu >= 0 ? MATERIALS[m.e.blocs[e.duu].material].pes : 1,
+      puja: p && { k: p.k, x: p.x1 + (b?.x ?? 0) - dir * 0.29, y: p.y1 + (b?.y ?? 0), alt: p.y1 + (b?.y ?? 0) - p.y0 },
+      x: e.x, y: e.y, cara: e.cara, terra: e.terra, vy: e.vy, empeny: e.empeny > 0.04 && e.terra, vora: e.alerta !== 0 && e.terra && e.empeny === 0 && e.vx === 0, girat: m.e.girat, mal: m.e.mal, mira, toca: jo && this.gest > 0 ? this.toca : null };
   }
   /** Ha fet anar una roda o una palanca: la mà hi va. */
   haTocat(x: number, y: number): void { this.gest = 0.45; this.toca = [x + 0.5, y + 0.55]; }
@@ -529,15 +537,17 @@ export class Vista {
     for (const g of this.gotes) { const q = (this.t * 0.45 + g.f) % 1; g.o.position.y = g.y0 - (g.y0 - g.y1) * Math.min(1, q * 2.2) ** 2; g.o.visible = q < 0.455; }
     for (const p of this.penjats) p.o.rotation.z = Math.sin(this.t * 0.9 + p.f) * 0.05;
     // La jugadora: el grup de suport és qui la posa cap per avall
-    this.jo.anima(this.estatJo(m), dt);
     this.capgirada += ((e.girat ? 1 : 0) - this.capgirada) * (1 - Math.exp(-dt * 7));
-    const g = this.jo.grup, a = this.capgirada * Math.PI, mig = 0.45;
-    const cy = m.mon(e.y, 0.9) + mig; g.position.set(0, -mig, 0); this.suport.position.set(e.x, cy, 0); this.suport.rotation.x = a;
+    for (const { jo, suport } of this.elles) {
+      const c = m.cossos().find((o) => o.qui === jo.qui)!, mig = 0.45; jo.anima(this.estatDe(m, c), dt);
+      jo.grup.position.set(0, -mig, 0); suport.position.set(c.x, m.mon(c.y, 0.9) + mig, 0); suport.rotation.x = this.capgirada * Math.PI;
+    }
     // (girada sobre l'eix x, l'esquerra i la dreta no canvien; només s'ha de mirar del revés endavant i enrere)
     const p = this.pols.geometry.attributes.position; for (let i = 0; i < p.count; i++) { p.setX(i, (p.getX(i) + dt * 0.05 * Math.sin(i) + W) % W); p.setY(i, (p.getY(i) - dt * (0.04 + (i % 5) * 0.01) * (1 - 2 * this.capgirada) + H) % H); } p.needsUpdate = true;
     // La càmera respira una mica i segueix molt poc a poc
     this.sacseja = Math.max(0, this.sacseja - dt * 1.6); const s = this.sacseja * this.sacseja * 0.12;
     const px = (e.x - W / 2) * 0.05 + Math.sin(this.t * 0.23) * 0.1; this.cam.position.set(W / 2 + px + (Math.random() - 0.5) * s, H / 2 + 0.95 + Math.sin(this.t * 0.31) * 0.05 + (Math.random() - 0.5) * s, this.d); this.cam.lookAt(W / 2 + px * 0.25, H / 2 - 0.02, 0);
+    if (this.lupa) { this.cam.position.set(e.x, m.mon(e.y, 0.9) + 0.75, this.lupa); this.cam.lookAt(e.x, m.mon(e.y, 0.9) + 0.55, 0); }
     this.mal += ((e.mal ? 1 : 0) - this.mal) * (1 - Math.exp(-dt * 9)); this.grau.uniforms.t.value = this.t % 10; this.grau.uniforms.mal.value = this.mal;
     this.comp.render(dt);
   }
