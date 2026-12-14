@@ -4,7 +4,7 @@ import type { Pla, Portada } from './portada.ts';
 import { T, capitolEn, omple } from './text.ts';
 
 export interface Frase { qui: string; diu: string }
-interface Moment extends Frase { on: Pla; fa?: 'obre' | 'tanca' | 'tremola' | 'falla' }
+interface Moment extends Frase { on: Pla; fa?: 'obre' | 'tanca' | 'tremola' | 'falla'; juntes?: boolean }      // (juntes: a la galeria hi són totes dues, i no només la que parla)
 export interface Capitol { nom: string; fet?: boolean; obertura?: Moment[]; final?: Moment[] }
 export const CAPITOLS = (capitols as Capitol[]).map(capitolEn);
 const NOMS: Record<string, string> = T.qui;
@@ -29,11 +29,14 @@ export async function diu(fs: Frase[]): Promise<void> {
 /** Una escena a la portada. Amb `seguent()` es passa a la frase següent, i amb `fora()`, al final. */
 export class Escena {
   private prou = false;
-  constructor(private p: Portada, private so: (nom: string, vol: number) => void) {}
+  constructor(private p: Portada, private so: (nom: string, vol: number) => void, private fosc: (si: boolean) => Promise<void>) {}
   async fes(ms: Moment[]): Promise<void> {
-    const jo = ++torn; let on: Pla | '' = '';
+    const jo = ++torn; let on: Pla | '' = '', hiHa = '';
     for (const m of ms) {
       if (this.prou) break;
+      // A la galeria hi ha la que parla. Si ja s'hi mirava i ara parla l'altra, que és en una altra galeria, es talla amb un fos a negre
+      const ara = m.juntes ? 'iri+vet' : m.qui;
+      if (m.on === 'presa' && ara && ara !== hiHa) { const talla = on === 'presa'; if (talla) await this.fosc(true); this.p.galeria(ara.split('+') as ('iri' | 'vet')[]); hiHa = ara; if (talla) { void this.fosc(false); await espera(350); } if (this.prou) break; }
       if (m.on !== on) { this.p.mira(m.on); await espera(on ? 750 : 1300); on = m.on; }
       if (this.prou) break;
       if (m.fa === 'tanca') { this.p.obre(false); setTimeout(() => this.so('reixa', 1), 330); await espera(1300); }

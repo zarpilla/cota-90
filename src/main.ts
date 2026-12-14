@@ -162,7 +162,7 @@ function portada(): void {
 function surt(): void { so.toca('canvi', 0.3); void fosc(true).then(() => { portada(); void fosc(false); }); }
 async function juga(n: number): Promise<void> { so.desperta(); $('portada').classList.remove('hi'); await fosc(true); $('sales').hidden = true; await obre(n); await entra(); }
 async function representa(ms: NonNullable<(typeof CAPITOLS)[0]['obertura']>): Promise<void> {
-  mode = 'escena'; escena = new Escena(vista.portada, (nom, vol) => (nom === 'motor' ? so.toca('palanca', vol, 16) : so.toca(nom, vol, 16))); $('salta').hidden = false;
+  mode = 'escena'; escena = new Escena(vista.portada, (nom, vol) => (nom === 'motor' ? so.toca('palanca', vol, 16) : so.toca(nom, vol, 16)), fosc); $('salta').hidden = false;
   await escena.fes(ms); escena = null; $('salta').hidden = true;
 }
 /** Un capítol des del principi: l'obertura, el cartell i la primera sala. */

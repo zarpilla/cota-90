@@ -102,14 +102,14 @@
       { "on": "fons", "qui": "iri", "diu": "Pujo." }
     ],
     "final": [
-      { "on": "presa", "qui": "iri", "diu": "La sortida és per allà." },
-      { "on": "presa", "qui": "vet", "diu": "Sí." },
+      { "on": "presa", "juntes": true, "qui": "iri", "diu": "La sortida és per allà." },
+      { "on": "presa", "juntes": true, "qui": "vet", "diu": "Sí." },
       { "on": "fons", "qui": "vet", "diu": "Encara té el llum encès." },
       { "on": "fons", "qui": "iri", "diu": "I la taula parada." },
-      { "on": "presa", "qui": "vet", "diu": "Al plànol hi ha quatre comportes." },
-      { "on": "presa", "qui": "iri", "diu": "Són a baix de tot?" },
-      { "on": "presa", "qui": "vet", "diu": "Sí." },
-      { "on": "presa", "qui": "iri", "diu": "És clar." }
+      { "on": "presa", "juntes": true, "qui": "vet", "diu": "Al plànol hi ha quatre comportes." },
+      { "on": "presa", "juntes": true, "qui": "iri", "diu": "Són a baix de tot?" },
+      { "on": "presa", "juntes": true, "qui": "vet", "diu": "Sí." },
+      { "on": "presa", "juntes": true, "qui": "iri", "diu": "És clar." }
     ]
   },
   { "nom": "Juntes" },

@@ -41,7 +41,7 @@ export class Portada {
   private nocturns: ((k: number) => void)[] = []; private davant = new Davant(); private primer = new THREE.Group(); private siluetes: THREE.Material[] = []; private ratoli = [0, 0]; private gir = [0, 0];   // (nocturns: els llums que de dia s'apaguen)
   private reixa = new THREE.Group(); private oberta = 0; private meta = 0; private cau = 0; private tremola = 0; private passa = -4; private aTocar = false; private morse = -1;   // passa: quan ha començat a passar la Draga
   private ara = [...PLANS.portada]; private cap: Pla = 'portada'; private mous: ((t: number, dt: number) => void)[] = [];
-  private gent: { p: Persona; x: number; y: number; cara: 1 | -1; vist: boolean }[] = [];
+  private gent: { p: Persona; x: number; y: number; cara: 1 | -1 }[] = []; private tub!: Std; private llumGaleria!: THREE.PointLight;
 
   constructor(private persones: Partial<Record<'iri' | 'vet', Persona>>, entorn: THREE.Texture | null) {
     this.escena.environment = entorn; this.escena.environmentIntensity = 0.14;
@@ -89,10 +89,10 @@ export class Portada {
     // --- La presa, tallada ---
     const galeria = [[13.15, 4.15], [15.05, 4.15], [15.05, 5.35], [13.15, 5.35]];
     extrudeix([[12.4, -11], [12.4, 8], [14.5, 8], [14.5, 6.9], [16.12, 2.45], [14.1, 2.45], [14.1, TERRA], [16.6, TERRA], [21.05, -11]], [galeria], 34, [tall, formigo], DAVANT - 34);
-    for (const [x, y, w, h, c] of [[14.1, 4.75, 2, 1.3, '#f0b068'], [15.2, 1.8, 2.4, 1.4, '#3a4a44']] as const) { caixa(w, h, 0.1, formigo, x, y, -1.7); if (c !== '#3a4a44') { const l = new THREE.PointLight(c, 7, 4, 1.6); l.position.set(x - 0.2, y + 0.3, -0.4); E.add(l); } }
+    for (const [x, y, w, h, c] of [[14.1, 4.75, 2, 1.3, '#f0b068'], [15.2, 1.8, 2.4, 1.4, '#3a4a44']] as const) { caixa(w, h, 0.1, formigo, x, y, -1.7); if (c !== '#3a4a44') { const l = new THREE.PointLight(c, 7, 4, 1.6); l.position.set(x - 0.2, y + 0.3, -0.4); E.add(l); this.llumGaleria = l; } }
     // (a la galeria: una escala, canonades i un llum)
     for (const x of [14.5, 14.75]) caixa(0.04, 1.3, 0.04, fosc, x, 4.75, -1.2); for (let k = 0; k < 6; k++) caixa(0.25, 0.03, 0.03, fosc, 14.62, 4.25 + k * 0.2, -1.2);
-    caixa(0.5, 0.05, 0.12, llum('#ffd9a0', 4), 13.9, 5.28, -0.6).castShadow = false; for (const y of [4.95, 5.1]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.9, 10), ferro); c.rotation.z = Math.PI / 2; c.position.set(14.1, y, -1.45); E.add(c); }
+    this.tub = llum('#ffd9a0', 4); caixa(0.5, 0.05, 0.12, this.tub, 13.9, 5.28, -0.6).castShadow = false; for (const y of [4.95, 5.1]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.9, 10), ferro); c.rotation.z = Math.PI / 2; c.position.set(14.1, y, -1.45); E.add(c); }
     // (la corona: baranes i fanals que s'allunyen, i la caseta del moll)
     caixa(2.3, 0.14, 34.1, formigo, 13.45, 8.05, DAVANT - 17);
     for (const x of [12.45, 14.45]) { for (const y of [8.4, 8.75]) caixa(0.035, 0.035, 34, fosc, x, y, DAVANT - 17.1); for (let z = 0.8; z > -32; z -= 1.4) if (!(x < 13 && z > -0.9)) caixa(0.04, 0.7, 0.04, fosc, x, 8.45, z); }
@@ -189,8 +189,17 @@ export class Portada {
   /** Posa-ho tot com toca: la reixa amunt o avall, i qui es veu a fora. */
   entra(oberta: boolean, iri = true, vet = true): void {
     this.morse = -1;
-    this.oberta = this.meta = oberta ? 1 : 0; this.cau = 0; this.gent = [];
-    for (const [qui, x, y, cara, vist] of [['vet', 11.35, 7.27, 1, vet], ['iri', 18, TERRA, -1, iri]] as const) { const p = this.persones[qui]!; if (!vist) continue; this.escena.add(p.grup); p.grup.visible = true; p.grup.position.set(x, y, 0.15); p.trepitja = p.sona = p.calla = () => {}; const g = { p, x, y, cara, vist }; this.gent.push(g); p.teletransporta(this.gest(g)); }
+    this.oberta = this.meta = oberta ? 1 : 0; this.cau = 0; this.posa([...(vet ? [['vet', 11.35, 7.27, 1] as const] : []), ...(iri ? [['iri', 18, TERRA, -1] as const] : [])]);
+  }
+  /** Qui es veu, i on. Les altres surten de l'escena. */
+  private posa(qui: (readonly ['iri' | 'vet', x: number, y: number, cara: 1 | -1])[]): void {
+    for (const p of Object.values(this.persones)) if (p.grup.parent === this.escena) p.grup.removeFromParent();
+    this.gent = qui.map(([q, x, y, cara]) => { const p = this.persones[q]!, g = { p, x, y, cara }; this.escena.add(p.grup); p.grup.visible = true; p.trepitja = p.sona = p.calla = () => {}; p.teletransporta(this.gest(g)); return g; });
+  }
+  /** Qui hi ha a la galeria de la presa. Mentre estan separades, la de la Vet no és la de l'Iri: té la llum més freda. */
+  galeria(qui: ('iri' | 'vet')[]): void {
+    const Y = 4.15; this.posa(qui.length > 1 ? [['iri', 13.72, Y, 1], ['vet', 14.38, Y, -1]] : qui[0] === 'vet' ? [['vet', 14.2, Y, -1]] : [['iri', 13.85, Y, 1]]);
+    const freda = qui.length === 1 && qui[0] === 'vet'; this.tub.emissive.set(freda ? '#cfe6dc' : '#ffd9a0'); this.llumGaleria.color.set(freda ? '#a9cfc4' : '#f0b068');
   }
   private gest(g: { x: number; y: number; cara: 1 | -1 }) { return { prepara: false, espera: false, pes: 1, puja: null, x: g.x, y: g.y, z: 0, rumb: null, cara: g.cara, terra: true, vy: 0, empeny: false, vora: null, girat: false, mal: '', mira: null, toca: null } as Parameters<Persona['anima']>[0]; }
   mira(p: Pla, alMoment = false): void { this.cap = p; if (p === 'fons' || p === 'prop') { this.passa = this.t - (p === 'prop' ? 9.8 : 20); this.aTocar = p === 'prop'; } if (alMoment) { this.ara = [...PLANS[p]]; this.cel.comenca(); } }
