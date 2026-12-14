@@ -67,7 +67,7 @@ async function obre(n: number, torna = false): Promise<void> {
   const amb = params.get('ambient') ?? sales[n].ambient;
   canviant = true; await vista.vesteix(amb); canviant = false;
   num = n; mon = new Mon(sales[n]); passat = []; passos = 0; mal = 0; tornant = false; pista = -1; quieta = 0;
-  $('avis').hidden = true; $('pista').hidden = true; $('nom').textContent = `${numero(n)} · ${sales[n].nom} · ${QUI[sales[n].qui]}`;
+  $('avis').hidden = true; mostraPista(); $('nom').textContent = `${numero(n)} · ${sales[n].nom} · ${QUI[sales[n].qui]}`;
   vista.munta(mon, numero(n) - 1); document.body.classList.toggle('dues', !!mon.e.altra);
   mon.succeeix = passa; so.posaMusica(amb); mode = 'joc'; document.body.classList.add('joc');
   if (!torna) { if (capDe(n) === 1) partida.sala = ID[n]; desa(); if (sales[n].frases && !demo) void diu(sales[n].frases!); else calla(); }
@@ -84,7 +84,7 @@ const premut = new Set<string>(); let salta = 0, usa = false, canvia = false;
 const TECLES: Record<string, string> = { ArrowLeft: 'esq', KeyA: 'esq', ArrowRight: 'dre', KeyD: 'dre', Space: 'salt', ArrowUp: 'salt', KeyW: 'salt', KeyE: 'usa', Enter: 'usa', ArrowDown: 'usa', KeyS: 'usa', KeyQ: 'canvia', Tab: 'canvia', KeyZ: 'enr', Backspace: 'enr' };
 addEventListener('pointerdown', () => so.desperta());
 document.addEventListener('visibilitychange', () => so.dorm(document.hidden));
-const posaSo = () => { for (const b of ['b-so', 'm-so']) $(b).textContent = so.apagat ? 'So: no' : 'So: sí'; };
+const posaSo = () => { const nom = so.apagat ? 'So: no' : 'So: sí'; $('m-so').textContent = nom; $('b-so').classList.toggle('no', so.apagat); $('b-so').ariaLabel = nom; $('b-so').querySelector('span')!.firstChild!.textContent = nom; };
 function silenci(): void { so.desperta(); so.alterna(); posaSo(); }
 function prem(a: string): void {
   so.desperta();
@@ -113,11 +113,12 @@ for (const [id, a] of [['t-esq', 'esq'], ['t-dre', 'dre'], ['t-salt', 'salt'], [
 }
 posaSo(); $('m-so').onclick = silenci; $('b-so').onclick = () => { silenci(); $('b-so').blur(); };
 $('b-torna').onclick = () => { if (!canviant) void obre(num, true); $('b-torna').blur(); };
-$('b-pista').onclick = () => {
-  const p = sales[num].pistes; pista++;
-  $('pista').hidden = pista >= p.length; if (pista >= p.length) pista = -1; else $('pista').textContent = p[pista];
-  $('b-pista').blur();
-};
+/** La pista que toca, o cap si ja s'han vist totes (o si és -1). */
+function mostraPista(): void {
+  const p = sales[num].pistes[pista]; if (!p) pista = -1;
+  $('pista').hidden = !p; $('pista').textContent = p ?? ''; $('b-pista').ariaExpanded = String(!!p);
+}
+$('b-pista').onclick = () => { pista++; mostraPista(); $('b-pista').blur(); };
 $('b-surt').onclick = () => { $('b-surt').blur(); if (!canviant) surt(); };
 
 const fosc = (si: boolean) => { $('vel').style.opacity = si ? '1' : '0'; return new Promise<void>((ok) => setTimeout(ok, si ? 420 : 0)); };

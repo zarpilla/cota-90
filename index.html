@@ -12,7 +12,18 @@
   html,body{margin:0;height:100%;overflow:hidden;background:#0b0c0e;color:#e6e0d2;font:500 18px/1.35 "Saira Condensed",system-ui,sans-serif;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
   canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
   #dalt{position:fixed;top:max(10px,env(safe-area-inset-top));left:16px;right:16px;display:flex;gap:8px;align-items:center}
+  #dalt{gap:2px}
   #nom{flex:1;opacity:.8}
+  #dalt button{position:relative;width:44px;height:44px;padding:0;display:grid;place-items:center;background:none;border:0;border-radius:3px;color:#e6e0d2;transition:background .12s,color .12s}
+  #dalt svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px #000)}
+  #dalt :is(button:focus-visible,button[aria-expanded=true]){background:#f2e6cc;color:#0c2326;outline:0}
+  #dalt :is(button:focus-visible,button[aria-expanded=true]) svg{filter:none}
+  #dalt button span{position:absolute;top:calc(100% + 6px);right:0;padding:3px 10px;border-radius:3px;background:#0b0f11e6;color:#e6e0d2;white-space:nowrap;font-size:17px;opacity:0;pointer-events:none;transition:opacity .12s}
+  #dalt button kbd{font:700 1em "Saira Condensed",sans-serif;color:#f0a45c;margin-left:.45em}
+  #dalt button:focus-visible span{opacity:1}
+  @media (hover:hover){#dalt button:hover{background:#f2e6cc;color:#0c2326}#dalt button:hover svg{filter:none}#dalt button:hover span{opacity:1}}
+  @media (pointer:coarse){#dalt button kbd{display:none}}
+  #b-so .ones{display:inline}#b-so .ratlla,#b-so.no .ones{display:none}#b-so.no .ratlla{display:inline}#b-so.no svg{opacity:.6}
   button{background:#15171bcc;color:inherit;border:1px solid #ffffff2e;border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
   button:focus-visible{outline:2px solid #e8934a}
   #ajuda{position:fixed;bottom:12px;left:0;right:0;text-align:center;opacity:.65;font-size:16px;pointer-events:none;transition:opacity .25s}
@@ -71,7 +82,12 @@
 <canvas id="c"></canvas>
 <div id="carrega">Carregant…</div>
 <div id="enrere"></div>
-<div id="dalt"><span id="nom"></span><button id="b-so" title="M">So</button><button id="b-pista">Pista</button><button id="b-torna">Torna a començar</button><button id="b-surt" title="Esc">Portada</button></div>
+<div id="dalt"><span id="nom"></span>
+  <button id="b-so" aria-label="So"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/><path class="ones" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.3a8 8 0 0 1 0 11.4"/><path class="ratlla" d="m16 9.5 5 5m0-5-5 5"/></svg><span aria-hidden="true">So<kbd>M</kbd></span></button>
+  <button id="b-pista" aria-label="Pista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5c0-2-3-3.6-3-7.5a6 6 0 0 1 12 0c0 3.9-3 5.5-3 7.5zM9.8 21h4.4"/></svg><span aria-hidden="true">Pista</span></button>
+  <button id="b-torna" aria-label="Torna a començar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5"/><path d="M5.6 10A7.5 7.5 0 1 1 4.5 14"/></svg><span aria-hidden="true">Torna a començar<kbd>R</kbd></span></button>
+  <button id="b-surt" aria-label="Portada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11.5 8-7 8 7M6.5 9.8V19h11V9.8M12 19v-4.5"/></svg><span aria-hidden="true">Portada<kbd>Esc</kbd></span></button>
+</div>
 <div id="pista" hidden></div>
 <div id="avis" role="status" hidden>D'aquí no se'n surt. Mantén premut <b class="tecla">Z</b><b class="dit">Enrere</b> per tornar enrere.</div>
 <div id="ajuda">← → caminar i empènyer · Espai saltar · E rodes i palanques<span id="a-canvia"> · Q canviar d'una a l'altra</span> · Z (mantén premut) anar enrere en el temps</div>
