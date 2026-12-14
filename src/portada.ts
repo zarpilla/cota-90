@@ -169,7 +169,7 @@ export class Portada {
     this.oberta = this.meta = oberta ? 1 : 0; this.cau = 0; this.gent = [];
     for (const [qui, x, y, cara, vist] of [['vet', 11.35, 7.27, 1, vet], ['iri', 18, TERRA, -1, iri]] as const) { const p = this.persones[qui]!; if (!vist) continue; this.escena.add(p.grup); p.grup.visible = true; p.grup.position.set(x, y, 0.15); p.trepitja = p.sona = p.calla = () => {}; const g = { p, x, y, cara, vist }; this.gent.push(g); p.teletransporta(this.gest(g)); }
   }
-  private gest(g: { x: number; y: number; cara: 1 | -1 }) { return { prepara: false, espera: false, pes: 1, puja: null, x: g.x, y: g.y, cara: g.cara, terra: true, vy: 0, empeny: false, vora: false, girat: false, mal: '', mira: null, toca: null } as Parameters<Persona['anima']>[0]; }
+  private gest(g: { x: number; y: number; cara: 1 | -1 }) { return { prepara: false, espera: false, pes: 1, puja: null, x: g.x, y: g.y, z: 0, rumb: null, cara: g.cara, terra: true, vy: 0, empeny: false, vora: false, girat: false, mal: '', mira: null, toca: null } as Parameters<Persona['anima']>[0]; }
   mira(p: Pla, alMoment = false): void { this.cap = p; if (p === 'fons') this.passa = this.t - 20; if (alMoment) this.ara = [...PLANS[p]]; }
   obre(si: boolean): void { this.meta = si ? 1 : 0; this.cau = 0; if (!si) this.tremola = 0; }
 

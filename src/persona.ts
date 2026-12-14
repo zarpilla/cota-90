@@ -10,10 +10,11 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const ESCALA = 0.93;
 export interface Gest {
-  x: number; y: number; cara: 1 | -1; terra: boolean; vy: number; empeny: boolean; vora: boolean; girat: boolean;
+  x: number; y: number; z: number; cara: 1 | -1; terra: boolean; vy: number; empeny: boolean; vora: boolean; girat: boolean;
   mal: '' | 'aigua' | 'caiguda' | 'vista'; mira: [number, number] | null; toca: [number, number] | null;
   prepara: boolean; pes: number;                                    // s'ajup per saltar; quant pesa el que empeny
   puja: { k: number; x: number; y: number; alt: number } | null;    // enfilant-se: quina part, la vora on s'agafa i quant puja
+  rumb: number | null;                                              // si creua una porta, cap on va (0, cap a qui juga; π, cap al fons)
   espera: boolean;                                                  // és la que s'espera: fa gestos més sovint
 }
 type Bra = [endavant: number, plega: number, obre: number, endins?: number];
@@ -58,7 +59,7 @@ export class Persona {
   private ossos = new Map<string, Os>();
   private fase = 0; private t = 0; private gir = Math.PI / 2; private cap = 0; private quieta = 0;
   private corre = 0; private push = 0; private aire = 0; private cau = 0; private ajup = 0; private balanc = 0; private ma = 0; private salta = 0; private ofega = 0; private alto = 0; private vora = 0;
-  private xAbans = 0; private vel = 0; private terraAbans = true; private vyAbans = 0;
+  private xAbans = 0; private zAbans = 0; private vel = 0; private terraAbans = true; private vyAbans = 0;
   private prep = 0; private puja = 0; private esforc = 0; private acc = 0; private ultimaPuja: Gest['puja'] = null;
   private gest: Gestet | null = null; private gestT = 0; private gestNom = ''; private g = 0; private proxim = 4; private p: Posat = {};
   private parpella = 2; private tancat = 0; private clau: THREE.Group | null = null;
@@ -104,12 +105,12 @@ export class Persona {
     o.os.quaternion.copy(o.inv).multiply(D).multiply(o.pare).multiply(o.repos);
   }
 
-  teletransporta(g: Gest): void { this.xAbans = g.x; this.vel = 0; this.gir = (g.cara * Math.PI) / 2; this.terraAbans = g.terra; this.ajup = 0; this.puja = 0; this.gest = null; this.g = 0; this.quieta = 0; this.proxim = 3 + Math.random() * 3; }
+  teletransporta(g: Gest): void { this.xAbans = g.x; this.zAbans = g.z; this.vel = 0; this.gir = g.rumb ?? (g.cara * Math.PI) / 2; this.terraAbans = g.terra; this.ajup = 0; this.puja = 0; this.gest = null; this.g = 0; this.quieta = 0; this.proxim = 3 + Math.random() * 3; }
 
   anima(g: Gest, dt: number): void {
     if (dt <= 0) return;
     this.t += dt;
-    const dx = g.x - this.xAbans; this.xAbans = g.x; const velAbans = this.vel;
+    const dx = g.rumb === null ? g.x - this.xAbans : Math.hypot(g.x - this.xAbans, g.z - this.zAbans) * g.cara; this.xAbans = g.x; this.zAbans = g.z; const velAbans = this.vel;
     this.vel = suau(this.vel, Math.abs(dx) > 1 || g.puja ? 0 : dx / dt, 26, dt);
     this.acc = suau(this.acc, g.terra ? THREE.MathUtils.clamp(((this.vel - velAbans) / dt) * g.cara, -22, 22) : 0, 12, dt);
     const v = Math.abs(this.vel), mou = g.terra && v > 0.25;
@@ -206,8 +207,9 @@ export class Persona {
     };
     brac('E'); brac('D');
     // --- Girar-se: per davant, de cara a qui juga ---
-    const meta = g.cara * (Math.PI / 2 - (repos * 0.42 + gg * 0.3) * (g.vora ? 0 : g.girat ? -1 : 1));
-    this.gir = suau(this.gir, meta, g.terra ? 11 : 7, dt);
+    let meta = g.rumb ?? g.cara * (Math.PI / 2 - (repos * 0.42 + gg * 0.3) * (g.vora ? 0 : g.girat ? -1 : 1));
+    if (g.rumb !== null) { const d = meta - this.gir - Math.sign(this.gir) * 0.01; meta -= 2 * PI * Math.round(d / (2 * PI)); }   // (per la banda més curta)
+    this.gir = suau(this.gir, meta, g.rumb !== null ? 16 : g.terra ? 11 : 7, dt);
     this.grup.rotation.set(0, this.gir, 0);
     // --- La trena: quatre trossos que pengen i van tard ---
     const empenta = THREE.MathUtils.clamp(v * 0.28 - g.vy * 0.07, -0.5, 1.3);

@@ -73,10 +73,16 @@ async function obre(n: number, torna = false): Promise<void> {
   if (!torna) { if (capDe(n) === 1) partida.sala = ID[n]; desa(); if (sales[n].frases && !demo) void diu(sales[n].frases!); else calla(); }
   for (const c of mon.cossos()) {
     const p = vista.persones[c.qui]!, jo = () => mon.cossos().find((o) => o.qui === c.qui) ?? c;
-    p.trepitja = (q) => { so.pas(sola(jo()), q, jo().x); if (q < 0.7) vista.polseguera(jo().x - jo().cara * 0.2, mon.mon(jo().y, 0), 0, 0.1); };
+    p.trepitja = (q) => { so.pas(sola(jo()), q, jo().x); if (q < 0.7 && !vista.creuant) vista.polseguera(jo().x - jo().cara * 0.2, mon.mon(jo().y, 0), 0, 0.1); };
     p.sona = (g) => so.toca(g, 0.3, jo().x); p.calla = () => so.calla();
   }
+  if (!torna) { vista.aLaPorta(mon); canviant = true; }       // (surt de la porta quan es crida `entra`)
   if (params.has('demo')) void import('../eines/solucions.json').then((s) => { guio = (s.default as unknown as Record<string, { entrades: number[][] }>)[fitxers[n]].entrades.slice(); });
+}
+
+/** La pantalla s'aclareix i surten de la porta: fins que no hi són, no es juga. */
+async function entra(): Promise<void> {
+  void fosc(false); canviant = true; so.toca('reixa', 0.22, mon.e.x, 1.3); await vista.creua(mon); so.toca('cop_metall', 0.2, mon.e.x, 0.8); canviant = false; espera = false;
 }
 
 // --- Entrada: teclat i dits ---
@@ -123,10 +129,10 @@ $('b-surt').onclick = () => { $('b-surt').blur(); if (!canviant) surt(); };
 
 const fosc = (si: boolean) => { $('vel').style.opacity = si ? '1' : '0'; return new Promise<void>((ok) => setTimeout(ok, si ? 420 : 0)); };
 async function seguent(): Promise<void> {
-  canviant = true; calla(); if (!partida.fetes.includes(ID[num])) partida.fetes.push(ID[num]); desa(); await fosc(true);
+  canviant = true; calla(); if (!partida.fetes.includes(ID[num])) partida.fetes.push(ID[num]); desa(); await vista.creua(mon); await fosc(true);
   const ultima = num + 1 >= sales.length, cap = capDe(num);
   if (!demo && !ultima && capDe(num + 1) !== cap && CAPITOLS[cap - 1].fet) { await tancaCapitol(cap); return; }
-  if (!ultima) { await obre(num + 1); void fosc(false); return; }
+  if (!ultima) { await obre(num + 1); await entra(); return; }
   acaba('Fins aquí, de moment', 'Aquestes sales són proves dels capítols que vindran.', false); void fosc(false);
 }
 
@@ -143,7 +149,7 @@ function portada(): void {
   $(hiHa ? 'm-continua' : 'm-nova').focus({ preventScroll: true });
 }
 function surt(): void { so.toca('canvi', 0.3); void fosc(true).then(() => { portada(); void fosc(false); }); }
-async function juga(n: number): Promise<void> { so.desperta(); $('portada').classList.remove('hi'); await fosc(true); $('sales').hidden = true; await obre(n); void fosc(false); }
+async function juga(n: number): Promise<void> { so.desperta(); $('portada').classList.remove('hi'); await fosc(true); $('sales').hidden = true; await obre(n); await entra(); }
 async function representa(ms: NonNullable<(typeof CAPITOLS)[0]['obertura']>): Promise<void> {
   mode = 'escena'; escena = new Escena(vista.portada, (nom, vol) => (nom === 'motor' ? so.toca('palanca', vol, 16) : so.toca(nom, vol, 16))); $('salta').hidden = false;
   await escena.fes(ms); escena = null; $('salta').hidden = true;
@@ -151,7 +157,7 @@ async function representa(ms: NonNullable<(typeof CAPITOLS)[0]['obertura']>): Pr
 async function comenca(): Promise<void> {
   so.desperta(); partida.segons = partida.enreres = 0; partida.fetes = partida.fetes.filter((f) => f[0] !== '1'); partida.sala = ID[0]; desa();
   $('portada').classList.remove('hi'); await representa(CAPITOLS[0].obertura!); await fosc(true);
-  const c = cartell(1); await obre(0, true); canviant = true; await c; await fosc(false); canviant = false; void diu(sales[0].frases ?? []);
+  const c = cartell(1); await obre(0, true); vista.aLaPorta(mon); canviant = true; await c; await entra(); void diu(sales[0].frases ?? []);
 }
 async function tancaCapitol(cap: number): Promise<void> {
   aPortada(false, false, true); vista.portada.mira('claveguera', true); await fosc(false); await representa(CAPITOLS[cap - 1].final ?? []);
@@ -237,6 +243,6 @@ await Promise.all(['400 20px "Saira Stencil One"', '700 20px "Saira Condensed"',
 await vista.portada.prepara(vista.pbr);
 if (provada || demo) await obre(num); else portada();
 $('carrega').hidden = true;
-requestAnimationFrame(volta);
+requestAnimationFrame(volta); if (provada || demo) void entra();
 Object.assign(window, { joc: { get e() { return mon.e; }, get sala() { return ID[num]; }, get mode() { return mode; }, guia(g: number[][]) { guio = g; }, get mon() { return mon; }, vista,
-  fes(n: number, t: Partial<Entrada> = {}) { aturat = true; for (let i = 0; i < n; i++) { prova = { dir: 0, salta: false, usa: false, ...t }; pas(); vista.pinta(mon, DT); } prova = null; } } });   // per a les proves
+  fes(n: number, t: Partial<Entrada> = {}) { aturat = true; if (!mon.e.fet && vista.creuant) { vista.jaHiSon(mon); canviant = false; } for (let i = 0; i < n; i++) { prova = { dir: 0, salta: false, usa: false, ...t }; pas(); vista.pinta(mon, DT); } prova = null; } } });   // per a les proves
