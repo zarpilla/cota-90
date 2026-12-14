@@ -8,6 +8,7 @@
 <style>
   @font-face{font-family:"Saira Condensed";font-weight:500;src:url(/src/fonts/saira-condensed-latin-500-normal.woff2) format("woff2")}
   @font-face{font-family:"Saira Condensed";font-weight:700;src:url(/src/fonts/saira-condensed-latin-700-normal.woff2) format("woff2")}
+  @font-face{font-family:"Pixelify Sans";font-weight:400 700;src:url(/src/fonts/pixelify-sans.woff2) format("woff2")}
   @font-face{font-family:"Saira Stencil One";src:url(/src/fonts/saira-stencil-one-latin-400-normal.woff2) format("woff2")}
   html,body{margin:0;height:100%;overflow:hidden;background:#0b0c0e;color:#e6e0d2;font:500 18px/1.35 "Saira Condensed",system-ui,sans-serif;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
   canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
@@ -42,7 +43,9 @@
   #s-tanca,#salta{font-size:clamp(19px,3.2vh,30px)}
   :is(#menu button,#fi button,#s-tanca,#salta):is(:hover,:focus-visible){background:#f2e6cc;color:#0c2326;text-shadow:none;outline:0}
   @media (max-height:500px){#menu{display:grid;grid-template-columns:auto auto;column-gap:1.2em;justify-items:start}}
-  #segell{position:absolute;right:max(2.5vw,env(safe-area-inset-right));bottom:max(3vh,env(safe-area-inset-bottom));margin:0;font-size:clamp(13px,1.9vh,18px);opacity:.75;text-shadow:0 1px 6px #000}
+  #segell{position:absolute;right:max(2.5vw,env(safe-area-inset-right));bottom:max(3vh,env(safe-area-inset-bottom));margin:0;display:flex;align-items:center;gap:.55em;font:700 18px/1 "Pixelify Sans","Courier New",monospace;letter-spacing:.02em;color:#ece7dc;text-shadow:0 1px 6px #000}
+  #segell svg{width:24px;height:24px;flex:none;filter:drop-shadow(0 1px 3px #000)}#segell b{font-weight:inherit}#segell b span{color:#9cc46a}
+  @media (min-height:800px){#segell{font-size:26px}#segell svg{width:36px;height:36px}}
   #sales{position:fixed;inset:0;z-index:3;background:#071416f5;overflow-y:auto;touch-action:pan-y;padding:max(5vh,20px) max(6vw,env(safe-area-inset-left));box-sizing:border-box}
   #sales header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1em}
   #sales h2{margin:0;font:400 clamp(26px,5vh,46px)/1.1 "Saira Stencil One",sans-serif}
@@ -105,7 +108,7 @@
 <div id="vel"></div>
 <main id="portada"><h1><span data-t="titol"></span>. <span data-t="subtitol"></span></h1>
   <nav id="menu" data-nom="menu.nom"><button id="m-continua" hidden></button><button id="m-nova"></button><button id="m-sales" data-t="menu.sales"></button><button id="m-so"></button><button id="m-idioma"></button></nav>
-  <p id="segell" data-t="segell"></p>
+  <p id="segell" role="img" data-nom="segell"><svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="#9cc46a" d="M5 4h2v8H5zM2 2h3v2H2zM3 4h2v1H3zM7 0h3v2H7zM7 2h2v1H7z"/><path fill="#5c5670" d="M0 11h4v1H0zM8 11h4v1H8zM3 10h1v1H3zM8 10h1v1H8z"/></svg><b aria-hidden="true">Mala Herba <span>Soft</span></b></p>
 </main>
 <section id="sales" data-nom="sales.titol" hidden><header><h2 data-t="sales.titol"></h2><button id="s-tanca" data-t="sales.torna"></button></header><div id="s-ordre" role="group" data-nom="sales.ordena" hidden></div><div id="s-llista"></div></section>
 <button id="salta" data-t="menu.salta" hidden></button>
