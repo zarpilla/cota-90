@@ -78,12 +78,15 @@
   #tactil{display:none}
   @media (pointer:coarse){
     #ajuda{display:none}
-    body.joc #frase{max-width:calc(100vw - 380px);font-size:17px;padding:6px 12px}
+    body.joc #frase{left:max(16px,env(safe-area-inset-left));right:212px;width:auto;max-width:none;transform:none;top:max(8px,env(safe-area-inset-top));bottom:auto;font-size:17px;padding:4px 12px}
+    body.parlen #nom{opacity:0}
     button{min-height:40px}
-    #tactil{display:block}
-    #tactil button{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));width:68px;height:68px;border-radius:50%;padding:0;font-size:15px;background:#15171b66}
+    #tactil{display:block;--b:clamp(40px,5.7vw,58px);--e:max(6px,env(safe-area-inset-left));--d:max(6px,env(safe-area-inset-right));--s:max(10px,env(safe-area-inset-bottom))}
+    #tactil button{position:fixed;width:var(--b);border-radius:12px;padding:0;font-size:clamp(13px,1.75vw,17px);background:#15171bcc;touch-action:none}
     #tactil button.on{background:#e8934a99}
-    #t-esq{left:18px}#t-dre{left:100px}#t-salt{right:18px}#t-usa{right:100px}#t-enr{right:18px;bottom:96px!important}#t-canvia{right:100px;bottom:96px!important}#t-ajup{right:182px}
+    #t-esq,#t-dre,#t-usa,#t-salt{bottom:var(--s);height:min(34vh,130px)}#t-enr,#t-canvia{bottom:calc(var(--s) + min(34vh,130px) + 6px);height:min(19vh,74px)}#t-ajup{bottom:calc(var(--s) + min(53vh,204px) + 12px);height:min(15vh,58px)}
+    #t-esq,#t-dre{font-size:26px!important}#t-esq{left:var(--e)}#t-dre{left:calc(var(--e) + var(--b) + 6px)}#t-salt,#t-enr{right:var(--d)}#t-usa,#t-canvia,#t-ajup{right:calc(var(--d) + var(--b) + 6px)}
+    @media (max-aspect-ratio:8/5){#tactil{--b:76px}#tactil button{height:68px;bottom:var(--s);font-size:17px}#tactil :is(#t-enr,#t-canvia){bottom:calc(var(--s) + 74px)}#tactil #t-ajup{right:calc(var(--d) + 2*var(--b) + 12px)}}
     body:not(.dues) #t-canvia,body:not(.juntes) #t-ajup{display:none}
   }
   #gira{display:none;position:fixed;inset:0;z-index:7;background:#0b0c0e;place-content:center;justify-items:center;gap:6px;text-align:center;padding:24px}

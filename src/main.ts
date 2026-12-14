@@ -85,7 +85,7 @@ async function obre(n: number, torna = false): Promise<void> {
   num = n; mon = new Mon(sales[n]); passat = []; passos = 0; mal = 0; tornant = false; pista = -1; quieta = 0; trobades = false;
   $('avis').hidden = true; mostraPista(); $('nom').textContent = `${numero(n)} · ${sales[n].nom} · ${quines(n)}`;
   vista.munta(mon, numero(n) - 1); document.body.classList.toggle('dues', !!mon.e.altra); document.body.classList.toggle('barres', mon.barres.length > 0); document.body.classList.toggle('juntes', !!mon.sala.juntes); $('a-usa').textContent = mon.e.juana ? T.ajuda.usa_juana : mon.caixes.length ? T.ajuda.usa_fusible : T.ajuda.usa;
-  mon.succeeix = passa; so.posaMusica(amb); mode = 'joc'; document.body.classList.add('joc');
+  mon.succeeix = passa; so.posaMusica(amb); mode = 'joc'; document.body.classList.add('joc'); vista.mida();
   if (!torna) { if (CAPITOLS[capDe(n) - 1].fet) partida.sala = ID[n]; desa(); if (sales[n].frases && !demo) void diu(sales[n].frases!); else calla(); }
   for (const c of mon.cossos()) {
     const p = vista.persones[c.qui]!, jo = () => mon.cossos().find((o) => o.qui === c.qui) ?? c;

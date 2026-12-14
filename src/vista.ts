@@ -107,6 +107,7 @@ export class Vista {
   sona: Sona = () => {};                 // el so de les coses que es mouen soles
   private bufs: { o: THREE.Sprite; vx: number; vy: number; k: number; dura: number; mida: number; op: number }[] = []; private marca!: THREE.Mesh; private marcada = 0;
   private gotes: { o: THREE.Object3D; bassal: THREE.Object3D; ona: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>; x: number; y0: number; y1: number; f: number }[] = [];
+  private marc = { ...quadre(16 / 9), ox: 0, oy: 0 };      // el tros del pla de davant que es veu, i quant se n'aparta el mig de la sala
   private pols!: THREE.Points; private taca!: THREE.Texture;
   private focus: THREE.SpotLight; private hemi: THREE.HemisphereLight; private contra: THREE.DirectionalLight;
   persones: Partial<Record<'iri' | 'vet' | 'juana', Persona>> = {};
@@ -199,12 +200,21 @@ export class Vista {
     (this.escena.fog as THREE.Fog).color.set(a.boira); (this.escena.background as THREE.Color).set(a.boira).multiplyScalar(0.5);
   }
 
-  private mida(): void {
+  /** La mida de tot plegat. Amb botons a la pantalla, la sala només ocupa el lloc que deixen lliure: així no hi tapen res. */
+  mida(): void {
     const w = innerWidth, h = innerHeight, dit = matchMedia('(pointer:coarse)').matches;
     const pr = Math.min(devicePixelRatio, dit ? 1.5 : 2);
     this.r.setPixelRatio(pr); this.r.setSize(w, h, false); this.comp.setPixelRatio(pr); this.comp.setSize(w, h); this.bloom.setSize(w * pr * 0.5, h * pr * 0.5);
     this.cam.aspect = w / h;
-    this.d = quadre(this.cam.aspect).d + DAVANT;
+    this.marc = { ...quadre(this.cam.aspect), ox: 0, oy: 0 };
+    const bs = dit ? [...document.querySelectorAll('#tactil button')].map((b) => b.getBoundingClientRect()).filter((b) => b.width) : [];
+    if (bs.length) {
+      const sota = matchMedia('(max-aspect-ratio:8/5)').matches, dalt = document.getElementById('dalt')!.getBoundingClientRect().bottom + 2;      // (a les tauletes, els botons van a sota)
+      const x0 = sota ? 0 : Math.max(...bs.filter((b) => b.left < w / 2).map((b) => b.right)) + 5, x1 = sota ? w : Math.min(...bs.filter((b) => b.left > w / 2).map((b) => b.left)) - 5, y1 = sota ? Math.min(...bs.map((b) => b.top)) - 5 : h;
+      const k = Math.min((x1 - x0) / (W + 0.35), (y1 - dalt) / (H - 0.35));
+      this.marc = { w: w / k, h: h / k, d: quadre(16 / 9).d, ox: (w - x0 - x1) / 2 / k, oy: ((dalt + y1) - h) / 2 / k };
+    }
+    this.d = this.marc.d + DAVANT;
     this.cam.updateProjectionMatrix();
     const f = this.escena.fog as THREE.Fog; f.near = this.d + 1.5; f.far = this.d + 24;
   }
@@ -1119,7 +1129,7 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
     // La càmera respira una mica i segueix a poc a poc. No es gira mai: es mou l'ull, i el tall de davant es queda on és (vegeu src/camera.ts)
     this.sacseja = Math.max(0, this.sacseja - dt * 1.6); const s = this.sacseja * this.sacseja * 0.12, meta = ull(onEs(m), e.x, m.mon(e.y, 0.9));
     this.on ??= meta; this.on.forEach((v, i) => { this.on![i] = v + (meta[i] - v) * (1 - Math.exp(-dt * 2.2)); });
-    const { w, h, d } = quadre(this.cam.aspect), cx = W / 2 + (Math.random() - 0.5) * s, cy = H / 2 + (Math.random() - 0.5) * s, ux = this.on[0] + Math.sin(this.t * 0.23) * 0.12, uy = this.on[1] + Math.sin(this.t * 0.31) * 0.06, n = this.cam.near / d;
+    const { w, h, d, ox, oy } = this.marc, cx = W / 2 + ox + (Math.random() - 0.5) * s, cy = H / 2 + oy + (Math.random() - 0.5) * s, ux = this.on[0] + Math.sin(this.t * 0.23) * 0.12, uy = this.on[1] + Math.sin(this.t * 0.31) * 0.06, n = this.cam.near / d;
     this.cam.position.set(ux, uy, this.d); this.cam.rotation.set(0, 0, 0);
     this.cam.projectionMatrix.makePerspective((cx - w / 2 - ux) * n, (cx + w / 2 - ux) * n, (cy + h / 2 - uy) * n, (cy - h / 2 - uy) * n, this.cam.near, this.cam.far, this.cam.coordinateSystem); this.cam.projectionMatrixInverse.copy(this.cam.projectionMatrix).invert();
     this.davant.pinta(this.t); this.ombreja(m);
