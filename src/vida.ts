@@ -4,6 +4,7 @@
  */
 import * as THREE from 'three';
 import type { Mon } from './sim.ts';
+import { alFons } from './camera.ts';
 
 export interface Lloc {                    // el que sap el dibuix de com ha quedat la sala
   m: Mon; pare: THREE.Group; fons: number; r: () => number;
@@ -38,6 +39,14 @@ function paret(l: Lloc, w: number, h: number, y0 = 3, y1 = 9.4): [number, number
     if (l.lliure(x - w / 2, x + w / 2, y - h / 2, y + h / 2) === 1 && !l.ocupat(x, y, Math.max(w, h) / 2 + 0.15)) return [x, y];
   }
   return null;
+}
+/** Si una reixa tapa això de la paret, ho aparta al costat que quedi més a prop. Amb la perspectiva, la reixa tapa més cap enfora. */
+function fora(l: Lloc, [x, y]: [number, number], w: number, h: number): [number, number] {
+  const tapa = l.m.reixes.map((f) => { const c = f.x + 0.5, d = alFons(l.m, c, y)[0]; return [Math.min(c, d) - 0.3 - w / 2, Math.max(c, d) + 0.3 + w / 2]; });
+  const be = (v: number) => tapa.every(([a, b]) => v <= a || v >= b);
+  if (be(x)) return [x, y];
+  const bons = tapa.flat().filter((v) => be(v) && l.lliure(v - w / 2, v + w / 2, y - h / 2, y + h / 2) === 1 && !l.ocupat(v, y, Math.max(w, h) / 2));
+  return [bons.sort((a, b) => Math.abs(a - x) - Math.abs(b - x))[0] ?? x, y];
 }
 const terra = (l: Lloc, x: number): number => { for (let y = 1; y < 11; y++) if (l.m.tiles[y][Math.floor(x)] === '' && l.m.tiles[y - 1][Math.floor(x)] !== '') return y; return 1; };
 
@@ -127,7 +136,7 @@ const COSES: Record<string, (l: Lloc, sona: Sona) => Viu | null> = {
     return (t) => { u.t.value = t; bassal.scale.x = 1 + Math.sin(t * 3) * 0.03; };
   },
   pantalla(l) {
-    const p = paret(l, 1.5, 1, 4); if (!p) return null;
+    const lloc = paret(l, 1.5, 1, 4); if (!lloc) return null; const p = fora(l, lloc, 1.35, 0.9);
     const c = document.createElement('canvas'); c.width = 128; c.height = 80; const x = c.getContext('2d')!, tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; const caixa = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.9, 0.22), l.mats.fosc); caixa.position.set(p[0], p[1], -l.fons + 0.1); caixa.castShadow = true;
     const v = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.75), new THREE.MeshBasicMaterial({ map: tex })); v.position.set(p[0], p[1], -l.fons + 0.215); l.pare.add(caixa, v); let seg = 0;
     return (t, dt) => { seg -= dt; if (seg > 0) return; seg = 0.1; x.fillStyle = '#071512'; x.fillRect(0, 0, 128, 80); x.strokeStyle = '#5affc0'; x.lineWidth = 2; x.beginPath(); for (let i = 0; i <= 128; i += 4) x.lineTo(i, 34 + Math.sin(i * 0.09 + t * 2) * 10 + Math.sin(i * 0.31 - t * 3.3) * 5); x.stroke(); x.fillStyle = '#2f8f6c'; for (let i = 0; i < 10; i++) x.fillRect(8 + i * 12, 74 - (8 + Math.abs(Math.sin(t * 0.7 + i * 1.7)) * 12), 8, 20); x.fillStyle = '#0006'; for (let i = 0; i < 80; i += 3) x.fillRect(0, i, 128, 1); if (Math.random() < 0.04) { x.fillStyle = '#bfffe640'; x.fillRect(0, Math.random() * 80, 128, 6); } tex.needsUpdate = true; };

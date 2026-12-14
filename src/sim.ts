@@ -56,6 +56,11 @@ export type Qui = 'iri' | 'vet';
 /** Notes d'1 a 5, per comparar sales (què vol dir cada una, al README). `confirmades`: les que ha dit algú que l'ha jugada; la resta són estimacions. */
 export const NOTES = ['dificultat', 'originalitat', 'sorpresa', 'claredat', 'imatge', 'relat'] as const;
 export type Valoracio = Record<(typeof NOTES)[number], number> & { confirmades?: (typeof NOTES)[number][] };
+/** Una silueta de primer pla. Els punts són els de la pantalla, en caselles, amb qui juga al lloc de sortida; `z`, com de prop és (3 a 7). */
+export type Silueta =
+  | { que: 'biga' | 'tub'; de: [number, number]; a: [number, number]; gruix: number; z: number }
+  | { que: 'cable'; de: [number, number]; a: [number, number]; cau: number; gruix: number; z: number }      // penja entre dos punts
+  | { que: 'cadena'; de: [number, number]; llarg: number; z: number };                                   // amb un ganxo a la punta
 export interface Sala {
   nom: string;
   qui: Qui | 'iri+vet' | 'vet+iri';   // qui hi juga; si són dues, la primera surt a S i l'altra a s
@@ -69,6 +74,8 @@ export interface Sala {
   frases?: { qui: Qui; diu: string }[];   // el que es diuen en entrar-hi
   casa?: { x0: number; x1: number; y: number };   // una casa on viu algú: de x0 a x1 (sense incloure-la), amb el terra a y. Només és dibuix
   trobada?: { y?: number; frases: { qui: Qui | 'juana'; diu: string }[] };   // el que es diuen quan qui juga baixa fins aquí; sense y, quan ja són totes dues a la sortida
+  camera?: [number, number];     // quant se separa la càmera del mig (dreta, amunt). Si no hi és, la tria src/camera.ts
+  davant?: Silueta[];            // el que hi ha entre la càmera i la sala, fosc i desenfocat. Només és dibuix (src/davant.ts)
   sense_caigudes?: boolean;      // aquí es cau a poc a poc i ningú no es fa mal (sales amb gravetat)
   valoracio?: Valoracio;
   sense_solucio_si_falta: string[];   // peces imprescindibles: ho comprova eines/comprova.ts

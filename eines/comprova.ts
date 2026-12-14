@@ -11,7 +11,8 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { buildSync } from 'esbuild';
-import { NOTES, type Sala } from '../src/sim.ts';
+import { davantTapa, lloc, mira } from '../src/camera.ts';
+import { Mon, NOTES, type Sala } from '../src/sim.ts';
 
 const arrel = new URL('../', import.meta.url).pathname, dir = arrel + 'sales/', desat = arrel + 'eines/solucions.json', cau = arrel + 'node_modules/.cache/comprova/';
 interface Fet { clau: string; be: boolean; text: string; entrades: number[][] }
@@ -50,6 +51,13 @@ for (const c of new Set(fitxers.map((f) => f[0]))) {
 }
 const fluixes = notes.filter(({ s }) => s.valoracio && s.valoracio.originalitat + s.valoracio.sorpresa <= 4 && s.valoracio.relat <= 2).map(({ f, s }) => `${f.slice(0, 4)} ${s.nom}`);
 if (fluixes.length) console.log(`Per repassar (poc originals, poca sorpresa i poc relat): ${fluixes.join(', ')}`);
+// On és la càmera de cada sala i què hi queda tapat per una vora o per una silueta de davant (src/camera.ts)
+const tapades: string[] = []; let esquerra = 0;
+for (const { f, s } of notes) {
+  const m = new Mon(s), l = lloc(m), d = davantTapa(m); if (l[0] < 0) esquerra++;
+  for (const t of [...mira(m, l).amagat, ...d]) tapades.push(`  ${f.slice(0, 4)} ${s.nom}: ${t}`);
+}
+console.log(`\nCàmera: ${fitxers.length - esquerra} sales des de la dreta i ${esquerra} des de l'esquerra. ${tapades.length ? `Coses que no es veuen prou:\n${tapades.join('\n')}` : 'No hi queda res tapat.'}`);
 const malament = fitxers.filter((f) => !ara[f].be);
 console.log(malament.length ? `\n✗ MALAMENT: ${malament.join(', ')}` : `\n✓ totes ${fitxers.length} tenen solució i cap drecera`);
 if (malament.length) process.exitCode = 1;

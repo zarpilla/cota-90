@@ -27,6 +27,8 @@ començar), M (so), Esc (portada).
 - `dades/ambients.json`: l'aspecte de cada ambient (materials, llum, finestres, què es veu a fora, decoració).
 - `src/sim.ts`: les regles, sense dibuix. `src/main.ts`: tecles, dits, anar enrere.
 - `src/vista.ts`: el diorama. Es construeix sol a partir del mapa: parets, finestres, canonades, llums i peces.
+- `src/camera.ts`: on és la càmera a cada sala, i què hi queda tapat. És a un costat i una mica amunt, però no es gira: el tall de davant es veu recte i sempre al mateix lloc.
+- `src/davant.ts`: les siluetes de primer pla (de moment, només a la 1-03 i la 6-01, de prova).
 - `src/portada.ts`: la portada, que també és l'escenari de l'obertura i del final. `src/historia.ts`: les frases i el cartell.
 - `src/persona.ts`: els moviments de l'Iri, la Vet i la Juana, calculats en directe. Els models els fa `models/persones.py` (Blender).
 - `src/vida.ts`: el que es mou sol a cada sala (peixos, vapor, una rata...). Cada sala diu què hi ha, a `vida`.
@@ -66,6 +68,10 @@ començar), M (so), Esc (portada).
 - `casa` (`x0`, `x1`, `y`): una casa on viu algú, de tres caselles d'alt. Només és dibuix: hi surten la taula, la pissarra i la Juana, i la façana
   la tapa fins que algú arriba al vidre. `trobada` (`y`, `frases`): el que es diuen quan qui juga baixa fins a aquesta alçada.
   Sense `y`, quan ja són totes dues a la sortida: s'ho diuen cara a cara i després surten (`6-10-cara-a-cara`).
+- `camera` (opcional): `[dreta, amunt]`, quant se separa la càmera del mig, en caselles. Si no hi és, la tria `src/camera.ts`, i normalment ja
+  està bé. `comprova` diu de quin costat es mira cada sala i avisa si una sortida, un comandament, una caixa o qui juga no es veu prou.
+- `davant` (opcional): siluetes entre la càmera i la sala: `biga`, `tub`, `cable` i `cadena`. Els punts són de la pantalla, en caselles; `z`, com de
+  prop és (3 a 7). Només es veuen sobre una part amb llum. `comprova` avisa si tapen res que s'hagi de veure.
 - `pistes`: surten una a una amb el botó.
 - `sense_caigudes`: en aquesta sala ningú no es fa mal en caure (les de gravetat).
 - `sense_solucio_si_falta`: les peces imprescindibles. Si la sala es pot resoldre sense, `comprova` ho diu: hi ha una drecera.

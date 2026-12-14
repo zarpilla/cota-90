@@ -3,6 +3,10 @@
   "qui": "iri",
   "ambient": "galeries",
   "valoracio": { "dificultat": 2, "originalitat": 2, "sorpresa": 2, "claredat": 4, "imatge": 3, "relat": 2 },
+  "davant": [
+    { "que": "biga", "de": [9.6, 11.8], "a": [20.6, 6.7], "gruix": 1.1, "z": 4.5 },
+    { "que": "cadena", "de": [7.9, 11.6], "llarg": 4.2, "z": 3.5 }
+  ],
   "vida": ["peixos", "rata"],
   "mapa": [
     "####################",
