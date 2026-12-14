@@ -85,31 +85,31 @@
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="carrega">Carregant…</div>
+<div id="carrega"></div>
 <div id="enrere"></div>
 <div id="dalt"><span id="nom"></span>
-  <button id="b-so" aria-label="So"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/><path class="ones" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.3a8 8 0 0 1 0 11.4"/><path class="ratlla" d="m16 9.5 5 5m0-5-5 5"/></svg><span aria-hidden="true">So<kbd>M</kbd></span></button>
-  <button id="b-pista" aria-label="Pista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5c0-2-3-3.6-3-7.5a6 6 0 0 1 12 0c0 3.9-3 5.5-3 7.5zM9.8 21h4.4"/></svg><span aria-hidden="true">Pista</span></button>
-  <button id="b-torna" aria-label="Torna a començar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5"/><path d="M5.6 10A7.5 7.5 0 1 1 4.5 14"/></svg><span aria-hidden="true">Torna a començar<kbd>R</kbd></span></button>
-  <button id="b-surt" aria-label="Portada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11.5 8-7 8 7M6.5 9.8V19h11V9.8M12 19v-4.5"/></svg><span aria-hidden="true">Portada<kbd>Esc</kbd></span></button>
+  <button id="b-so" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/><path class="ones" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.3a8 8 0 0 1 0 11.4"/><path class="ratlla" d="m16 9.5 5 5m0-5-5 5"/></svg><span aria-hidden="true"><kbd>M</kbd></span></button>
+  <button id="b-pista" data-nom="botons.pista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5c0-2-3-3.6-3-7.5a6 6 0 0 1 12 0c0 3.9-3 5.5-3 7.5zM9.8 21h4.4"/></svg><span aria-hidden="true" data-t="botons.pista"></span></button>
+  <button id="b-torna" data-nom="botons.torna"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5"/><path d="M5.6 10A7.5 7.5 0 1 1 4.5 14"/></svg><span aria-hidden="true" data-t="botons.torna"><kbd>R</kbd></span></button>
+  <button id="b-surt" data-nom="botons.portada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11.5 8-7 8 7M6.5 9.8V19h11V9.8M12 19v-4.5"/></svg><span aria-hidden="true" data-t="botons.portada"><kbd>Esc</kbd></span></button>
 </div>
 <div id="pista" hidden></div>
-<div id="avis" role="status" hidden>D'aquí no se'n surt. Mantén premut <b class="tecla">Z</b><b class="dit">Enrere</b> per tornar enrere.</div>
-<div id="ajuda">← → caminar i empènyer · Espai saltar · <span id="a-usa">E rodes i palanques</span><span id="a-deixa"> · ↓ deixar-se anar</span><span id="a-canvia"> · Q canviar d'una a l'altra</span> · Z (mantén premut) anar enrere en el temps</div>
+<div id="avis" role="status" hidden><span class="tecla" data-t="avis.tecla"></span><span class="dit" data-t="avis.dit"></span></div>
+<div id="ajuda"><span data-t="ajuda.mou"></span><span id="a-usa"></span><span id="a-deixa" data-t="ajuda.deixa"></span><span id="a-canvia" data-t="ajuda.canvia"></span><span data-t="ajuda.enrere"></span></div>
 <div id="tactil">
-  <button id="t-esq" aria-label="Esquerra">←</button><button id="t-dre" aria-label="Dreta">→</button>
-  <button id="t-usa">Usa</button><button id="t-salt">Salta</button><button id="t-enr">Enrere</button><button id="t-canvia">Canvia</button>
+  <button id="t-esq" data-nom="tactil.esquerra">←</button><button id="t-dre" data-nom="tactil.dreta">→</button>
+  <button id="t-usa" data-t="tactil.usa"></button><button id="t-salt" data-t="tactil.salta"></button><button id="t-enr" data-t="tactil.enrere"></button><button id="t-canvia" data-t="tactil.canvia"></button>
 </div>
 <div id="vel"></div>
-<main id="portada"><h1>Resclosa 90. Una història de Vesper</h1>
-  <nav id="menu" aria-label="Menú"><button id="m-continua" hidden></button><button id="m-nova">Comença</button><button id="m-sales">Sales</button><button id="m-so">So</button></nav>
-  <p id="segell">Mala Herba Soft</p>
+<main id="portada"><h1><span data-t="titol"></span>. <span data-t="subtitol"></span></h1>
+  <nav id="menu" data-nom="menu.nom"><button id="m-continua" hidden></button><button id="m-nova"></button><button id="m-sales" data-t="menu.sales"></button><button id="m-so"></button><button id="m-idioma"></button></nav>
+  <p id="segell" data-t="segell"></p>
 </main>
-<section id="sales" aria-label="Sales" hidden><header><h2>Sales</h2><button id="s-tanca">Torna</button></header><div id="s-ordre" role="group" aria-label="Ordena les sales" hidden></div><div id="s-llista"></div></section>
-<button id="salta" hidden>Salta-ho</button>
+<section id="sales" data-nom="sales.titol" hidden><header><h2 data-t="sales.titol"></h2><button id="s-tanca" data-t="sales.torna"></button></header><div id="s-ordre" role="group" data-nom="sales.ordena" hidden></div><div id="s-llista"></div></section>
+<button id="salta" data-t="menu.salta" hidden></button>
 <div id="frase" aria-live="polite"></div>
 <div id="capitol"><p id="cap-num"></p><h2 id="cap-nom"></h2></div>
-<div id="fi" hidden><h1 id="fi-titol"></h1><p id="fi-text"></p><div><button id="b-fi">Torna a la portada</button><button id="b-mes" hidden>Prova les sales que vindran</button></div></div>
+<div id="fi" hidden><h1 id="fi-titol"></h1><p id="fi-text"></p><div><button id="b-fi" data-t="fi.torna"></button><button id="b-mes" hidden></button></div></div>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

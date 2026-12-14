@@ -4,6 +4,7 @@
  */
 import * as THREE from 'three';
 import type { Mon } from './sim.ts';
+import { T } from './text.ts';
 import { alFons } from './camera.ts';
 
 export interface Lloc {                    // el que sap el dibuix de com ha quedat la sala
@@ -143,7 +144,7 @@ const COSES: Record<string, (l: Lloc, sona: Sona) => Viu | null> = {
   },
   bandera(l) {                              // una lona de la Kessel que es gronxa
     const p = paret(l, 1.3, 2.4, 4.4, 10); if (!p) return null;
-    const c = document.createElement('canvas'); c.width = 128; c.height = 256; const x = c.getContext('2d')!; x.fillStyle = '#7c2a20'; x.fillRect(0, 0, 128, 256); x.fillStyle = '#e8dcc0'; x.font = '900 112px "Arial Narrow", Arial, sans-serif'; x.textAlign = 'center'; x.fillText('K', 64, 124); x.font = '700 22px "Arial Narrow", Arial, sans-serif'; x.fillText("L'AIGUA", 64, 168); x.fillText('ÉS NOSTRA', 64, 194); for (let i = 0; i < 260; i++) { x.fillStyle = `rgba(30,14,10,${Math.random() * 0.3})`; x.fillRect(Math.random() * 128, Math.random() * 256, 4, 14); }
+    const c = document.createElement('canvas'); c.width = 128; c.height = 256; const x = c.getContext('2d')!; x.fillStyle = '#7c2a20'; x.fillRect(0, 0, 128, 256); x.fillStyle = '#e8dcc0'; x.font = '900 112px "Arial Narrow", Arial, sans-serif'; x.textAlign = 'center'; x.fillText('K', 64, 124); x.font = '700 22px "Arial Narrow", Arial, sans-serif'; x.fillText(T.cartell[0], 64, 168); x.fillText(T.cartell[1], 64, 194); for (let i = 0; i < 260; i++) { x.fillStyle = `rgba(30,14,10,${Math.random() * 0.3})`; x.fillRect(Math.random() * 128, Math.random() * 256, 4, 14); }
     const t0 = new THREE.CanvasTexture(c); t0.colorSpace = THREE.SRGBColorSpace; const g = new THREE.PlaneGeometry(1.1, 2.2, 6, 14), o = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: t0, side: THREE.DoubleSide, roughness: 1 })); o.position.set(p[0], p[1], -l.fons + 0.22); o.castShadow = true; const b = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.3, 8), l.mats.cantell); b.rotation.z = Math.PI / 2; b.position.set(p[0], p[1] + 1.1, -l.fons + 0.22); l.pare.add(o, b); const q = g.attributes.position;
     return (t) => { for (let i = 0; i < q.count; i++) { const k = (1.1 - q.getY(i)) / 2.2; q.setZ(i, Math.sin(t * 1.5 - k * 3.4 + q.getX(i) * 1.6) * 0.12 * k); } q.needsUpdate = true; };
   },

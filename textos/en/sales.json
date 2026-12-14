@@ -1,0 +1,529 @@
+{
+  "1-01": {
+    "La claveguera": "The sewer",
+    "Per què el moll l'has agafat tu?": "Why did you get the dock?",
+    "Ho va dir la moneda.": "The coin decided.",
+    "La moneda era teva.": "It was your coin.",
+    "Contra una vora, saltar és enfilar-s'hi.": "Against a ledge, jumping means climbing.",
+    "La caixa fa d'esglaó.": "The crate makes a good step."
+  },
+  "1-02": {
+    "El moll": "The dock",
+    "Aquí hi diu «Només personal autoritzat».": "It says “Authorised personnel only” here.",
+    "I què faràs?": "So what are you going to do?",
+    "Collar-lo bé. Li falta un cargol.": "Tighten it. It's got a screw loose.",
+    "La reixa només s'aguanta oberta si hi ha pes a la placa.": "The gate only stays open while there's weight on the plate.",
+    "La primera caixa cau just al peu del graó, i d'allà no la mouràs.": "The first crate lands right at the foot of the step, and there's no shifting it from there.",
+    "I si la segona hi passa per sobre?": "What if the second one goes over the top of it?"
+  },
+  "1-03": {
+    "La caixa": "The crate",
+    "La Kessel jura que aquest embassament és buit.": "Kessel swear this reservoir is empty.",
+    "I tu què hi veus?": "And what do you see?",
+    "Aigua. I un poble a sota.": "Water. And a village underneath.",
+    "La roda és massa amunt per arribar-hi d'un salt.": "The wheel is too high to reach with one jump.",
+    "La fusta sura.": "Wood floats."
+  },
+  "1-04": {
+    "El pont": "The bridge",
+    "Ho van muntar amb pressa. Hi falta un tros de cable.": "They put this together in a hurry. There's a bit of cable missing.",
+    "Ho pots arreglar?": "Can you fix it?",
+    "Ho puc fer anar. Arreglar-ho és una altra cosa.": "I can get it going. Fixing it is another matter.",
+    "El cable es talla al forat.": "The cable breaks off at the pit.",
+    "El metall deixa passar el corrent. La fusta, no.": "Metal lets the current through. Wood doesn't.",
+    "El forat fa dues caixes de fondària.": "The pit is two crates deep."
+  },
+  "1-05": {
+    "L'ull": "The eye",
+    "Una càmera. Què hi vigilen, en una claveguera?": "A camera. What's there to watch in a sewer?",
+    "Que no en surti res.": "That nothing gets out.",
+    "La càmera no veu a través de les caixes.": "The camera can't see through crates.",
+    "Si la caixa cau al forat, et quedes sense ombra.": "If the crate falls into the pit, you lose your cover.",
+    "Què pot tapar el forat abans?": "What could fill the pit first?"
+  },
+  "1-06": {
+    "Fusta i pedra": "Wood and stone",
+    "La Draga surt a tots els quadres de torns.": "The Dredge is on every shift rota.",
+    "Doncs els plànols no deuen ser gaire lluny.": "Then the plans can't be far.",
+    "La reixa s'obre mentre hi hagi pes a la placa.": "The gate is open as long as there's weight on the plate.",
+    "Què fa la caixa de la rasa quan puja l'aigua?": "What does the crate in the trench do when the water rises?",
+    "El que tapa un forat també fa de terra.": "Whatever fills a hole is also a floor."
+  },
+  "1-07": {
+    "La balança": "The scales",
+    "Des d'aquí es veu la torre. Hi han posat un respirador.": "You can see the tower from here. They've put an air vent on it.",
+    "I les cases?": "And the houses?",
+    "Amb les persianes abaixades. Com si haguessin de tornar.": "Shutters down. As if they were coming back.",
+    "Els dos plats pengen del mateix cable.": "Both pans hang from the same cable.",
+    "Tu peses menys que una pedra.": "You weigh less than a stone.",
+    "Amb una pedra a cada banda no es mou res. I si en treus una?": "With a stone on each side, nothing moves. What if you take one off?"
+  },
+  "1-08": {
+    "Tall de llum": "Power cut",
+    "Ha passat un llum per sota l'aigua.": "A light just went by under the water.",
+    "Un peix?": "A fish?",
+    "Més gros que la Cantimplora.": "Bigger than the Canteen.",
+    "La càmera també viu del corrent.": "The camera needs current too.",
+    "La caixa de metall és el que la té encesa.": "The metal crate is what's keeping it on.",
+    "La mateixa caixa pot encendre una altra cosa.": "The same crate can switch something else on."
+  },
+  "1-09": {
+    "La cisterna": "The cistern",
+    "Aquí no hi ha escala.": "There's no ladder here.",
+    "Hi ha aigua?": "Is there water?",
+    "De moment, no.": "Not yet.",
+    "Quan facis girar la roda, millor que no siguis a terra.": "When you turn the wheel, better not be on the floor.",
+    "La fusta puja amb l'aigua; la pedra es queda on és.": "Wood rises with the water; stone stays where it is.",
+    "Prepara el camí abans d'omplir: on serà cada caixa quan suri?": "Get the way ready before you fill it: where will each crate be once it floats?"
+  },
+  "1-10": {
+    "La reixa": "The gate",
+    "Veig una porta que baixa. Els plànols han de ser allà.": "I can see a door going down. The plans must be there.",
+    "Jo també en veig una. Ens trobem a baix.": "I can see one too. Meet you at the bottom.",
+    "L'aigua també porta el corrent. A la reixa i a la càmera.": "Water carries the current too. To the gate and to the camera.",
+    "Pots fer-te ombra abans d'encendre-ho tot.": "You can make yourself some cover before switching everything on.",
+    "La caixa de fusta et serveix dues vegades: per pujar i per passar.": "The wooden crate is useful twice: to get up and to get past."
+  },
+  "2-01": {
+    "La canonada": "The pipe",
+    "Canonades al sostre. Com a la bodega de la Cantimplora.": "Pipes on the ceiling. Like in the Canteen's hold.",
+    "No t'hi pengis.": "Don't hang off them.",
+    "Massa tard.": "Too late.",
+    "Camina cap al buit: les mans ja saben què han de fer.": "Walk towards the gap: your hands already know what to do.",
+    "A la segona s'hi arriba saltant.": "You reach the second one by jumping."
+  },
+  "2-02": {
+    "El fusible": "The fuse",
+    "Dues caixes i un sol fusible. Estalvien.": "Two boxes and only one fuse. They're saving money.",
+    "Te'l quedaràs?": "Are you going to keep it?",
+    "Per si de cas.": "Just in case.",
+    "El fusible es treu d'una caixa i es posa a l'altra.": "The fuse comes out of one box and goes into another.",
+    "Sense fusible, la primera reixa cau.": "Without a fuse, the first gate drops.",
+    "Una reixa no es tanca a sobre de res. Què li pots posar a sota?": "A gate won't close on top of anything. What could you put under it?"
+  },
+  "2-03": {
+    "De cap per avall": "Upside down",
+    "Hi ha una palanca lila.": "There's a purple lever.",
+    "No la toquis.": "Don't touch it.",
+    "D'acord.": "All right.",
+    "Quan gires la palanca, tot cau cap a l'altra banda.": "When you pull the lever, everything falls the other way.",
+    "La placa és al sostre.": "The plate is on the ceiling.",
+    "Les caixes cauen rectes.": "Crates fall in a straight line."
+  },
+  "2-04": {
+    "La vagoneta": "The wagon",
+    "D'aquí en treuen fang. Tones.": "They're taking mud out of here. Tonnes of it.",
+    "D'un embassament buit?": "Out of an empty reservoir?",
+    "Això mateix.": "Exactly.",
+    "La càmera mira tot el fossat.": "The camera watches the whole pit.",
+    "La caixa també pot viatjar.": "The crate can ride too.",
+    "No deixis mai de tenir la caixa al davant.": "Always keep the crate in front of you."
+  },
+  "2-05": {
+    "Paraigües": "Umbrellas",
+    "Càmeres al sostre. Fa dia de paraigua.": "Cameras on the ceiling. Umbrella weather.",
+    "Les càmeres miren a través de la reixeta, però no a través de les caixes.": "The cameras can see through the grating, but not through crates.",
+    "El que poses a dalt et fa ombra a baix.": "What you put up top gives you cover down below.",
+    "La caixa de baix et serveix dues vegades d'escala.": "The bottom crate works as a step twice."
+  },
+  "2-06": {
+    "El vaivé": "Back and forth",
+    "Una plataforma que va i ve, sense ningú.": "A platform going back and forth, with no one on it.",
+    "Qui la fa anar?": "Who's running it?",
+    "Ningú. Però ningú no l'ha aturada.": "No one. But no one's stopped it either.",
+    "S'espera una estona a cada banda.": "It waits a while at each end.",
+    "La sortida és aquí mateix, però massa amunt.": "The way out is right here, just too high.",
+    "A l'altra banda hi ha un bon esglaó.": "There's a good step on the other side."
+  },
+  "2-07": {
+    "El muntacàrregues": "The goods lift",
+    "Aquí diu «Màxim, una persona i una caixa».": "It says “Maximum: one person and one crate” here.",
+    "I tu què portes?": "And what have you got?",
+    "Dues caixes.": "Two crates.",
+    "Hi caps tu i una caixa.": "There's room for you and one crate.",
+    "A dalt et falten dues coses: un terra i un graó.": "Up top you're short of two things: a floor and a step.",
+    "Pots fer més d'un viatge.": "You can make more than one trip."
+  },
+  "2-08": {
+    "El reflex": "The reflection",
+    "Amb aquesta llum miren si la paret s'esquerda.": "They use this light to check whether the wall is cracking.",
+    "I s'esquerda?": "And is it?",
+    "Una mica.": "A bit.",
+    "La llum ha d'arribar a l'ull de vidre de la paret.": "The light has to reach the glass eye on the wall.",
+    "A la passarel·la només hi ha un tros de reixeta.": "The walkway only has one piece of grating.",
+    "Un mirall a baix i l'altre a dalt, a la mateixa columna.": "One mirror below and the other above, in the same column."
+  },
+  "2-09": {
+    "De mà en mà": "Hand over hand",
+    "Vet, tremola tot.": "Vet, everything's shaking.",
+    "No soc jo.": "It isn't me.",
+    "La plataforma et porta a l'altra banda, però et deixa massa avall.": "The platform takes you across, but leaves you too low.",
+    "La caixa hi pot anar sense tu.": "The crate can go without you.",
+    "Tu per dalt, i ella per baix.": "You go over, and it goes under."
+  },
+  "2-10": {
+    "El quadre elèctric": "The switchboard",
+    "D'aquí surt el corrent de tota la planta.": "All the power in the plant comes from here.",
+    "No el tallis.": "Don't cut it.",
+    "Només n'agafaré un tros.": "I'm only taking a bit.",
+    "La reixa vol dues coses alhora: corrent i pes.": "The gate wants two things at once: current and weight.",
+    "Si t'emportes el fusible, la plataforma s'atura.": "If you take the fuse, the platform stops.",
+    "Què més deixa passar el corrent?": "What else lets the current through?"
+  },
+  "3-01": {
+    "Una i l'altra": "One and the other",
+    "Et sento sense comunicador.": "I can hear you without the comm.",
+    "Doncs no cridis.": "Then stop shouting.",
+    "Amb la Q canvies d'una a l'altra. La que deixes es queda on és.": "Press Q to switch from one to the other. The one you leave stays where she is.",
+    "La reixa d'una s'obre amb la placa de l'altra.": "One's gate opens with the other's plate."
+  },
+  "3-02": {
+    "Fes-me ombra": "Cover me",
+    "Soc aquí sota.": "I'm down here.",
+    "Ja ho veig. I la càmera, també.": "I can see you. So can the camera.",
+    "Les càmeres veuen a través de la reixeta.": "The cameras can see through the grating.",
+    "La caixa de la Vet també fa ombra a baix.": "Vet's crate gives cover down below too.",
+    "Cada palanca apaga una càmera.": "Each lever switches off one camera."
+  },
+  "3-03": {
+    "Cops a la paret": "Knocking on the wall",
+    "Un cop vol dir sí. Dos, no.": "One knock means yes. Two, no.",
+    "I tres?": "And three?",
+    "Que m'he fet mal.": "That I've hurt myself.",
+    "La càmera de l'Iri va amb el corrent de la Vet.": "Iri's camera runs on Vet's current.",
+    "El fusible pot apagar una cosa i encendre'n una altra.": "The fuse can switch one thing off and another on.",
+    "Qui surt primer?": "Who gets out first?"
+  },
+  "3-04": {
+    "Aigua per a tu": "Water for you",
+    "Si n'obro aquí, en tindràs tu.": "If I open it here, you'll get some there.",
+    "I a tu, què et queda?": "And what does that leave you?",
+    "Els peus secs.": "Dry feet.",
+    "L'aigua que surt d'una bassa va a parar a l'altra.": "The water that leaves one pool ends up in the other.",
+    "Si la Vet passa primer, qui obrirà l'aigua a l'Iri?": "If Vet goes first, who'll open the water for Iri?",
+    "La caixa sura, però només si hi ha aigua.": "The crate floats, but only if there's water."
+  },
+  "3-05": {
+    "Puja tu, baixo jo": "You go up, I go down",
+    "Quant peses?": "How much do you weigh?",
+    "Igual que tu.": "Same as you.",
+    "Ho has dit molt de pressa.": "You said that very fast.",
+    "Els dos plats pengen del mateix cable.": "Both pans hang from the same cable.",
+    "La Vet pesa igual que l'Iri. Fa falta una mica més de pes.": "Vet weighs the same as Iri. It takes a bit more weight.",
+    "Una caixa, i tu a sobre.": "A crate, and you on top."
+  },
+  "3-06": {
+    "A mig camí": "Halfway",
+    "La teva plataforma i la teva càmera van amb el mateix cable.": "Your platform and your camera are on the same cable.",
+    "Doncs talla'l.": "Then cut it.",
+    "Quan?": "When?",
+    "Sense corrent, la plataforma no surt. Però si ja ha sortit, acaba el viatge.": "Without current, the platform won't set off. But once it has, it finishes the trip.",
+    "Deixa la Vet al costat del fusible abans de pujar-hi.": "Leave Vet next to the fuse before you get on."
+  },
+  "3-07": {
+    "Passa'm la llum": "Pass me the light",
+    "Tens llum?": "Have you got any light?",
+    "Un raig.": "One beam.",
+    "Passa-me'l.": "Pass it over.",
+    "Cadascuna té un mirall, i la llum ha de passar pels dos.": "They have a mirror each, and the light has to go through both.",
+    "La pedra que fa nosa a la Vet, a l'Iri li va bé.": "The stone that's in Vet's way is just what Iri needs.",
+    "Què ha de passar primer pel terra de baix: la pedra o el mirall?": "What has to cross the lower floor first: the stone or the mirror?"
+  },
+  "3-08": {
+    "L'aigua fa de cable": "Water for a wire",
+    "Falta un tros de cable, i hi ha un toll.": "There's a bit of cable missing, and there's a puddle.",
+    "No em diguis que el faràs servir.": "Don't tell me you're going to use it.",
+    "No t'hi banyis.": "Don't go for a swim.",
+    "L'aigua deixa passar el corrent. Si n'hi ha.": "Water lets the current through. If there is any.",
+    "La reixa de la Vet s'obre a través de la bassa de l'Iri.": "Vet's gate opens by way of Iri's pool.",
+    "Qui ha de passar abans de girar la roda?": "Who has to get past before the wheel is turned?"
+  },
+  "3-09": {
+    "El correu": "The post",
+    "Aquí no hi ha ni una caixa.": "There isn't a single crate here.",
+    "Aquí n'hi ha una que no em serveix.": "There's one here that's no use to me.",
+    "Fas enviaments?": "Do you deliver?",
+    "Pel forat no hi podeu passar vosaltres. Una caixa, sí.": "Neither of you fits through the hole. A crate does.",
+    "La barra és massa amunt per arribar-hi des de terra.": "The bar is too high to reach from the floor.",
+    "El fusible s'ha de quedar fins que la caixa hagi arribat.": "The fuse has to stay put until the crate has arrived."
+  },
+  "3-10": {
+    "Les parets senten": "The walls have ears",
+    "Si me'n vaig, em quedo sense plataforma.": "If I go, I'm left without a platform.",
+    "Si te'n vas, em quedo sense càmera.": "If you go, I'm left without a camera.",
+    "Ho dius com si fos dolent.": "You say that as if it were a bad thing.",
+    "Un sol fusible, i a la Vet li cal a totes dues bandes.": "Only one fuse, and Vet needs it on both sides.",
+    "A l'Iri li va bé que no hi hagi corrent. De moment.": "Having no current suits Iri. For now.",
+    "Què més deixa passar el corrent?": "What else lets the current through?"
+  },
+  "4-01": {
+    "El celler": "The cellar",
+    "Què hi ha, al poble?": "What's in the village?",
+    "Cases. Aigua. Cases amb aigua.": "Houses. Water. Houses with water.",
+    "El tub uneix el pou i el celler de sota.": "The pipe joins the well to the cellar below.",
+    "Amb la clau oberta, l'aigua va cap on és més baixa.": "With the valve open, the water goes wherever it's lowest.",
+    "Al celler hi cap tota: el pou es queda sec.": "The cellar can hold all of it: the well runs dry."
+  },
+  "4-02": {
+    "Baixa amb mi": "Come down with me",
+    "La sortida és sota l'aigua.": "The way out is under the water.",
+    "I tu?": "And you?",
+    "De moment, a sobre.": "On top of it, for now.",
+    "Des de la vora no arribes a la clau.": "You can't reach the valve from the edge.",
+    "La caixa sempre és a dalt de tot de l'aigua, pugi o baixi.": "The crate is always at the very top of the water, whether it rises or falls.",
+    "Si l'aigua baixa mentre ets a la caixa, baixes amb ella.": "If the water drops while you're on the crate, you go down with it."
+  },
+  "4-03": {
+    "Tanca la porta": "Shut the door",
+    "Dues claus. A casa en tenim una i ja goteja.": "Two valves. We've got one at home and it already drips.",
+    "Al pou hi vols aigua. Al pati, no.": "You want water in the well. In the yard, you don't.",
+    "Una clau oberta es pot tornar a tancar: l'aigua que ha passat s'hi queda.": "An open valve can be shut again: the water that's gone through stays there.",
+    "Primer omple el pou, tanca'l, i després buida el pati al celler.": "Fill the well first, shut it, and then drain the yard into the cellar."
+  },
+  "4-04": {
+    "Fer el pont": "Bridging the gap",
+    "M'emporto el fusible i es tanca la porta.": "If I take the fuse, the door shuts.",
+    "Doncs deixa'l.": "Then leave it.",
+    "El necessito a l'altra banda.": "I need it on the other side.",
+    "La primera porta vol corrent, però tant li fa per on li arribi.": "The first door wants current, but it doesn't mind which way it comes.",
+    "L'aigua també condueix, si arriba als dos borns del fossat.": "Water conducts too, if it reaches both contacts in the pit.",
+    "Passa el fossat amb el fusible quan encara és sec, i omple'l des de l'altra banda.": "Cross the pit with the fuse while it's still dry, and fill it from the other side."
+  },
+  "4-05": {
+    "El teu pes": "Your own weight",
+    "Aquí hi pujaven els mobles.": "This is how they got the furniture up.",
+    "I la gent?": "And the people?",
+    "Si pesava com un moble.": "If they weighed as much as the furniture.",
+    "A l'altra banda del cable hi ha una caixa que pesa com tu.": "On the other end of the cable there's a crate that weighs the same as you.",
+    "La pedra baixa massa de pressa: no hi ets a temps.": "The stone drops too fast: you won't get there in time.",
+    "Tu i una caixa peseu més que una caixa.": "You and a crate weigh more than a crate."
+  },
+  "4-06": {
+    "La corda d'estendre": "The washing line",
+    "Hi ha corda d'estendre.": "There's a washing line.",
+    "I roba?": "Any washing?",
+    "Moll tot. No s'asseca.": "All of it wet. It never dries.",
+    "La corda és massa amunt per arribar-hi saltant de terra.": "The line is too high to reach by jumping from the floor.",
+    "La clau és massa amunt si no et poses a sobre d'alguna cosa.": "The valve is too high unless you stand on something.",
+    "Posa la caixa sota la clau, puja-hi i obre: pujareu totes dues.": "Put the crate under the valve, climb on and open it: you'll both go up."
+  },
+  "4-07": {
+    "Puja'm": "Lift me up",
+    "Vet? Et veig els peus.": "Vet? I can see your feet.",
+    "És que aquesta galeria passa per sobre del poble.": "That's because this gallery runs over the village.",
+    "Tens aigua. Passa-me'n.": "You've got water. Pass me some.",
+    "El que et sobra a dalt fa falta a baix.": "What you don't need up top is what's missing down below.",
+    "La porta de la Vet vol pes a la placa de l'Iri.": "Vet's door wants weight on Iri's plate.",
+    "Obre la clau des de dalt quan l'Iri no sigui al fons del pou.": "Open the valve from above when Iri isn't at the bottom of the well."
+  },
+  "4-08": {
+    "Tres cellers": "Three cellars",
+    "La caixa fa ombra a la porta.": "The crate's blocking the door's light.",
+    "Doncs abaixa-la.": "Then lower it.",
+    "Abaixar-la, sí. Enfonsar-la, no.": "Lower it, yes. Sink it, no.",
+    "Obrir la clau del pou no fa res: el celler del mig ja és ple.": "Opening the well's valve does nothing: the middle cellar is already full.",
+    "Si ho buides tot, la caixa queda massa avall per pujar a l'altra banda.": "If you drain everything, the crate ends up too low to climb out on the other side.",
+    "Buida primer el celler del mig a l'altre, tanca, i llavors deixa que el pou l'ompli.": "First drain the middle cellar into the other one, shut the valve, and then let the well fill it."
+  },
+  "4-09": {
+    "La llum d'algú": "Somebody's light",
+    "Surt llum d'una casa.": "There's light coming from a house.",
+    "La que fallava?": "The faulty one?",
+    "Ara no falla.": "It isn't faulty now.",
+    "La llum passa per sobre de l'aigua, però no a través de la caixa.": "The light passes over the water, but not through the crate.",
+    "El mirall ha de ser just a sota del que vol llum.": "The mirror has to be right below whatever wants light.",
+    "Deixa el mirall a punt abans de passar: després, a l'altra banda, baixa l'aigua.": "Get the mirror ready before you cross: then, on the other side, lower the water."
+  },
+  "4-10": {
+    "La finestra encesa": "The lit window",
+    "Hi soc a sobre. Ara baixo.": "I'm right above it. Going down.",
+    "Juana?": "Juana?",
+    "Iri. Fa setmanes que demano un electricista.": "Iri. I've been asking for an electrician for weeks.",
+    "Què hi fas, aquí?": "What are you doing here?",
+    "Càlculs. La Kessel en diu contracte de recerca.": "Sums. Kessel call it a research contract.",
+    "I la porta?": "And the door?",
+    "Amb tota l'aigua a fora, no s'obre. Primer s'hauria de buidar.": "With all that water outside, it won't open. It would have to be drained first.",
+    "Quanta?": "How much of it?",
+    "Tota.": "All of it.",
+    "Puja a la caixa: la clau és més enllà de la vora.": "Get on the crate: the valve is out past the edge.",
+    "Més avall hi ha una altra clau.": "There's another valve further down.",
+    "Amb les dues obertes, l'aigua arriba fins a la galeria de baix.": "With both open, the water reaches the gallery at the bottom."
+  },
+  "5-01": {
+    "El pantògraf": "The pantograph",
+    "El terra fa llum.": "The floor lights up.",
+    "I què més fa?": "And what else does it do?",
+    "El que faig jo.": "Whatever I do.",
+    "Camina per la llum i mira el pont.": "Walk on the light and watch the bridge.",
+    "Cada pas que fas a la llum, el carro en fa un.": "For every step you take on the light, the cart takes one."
+  },
+  "5-02": {
+    "A peu coix": "On one foot",
+    "Quan m'hi acosto, el pont baixa.": "When I get close, the bridge goes down.",
+    "No t'ho prenguis malament.": "Don't take it personally.",
+    "El pont baixa amb cada pas que fas a la llum.": "The bridge goes down with every step you take on the light.",
+    "El carro copia els passos. I els salts?": "The cart copies steps. What about jumps?",
+    "Si el pont ja és avall, torna enrere caminant: pujarà.": "If the bridge is already down, walk back: it'll come up."
+  },
+  "5-03": {
+    "Dos alhora": "Two at once",
+    "N'hi ha dos. Em copien tots dos.": "There are two of them. They're both copying me.",
+    "Amb una ja n'hi havia prou.": "One of you was plenty.",
+    "Les dues plaques han de tenir un carro a sobre alhora.": "Both plates need a cart on them at the same time.",
+    "Quan un carro topa, l'altre continua.": "When one cart hits something, the other keeps going.",
+    "Porta'ls tots dos cap a la dreta fins que el de dalt no pugui més, i continua.": "Take them both to the right until the top one can't go any further, and keep walking."
+  },
+  "5-04": {
+    "Dues vegades": "Twice over",
+    "Una palanca lila.": "A purple lever.",
+    "No la toquis.": "Don't touch it.",
+    "D'acord.": "All right.",
+    "Cada caixa ha de ser al lloc just abans de girar.": "Each crate has to be in the right place just before you pull it.",
+    "Una caixa pot fer de graó al sostre.": "A crate can be a step on the ceiling.",
+    "Mira quina columna té la placa i compta des de terra.": "See which column the plate is in, and count along the floor."
+  },
+  "5-05": {
+    "El mirall": "The mirror",
+    "Per què hi tenen un mirall, aquí?": "Why do they keep a mirror here?",
+    "Per veure si treballen.": "To see if anyone's working.",
+    "Posa el mirall damunt del carro.": "Put the mirror on top of the cart.",
+    "Al túnel no s'hi pot saltar: el mirall es mourà amb tu.": "You can't jump in the tunnel: the mirror will move when you do.",
+    "Abans d'entrar al túnel, deixa la llum tres caselles abans d'on ha d'arribar.": "Before you go into the tunnel, leave the light three squares short of where it has to end up."
+  },
+  "5-06": {
+    "La resclosa": "The lock",
+    "Una resclosa petita. Per provar la grossa.": "A small lock. For testing the big one.",
+    "I funciona?": "Does it work?",
+    "Massa.": "Too well.",
+    "Quan un costat s'omple, l'altre es buida.": "When one side fills, the other empties.",
+    "La caixa es pot moure per sobre de l'aigua i també pel fons.": "The crate can be moved across the water, and along the bottom too.",
+    "Al fons hi ha una altra roda. On has de ser quan la facis girar?": "There's another wheel at the bottom. Where do you need to be when you turn it?"
+  },
+  "5-07": {
+    "Terra i sostre": "Floor and ceiling",
+    "Hi ha petjades al sostre.": "There are footprints on the ceiling.",
+    "Grosses?": "Big ones?",
+    "Són meves.": "They're mine.",
+    "La placa vol pes mentre ets al sostre.": "The plate needs weight while you're on the ceiling.",
+    "La pedra i la fusta no són al mateix costat del graó. Quina va a la placa?": "The stone and the wood aren't on the same side of the step. Which one goes on the plate?",
+    "Tot el que és a terra serà al sostre, a la mateixa columna.": "Everything on the floor will be on the ceiling, in the same column."
+  },
+  "5-08": {
+    "El fons": "The bottom",
+    "Aquí també n'hi ha un. Remou el fons del pou.": "There's one here too. It's stirring up the bottom of the well.",
+    "Per treure'n què?": "To get what out?",
+    "Fang. Encara en queda.": "Mud. There's still some left.",
+    "El carro és sota l'aigua. La caixa hi ha de seure a sobre.": "The cart is underwater. The crate has to sit on top of it.",
+    "Buida una mica el pou, mou la caixa, i torna'l a omplir.": "Drain the well a little, move the crate, and fill it up again.",
+    "Abans d'obrir la segona clau, tanca la primera: si no, no hi haurà prou aigua.": "Before you open the second valve, shut the first: otherwise there won't be enough water."
+  },
+  "5-09": {
+    "Fes de topall": "Be a buffer",
+    "Un carro m'empaita.": "There's a cart chasing me.",
+    "Soc jo. Camino.": "It's me. I'm walking.",
+    "Doncs camina més fluix.": "Then walk more softly.",
+    "El carro ha d'arribar més lluny del que camina la Vet.": "The cart has to get further than Vet can walk.",
+    "Si el carro topa amb alguna cosa, aquell pas es perd.": "If the cart bumps into something, that step is lost.",
+    "L'Iri també és alguna cosa. Posa-la darrere del carro quan la Vet torni enrere.": "Iri counts as something. Put her behind the cart when Vet walks back."
+  },
+  "5-10": {
+    "L'original": "The original",
+    "Aquí copien els plànols. L'original és a l'altra banda.": "This is where they copy the plans. The original's on the other side.",
+    "De qui és la lletra?": "Whose handwriting is it?",
+    "Espera't.": "Hang on.",
+    "Un tauler mou el carro de costat, i l'altre, amunt i avall.": "One lit floor moves the cart sideways, and the other, up and down.",
+    "Quan el carro és en un passadís estret, hi ha passos que es perden. Van bé.": "When the cart is in a narrow passage, some steps are lost. That helps.",
+    "Per tornar enrere sense desfer el que has fet, salta.": "To go back without undoing what you've done, jump."
+  },
+  "6-01": {
+    "Tancada": "Locked in",
+    "Estic tancada.": "I'm locked in.",
+    "Amb què?": "With what?",
+    "Amb una palanca.": "With a lever.",
+    "L'Iri no pot sortir, però té una palanca.": "Iri can't get out, but she does have a lever.",
+    "La reixa només és oberta mentre algú trepitja la placa.": "The gate is only open while someone is standing on the plate.",
+    "Una reixa no es tanca mai a sobre de ningú.": "A gate never closes on top of anyone."
+  },
+  "6-02": {
+    "El passeig": "The stroll",
+    "Què fas?": "What are you doing?",
+    "Passejo.": "Taking a stroll.",
+    "No t'aturis.": "Don't stop.",
+    "Els passos que fa la Vet a la llum, els fa el carro.": "Every step Vet takes on the light, the cart takes too.",
+    "L'Iri pot anar damunt del carro, amb la caixa al davant.": "Iri can ride on the cart, with the crate in front of her.",
+    "La càmera mira de costat. La caixa la tapa.": "The camera looks sideways. The crate blocks it."
+  },
+  "6-03": {
+    "Una sola palanca": "Just the one lever",
+    "Què tens?": "What have you got?",
+    "Una sola palanca, per a tot.": "Just the one lever, for everything.",
+    "La palanca mou tres coses alhora.": "The lever moves three things at once.",
+    "Quan els dos ponts són al mig, es toquen.": "When both bridges are in the middle, they touch.",
+    "Quan els ponts s'ajunten, l'ascensor puja.": "When the bridges meet, the lift goes up."
+  },
+  "6-04": {
+    "La gàbia": "The cage",
+    "La cel·la es mou.": "The cell's moving.",
+    "Soc jo. Camino.": "It's me. I'm walking.",
+    "Doncs camina més fluix.": "Then walk more softly.",
+    "La gàbia fa els passos que fa l'Iri a la llum.": "The cage takes the steps Iri takes on the light.",
+    "La Vet no en pot sortir, però hi arriba amb la mà.": "Vet can't get out, but she can reach with her hand.",
+    "Si l'Iri salta enrere, la gàbia no torna.": "If Iri jumps back, the cage doesn't follow."
+  },
+  "6-05": {
+    "Contrapès": "Counterweight",
+    "Ara pujo.": "I'm on my way up.",
+    "Peso més que tu.": "I weigh more than you.",
+    "Portes una caixa.": "You're carrying a crate.",
+    "La caixa i l'Iri, juntes, pesen més que la Vet.": "The crate and Iri together weigh more than Vet.",
+    "L'aigua aguanta la caixa. Una caixa que sura pesa menys.": "Water holds the crate up. A floating crate weighs less.",
+    "Amb el fusible a la mà, atura la gàbia a mitja alçada, al costat de la caixa buida.": "With the fuse in hand, stop the cage halfway up, next to the empty box."
+  },
+  "6-06": {
+    "Les mans i les cames": "Hands and legs",
+    "Tu les mans i jo les cames.": "You be the hands and I'll be the legs.",
+    "I qui pensa?": "And who does the thinking?",
+    "La Vet pot obrir la clau quan la gàbia hi passa pel costat.": "Vet can open the valve when the cage goes past it.",
+    "L'aigua que sobra al primer pou és la que falta al segon.": "The water the first well doesn't need is what the second one is missing.",
+    "Amb el primer pou a mig omplir, l'Iri no pot pujar a l'altra banda. Que hi passi abans.": "With the first well half full, Iri can't climb out on the other side. Get her across before that."
+  },
+  "6-07": {
+    "Em trepitges": "You're standing on me",
+    "Em trepitges.": "You're standing on me.",
+    "És el sostre.": "It's the ceiling.",
+    "És el meu sostre.": "It's my ceiling.",
+    "La gàbia fa els passos de qualsevol dels dos taulers.": "The cage takes the steps taken on either of the two lit floors.",
+    "Al mig del forat, la gàbia pot aguantar l'Iri.": "In the middle of the gap, the cage can hold Iri up.",
+    "La Vet s'ha d'emportar el fusible abans de marxar.": "Vet has to take the fuse before she leaves."
+  },
+  "6-08": {
+    "Tu per mi": "You for me",
+    "El meu pont es mou sol.": "My bridge is moving by itself.",
+    "Sol no. Camino.": "Not by itself. I'm walking.",
+    "El tauler de cadascuna mou el pont de l'altra.": "Each one's lit floor moves the other one's bridge.",
+    "Mentre una passa, ha d'aturar el seu pont allà on li va bé a l'altra.": "While one is crossing, she has to stop her own bridge where the other needs it.",
+    "A l'altra banda hi ha un altre tros de tauler. Serveix per corregir.": "There's another bit of lit floor on the far side. Use it to make corrections."
+  },
+  "6-09": {
+    "Paraigua de ferro": "Iron umbrella",
+    "Porto paraigua.": "I've got an umbrella.",
+    "Plou?": "Is it raining?",
+    "Càmeres.": "Cameras.",
+    "Cada pas mou alhora el paraigua i la gàbia.": "Every step moves the umbrella and the cage at the same time.",
+    "Saltant, l'Iri es mou i el paraigua no. Així el pot atrapar.": "When Iri jumps, she moves and the umbrella doesn't. That's how she can catch it up.",
+    "La Vet ha d'agafar el fusible abans que la gàbia marxi, i posar-lo quan passi per davant de l'altra caixa.": "Vet has to take the fuse before the cage sets off, and put it in as she goes past the other box."
+  },
+  "6-10": {
+    "Cara a cara": "Face to face",
+    "Hola.": "Hello.",
+    "Has trigat.": "You took your time.",
+    "Pesaves.": "You were heavy.",
+    "Camina.": "Walk."
+  },
+  "7-01": {
+    "Juntes": "Together",
+    "L'ascensor només hi va amb la palanca, i la palanca és lluny.": "The lift only works with the lever, and the lever is a long way off.",
+    "Una a dalt i una a baix.": "One up and one down.",
+    "La caixa també ha de pujar, i a dalt algú l'ha d'empènyer.": "The crate has to go up too, and someone has to push it up there."
+  }
+}

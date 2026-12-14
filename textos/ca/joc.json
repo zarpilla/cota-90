@@ -1,0 +1,95 @@
+{
+  "titol": "Resclosa 90",
+  "subtitol": "Una història de Vesper",
+  "segell": "Mala Herba Soft",
+  "carregant": "Carregant…",
+  "qui": {
+    "iri": "Iri",
+    "vet": "Vet",
+    "juana": "Juana",
+    "iri+vet": "Iri i Vet",
+    "vet+iri": "Vet i Iri"
+  },
+  "menu": {
+    "nom": "Menú",
+    "comenca": "Comença",
+    "de_nou": "Comença de nou",
+    "continua": "Continua",
+    "continua_sala": "sala {n}",
+    "sales": "Sales",
+    "so_si": "So: sí",
+    "so_no": "So: no",
+    "salta": "Salta-ho"
+  },
+  "botons": {
+    "so": "So",
+    "pista": "Pista",
+    "torna": "Torna a començar",
+    "portada": "Portada"
+  },
+  "ajuda": {
+    "mou": "← → caminar i empènyer · Espai saltar · ",
+    "usa": "E rodes i palanques",
+    "usa_fusible": "E agafar i posar",
+    "deixa": " · ↓ deixar-se anar",
+    "canvia": " · Q canviar d'una a l'altra",
+    "enrere": " · Z (mantén premut) anar enrere en el temps"
+  },
+  "avis": {
+    "tecla": "D'aquí no se'n surt. Mantén premut *Z* per tornar enrere.",
+    "dit": "D'aquí no se'n surt. Mantén premut *Enrere* per tornar enrere."
+  },
+  "tactil": {
+    "esquerra": "Esquerra",
+    "dreta": "Dreta",
+    "usa": "Usa",
+    "salta": "Salta",
+    "enrere": "Enrere",
+    "canvia": "Canvia"
+  },
+  "sales": {
+    "titol": "Sales",
+    "torna": "Torna",
+    "ordena": "Ordena les sales",
+    "feta": " · feta",
+    "obres": "en obres"
+  },
+  "capitol": "Capítol {n}",
+  "fi": {
+    "capitol": "Fi del capítol {n}",
+    "minuts": [
+      "{n} minut",
+      "{n} minuts"
+    ],
+    "enreres": [
+      "has anat enrere {n} vegada",
+      "has anat enrere {n} vegades"
+    ],
+    "torna": "Torna a la portada",
+    "proves": "Sales de prova",
+    "prou": "Fins aquí, de moment",
+    "prou_text": "Aquestes sales són proves dels capítols que vindran."
+  },
+  "notes": {
+    "ordena": "Ordena per",
+    "capitol": "Capítol",
+    "sales": [
+      "{n} sala",
+      "{n} sales"
+    ],
+    "confirmada": "confirmada",
+    "estimada": "estimada",
+    "noms": {
+      "dificultat": "Dificultat",
+      "originalitat": "Originalitat",
+      "sorpresa": "Sorpresa",
+      "claredat": "Claredat",
+      "imatge": "Imatge",
+      "relat": "Relat"
+    }
+  },
+  "cartell": [
+    "L'AIGUA",
+    "ÉS NOSTRA"
+  ]
+}

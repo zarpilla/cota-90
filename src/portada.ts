@@ -6,6 +6,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Persona } from './persona.ts';
+import { T } from './text.ts';
 
 type Std = THREE.MeshStandardMaterial;
 type Pbr = (f: string, color: string, n?: number, extra?: THREE.MeshStandardMaterialParameters) => Promise<Std>;
@@ -138,7 +139,7 @@ export class Portada {
 
     // --- El títol: el nom a sobre de l'aigua i el subtítol a sota ---
     // (text, lletra, dins de l'aigua, amplada, x, i quant baixa des de la superfície)
-    for (const [text, lletra, dins, AM, X, baixa] of [['RESCLOSA 90', '"Saira Stencil One"', 0, 7.15, 0.75, 0], ['Una història de Vesper', '"Saira Condensed"', 1, 4.4, 0.75, 0.22]] as const) {
+    for (const [text, lletra, dins, AM, X, baixa] of [[T.titol.toUpperCase(), '"Saira Stencil One"', 0, 7.15, 0.75, 0], [T.subtitol, '"Saira Condensed"', 1, 4.4, 0.75, 0.22]] as const) {
       const c = document.createElement('canvas'); c.width = 2048; const x = c.getContext('2d')!; const estil = lletra.includes('Stencil') ? '' : '700 '; x.font = `${estil}400px ${lletra}`; const m0 = x.measureText(text), mida = (400 * 2030) / m0.width; x.font = `${estil}${mida}px ${lletra}`; const m = x.measureText(text), a = m.actualBoundingBoxAscent, b = m.actualBoundingBoxDescent; c.height = Math.ceil(a + b + 24);
       x.font = `${estil}${mida}px ${lletra}`; x.fillStyle = '#fff'; x.fillText(text, 9, a + 12); const tex = new THREE.CanvasTexture(c); tex.anisotropy = 8; const alt = (AM * c.height) / 2048;
       const o = new THREE.Mesh(new THREE.PlaneGeometry(AM, alt), new THREE.ShaderMaterial({ uniforms: { ...this.u, m: { value: tex } }, transparent: true, depthWrite: false, vertexShader: V, fragmentShader: `uniform sampler2D m; uniform float t, vist; varying vec3 p; varying vec2 u;

@@ -1,0 +1,95 @@
+{
+  "titol": "Resclosa 90",
+  "subtitol": "A Vesper story",
+  "segell": "Mala Herba Soft",
+  "carregant": "Loading…",
+  "qui": {
+    "iri": "Iri",
+    "vet": "Vet",
+    "juana": "Juana",
+    "iri+vet": "Iri and Vet",
+    "vet+iri": "Vet and Iri"
+  },
+  "menu": {
+    "nom": "Menu",
+    "comenca": "Start",
+    "de_nou": "Start again",
+    "continua": "Continue",
+    "continua_sala": "room {n}",
+    "sales": "Rooms",
+    "so_si": "Sound: on",
+    "so_no": "Sound: off",
+    "salta": "Skip"
+  },
+  "botons": {
+    "so": "Sound",
+    "pista": "Hint",
+    "torna": "Restart room",
+    "portada": "Title screen"
+  },
+  "ajuda": {
+    "mou": "← → walk and push · Space jump · ",
+    "usa": "E wheels and levers",
+    "usa_fusible": "E take and place",
+    "deixa": " · ↓ let go",
+    "canvia": " · Q switch between them",
+    "enrere": " · Z (hold) go back in time"
+  },
+  "avis": {
+    "tecla": "There's no way out of this one. Hold *Z* to go back.",
+    "dit": "There's no way out of this one. Hold *Back* to go back."
+  },
+  "tactil": {
+    "esquerra": "Left",
+    "dreta": "Right",
+    "usa": "Use",
+    "salta": "Jump",
+    "enrere": "Back",
+    "canvia": "Switch"
+  },
+  "sales": {
+    "titol": "Rooms",
+    "torna": "Back",
+    "ordena": "Sort the rooms",
+    "feta": " · done",
+    "obres": "in progress"
+  },
+  "capitol": "Chapter {n}",
+  "fi": {
+    "capitol": "End of chapter {n}",
+    "minuts": [
+      "{n} minute",
+      "{n} minutes"
+    ],
+    "enreres": [
+      "you went back {n} time",
+      "you went back {n} times"
+    ],
+    "torna": "Back to the title screen",
+    "proves": "Test rooms",
+    "prou": "That's all, for now",
+    "prou_text": "These rooms are tests for the chapters to come."
+  },
+  "notes": {
+    "ordena": "Sort by",
+    "capitol": "Chapter",
+    "sales": [
+      "{n} room",
+      "{n} rooms"
+    ],
+    "confirmada": "confirmed",
+    "estimada": "estimated",
+    "noms": {
+      "dificultat": "Difficulty",
+      "originalitat": "Originality",
+      "sorpresa": "Surprise",
+      "claredat": "Clarity",
+      "imatge": "Visuals",
+      "relat": "Story"
+    }
+  },
+  "cartell": [
+    "THE WATER",
+    "IS OURS"
+  ]
+}

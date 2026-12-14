@@ -1,12 +1,13 @@
 /** El que es diu i com s'encadena: les frases, el cartell del capítol, i l'obertura i el final, que passen a la portada. */
 import capitols from '../dades/capitols.json' with { type: 'json' };
 import type { Pla, Portada } from './portada.ts';
+import { T, capitolEn, omple } from './text.ts';
 
 export interface Frase { qui: string; diu: string }
 interface Moment extends Frase { on: Pla; fa?: 'obre' | 'tanca' | 'tremola' | 'falla' }
 export interface Capitol { nom: string; fet?: boolean; obertura?: Moment[]; final?: Moment[] }
-export const CAPITOLS = capitols as Capitol[];
-const NOMS: Record<string, string> = { iri: 'Iri', vet: 'Vet', juana: 'Juana' };
+export const CAPITOLS = (capitols as Capitol[]).map(capitolEn);
+const NOMS: Record<string, string> = T.qui;
 const el = (id: string) => document.getElementById(id)!;
 const dura = (f: Frase) => 1500 + f.diu.length * 58;
 
@@ -49,6 +50,6 @@ export class Escena {
 
 /** El cartell amb el nom del capítol. */
 export async function cartell(n: number): Promise<void> {
-  const c = el('capitol'); el('cap-num').textContent = `Capítol ${n}`; el('cap-nom').textContent = CAPITOLS[n - 1].nom;
+  const c = el('capitol'); el('cap-num').textContent = omple(T.capitol, n); el('cap-nom').textContent = CAPITOLS[n - 1].nom;
   c.classList.add('hi'); await espera(2600); c.classList.remove('hi');
 }
