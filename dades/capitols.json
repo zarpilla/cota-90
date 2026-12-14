@@ -133,6 +133,25 @@
       { "on": "fons", "qui": "iri", "diu": "Que ens senti, doncs." }
     ]
   },
-  { "nom": "Les quatre comportes" },
+  {
+    "nom": "Les quatre comportes", "fet": true,
+    "obertura": [
+      { "on": "presa", "juntes": true, "qui": "vet", "diu": "La primera és sota el carrer de dalt." },
+      { "on": "presa", "juntes": true, "qui": "iri", "diu": "I la quarta?" },
+      { "on": "prop", "qui": "vet", "diu": "A dins de casa seva." },
+      { "on": "prop", "qui": "iri", "diu": "L'han tancada amb la clau a dins." },
+      { "on": "presa", "juntes": true, "qui": "vet", "diu": "Amb la clau, sí. Amb el fusible, no." },
+      { "on": "presa", "juntes": true, "qui": "iri", "diu": "Ja el trobarem." }
+    ],
+    "final": [
+      { "on": "prop", "qui": "juana", "diu": "Ja puc apagar el llum." },
+      { "on": "prop", "qui": "iri", "diu": "Deixa'l. Fa companyia." },
+      { "on": "presa", "juntes": true, "fa": "tremola", "qui": "vet", "diu": "Ho sentiu? El pantà se'n va." },
+      { "on": "presa", "juntes": true, "qui": "iri", "diu": "I nosaltres, per on?" },
+      { "on": "prop", "qui": "juana", "diu": "Pel respirador. Fins a dalt de tot." },
+      { "on": "presa", "juntes": true, "qui": "vet", "diu": "Quants esglaons?" },
+      { "on": "prop", "qui": "juana", "diu": "Quatre-cents dotze. He tingut temps de comptar-los." }
+    ]
+  },
   { "nom": "L'alba" }
 ]

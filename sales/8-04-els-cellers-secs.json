@@ -1,0 +1,39 @@
+{
+  "nom": "Els cellers, secs",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "poble_sec",
+  "valoracio": { "dificultat": 4, "originalitat": 3, "sorpresa": 4, "claredat": 3, "imatge": 4, "relat": 4 },
+  "vida": ["rata", "llum_falla"],
+  "mapa": [
+    "####################",
+    "#..............J...#",
+    "#..............J...#",
+    "#..............J...#",
+    "#........bbb...J.X.#",
+    "#S.s..M.......######",
+    "#########...########",
+    "#########...########",
+    "#....#..#BF.########",
+    "#....#..############",
+    "####################"
+  ],
+  "peces": {
+    "b": { "tipus": "barra" },
+    "J": { "tipus": "reixa" },
+    "B": { "tipus": "placa", "obre": ["J"] },
+    "F": { "tipus": "bloc", "material": "fusta" },
+    "M": { "tipus": "bloc", "material": "pedra" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "iri", "diu": "Aquí hi vaig passar nedant." },
+    { "qui": "vet", "diu": "Aquí no hi ha passat mai ningú caminant." }
+  ],
+  "pistes": [
+    "Sense aigua, res no sura: la caixa es queda on caigui.",
+    "La pedra és el pes de la placa. Pensa on ha de caure abans d'empènyer-la.",
+    "La caixa fa d'esglaó per a la que no es pot penjar de les barres."
+  ],
+  "sense_solucio_si_falta": ["b", "B", "F", "M"]
+}

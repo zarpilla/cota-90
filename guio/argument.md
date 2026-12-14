@@ -69,7 +69,7 @@ i al 9 ja no n'hi ha.
 | 5 | 41–50 | **El nucli** | Vet sola; l'Iri, de tant en tant | `nucli` / `poble` | La Vet troba els plànols, fets amb la lletra de la Juana. La Draga és per enterrar el poble | Pantògrafs: un terra que copia els teus passos i els fa fer a un carro (proposta) |
 | 6 | 51–60 | **Tancada** | una de tancada, l'altra lliure; separades | `nucli` / `servei`, `maquines` | Salta l'alarma, cau una reixa i la Vet queda a dins. L'Iri l'hi va obrint, cada cop més a prop. Al final es troben (sala 60, sense cap puzle) | La tancada té molt poca cosa a mà. A mig capítol la cel·la es torna una gàbia que es mou: la Vet hi posa les mans, i l'Iri, les cames |
 | 7 | 61–70 | **Juntes** | juntes | `bombes`, `nucli` | Decideixen obrir les comportes, que és com es treu la Juana. Ara ja no han de sortir: han de tornar a baixar | Fer-se d'escala, aguantar-se la porta, portar-se amunt |
-| 8 | 71–80 | **Les quatre comportes** | juntes | `poble`, sense aigua | Cada comporta que obren buida una part del poble. Amb l'última, la Juana surt. Tornen a sales que ja coneixem, ara seques | Les mateixes sales del principi, capgirades |
+| 8 | 71–80 | **Les quatre comportes** | juntes | `poble`, sense aigua | Cada comporta que obren buida una part del poble. Amb l'última, la Juana surt | Volants que s'han d'aguantar, comportes que s'obren un sol cop i la Juana, que gira la clau des de dins. Només es torna a una sala coneguda (la 38), ara seca |
 | 9 | 81–90 | **L'alba** | juntes, amb la Juana | `alba` | Pugen per dins la torre del respirador mentre l'aigua se'n va. La Cantimplora les espera a dalt | La Juana fa de tercer pes; l'aigua que se'n va (proposta); l'última sala no té cap puzle: només caminar |
 
 Les tres sales que s'han de recordar: la **60** (es troben), la **80** (l'última comporta: l'aigua baixa a totes les
@@ -92,7 +92,7 @@ deu sales de repàs, amb la història ja resolta.
 
 ## Les sales fetes
 
-El número del fitxer ja diu el capítol. De l'1 al 5 són sencers; la resta són proves a l'espera de les seves companyes.
+El número del fitxer ja diu el capítol. De l'1 al 8 són sencers.
 
 | Capítol | Sales fetes |
 |---|---|
@@ -103,6 +103,7 @@ El número del fitxer ja diu el capítol. De l'1 al 5 són sencers; la resta só
 | 5, sencer | El pantògraf, A peu coix, Dos alhora, Dues vegades, El mirall, La resclosa, Terra i sostre, El fons, Fes de topall, L'original |
 | 6, sencer | Tancada, El passeig, Una sola palanca, La gàbia, Contrapès, Les mans i les cames, Em trepitges, Tu per mi, Paraigua de ferro, Cara a cara |
 | 7, sencer | Fes-me d'esglaó, Aguanta la porta, Compte a sota, Treu-lo quan t'ho digui, Ningú no mira a terra, Juntes, Canvi de pis, Avall el cap, La paret alta, A baix de tot |
+| 8, sencer | El volant, Tres pams d'aigua, La primera, Els cellers secs, La segona, Pica al vidre, L'última que baixa, La tercera, Quatre mans, La quarta |
 
 ## El capítol 1, sala a sala (proposta)
 
@@ -242,6 +243,26 @@ La situació canvia tres vegades: pujar-se l'una a l'altra (61 a 64), no ser vis
 - **69. La paret alta.** Tres caselles: cadascuna, damunt de la seva caixa. La difícil.
 - **70. A baix de tot.** Curta i tranquil·la. Una baixa, i el seu pes deixa el plat a punt per a l'altra. A baix hi ha les quatre comportes. «Quatre.» «Al plànol semblaven més petites.»
 - **Final.** «I nosaltres som dues.» «Comencem per la primera.» «Quina és, la primera?» «La que fa més soroll.» «Que ens senti, doncs.» Porta al capítol 8.
+
+## El capítol 8, sala a sala (proposta)
+
+Fins ara l'aigua anava i tornava. Ara se n'ha d'anar. La situació canvia tres vegades: un volant que no es pot deixar anar (71 a 73), el poble
+sec, on res no sura (74 i 75), i la Juana, que hi juga des de dins de casa (76, 78, 79 i 80). El poble comença amb l'ambient `poble` i, quan
+s'ha obert la primera comporta, passa a `poble_sec`: algues seques i les ratlles de calç que hi ha deixat l'aigua.
+
+- **Obertura.** La primera és sota el carrer de dalt. «I la quarta?» «A dins de casa seva.» «L'han tancada amb la clau a dins.» Li falta el fusible.
+- **71. El volant.** «Si el deixes anar, torna.» N'hi ha un a cada banda.
+- **72. Tres pams d'aigua.** Aquest la fa pujar. Qui l'aguanta es queda enrere, i l'altra li ha de donar la mà.
+- **73. La primera.** La comporta és a dalt: per buidar-ho, primer s'ha d'omplir.
+- **74. Els cellers, secs.** La 38, sense aigua. La caixa es queda on cau, i la pedra només es pot tirar un cop.
+- **75. La segona.** El volant és a l'altra banda, i només hi arriba l'Iri, per les barres.
+- **76. Pica al vidre.** La Juana gira la clau quan li piquen. La caixa ha de baixar amb l'aigua i acabar a la placa del fons.
+- **77. L'última que baixa.** Qui deixa anar el volant ha de saltar a una caixa mentre l'aigua se'n va.
+- **78. La tercera.** La Juana només la pot abaixar fins a mig camí. La caixa obre la reixa i fa d'esglaó per a la que és a dalt.
+- **79. Quatre mans.** Dues aigües, un fusible i una caixa que s'ha d'apartar a temps. La difícil. La reixa és oberta mentre hi ha aigua, i es tanca quan se'n va.
+- **80. La quarta.** La Vet duu el fusible de la teulada fins a la bústia, i la Juana obre la comporta i la porta. «Heu trigat.» «Hi havia aigua.»
+  «Ja ho sé. L'he calculada jo.» «Tres números eren mal fets.» «Quatre.»
+- **Final.** «Ja puc apagar el llum.» «Deixa'l. Fa companyia.» El pantà se'n va, i han de pujar pel respirador: quatre-cents dotze esglaons. Porta al capítol 9.
 
 ## Ambients
 

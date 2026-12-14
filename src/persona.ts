@@ -13,6 +13,7 @@ const ESCALA = 0.93;
 export interface Gest {
   x: number; y: number; z: number; cara: 1 | -1; terra: boolean; vy: number; empeny: boolean; girat: boolean;
   mal: '' | 'aigua' | 'caiguda' | 'vista'; mira: [number, number] | null; toca: [number, number] | null;
+  ambdues?: boolean;                                                // hi té totes dues mans (un volant)
   prepara: boolean; pes: number;                                    // s'ajup per saltar; quant pesa el que empeny
   puja: { k: number; x: number; y: number; alt: number } | null;    // enfilant-se: quina part, la vora on s'agafa i quant puja
   vora: { s: 1 | -1; d: number } | null;                            // quieta a tocar del buit: de quin costat és, i on té el cantell
@@ -264,7 +265,7 @@ export class Persona {
       if (puja > 0.01 && this.ultimaPuja) {                         // les mans a la vora fins que hi té el cos a sobre
         const u = this.ultimaPuja, [B, C] = dosOssos(THREE.MathUtils.clamp(((u.x - g.x) * g.cara) / ESCALA + 0.04 - alS, 0.02, 0.3), espatlla - (u.y - g.y) / ESCALA - 0.02, BRAC, AVANT, -1); mescla(puja * (1 - THREE.MathUtils.smoothstep(u.k, 0.72, 0.95)), B + inclina, C, 0.06);
       }
-      if (ma > 0.01 && n === 'D' && g.toca) { const [B, C] = dosOssos(THREE.MathUtils.clamp(((g.toca[0] - g.x) * g.cara) / ESCALA, 0.08, 0.32), espatlla - (g.toca[1] - g.y) / ESCALA, BRAC, AVANT, -1); mescla(ma, B + inclina, C, 0.05); }
+      if (ma > 0.01 && (n === 'D' || g.ambdues) && g.toca) { const [B, C] = dosOssos(THREE.MathUtils.clamp(((g.toca[0] - g.x) * g.cara) / ESCALA, 0.08, 0.32), espatlla - (g.toca[1] - g.y) / ESCALA, BRAC, AVANT, -1); mescla(ma, B + inclina, C, 0.05); }
       if (penja > 0.01) {                                           // una mà aguanta mentre l'altra busca el lloc següent
         const p = (this.mans + (n === 'E' ? 0 : 0.5)) % 1, k = min(1, v / 0.8), q = p < 0.58 ? 0.5 - p / 0.58 : (p - 0.58) / 0.42 - 0.5, alt = p < 0.58 ? 0 : sin((PI * (p - 0.58)) / 0.42) * 0.045;
         const on = q * PASSA_MANS * k + (n === 'E' ? 0.05 : -0.05) * (1 - k);

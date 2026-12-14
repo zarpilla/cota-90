@@ -1,0 +1,45 @@
+{
+  "nom": "Pica al vidre",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "poble",
+  "valoracio": { "dificultat": 4, "originalitat": 5, "sorpresa": 5, "claredat": 3, "imatge": 5, "relat": 5 },
+  "davant": [
+    { "que": "alga", "de": [5.7, 11.7], "llarg": 6, "z": 4.4 },
+    { "que": "alga", "de": [8.5, 11.7], "llarg": 5.5, "z": 3.6 }
+  ],
+  "vida": ["peixos"],
+  "casa": { "x0": 11, "x1": 19, "y": 5 },
+  "mapa": [
+    "####################",
+    "#........###########",
+    "#........###########",
+    "#S.s......|........#",
+    "####......|........#",
+    "####..F..K|........#",
+    "####....############",
+    "####....############",
+    "####...#######..####",
+    "####.....B..J..X####",
+    "####################"
+  ],
+  "peces": {
+    "K": { "tipus": "roda", "mou": ["a"], "vidre": true },
+    "F": { "tipus": "bloc", "material": "fusta" },
+    "B": { "tipus": "placa", "obre": ["J"] },
+    "J": { "tipus": "reixa" }
+  },
+  "basses": [
+    { "id": "a", "x0": 4, "x1": 16, "fons": 1, "nivells": [5.3, 1] }
+  ],
+  "frases": [
+    { "qui": "iri", "diu": "És ella. Ens mira." },
+    { "qui": "vet", "diu": "Pica." }
+  ],
+  "pistes": [
+    "La Juana té la clau de l'aigua a dins de casa. Si li piques al vidre, la gira.",
+    "Cada cop que hi piques, l'aigua baixa o torna a pujar.",
+    "La caixa ha d'acabar a la placa del fons. L'aigua la pot dur a baix, però empènyer-la us toca a vosaltres."
+  ],
+  "sense_solucio_si_falta": ["K", "F", "B"]
+}

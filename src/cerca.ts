@@ -45,7 +45,7 @@ export function fes(m: Mon, nom: string): Pas[] | null {
   // deixa que tot s'aturi i posa't al mig de la casella
   let n = 0; while (be() && (!m.quiet() || !ferma()) && n++ < 600) p(0);
   let quieta = 0;
-  for (let k = 0; k < 60 && be() && quieta < 3; k++) { const d = Math.floor(m.e.x) + 0.5 - m.e.x, x = m.e.x; p(Math.abs(d) < 0.04 + m.e.vx ** 2 / (2 * FRE) ? 0 : Math.sign(d)); quieta = m.e.x === x ? quieta + 1 : 0; }
+  for (let k = 0; k < 60 && be() && quieta < 3 && !m.e.aguanta; k++) { const d = Math.floor(m.e.x) + 0.5 - m.e.x, x = m.e.x; p(Math.abs(d) < 0.04 + m.e.vx ** 2 / (2 * FRE) ? 0 : Math.sign(d)); quieta = m.e.x === x ? quieta + 1 : 0; }
   for (let k = 0; k < 3 && be(); k++) p(0);
   n = 0; while (be() && (!m.quiet() || !ferma()) && n++ < 600) p(0);      // (potser ara pesa en un plat)
   return m.e.mal ? null : out;
@@ -63,7 +63,7 @@ const rellotges = (m: Mon, e: Estat) => m.plataformes.map((p, k) => (p.sola && e
 /** Amb claus de pas: quines són obertes i quanta aigua hi ha a cada banda. */
 const aigua = (e: Estat) => (e.claus.length || e.fites.some((f, i) => f !== e.nivells[i]) ? 'c' + [...e.claus].sort().join('') : '') + e.fites.map((f) => Math.round(f * 10)).join('.');
 /** El que és nou del capítol 2 (a les altres sales no hi surt, i no canvia res). */
-const nou = (m: Mon, e: Estat) => (e.penja ? 'p' : '') + (e.fusible ? 'f' : '') + (e.altra?.penja ? 'P' : '') + (e.altra?.fusible ? 'F' : '') + (e.ajupida ? 'j' : '') + e.fusibles.map(Number).join('') + rellotges(m, e) + aigua(e);
+const nou = (m: Mon, e: Estat) => (e.penja ? 'p' : '') + (e.fusible ? 'f' : '') + (e.altra?.penja ? 'P' : '') + (e.altra?.fusible ? 'F' : '') + (e.ajupida ? 'j' : '') + (e.aguanta ? 'v' : '') + e.buidades.join('') + e.fusibles.map(Number).join('') + rellotges(m, e) + aigua(e);
 /** Amb un pantògraf, importa a quina casella del tauler és: caminar-hi mou el carro. */
 const alTauler = (o: Cos) => (o.tauler >= 0 ? `t${Math.floor(o.x)}` : '');
 const abansDe = (m: Mon, o: Cos) => (m.carros.length ? m.tiles[Math.max(0, Math.round(o.y) - 1)].filter((t, x) => x < o.x && m.sala.peces[t]?.tipus === 'tauler').length : 0);
@@ -73,7 +73,7 @@ const clau = (m: Mon, e: Estat) => [nou(m, e), e.altra ? e.qui : '', Math.round(
  *  que porta aquesta, ha canviat alguna cosa de la sala, ha passat a un altre tros, o és a la sortida o damunt d'alguna cosa. */
 function signe(m: Mon): string {
   const e = m.e, on = (xs: number[]) => xs.filter((x) => x < e.x).length;
-  return [e.fusibles.map(Number).join(''), e.fusible, e.ajupida ? 'j' : '', aigua(e), e.fases, e.obertes, e.girat, e.apagats, e.mogudes, e.plats.map((d) => Math.round(d * 4)), ...e.blocs.map((b) => `${Math.round(b.x)},${Math.round(b.y * 4)}`)].join('|')
+  return [e.fusibles.map(Number).join(''), e.fusible, e.ajupida ? 'j' : '', e.aguanta ? 'v' : '', e.buidades.join(''), aigua(e), e.fases, e.obertes, e.girat, e.apagats, e.mogudes, e.plats.map((d) => Math.round(d * 4)), ...e.blocs.map((b) => `${Math.round(b.x)},${Math.round(b.y * 4)}`)].join('|')
     + `#${on(m.reixes.map((r) => r.x))},${on(m.sala.basses.map((b) => b.x0))},${on(m.plataformes.map((p) => p.x))},${Math.round(e.y)},${m.aLaSortida(e)},${e.sobre}${alTauler(e)}`;
 }
 
@@ -81,7 +81,7 @@ function signe(m: Mon): string {
  *  si és damunt d'alguna cosa, al pas d'una reixa, en una placa o a la sortida: llavors compta la casella justa. */
 function tros(m: Mon, o: Cos): string {
   const y = Math.round(m.mon(o.y, 1)), c = Math.floor(o.x), on = (xs: number[]) => xs.filter((x) => x < o.x).length;
-  if (o.ajupida || o.penja || o.sobre >= 0 || o.tauler >= 0 || m.aLaSortida(o) || m.fixes.some((f) => f.x === c && Math.abs(f.y - y) < 1)) return `${o.ajupida ? 'j' : ''}${c},${Math.round(o.y * 4)}`;
+  if (o.ajupida || o.aguanta || o.penja || o.sobre >= 0 || o.tauler >= 0 || m.aLaSortida(o) || m.fixes.some((f) => f.x === c && Math.abs(f.y - y) < 1)) return `${o.ajupida ? 'j' : ''}${o.aguanta ? 'v' : ''}${c},${Math.round(o.y * 4)}`;
   let forats = 0; for (let x = 0; x < c; x++) if (!m.tiles[y - 1]?.[x]) forats++;
   return `~${Math.round(o.y)},${forats + abansDe(m, o) * 100},${on(m.reixes.map((q) => q.x))},${on(m.plataformes.map((q) => q.x))},${on(m.sala.basses.map((b) => b.x0))},${on(m.e.blocs.filter((b) => Math.abs(b.y - o.y) < 0.6).map((b) => b.x))}`;
 }

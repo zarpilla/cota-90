@@ -1,0 +1,41 @@
+{
+  "nom": "El volant",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "poble",
+  "valoracio": { "dificultat": 2, "originalitat": 4, "sorpresa": 3, "claredat": 4, "imatge": 3, "relat": 4 },
+  "davant": [
+    { "que": "alga", "de": [13.3, 11.7], "llarg": 6, "z": 3.9 }
+  ],
+  "vida": ["peixos", "regalim"],
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#S.s.V........W...X#",
+    "######........######",
+    "#######......#######",
+    "####################",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "V": { "tipus": "volant", "mou": ["a"] },
+    "W": { "tipus": "volant", "mou": ["a"] }
+  },
+  "basses": [
+    { "id": "a", "x0": 6, "x1": 14, "fons": 3, "nivells": [4.8, 3] }
+  ],
+  "frases": [
+    { "qui": "vet", "diu": "Si el deixes anar, torna." },
+    { "qui": "iri", "diu": "Doncs no el deixis anar." }
+  ],
+  "pistes": [
+    "El volant no és com les rodes: només fa baixar l'aigua mentre algú l'aguanta.",
+    "Qui l'aguanta s'hi queda encara que portis l'altra.",
+    "A l'altra banda n'hi ha un altre."
+  ],
+  "sense_solucio_si_falta": ["V", "W"]
+}

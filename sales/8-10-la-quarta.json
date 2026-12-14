@@ -1,0 +1,53 @@
+{
+  "nom": "La quarta",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "poble_sec",
+  "valoracio": { "dificultat": 4, "originalitat": 4, "sorpresa": 5, "claredat": 3, "imatge": 5, "relat": 5 },
+  "davant": [
+    { "que": "arrel", "de": [8.1, 11.7], "llarg": 5.5, "z": 4 },
+    { "que": "barana", "de": [9, -0.1], "a": [20.6, -0.3], "alt": 2, "z": 4.2 }
+  ],
+  "vida": ["ombra"],
+  "casa": { "x0": 10, "x1": 19, "y": 2 },
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#............P.....#",
+    "#SVs.....###########",
+    "####F..F.J.........#",
+    "####.....J.........#",
+    "####....QJ..X......#",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "V": { "tipus": "volant", "mou": ["a"] },
+    "F": { "tipus": "bloc", "material": "fusta" },
+    "P": { "tipus": "fusible", "ple": true },
+    "Q": { "tipus": "fusible", "ple": false, "obre": ["J"], "buida": ["a"] },
+    "J": { "tipus": "reixa" }
+  },
+  "basses": [
+    { "id": "a", "x0": 4, "x1": 9, "fons": 2, "nivells": [4.8, 2] }
+  ],
+  "frases": [
+    { "qui": "vet", "diu": "Sense fusible, la quarta no s'obre." },
+    { "qui": "iri", "diu": "El tenen a la teulada. Ben a la vista." }
+  ],
+  "trobada": { "frases": [
+    { "qui": "juana", "diu": "Heu trigat." },
+    { "qui": "iri", "diu": "Hi havia aigua." },
+    { "qui": "juana", "diu": "Ja ho sé. L'he calculada jo." },
+    { "qui": "vet", "diu": "Tres números eren mal fets." },
+    { "qui": "juana", "diu": "Quatre." }
+  ] },
+  "pistes": [
+    "Al costat de la porta hi ha la bústia. La Juana espera el fusible de la teulada.",
+    "Només la Vet pot dur fusibles. L'Iri li ha d'aguantar l'aigua.",
+    "Amb el fusible a la bústia, la Juana farà la resta."
+  ],
+  "sense_solucio_si_falta": ["V", "F", "P", "Q"]
+}

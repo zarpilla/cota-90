@@ -1,0 +1,41 @@
+{
+  "nom": "Tres pams d'aigua",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "poble",
+  "valoracio": { "dificultat": 3, "originalitat": 3, "sorpresa": 3, "claredat": 4, "imatge": 3, "relat": 3 },
+  "davant": [
+    { "que": "cable", "de": [0.1, 11.7], "a": [11.5, 11.7], "cau": 4, "gruix": 0.2, "z": 3.4 }
+  ],
+  "vida": ["bombolles", "llum_falla"],
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#................X.#",
+    "#S.V.s.....#########",
+    "######.....#########",
+    "######.F...#########",
+    "####################",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "V": { "tipus": "volant", "mou": ["a"] },
+    "F": { "tipus": "bloc", "material": "fusta" }
+  },
+  "basses": [
+    { "id": "a", "x0": 6, "x1": 11, "fons": 3, "nivells": [3, 4.7] }
+  ],
+  "frases": [
+    { "qui": "iri", "diu": "Amunt, amunt... Prou!" },
+    { "qui": "vet", "diu": "Prou no. Si paro, baixa." }
+  ],
+  "pistes": [
+    "Aquest volant fa pujar l'aigua, i la caixa puja amb ella.",
+    "Amb la caixa a dalt, la que no aguanta el volant pot passar.",
+    "Des de l'altra banda, agenollada a la vora, pot donar la mà a la que s'ha quedat."
+  ],
+  "sense_solucio_si_falta": ["V", "F"]
+}

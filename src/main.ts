@@ -54,11 +54,14 @@ function passa(s: string, quant = 0, bloc = -1): void {
   else if (s === 'porta') { so.toca('reixa', 0.5, mon.reixes[0]?.x ?? x, 1, 0.5); vista.cop(0.5); }
   else if (s === 'copia') { so.toca('palanca', 0.14, e.blocs[mon.carros[quant].parts[0].i].x, 1.9); vista.haCopiat(quant, true); }
   else if (s === 'topa') { so.toca('cop_metall', 0.16, e.blocs[mon.carros[quant].parts[0].i].x, 1.35); vista.haCopiat(quant, false); }
+  else if (s === 'comporta') { so.toca('reixa', 0.7, x, 0.6, 0.5); so.toca('roda', 0.6, x, 0.7); vista.cop(0.8); const f = mon.aMa(); if (f && mon.sala.peces[f.lletra].tipus === 'comporta') vista.haTocat(f.x, f.y); }
+  else if (s === 'volant') { so.toca('roda', 0.45, x, e.aguanta ? 1.15 : 0.8); so.anima(); }
   else if (s === 'canvi') { so.toca('canvi', 0.3, x); so.anima(); vista.haCanviat(); }
   else {
     if (s === 'fusible') { so.toca('espurna', 0.35, x); so.toca('palanca', 0.4, x, 1.5); }
     const f = mon.comandaments.find((c) => Math.abs(c.x + 0.5 - x) < 1), p = f && mon.sala.peces[f.lletra];
-    if (f) vista.haTocat(f.x, f.y); if (s !== 'fusible') so.toca(s, 0.55, x); so.anima();
+    const pica = p?.tipus === 'roda' && p.vidre; if (pica) { so.toca('cop_fusta', 0.4, x, 1.9); so.toca('roda', 0.4, x + 2, 1.1, 0.4); vista.hanPicat(); }
+    if (f) vista.haTocat(f.x, f.y); if (s !== 'fusible' && !pica) so.toca(s, 0.55, x); so.anima();
     if (p?.tipus === 'palanca' && p.gravetat) { so.toca('gravetat', 0.6); vista.cop(0.4); }
   }
 }

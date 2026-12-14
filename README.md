@@ -3,7 +3,7 @@
 *Una història de Vesper.*
 
 Joc de puzles de pantalla fixa al món d'Aigua Verne i Vesper: 2D per jugar, diorama 3D per mirar. L'Iri i la Vet entren per
-separat en una resclosa de la Kessel ([guio/argument.md](guio/argument.md)). Els capítols de l'1 al 7 (setanta sales) són sencers, amb
+separat en una resclosa de la Kessel ([guio/argument.md](guio/argument.md)). Els capítols de l'1 al 8 (vuitanta sales) són sencers, amb
 obertura i final. N'hi haurà 90, en nou capítols.
 
 ```bash
@@ -52,6 +52,7 @@ En català i en anglès. S'obre en l'idioma triat al menú o, si no, en el del n
 - `peces` (els tipus, comentats a `src/sim.ts`):
   - `bloc` (`material`)
   - `roda` (`mou`: basses) i `palanca` (`gravetat`, `mou`: plataformes, `commuta`: raigs)
+  - `volant` (`mou`: basses), `comporta` (`buida`: basses) i `roda` amb `vidre`: vegeu «Volants, comportes i la Juana»
   - `clau` (`uneix`: dues basses): una clau de pas (vegeu «Vasos comunicants»)
   - `barra`: l'Iri s'hi penja (vegeu «Què sap fer cadascuna»)
   - `fusible` (`ple`: si n'hi ha un a dins): el corrent només hi passa si és plena
@@ -143,6 +144,19 @@ d'esperar-se prou estona (3 segons) perquè no calgui ser ràpid.
 
 Amb dues a la sala: una reixa no es tanca mai a sobre de ningú, i per tant qui és al pas l'aguanta oberta per a l'altra. Si no
 ha de poder ser, calen dues reixes seguides amb lletres diferents (vegeu `7-06-juntes`).
+
+## Volants, comportes i la Juana
+
+Surten al capítol 8. Totes tres mouen basses, i cada una ho fa d'una manera:
+
+- **`volant`**: mentre algú l'aguanta (E), les basses van al segon nivell; si el deixa anar, tornen al primer. Qui l'aguanta s'hi queda quan
+  es canvia a l'altra, i el deixa anar si camina, salta, s'agenolla o torna a prémer E. Una bassa no pot anar amb volant i amb roda.
+- **`comporta`**: s'obre un sol cop. Les basses de `buida` van a l'últim nivell i ja no en tornen. També pot buidar un `motor` (quan li arriba
+  corrent) o un `fusible` (quan s'omple: la bústia de la sala 80). Si una bassa té comporta, l'últim nivell és només seu: les rodes fan
+  el tomb pels altres.
+- **`roda` amb `vidre: true`**: no es veu cap roda. S'hi pica al vidre de la casa de la Juana (`casa`), i ella gira la clau que té a dins.
+
+Una caixa de fusible coberta d'aigua condueix encara que sigui buida (sala 79): quan la sala s'asseca, el corrent es talla.
 
 ## Agenollar-se
 

@@ -1,0 +1,44 @@
+{
+  "nom": "L'última que baixa",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "bombes",
+  "valoracio": { "dificultat": 4, "originalitat": 4, "sorpresa": 4, "claredat": 3, "imatge": 4, "relat": 3 },
+  "davant": [
+    { "que": "engranatge", "de": [2.6, 9.4], "radi": 1.5, "z": 4 }
+  ],
+  "vida": ["vapor", "ombra"],
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#..........VS.s....#",
+    "####.......#########",
+    "####.......#########",
+    "#.GH.......#########",
+    "#XGHB..F.F.#########",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "V": { "tipus": "volant", "mou": ["a"] },
+    "G": { "tipus": "reixa" },
+    "H": { "tipus": "reixa" },
+    "B": { "tipus": "placa", "obre": ["G", "H"] },
+    "F": { "tipus": "bloc", "material": "fusta" }
+  },
+  "basses": [
+    { "id": "a", "x0": 1, "x1": 11, "fons": 2, "nivells": [2, 5.7] }
+  ],
+  "frases": [
+    { "qui": "vet", "diu": "Qui aguanta el volant, com baixa?" },
+    { "qui": "iri", "diu": "De pressa." }
+  ],
+  "pistes": [
+    "Mentre algú aguanta el volant, l'aigua és alta i les caixes són a tocar.",
+    "Quan el deixes anar, l'aigua no baixa de cop: hi ha temps de saltar a una caixa.",
+    "A baix, una de les caixes ha d'anar a la placa."
+  ],
+  "sense_solucio_si_falta": ["V", "F"]
+}

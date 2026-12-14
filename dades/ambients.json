@@ -17,6 +17,12 @@
     "finestres": ["cases", 4], "fora": { "que": "poble", "cel": ["#79c4b0", "#3f8f86", "#1c5855", "#0a2827"], "cases": ["#2c6a62", "#184843", "#0c2b29"] },
     "tall": 0.34, "llum": "fanal", "decor": ["algues", "teulades"], "retol": false
   },
+  "poble_sec": {
+    "nom": "El poble, sense aigua", "paret": ["white_rough_plaster", "#b3a98c", 0.16], "mur": ["castle_wall_slates", "#a59b86", 0.2],
+    "focus": ["#ffe6b8", 1250], "cel": "#b5ac8c", "boira": "#2c2a20", "contra": ["#9fdcd0", 0.6],
+    "finestres": ["cases", 4], "fora": { "que": "poble", "cel": ["#d9cfa4", "#9c9a78", "#57604e", "#23302a"], "cases": ["#6a6650", "#403f32", "#23241e"] },
+    "tall": 0.34, "llum": "fanal", "decor": ["seques", "teulades", "marca"], "retol": false
+  },
   "servei": {
     "nom": "Els passadissos tècnics", "paret": ["long_white_tiles", "#b4bfbf", 0.28], "mur": ["dirty_concrete", "#c3ccce", 0.22],
     "focus": ["#dfeef0", 1250], "cel": "#a5c6cf", "boira": "#1b2a30", "contra": ["#b8e4f0", 0.4],

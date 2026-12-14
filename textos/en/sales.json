@@ -600,5 +600,91 @@
     "Al plànol semblaven més petites.": "They looked smaller on the plan.",
     "Els dos plats van lligats: quan un baixa, l'altre puja.": "The two plates are tied together: when one goes down, the other comes up.",
     "Qui s'espera ja tindrà el plat a dalt.": "Whoever waits will find the plate up there."
+  },
+  "8-01": {
+    "El volant": "The handwheel",
+    "Si el deixes anar, torna.": "Let go and it spins back.",
+    "Doncs no el deixis anar.": "Then don't let go.",
+    "El volant no és com les rodes: només fa baixar l'aigua mentre algú l'aguanta.": "The handwheel isn't like the other wheels: the water only drops while someone holds it.",
+    "Qui l'aguanta s'hi queda encara que portis l'altra.": "Whoever is holding it stays there, even while you play the other one.",
+    "A l'altra banda n'hi ha un altre.": "There's another one on the far side."
+  },
+  "8-02": {
+    "Tres pams d'aigua": "Three hands of water",
+    "Amunt, amunt... Prou!": "Up, up... Stop!",
+    "Prou no. Si paro, baixa.": "No stopping. If I stop, it drops.",
+    "Aquest volant fa pujar l'aigua, i la caixa puja amb ella.": "This handwheel raises the water, and the crate rises with it.",
+    "Amb la caixa a dalt, la que no aguanta el volant pot passar.": "With the crate up, whoever isn't holding the wheel can get across.",
+    "Des de l'altra banda, agenollada a la vora, pot donar la mà a la que s'ha quedat.": "From the far side, kneeling at the edge, she can give a hand to the one left behind."
+  },
+  "8-03": {
+    "La primera": "The first",
+    "La primera comporta. Allà dalt.": "The first floodgate. Up there.",
+    "A dalt? Per buidar?": "Up there? To drain it?",
+    "Les comportes s'obren un sol cop, i l'aigua que se'n va ja no torna.": "Floodgates open only once, and the water that leaves never comes back.",
+    "Per arribar a la comporta cal pujar. I aquí només puja l'aigua.": "To reach the floodgate you have to go up. And here, only the water goes up.",
+    "Una aguanta el volant; l'altra s'espera damunt de la caixa.": "One holds the handwheel; the other waits on top of the crate."
+  },
+  "8-04": {
+    "Els cellers, secs": "The cellars, dry",
+    "Aquí hi vaig passar nedant.": "I swam through here.",
+    "Aquí no hi ha passat mai ningú caminant.": "Nobody has ever walked through here.",
+    "Sense aigua, res no sura: la caixa es queda on caigui.": "Without water nothing floats: the crate stays where it lands.",
+    "La pedra és el pes de la placa. Pensa on ha de caure abans d'empènyer-la.": "The stone is the weight for the plate. Think where it should land before you push it.",
+    "La caixa fa d'esglaó per a la que no es pot penjar de les barres.": "The crate is a step for the one who can't hang from the bars."
+  },
+  "8-05": {
+    "La segona": "The second",
+    "El volant és a l'altra banda.": "The handwheel is on the far side.",
+    "I les barres són meves.": "And the bars are mine.",
+    "L'Iri pot passar per les barres i arribar al volant tota sola.": "Iri can cross by the bars and reach the handwheel on her own.",
+    "Amb l'aigua baixa, la Vet arriba a la comporta.": "With the water low, Vet can reach the floodgate.",
+    "La sortida és a baix de tot, i només hi podreu baixar totes dues quan l'aigua ja no torni.": "The way out is at the very bottom, and you can only both go down once the water is gone for good."
+  },
+  "8-06": {
+    "Pica al vidre": "Knock on the glass",
+    "És ella. Ens mira.": "It's her. She's looking at us.",
+    "Pica.": "Knock.",
+    "La Juana té la clau de l'aigua a dins de casa. Si li piques al vidre, la gira.": "Juana has the water valve inside her house. Knock on the glass and she'll turn it.",
+    "Cada cop que hi piques, l'aigua baixa o torna a pujar.": "Each time you knock, the water drops or comes back up.",
+    "La caixa ha d'acabar a la placa del fons. L'aigua la pot dur a baix, però empènyer-la us toca a vosaltres.": "The crate has to end up on the plate at the bottom. The water can take it down, but pushing it is up to you."
+  },
+  "8-07": {
+    "L'última que baixa": "Last one down",
+    "Qui aguanta el volant, com baixa?": "Whoever holds the wheel, how does she get down?",
+    "De pressa.": "Quickly.",
+    "Mentre algú aguanta el volant, l'aigua és alta i les caixes són a tocar.": "While someone holds the handwheel, the water is high and the crates are within reach.",
+    "Quan el deixes anar, l'aigua no baixa de cop: hi ha temps de saltar a una caixa.": "When you let go, the water doesn't drop all at once: there's time to jump onto a crate.",
+    "A baix, una de les caixes ha d'anar a la placa.": "At the bottom, one of the crates has to go on the plate."
+  },
+  "8-08": {
+    "La tercera": "The third",
+    "Ella només la pot abaixar fins a mig camí.": "She can only bring it halfway down.",
+    "La resta és cosa nostra.": "The rest is up to us.",
+    "Una s'espera damunt de la caixa i l'altra pica al vidre.": "One waits on the crate while the other knocks on the glass.",
+    "A mig camí, la caixa queda just al nivell de la placa. Empeny-la des de l'altra banda.": "Halfway down, the crate sits level with the plate. Push it from the opposite side.",
+    "La caixa, a la placa, obre la reixa de la comporta i fa d'esglaó per a la que és a dalt.": "On the plate, the crate opens the gate to the floodgate and makes a step for the one up above."
+  },
+  "8-09": {
+    "Quatre mans": "Four hands",
+    "Jo el volant, tu el fusible.": "Me the wheel, you the fuse.",
+    "I la Juana?": "And Juana?",
+    "La Juana, la resta.": "Juana, everything else.",
+    "Hi ha dues aigües: la del volant i la de la Juana.": "There are two waters here: the handwheel's and Juana's.",
+    "El fusible és a sota del volant: només s'hi arriba mentre algú l'aguanta.": "The fuse is below the handwheel: you can only reach it while someone is holding on.",
+    "La caixa que sura es pot empènyer des de la riba. Aparteu-la abans de demanar que baixi l'aigua.": "A floating crate can be pushed from the bank. Move it before you ask for the water to drop."
+  },
+  "8-10": {
+    "La quarta": "The fourth",
+    "Sense fusible, la quarta no s'obre.": "Without a fuse, the fourth won't open.",
+    "El tenen a la teulada. Ben a la vista.": "They keep it up on the roof. In plain sight.",
+    "Heu trigat.": "You took your time.",
+    "Hi havia aigua.": "There was water.",
+    "Ja ho sé. L'he calculada jo.": "I know. I did the calculations.",
+    "Tres números eren mal fets.": "Three of the numbers were wrong.",
+    "Quatre.": "Four.",
+    "Al costat de la porta hi ha la bústia. La Juana espera el fusible de la teulada.": "There's a mailbox by the door. Juana is waiting for the fuse from the roof.",
+    "Només la Vet pot dur fusibles. L'Iri li ha d'aguantar l'aigua.": "Only Vet can carry fuses. Iri has to hold the water for her.",
+    "Amb el fusible a la bústia, la Juana farà la resta.": "With the fuse in the mailbox, Juana will do the rest."
   }
 }

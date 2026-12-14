@@ -1,0 +1,42 @@
+{
+  "nom": "La tercera",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "poble_sec",
+  "valoracio": { "dificultat": 5, "originalitat": 4, "sorpresa": 4, "claredat": 3, "imatge": 5, "relat": 4 },
+  "vida": ["regalim"],
+  "casa": { "x0": 11, "x1": 19, "y": 6 },
+  "mapa": [
+    "####################",
+    "#.........##########",
+    "#.........|........#",
+    "#.........|........#",
+    "#S.s.....K|........#",
+    "####F.##############",
+    "#.....#####........#",
+    "#CJ..B#####......X.#",
+    "####.######...######",
+    "####..........######",
+    "####################"
+  ],
+  "peces": {
+    "K": { "tipus": "roda", "mou": ["a"], "vidre": true },
+    "C": { "tipus": "comporta", "buida": ["a"] },
+    "J": { "tipus": "reixa" },
+    "B": { "tipus": "placa", "obre": ["J"] },
+    "F": { "tipus": "bloc", "material": "fusta" }
+  },
+  "basses": [
+    { "id": "a", "x0": 1, "x1": 19, "fons": 1, "nivells": [5.3, 3.3, 1] }
+  ],
+  "frases": [
+    { "qui": "vet", "diu": "Ella només la pot abaixar fins a mig camí." },
+    { "qui": "iri", "diu": "La resta és cosa nostra." }
+  ],
+  "pistes": [
+    "Una s'espera damunt de la caixa i l'altra pica al vidre.",
+    "A mig camí, la caixa queda just al nivell de la placa. Empeny-la des de l'altra banda.",
+    "La caixa, a la placa, obre la reixa de la comporta i fa d'esglaó per a la que és a dalt."
+  ],
+  "sense_solucio_si_falta": ["K", "C", "B", "F"]
+}

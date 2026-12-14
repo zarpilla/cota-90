@@ -1,0 +1,50 @@
+{
+  "nom": "Quatre mans",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "nucli",
+  "valoracio": { "dificultat": 5, "originalitat": 5, "sorpresa": 4, "claredat": 2, "imatge": 4, "relat": 4 },
+  "davant": [
+    { "que": "cable", "de": [-0.2, 11.7], "a": [11.7, 11.7], "cau": 3.9, "gruix": 0.2, "z": 4.2 }
+  ],
+  "vida": ["pantalla", "espurnes"],
+  "casa": { "x0": 11, "x1": 19, "y": 6 },
+  "mapa": [
+    "####################",
+    "#.........##########",
+    "#.........|........#",
+    "#.........|........#",
+    "#........K|........#",
+    "#SVs...#.###########",
+    "####...#......J...##",
+    "####.FP###....J...##",
+    "##########.Q==J.X.##",
+    "###########N#M######",
+    "####################"
+  ],
+  "peces": {
+    "V": { "tipus": "volant", "mou": ["b"] },
+    "K": { "tipus": "roda", "mou": ["a"], "vidre": true },
+    "F": { "tipus": "bloc", "material": "fusta" },
+    "P": { "tipus": "fusible", "ple": true },
+    "Q": { "tipus": "fusible", "ple": false },
+    "N": { "tipus": "font" },
+    "M": { "tipus": "motor", "obre": ["J"] },
+    "J": { "tipus": "reixa" }
+  },
+  "basses": [
+    { "id": "b", "x0": 4, "x1": 7, "fons": 3, "nivells": [4.8, 3] },
+    { "id": "a", "x0": 8, "x1": 18, "fons": 2, "nivells": [4.9, 2] }
+  ],
+  "frases": [
+    { "qui": "iri", "diu": "Jo el volant, tu el fusible." },
+    { "qui": "vet", "diu": "I la Juana?" },
+    { "qui": "iri", "diu": "La Juana, la resta." }
+  ],
+  "pistes": [
+    "Hi ha dues aigües: la del volant i la de la Juana.",
+    "El fusible és a sota del volant: només s'hi arriba mentre algú l'aguanta.",
+    "La caixa que sura es pot empènyer des de la riba. Aparteu-la abans de demanar que baixi l'aigua."
+  ],
+  "sense_solucio_si_falta": ["V", "K", "F", "P", "Q"]
+}

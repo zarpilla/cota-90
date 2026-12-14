@@ -1,0 +1,44 @@
+{
+  "nom": "La segona",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "poble_sec",
+  "valoracio": { "dificultat": 4, "originalitat": 4, "sorpresa": 3, "claredat": 3, "imatge": 3, "relat": 4 },
+  "davant": [
+    { "que": "arrel", "de": [1.1, 11.7], "llarg": 5.4, "z": 3.8 },
+    { "que": "cadena", "de": [3.5, 11.7], "llarg": 4.6, "z": 3.8 }
+  ],
+  "vida": ["regalim", "giratori"],
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#....bbbbbbb.......#",
+    "#S.s.........W.....#",
+    "#####......C########",
+    "######.....#########",
+    "######.FX..#########",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "b": { "tipus": "barra" },
+    "W": { "tipus": "volant", "mou": ["a"] },
+    "C": { "tipus": "comporta", "buida": ["a"] },
+    "F": { "tipus": "bloc", "material": "fusta" }
+  },
+  "basses": [
+    { "id": "a", "x0": 5, "x1": 12, "fons": 2, "nivells": [4.8, 2] }
+  ],
+  "frases": [
+    { "qui": "vet", "diu": "El volant és a l'altra banda." },
+    { "qui": "iri", "diu": "I les barres són meves." }
+  ],
+  "pistes": [
+    "L'Iri pot passar per les barres i arribar al volant tota sola.",
+    "Amb l'aigua baixa, la Vet arriba a la comporta.",
+    "La sortida és a baix de tot, i només hi podreu baixar totes dues quan l'aigua ja no torni."
+  ],
+  "sense_solucio_si_falta": ["b", "W", "C", "F"]
+}

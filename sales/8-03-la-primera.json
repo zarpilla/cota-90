@@ -1,0 +1,40 @@
+{
+  "nom": "La primera",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "poble",
+  "valoracio": { "dificultat": 3, "originalitat": 4, "sorpresa": 4, "claredat": 3, "imatge": 4, "relat": 5 },
+  "vida": ["ombra", "bombolles"],
+  "camera": [-5, 3],
+  "mapa": [
+    "####################",
+    "#......#############",
+    "#......#############",
+    "#......#############",
+    "#.....C#############",
+    "#SVs...#############",
+    "####...#############",
+    "####.............###",
+    "#####............###",
+    "#####.F.........X###",
+    "####################"
+  ],
+  "peces": {
+    "V": { "tipus": "volant", "mou": ["a"] },
+    "C": { "tipus": "comporta", "buida": ["a"] },
+    "F": { "tipus": "bloc", "material": "fusta" }
+  },
+  "basses": [
+    { "id": "a", "x0": 4, "x1": 17, "fons": 1, "nivells": [3.3, 4.9, 1] }
+  ],
+  "frases": [
+    { "qui": "vet", "diu": "La primera comporta. Allà dalt." },
+    { "qui": "iri", "diu": "A dalt? Per buidar?" }
+  ],
+  "pistes": [
+    "Les comportes s'obren un sol cop, i l'aigua que se'n va ja no torna.",
+    "Per arribar a la comporta cal pujar. I aquí només puja l'aigua.",
+    "Una aguanta el volant; l'altra s'espera damunt de la caixa."
+  ],
+  "sense_solucio_si_falta": ["V", "C", "F"]
+}
