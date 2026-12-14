@@ -58,6 +58,8 @@ for (const { f, s } of notes) {
   for (const t of [...mira(m, l).amagat, ...d]) tapades.push(`  ${f.slice(0, 4)} ${s.nom}: ${t}`);
 }
 console.log(`\nCàmera: ${fitxers.length - esquerra} sales des de la dreta i ${esquerra} des de l'esquerra. ${tapades.length ? `Coses que no es veuen prou:\n${tapades.join('\n')}` : 'No hi queda res tapat.'}`);
+// Cada ambient ha de tenir les dues capes de música (eines/musica.py)
+for (const a of [...new Set(notes.map(({ s }) => s.ambient))]) for (const c of ['fons', 'tema']) if (!existsSync(`${arrel}public/so/musica/${a}-${c}.ogg`)) { process.exitCode = 1; console.log(`✗ falta la música ${a}-${c}.ogg`); }
 const malament = fitxers.filter((f) => !ara[f].be);
 console.log(malament.length ? `\n✗ MALAMENT: ${malament.join(', ')}` : `\n✓ totes ${fitxers.length} tenen solució i cap drecera`);
 if (malament.length) process.exitCode = 1;

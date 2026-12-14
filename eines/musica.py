@@ -168,6 +168,41 @@ def nucli_tema(p, rng):
     arpegi(p, lambda f, d: band(osc(f, d, 'saw'), 100, 1500) * env(d, 0.004, 0.1, 0.2), 0.026, cada=1, d=0.6, dibuix=(0, 2, 3, 1, 2, 0, 3, 2)); canta(p, theremin, 0.040, octava=-1, pan=-0.2)
 
 
+def poble_sec_fons(p, rng):
+    """El poble, quan l'aigua se n'ha anat: les mateixes campanes, ara clares, vent pels carrers i alguna gota que encara cau."""
+    baixos(p, 0.08); llargs(p, rng, cordes, 0.015, atac=3); vent(p, rng, 0.016, xiula=False)
+    for c, n in ((0, 52), (4, 55), (8, 52), (12, 47), (13, 50)):
+        p.posa(band(campana(midi(n + 12), 6), 160, 4200), quan(c, 0), pan=0.5, vol=0.055)
+    for c in range(N):
+        if rng.uniform() < 0.45:
+            x = np.arange(int(SR * 0.09)) / SR
+            p.posa(osc(np.linspace(1700, 900, len(x)), 0.09) * env(0.09, 0.001, 0.02, 0.025), quan(c, rng.integers(0, 8)), pan=rng.uniform(-0.8, 0.8), vol=0.035)
+
+
+def poble_sec_tema(p, rng):
+    """El piano de la casa buida, i l'harmònica de les galeries que li contesta: ja hi són totes dues."""
+    canta(p, piano, 0.10, pan=-0.2, eco=0.2); canta(p, harmonica, 0.022, octava=-1, pan=0.4, frases=(1,))
+    arpegi(p, lambda f, d: guitarra(f, d, 0.4), 0.06, cada=2, octava=-1, d=2.2, rng=rng, falta=0.25)
+
+
+def torre_fons(p, rng):
+    """Dalt de la torre: vent que xiula, una campana de pont molt lluny i les quatre comportes, que fan tremolar el terra."""
+    baixos(p, 0.10); llargs(p, rng, pad, 0.015); vent(p, rng, 0.020)
+    for c in range(N):
+        p.posa(bombo(rng), quan(c, 0), vol=0.12)
+        if c % 4 == 3:
+            p.posa(metall(rng, 230, 0.9), quan(c, 4), pan=-0.5, vol=0.014)
+
+
+def torre_tema(p, rng):
+    """El contrabaix de les bombes i el vibràfon de l'oficina, junts: aquí hi arriben totes dues."""
+    for c in range(N):
+        b = MENOR[c // 2][0]
+        for e, n in ((0, 0), (3, 7), (6, 12)):
+            p.posa(contrabaix(midi(b + n - (12 if b > 40 else 0)), 0.9), quan(c, e), vol=0.13)
+    arpegi(p, rhodes, 0.026, cada=1, d=1.2, rng=rng, falta=0.3); canta(p, vibrafon, 0.06, pan=-0.3); canta(p, lambda f, d: cordes(f, d, rng) * env(d, 0.35, 0.7), 0.020, pan=0.3, frases=(1,))
+
+
 # ─── Fora ────────────────────────────────────────────────────────────────────
 
 def alba_fons(p, rng):
@@ -179,8 +214,8 @@ def alba_tema(p, rng):
     arpegi(p, lambda f, d: guitarra(f, d, 0.5), 0.10, MAJOR, cada=1, octava=-1, d=2.2, rng=rng, falta=0.1); canta(p, xiulet, 0.045, pan=0.2, major=True)
 
 
-CAPES = {f.__name__.replace('_', '-'): f for f in (galeries_fons, galeries_tema, bombes_fons, bombes_tema, poble_fons, poble_tema, servei_fons, servei_tema, maquines_fons, maquines_tema, nucli_fons, nucli_tema, alba_fons, alba_tema)}
-SALA = {'galeries': (0.8, 4.5, 2600), 'bombes': (0.6, 3.5, 2800), 'poble': (1.0, 5.5, 1800), 'servei': (0.5, 2.5, 3800), 'maquines': (0.6, 3.5, 2600), 'nucli': (0.7, 5, 3200), 'alba': (0.45, 4, 4200)}
+CAPES = {'-'.join(f.__name__.rsplit('_', 1)): f for f in (galeries_fons, galeries_tema, bombes_fons, bombes_tema, poble_fons, poble_tema, poble_sec_fons, poble_sec_tema, servei_fons, servei_tema, maquines_fons, maquines_tema, nucli_fons, nucli_tema, torre_fons, torre_tema, alba_fons, alba_tema)}
+SALA = {'galeries': (0.8, 4.5, 2600), 'bombes': (0.6, 3.5, 2800), 'poble': (1.0, 5.5, 1800), 'poble_sec': (0.7, 4, 3600), 'servei': (0.5, 2.5, 3800), 'maquines': (0.6, 3.5, 2600), 'nucli': (0.7, 5, 3200), 'torre': (0.6, 4.5, 3400), 'alba': (0.45, 4, 4200)}
 
 
 def escriu(nom, lr):
