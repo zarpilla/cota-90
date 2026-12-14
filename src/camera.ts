@@ -87,12 +87,17 @@ export function lloc(m: Mon): Lloc {
   triats.set(m.sala, l!); return l!;
 }
 
+/** La meitat del que fa de llarg la roba estesa, en caselles. */
+export const ROBA = 0.7;
 /** La línia del mig d'una silueta (en punts de la pantalla) i quant fa de gruix. */
 export function eix(s: Silueta): { punts: [number, number][]; gruix: number } {
   if (s.que === 'engranatge') return { punts: [s.de, s.de], gruix: s.radi * 2.2 };
   if (s.que === 'arc') return { punts: [...Array(15)].map((_, i): [number, number] => { const a = -0.25 + (i / 14) * 2.15; return [s.de[0] - s.cap * Math.cos(a) * s.radi, s.de[1] + Math.sin(a) * s.radi]; }), gruix: s.gruix };
   if (s.que === 'barana') return { punts: [[s.de[0], s.de[1] + s.alt / 2], [s.a[0], s.a[1] + s.alt / 2]], gruix: s.alt };
   if (s.que === 'fanal') return { punts: [s.de, [s.de[0] + s.cap * s.llarg, s.de[1]], [s.de[0] + s.cap * s.llarg, s.de[1] - 1.1]], gruix: 0.75 };
+  if (s.que === 'joncs') return { punts: [s.de, [s.de[0], s.de[1] + Math.max(0.1, s.alt - s.ample / 2)]], gruix: s.ample };
+  if (s.que === 'roba') return { punts: [...Array(17)].map((_, i): [number, number] => { const k = i / 16; return [s.de[0] + (s.a[0] - s.de[0]) * k, s.de[1] + (s.a[1] - s.de[1]) * k - s.cau * 4 * k * (1 - k) - ROBA]; }), gruix: ROBA * 2 + 0.1 };
+  if (s.que === 'llum') return { punts: [s.de, [s.de[0], s.de[1] - s.llarg]], gruix: 0.85 };
   if ('llarg' in s && s.que !== 'cadena') return { punts: [...Array(13)].map((_, i): [number, number] => { const k = i / 12; return [s.de[0] + Math.sin(k * 5 + s.de[0] * 3) * 0.22 * k * (s.que === 'alga' ? 1.3 : 1), s.de[1] - s.llarg * k]; }), gruix: s.que === 'alga' ? 0.5 : 0.3 };
   if ('llarg' in s) return { punts: [s.de, [s.de[0], s.de[1] - s.llarg]], gruix: 0.7 };
   const cau = s.que === 'cable' ? s.cau : 0, n = cau ? 16 : 1;

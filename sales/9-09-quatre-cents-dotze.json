@@ -4,6 +4,10 @@
   "juntes": true,
   "ambient": "alba",
   "valoracio": { "dificultat": 5, "originalitat": 5, "sorpresa": 4, "claredat": 2, "imatge": 5, "relat": 4 },
+  "davant": [
+    { "que": "joncs", "de": [5.7, -0.5], "alt": 5, "ample": 1.4, "z": 3.3 },
+    { "que": "arrel", "de": [1.1, 11.7], "llarg": 5.5, "z": 4.1 }
+  ],
   "vida": ["ocells"],
   "mapa": [
     "####################",

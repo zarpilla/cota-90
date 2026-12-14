@@ -3,6 +3,9 @@
   "qui": "vet+iri",
   "ambient": "bombes",
   "valoracio": { "dificultat": 3, "originalitat": 3, "sorpresa": 3, "claredat": 3, "imatge": 4, "relat": 3 },
+  "davant": [
+    { "que": "llum", "de": [12.7, 11.7], "llarg": 4.6, "z": 3.6 }
+  ],
   "vida": [
     "peixos",
     "regalim"

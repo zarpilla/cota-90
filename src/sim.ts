@@ -70,6 +70,9 @@ export type Silueta =
   | { que: 'engranatge'; de: [number, number]; radi: number; z: number }                                 // `de`, el centre; gira a poc a poc
   | { que: 'barana'; de: [number, number]; a: [number, number]; alt: number; z: number }                 // `de` i `a`, on toca a terra
   | { que: 'fanal'; de: [number, number]; llarg: number; cap: -1 | 1; z: number }                        // surt d'una paret cap a la dreta (1) o cap a l'esquerra (-1); encès
+  | { que: 'roba'; de: [number, number]; a: [number, number]; cau: number; z: number }                   // una corda amb roba estesa, entre dos punts
+  | { que: 'joncs'; de: [number, number]; alt: number; ample: number; z: number }                        // pugen des de baix: `de`, on neixen
+  | { que: 'llum'; de: [number, number]; llarg: number; z: number }                                      // un llum de taller que penja, encès
   | { que: 'cadena' | 'arrel' | 'alga'; de: [number, number]; llarg: number; z: number };                // pengen; la cadena, amb un ganxo a la punta
 export interface Sala {
   nom: string;

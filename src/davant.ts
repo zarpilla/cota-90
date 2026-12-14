@@ -5,7 +5,7 @@
  */
 import * as THREE from 'three';
 import type { Mon, Silueta } from './sim.ts';
-import { aFondaria, DAVANT, eix, quadre } from './camera.ts';
+import { aFondaria, DAVANT, eix, quadre, ROBA } from './camera.ts';
 
 const PX = 64, MARGE = 0.6, LLUNY = 4000;       // píxels per casella; aire al voltant, perquè la vora es fongui; on es dibuixa la forma de la qual només es vol l'ombra
 
@@ -22,10 +22,10 @@ export class Davant {
     const x0 = Math.min(...xs) - g, x1 = Math.max(...xs) + g, y0 = Math.min(...ys) - g, y1 = Math.max(...ys) + g, k = (d + DAVANT - s.z) / d;
     const t = new THREE.CanvasTexture(this.pinta2d(s, x0, x1, y0, y1, boira)); t.colorSpace = THREE.SRGBColorSpace;
     const mat = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, fog: false }), pla = new THREE.Mesh(new THREE.PlaneGeometry((x1 - x0) * k, (y1 - y0) * k), mat); pla.renderOrder = 20;
-    // (penja del seu punt de dalt, per poder-se gronxar)
-    const roda = s.que === 'engranatge', dalt: [number, number] = roda ? s.de : [(x0 + x1) / 2, y1], o = new THREE.Group(), [X, Y] = on(dalt, s.z); o.position.set(X, Y, s.z); pla.position.y = roda ? 0 : (-(y1 - y0) * k) / 2; o.add(pla); pare.add(o);
+    // (penja del seu punt de dalt, per poder-se gronxar; els joncs, del de baix)
+    const roda = s.que === 'engranatge', neix = s.que === 'joncs', dalt: [number, number] = roda ? s.de : [(x0 + x1) / 2, neix ? y0 : y1], o = new THREE.Group(), [X, Y] = on(dalt, s.z); o.position.set(X, Y, s.z); pla.position.y = roda ? 0 : ((neix ? 1 : -1) * (y1 - y0) * k) / 2; o.add(pla); pare.add(o);
     if (s.que === 'engranatge') this.giren.push({ o, v: i % 2 ? -0.07 : 0.07 });
-    if (s.que === 'cadena' || s.que === 'alga' || s.que === 'arrel' || s.que === 'cable') this.pengen.push({ o, f: i * 2.1, a: { cadena: 0.018, alga: 0.035, arrel: 0.006, cable: 0.004 }[s.que] });
+    if (s.que === 'cadena' || s.que === 'alga' || s.que === 'arrel' || s.que === 'cable' || s.que === 'roba' || s.que === 'joncs' || s.que === 'llum') this.pengen.push({ o, f: i * 2.1, a: { cadena: 0.018, alga: 0.035, arrel: 0.006, cable: 0.004, roba: 0.006, joncs: 0.02, llum: 0.012 }[s.que] });
     return mat;
   }
   pinta(t: number): void { for (const q of this.giren) q.o.rotation.z = t * q.v; for (const q of this.pengen) q.o.rotation.z = Math.sin(t * 0.8 + q.f) * q.a + Math.sin(t * 1.7 + q.f) * q.a * 0.3; }
@@ -59,6 +59,30 @@ export class Davant {
       const t = c1 + 0.3 * PX, f = (ps: number[][]) => { q.beginPath(); ps.forEach(([x, y]) => q.lineTo(c0 + x * PX, t + y * PX)); q.closePath(); q.fill(); };
       q.save(); q.shadowColor = '#ffb85c'; q.shadowBlur = 26; f([[-0.2, 0.2], [0.2, 0.2], [0.14, 0.72], [-0.14, 0.72]]); q.shadowBlur = 5; f([[-0.2, 0.2], [0.2, 0.2], [0.14, 0.72], [-0.14, 0.72]]); q.restore();
       f([[0, -0.08], [0.32, 0.2], [-0.32, 0.2]]); f([[-0.18, 0.7], [0.18, 0.7], [0.1, 0.82], [-0.1, 0.82]]); for (const x of [-0.17, 0, 0.17]) linia([[c0 + x * PX, t + 0.18 * PX], [c0 + x * 0.75 * PX, t + 0.74 * PX]], 0.045);
+    } else if (s.que === 'llum') {                 // la campana de ferro i la bombeta, que il·lumina la vora de dins
+      const [x, y] = b, f = (ps: number[][]) => { q.beginPath(); ps.forEach(([u, v]) => q.lineTo(x + u * PX, y + v * PX)); q.closePath(); q.fill(); };
+      linia([a, [x, y - 0.5 * PX]], 0.06); q.save(); q.shadowColor = '#ffb85c'; q.shadowBlur = 34; q.beginPath(); q.arc(x, y - 0.02 * PX, 0.17 * PX, 0, 7); q.fill(); q.shadowBlur = 6; q.shadowColor = '#ffd699'; q.fill(); q.restore();
+      f([[-0.09, -0.62], [0.09, -0.62], [0.11, -0.4], [0.3, -0.24], [0.44, -0.02], [-0.44, -0.02], [-0.3, -0.24], [-0.11, -0.4]]);
+      q.save(); q.shadowColor = '#c98a45'; q.shadowBlur = 3; linia([[x - 0.42 * PX, y - 0.02 * PX], [x + 0.42 * PX, y - 0.02 * PX]], 0.04); q.restore();
+    } else if (s.que === 'roba') {                 // camises, pantalons i llençols, agafats amb pinces
+      const dalt = p.map(([x, y]): [number, number] => [x, y - ROBA * PX]); linia(dalt, 0.05);
+      const PECES = [[[-0.27, 0], [0.27, 0], [0.55, 0.42], [0.39, 0.54], [0.27, 0.36], [0.29, 1.06], [-0.29, 1.06], [-0.27, 0.36], [-0.39, 0.54], [-0.55, 0.42]], [[-0.5, 0], [0.5, 0.03], [0.46, 1.2], [0.05, 1.12], [-0.48, 1.22]], [[-0.25, 0], [0.25, 0], [0.31, 1.25], [0.07, 1.25], [0, 0.42], [-0.07, 1.25], [-0.31, 1.25]]];
+      const ample = dalt[16][0] - dalt[0][0], n = Math.floor(Math.abs(ample) / PX / 1.45);
+      for (let i = 0; i < n; i++) {
+        if (n > 3 && i % 4 === 3) continue;        // algun forat, que no sembli una cortina
+        const g = ((i + 0.5) / n) * 16, j = Math.min(15, Math.floor(g)), x = dalt[j][0] + (dalt[j + 1][0] - dalt[j][0]) * (g - j), y = dalt[j][1] + (dalt[j + 1][1] - dalt[j][1]) * (g - j), t = (dalt[j + 1][1] - dalt[j][1]) / (dalt[j + 1][0] - dalt[j][0]);
+        const peca = PECES[(i + Math.round(Math.abs(s.de[0]) * 3)) % 3]; q.beginPath(); peca.forEach(([u, v]) => q.lineTo(x + u * PX, y + (v + u * t * (1 - v)) * PX)); q.closePath(); q.fill();
+        for (const u of [-0.2, 0.2]) linia([[x + u * PX, y + (u * t - 0.1) * PX], [x + u * PX, y + (u * t + 0.1) * PX]], 0.06);
+      }
+    } else if (s.que === 'joncs') {                // fulles corbades i un parell de joncs amb el cap gros
+      q.lineCap = 'round'; const n = Math.round(6 + s.ample * 5), atzar = (i: number) => { const v = Math.sin(i * 12.9 + s.de[0] * 7.3) * 43758.5; return v - Math.floor(v); };
+      const fulla = (i: number, dx: number, w: number) => {
+        const u = ((i + 0.5) / n - 0.5) * 2, h = s.alt * (0.5 + 0.5 * atzar(i)) * (1 - 0.35 * u * u) * PX, x0 = a[0] + u * s.ample * 0.22 * PX + dx, cau = u * s.ample * 0.36 * PX, cap = i % 4 === 1;
+        const v = (k: number): [number, number] => [x0 + cau * k ** (cap ? 1 : 2.2), a[1] - h * (cap ? k : k - 0.16 * k ** 4 * Math.abs(u))]; for (let k = 0; k < 10; k++) linia([v(k / 10), v((k + 1) / 10)], cap ? w * 0.6 : w * (1 - k / 11));
+        if (cap && !dx) linia([v(0.8), v(0.94)], 0.17);
+      };
+      for (let i = 0; i < n; i++) fulla(i, 0, 0.12);
+      const fons = new THREE.Color(boira); q.shadowColor = to(0.2 / Math.max(fons.r, fons.g, fons.b)); q.shadowBlur = 3; q.globalAlpha = 0.75; for (let i = 0; i < n; i++) fulla(i, 0.035 * PX, i % 2 ? 0.035 : 0.06);
     } else if (s.que === 'biga') {                 // una gelosia de ferro: dues barres i les diagonals
       const w = gruix * PX, n = [-u[1], u[0]], v = (d: number, k: number): [number, number] => [a[0] + u[0] * d + n[0] * k * w, a[1] + u[1] * d + n[1] * k * w], pas = w * 1.1;
       for (const k of [-0.4, 0.4]) linia([v(0, k), v(l, k)], gruix * 0.2);

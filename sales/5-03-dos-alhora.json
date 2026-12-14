@@ -3,6 +3,9 @@
   "qui": "vet",
   "ambient": "nucli",
   "valoracio": { "dificultat": 3, "originalitat": 4, "sorpresa": 4, "claredat": 3, "imatge": 3, "relat": 2 },
+  "davant": [
+    { "que": "barana", "de": [9.1, 0.3], "a": [20.6, 0.2], "alt": 1.7, "z": 4.2 }
+  ],
   "vida": ["turbina"],
   "mapa": [
     "####################",

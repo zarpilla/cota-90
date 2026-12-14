@@ -4,6 +4,10 @@
   "juntes": true,
   "ambient": "poble",
   "valoracio": { "dificultat": 3, "originalitat": 4, "sorpresa": 4, "claredat": 3, "imatge": 4, "relat": 5 },
+  "davant": [
+    { "que": "fanal", "de": [-0.3, 9.7], "llarg": 4, "cap": 1, "z": 3.6 },
+    { "que": "joncs", "de": [2, -0.5], "alt": 5, "ample": 1.5, "z": 3.3 }
+  ],
   "vida": ["ombra", "bombolles"],
   "camera": [-5, 3],
   "mapa": [

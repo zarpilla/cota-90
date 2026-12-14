@@ -3,6 +3,10 @@
   "qui": "vet",
   "ambient": "maquines",
   "valoracio": { "dificultat": 2, "originalitat": 2, "sorpresa": 2, "claredat": 4, "imatge": 3, "relat": 3 },
+  "davant": [
+    { "que": "llum", "de": [3, 11.7], "llarg": 5, "z": 3.9 },
+    { "que": "engranatge", "de": [18.9, 8.7], "radi": 1.6, "z": 4 }
+  ],
   "vida": ["turbina", "espurnes"],
   "mapa": [
     "####################",

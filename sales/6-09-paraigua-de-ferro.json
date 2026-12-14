@@ -3,6 +3,9 @@
   "qui": "iri+vet",
   "ambient": "maquines",
   "valoracio": { "dificultat": 4, "originalitat": 4, "sorpresa": 4, "claredat": 3, "imatge": 5, "relat": 4 },
+  "davant": [
+    { "que": "llum", "de": [0.4, 11.7], "llarg": 5.6, "z": 3.4 }
+  ],
   "vida": ["pantalla", "rata"],
   "mapa": [
     "#######Y#Y#Y########",

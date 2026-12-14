@@ -3,6 +3,9 @@
   "qui": "vet",
   "ambient": "maquines",
   "valoracio": { "dificultat": 3, "originalitat": 4, "sorpresa": 4, "claredat": 3, "imatge": 4, "relat": 3 },
+  "davant": [
+    { "que": "llum", "de": [18.3, 11.7], "llarg": 4.4, "z": 3.4 }
+  ],
   "vida": [
     "espurnes",
     "pantalla"

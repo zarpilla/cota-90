@@ -3,6 +3,9 @@
   "qui": "vet+iri",
   "ambient": "servei",
   "valoracio": { "dificultat": 4, "originalitat": 4, "sorpresa": 4, "claredat": 3, "imatge": 3, "relat": 4 },
+  "davant": [
+    { "que": "llum", "de": [1.5, 11.7], "llarg": 4.9, "z": 3.3 }
+  ],
   "vida": ["rata"],
   "mapa": [
     "##----------------##",

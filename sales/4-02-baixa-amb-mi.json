@@ -3,6 +3,10 @@
   "qui": "iri",
   "ambient": "poble",
   "valoracio": { "dificultat": 2, "originalitat": 4, "sorpresa": 4, "claredat": 4, "imatge": 5, "relat": 3 },
+  "davant": [
+    { "que": "alga", "de": [6.5, 11.7], "llarg": 5.2, "z": 3.9 },
+    { "que": "joncs", "de": [19.6, -0.5], "alt": 5, "ample": 1.5, "z": 3.7 }
+  ],
   "vida": [
     "bombolles",
     "plancton"
