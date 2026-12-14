@@ -2,7 +2,8 @@
  * L'Iri i la Vet: el model és a public/models i els moviments es calculen aquí, sense animacions gravades. Així els peus
  * toquen on toca (el pas va amb el que avança de debò), les mans van a la caixa o a la palanca, i la trena penja.
  * Quan fa una estona que no fa res, fa una de les seves (GESTOS): l'Iri xiula, es toca la trena, s'estira, guaita; la Vet es
- * posa bé les ulleres, llança la clau anglesa, taloneja, es frega el clatell. Si l'espera és llarga, totes dues s'asseuen.
+ * posa bé les ulleres, llança la clau anglesa, taloneja, es frega el clatell. I totes dues mouen el coll i creuen els braços.
+ * Si l'espera és llarga, s'asseuen una estona, s'aixequen, fan uns quants gestos dretes i tornen a seure.
  * Unitats del cos: alçada 1 (ESCALA el porta a les caselles). Al model, +Z és endavant i +Y amunt.
  */
 import * as THREE from 'three';
@@ -19,11 +20,23 @@ export interface Gest {
   espera: boolean;                                                  // és la que s'espera: fa gestos més sovint
 }
 type Bra = [endavant: number, plega: number, obre: number, endins?: number];
-interface Posat { E?: Bra; D?: Bra; cap?: [amunt: number, gir: number, tomba?: number]; tronc?: [number, number]; puntes?: number; taloneja?: number; seu?: number; boca?: number; clau?: number; trena?: number }
-interface Gestet { dura: number; so?: string; fa: (s: number, u: number) => Posat }
+interface Posat { E?: Bra; D?: Bra; cap?: [amunt: number, gir: number, tomba?: number]; tronc?: [number, number]; puntes?: number; taloneja?: number; seu?: number; peus?: [esquerre: number, dret: number]; boca?: number; clau?: number; trena?: number }
+interface Gestet { dura: number; so?: string; fa: (s: number, u: number, dura: number) => Posat }
 const { sin, PI, abs, max, min } = Math;
 const MALUCS: Bra = [-0.5, 1.75, 0.62, 1.15], BUTXACA: Bra = [-0.12, 0.42, 0.2, 0.5];
-const SEU: Gestet = { dura: 1e9, fa: (s) => ({ seu: 1, E: [0.72, 0.72, 0.1, 0.6], D: [0.66, 0.8, 0.1, 0.6], cap: [sin(s * 0.35) * 0.12 - 0.05, sin(s * 0.22) * 0.7] }) };
+/** De 0 a 1, suau, entre els instants a i b. */
+const entre = (s: number, a: number, b: number) => THREE.MathUtils.smoothstep(s, a, b);
+const barreja = (a: Bra, b: Bra, k: number): Bra => [0, 1, 2, 3].map((i) => (a[i] ?? 0) + ((b[i] ?? 0) - (a[i] ?? 0)) * k) as Bra;
+/** Asseguda: s'ajup i, ja a terra, estira una cama i després l'altra; per aixecar-se les recull i puja amb el cos endavant. `dura` canvia cada cop. */
+const SEU: Gestet = { dura: 20, fa: (s, _u, dura) => {
+  const q = dura - s, seu = min(entre(s, 0, 1.1), entre(q, 0.4, 1.6)), peu = (t: number) => min(entre(s, 0.4 + t, 0.95 + t), entre(q, 0.75 + t, 1.3 + t));
+  const peus: [number, number] = [peu(0.25), peu(0)], a = (peus[0] + peus[1]) / 2, esforc = sin(PI * seu) * 0.5 + (seu - a) * 0.3;
+  const braE = barreja([0.75 * seu, 0.16 + 0.4 * seu, 0.1, 0.2 * seu], [0.72, 0.72, 0.1, 0.6], a), braD = barreja([0.7 * seu, 0.16 + 0.45 * seu, 0.1, 0.2 * seu], [0.66, 0.8, 0.1, 0.6], a);
+  return { seu, peus, E: braE, D: braD, tronc: [-esforc, 0], cap: [(sin(s * 0.35) * 0.12 - 0.05) * a, sin(s * 0.22) * 0.7 * a] };
+} };
+/** El cap fa la volta cap a una banda i després cap a l'altra. */
+const voltaCap = (s: number, u: number): [number, number, number] => { const k = min(entre(u, 0, 0.12), entre(1 - u, 0, 0.12)), a = sin(PI * u) * 2.2 * PI; return [-0.1 - 0.34 * Math.cos(a) * k, sin(s * 0.9) * 0.12 * k, sin(a) * 0.42 * k]; };
+const CREUA_E: Bra = [0.42, 1.62, 0.04, 1.25], CREUA_D: Bra = [0.62, 1.5, 0.04, 1.25];
 /** Els gestos de cadascuna: `s`, segons que fa que dura; `u`, quina part (0..1). */
 const GESTOS: Record<string, Record<string, Gestet>> = {
   iri: {
@@ -31,12 +44,17 @@ const GESTOS: Record<string, Record<string, Gestet>> = {
     trena: { dura: 4.6, fa: (s) => ({ D: [0.72 + sin(s * 5) * 0.06, 2.1 + sin(s * 5 + 1) * 0.1, 0.12, 0.45], E: [0.5 + sin(s * 5 + 2) * 0.05, 1.8, 0.08, 0.8], cap: [-0.34, 0.5, 0.18], trena: 1 }) },
     estira: { dura: 3.6, fa: (s, u) => { const k = sin(PI * min(1, u * 1.15)); return { E: [0.4 + 2.55 * k, 0.5 - 0.2 * k, 0.1 + 0.16 * k], D: [0.4 + 2.5 * k, 0.55 - 0.2 * k, 0.1 + 0.16 * k], cap: [0.45 * k, 0], tronc: [0.22 * k, sin(s * 1.8) * 0.1 * k], puntes: k }; } },
     guaita: { dura: 4.2, fa: (s) => ({ D: [1.95, 2.0, 0.3, 0.75], E: BUTXACA, cap: [0.05, sin(s * 1.5) * 1.1], tronc: [-0.12, 0] }) },
+    coll: { dura: 5.2, fa: (s, u) => ({ E: MALUCS, D: MALUCS, cap: voltaCap(s, u) }) },
+    creua: { dura: 8.5, fa: (s) => ({ E: CREUA_E, D: CREUA_D, cap: [0.04, sin(s * 0.8) * 0.6, 0.1], taloneja: s > 2 && s < 6.5 ? max(0, sin(s * 8)) * 0.45 : 0 }) },
   },
   vet: {
     ulleres: { dura: 3.4, fa: (s) => { const t = sin(s * 9) * 0.07 * (s < 2.4 ? 1 : 0); return { E: [2.0 + t, 2.05, 0.02, 0.3], D: [2.0 - t, 2.05, 0.02, 0.3], cap: [-0.1 + t * 0.6, 0.1, t] }; } },
     clau: { dura: 5.4, so: 'clau', fa: (s) => { const v = (s % 1.35) / 1.35, puja = v < 0.12 ? sin((v / 0.12) * PI) * 0.22 : v > 0.8 ? -sin(((v - 0.8) / 0.2) * PI) * 0.14 : 0; return { D: [0.42 + puja, 1.35 + puja, 0.1, 0.15], E: BUTXACA, clau: v < 0.12 || v > 0.82 ? 0.001 : (v - 0.12) / 0.7, cap: [v > 0.12 && v < 0.8 ? 0.1 + sin(((v - 0.12) / 0.7) * PI) * 0.25 : -0.12, 0.15] }; } },
     taloneja: { dura: 7.6, so: 'taralleja', fa: (s) => ({ E: BUTXACA, D: BUTXACA, puntes: max(0, sin(s * 2.6)) * 0.55, tronc: [sin(s * 2.6) * -0.05, 0], cap: [0.12, sin(s * 0.9) * 0.5, sin(s * 2.6) * 0.07], boca: 0.35 }) },
     clatell: { dura: 4, fa: (s) => ({ D: [2.35, 2.35, 0.5, 0.2], E: MALUCS, cap: [-0.28 + sin(s * 2.4) * 0.16, cos2(s), sin(s * 2.4) * 0.22], tronc: [0.06, 0] }) },
+    estira: { dura: 4.4, fa: (_s, u) => { const k = sin(PI * u), amunt = entre(u, 0.3, 0.6); return { E: [0.3 + 1.2 * k + 1.3 * k * amunt, 0.5 - 0.35 * k, 0.06 + 0.1 * amunt, 0.2 * k], D: [0.3 + 1.2 * k + 1.35 * k * amunt, 0.5 - 0.35 * k, 0.06 + 0.1 * amunt, 0.2 * k], cap: [k * (-0.3 + 0.65 * amunt), 0], tronc: [k * (-0.2 + 0.38 * amunt), 0], puntes: k * amunt * 0.6 }; } },
+    coll: { dura: 5.8, fa: (s, u) => ({ E: BUTXACA, D: BUTXACA, cap: voltaCap(s, u) }) },
+    creua: { dura: 9.5, fa: (s) => ({ E: CREUA_D, D: CREUA_E, cap: [-0.08 + sin(s * 0.7) * 0.12, 0.15 + sin(s * 0.5) * 0.5, -0.08], tronc: [0.06, 0] }) },
   },
 };
 function cos2(s: number): number { return Math.cos(s * 2.4) * 0.35; }
@@ -65,6 +83,8 @@ export class Persona {
   /** Quant s'ha fet enrere per no caure: el dibuix es mou cap al cantell, i les regles no ho saben. */
   despl = 0;
   private gest: Gestet | null = null; private gestT = 0; private gestNom = ''; private g = 0; private proxim = 4; private p: Posat = {};
+  private dura = 1; private seura = 45; private despres = '';       // quant dura el gest d'ara, quan toca seure, i el gest que farà en aixecar-se
+  private static fent = new Map<string, { nom: string; t: number }>();      // què fa cadascuna, per no fer el mateix alhora
   private parpella = 2; private tancat = 0; private clau: THREE.Group | null = null;
   /** Ha posat un peu a terra (amb quina força), o fa un gest que se sent: ho escolta el so. */
   trepitja: (quant: number) => void = () => {};
@@ -96,7 +116,11 @@ export class Persona {
     g.visible = false; this.clau = g; this.cos.add(g);
   }
   /** Fa un gest ara mateix (per a les proves). */
-  fesGest(nom: string): void { this.gest = nom === 'seu' ? SEU : GESTOS[this.qui][nom]; this.gestNom = nom; this.gestT = 0; this.quieta = 5; if (this.gest.so) this.sona(this.gest.so); }
+  fesGest(nom: string): void { this.comenca(nom); this.quieta = 5; }
+  private comenca(nom: string): void {
+    this.gest = nom === 'seu' ? SEU : GESTOS[this.qui][nom]; this.gestNom = nom; this.gestT = 0;
+    this.dura = nom === 'seu' ? 14 + Math.random() * 16 : this.gest.dura; if (this.gest.so) this.sona(this.gest.so);
+  }
   static gestos(qui: string): string[] { return [...Object.keys(GESTOS[qui]), 'seu']; }
 
   /** Gira un os respecte del seu repòs, amb els eixos del model: endavant (X), de costat (Z) i sobre si mateix (Y). */
@@ -108,7 +132,7 @@ export class Persona {
     o.os.quaternion.copy(o.inv).multiply(D).multiply(o.pare).multiply(o.repos);
   }
 
-  teletransporta(g: Gest): void { this.xAbans = g.x; this.zAbans = g.z; this.vel = 0; this.despl = this.voraT = 0; this.gir = g.rumb ?? (g.cara * Math.PI) / 2; this.terraAbans = g.terra; this.ajup = 0; this.puja = 0; this.gest = null; this.g = 0; this.quieta = 0; this.proxim = 3 + Math.random() * 3; }
+  teletransporta(g: Gest): void { this.xAbans = g.x; this.zAbans = g.z; this.vel = 0; this.despl = this.voraT = 0; this.gir = g.rumb ?? (g.cara * Math.PI) / 2; this.terraAbans = g.terra; this.ajup = 0; this.puja = 0; this.gest = null; this.g = 0; this.quieta = 0; this.proxim = 3 + Math.random() * 3; Persona.fent.clear(); }
 
   anima(g: Gest, dt: number): void {
     if (dt <= 0) return;
@@ -167,7 +191,8 @@ export class Persona {
       x += (ax - x) * aire; y += (ah - y) * aire; r += (-0.5 - r) * aire;
       // ajupida per saltar, asseguda, de puntetes, o marcant el compàs amb un peu
       r += (n === 'D' ? gg * (P.taloneja ?? 0) : 0) - puntes * 0.55; if (puntes) y += puntes * 0.035;
-      x += ((n === 'E' ? 0.33 : 0.27) - x) * seu; r += (0.1 - r) * seu;
+      const est = gg * (P.peus?.[n === 'E' ? 0 : 1] ?? 0);
+      x += ((n === 'E' ? 0.33 : 0.27) - x) * est; r += (0.1 - r) * est; y += sin(PI * est) * 0.03 * seu;
       if (puja > 0.01 && this.ultimaPuja) {                         // enfilant-se: un genoll busca la vora i l'altra cama empeny des de sota
         const u = this.ultimaPuja, vy = (u.y - g.y) / ESCALA, k = u.k, meu = n === 'D', gr = Math.sin(this.t * 13 + (meu ? 0 : 2)) * 0.05 * (1 - k);
         const puny = THREE.MathUtils.smoothstep(k, meu ? 0.3 : 0.62, meu ? 0.58 : 0.9), vx = THREE.MathUtils.clamp(((u.x - g.x) * g.cara) / ESCALA + 0.1, 0.02, 0.3);
@@ -247,12 +272,23 @@ export class Persona {
   private enPuja(a: number, b: number): number { const k = this.ultimaPuja?.k ?? 0; return k < a || k > b ? 0 : sin(((k - a) / (b - a)) * PI); }
 
   private triaGest(g: Gest, dt: number): void {
-    if (this.quieta === 0 || g.vora || g.toca) { if (this.gest?.so) this.calla(); this.gest = null; this.proxim = (g.espera ? 2 : 4) + Math.random() * 3; }
-    else if (this.gest) { this.gestT += dt; if (this.gestT > this.gest.dura) { this.gest = null; this.proxim = this.quieta + 2.5 + Math.random() * 4; } }
-    else if (this.quieta > (g.espera ? 24 : 45)) this.fesSeu();
-    else if (this.quieta > this.proxim) { const noms = Object.keys(GESTOS[this.qui]).filter((n) => n !== this.gestNom), q = this.quieta; this.fesGest(noms[Math.floor(Math.random() * noms.length)]); this.quieta = q; }
-    this.g = suau(this.g, this.gest && this.gestT < this.gest.dura - 0.25 ? 1 : 0, this.gest ? (this.gest === SEU ? 3.5 : 7) : 14, dt);
-    if (this.gest) this.p = this.gest.fa(this.gestT, this.gestT / this.gest.dura); else if (this.g < 0.02) this.p = {};
+    const altra = [...Persona.fent].find(([qui]) => qui !== this.qui)?.[1];
+    if (this.quieta === 0 || g.vora || g.toca) {
+      if (this.gest?.so) this.calla();
+      this.gest = null; this.despres = ''; this.proxim = (g.espera ? 2 : 4) + Math.random() * 3; this.seura = this.quieta + (g.espera ? 22 : 42) + Math.random() * 8;
+    } else if (this.gest) {
+      this.gestT += dt;
+      if (this.gestT > this.dura) {
+        const seia = this.gest === SEU; this.gest = null; this.proxim = this.quieta + (seia ? 0.5 + Math.random() : 2.5 + Math.random() * 4);
+        if (seia) { this.despres = Math.random() < 0.65 ? 'estira' : 'coll'; this.seura = this.quieta + 28 + Math.random() * 30; }      // dreta una bona estona
+      }
+    } else if (this.quieta > this.seura) { if (altra?.nom === 'seu' && altra.t < 4) this.seura = this.quieta + 3 + Math.random() * 4; else this.comenca('seu'); }
+    else if (this.quieta > this.proxim) {
+      const noms = Object.keys(GESTOS[this.qui]).filter((n) => n !== this.gestNom && n !== altra?.nom);
+      this.comenca(noms.includes(this.despres) ? this.despres : noms[Math.floor(Math.random() * noms.length)]); this.despres = '';
+    }
+    if (this.gest) Persona.fent.set(this.qui, { nom: this.gestNom, t: this.gestT }); else Persona.fent.delete(this.qui);
+    this.g = suau(this.g, this.gest && this.gestT < this.dura - 0.25 ? 1 : 0, this.gest ? 7 : 14, dt);
+    if (this.gest) this.p = this.gest.fa(this.gestT, this.gestT / this.dura, this.dura); else if (this.g < 0.02) this.p = {};
   }
-  private fesSeu(): void { this.gest = SEU; this.gestNom = 'seu'; this.gestT = 0; }
 }
