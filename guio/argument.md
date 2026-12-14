@@ -13,11 +13,35 @@ La Resclosa 4 és un embassament de la Kessel fet a sobre d'un poble. El poble e
 l'aigua. La Kessel hi guarda aigua que diu que no té, per vendre-la més cara. Passa entre Aigua Verne i Vesper.
 
 Hi entren a **endur-se els plànols de la Draga**. Pel camí entenen per a què és: no és per netejar el fons, és per
-enfonsar-lo més i tapar el poble per sempre. Llavors canvien de pla: **obrir les comportes**. Aquest és el punt
-transformador: entren com a lladres i en surten havent tornat un poble.
+enfonsar-lo més i tapar el poble per sempre. I al poble hi ha algú: **la Juana** (vegeu «La finestra encesa»). Llavors canvien
+de pla: **obrir les comportes**. Aquest és el punt transformador: entren com a lladres i en surten havent tornat un poble.
 
 Gairebé no es parla. La història s'explica amb el que es veu (les finestres, els rètols, el que hi ha a cada casa) i amb
 alguna frase curta en entrar a una sala.
+
+## La finestra encesa: la Juana
+
+Decidit per en Jordi el 2026-12-14: la llum del poble és de **la Juana**, la científica d'Aqua (Aigua Verne), que la Kessel té
+**segrestada**. L'Iri i la Vet no ho saben fins al **capítol 4**: hi entren pels plànols, com a lladres.
+
+- **Per què hi és.** Va anar a mesurar un embassament que la Kessel jura que és buit. La Kessel no en diu segrest, en diu
+  «contracte de recerca». Li fan calcular fins on s'ha d'enfonsar el fons: és la feina que necessita la Draga.
+- **On és.** En una casa del poble, sota l'aigua, amb aire bombat des de la presa. La porta no es pot obrir mentre hi hagi aigua a
+  fora. Per això no la poden treure fins que obren les comportes.
+- **Com surt.** Sempre darrere d'un vidre fins al capítol 9. No es porta mai i no demana cap regla nova, però sí un model 3D propi.
+
+| Capítol | Què se'n sap |
+|---|---|
+| 1 i 2 | Només es veu la finestra encesa, des de la portada. Ningú no en diu res |
+| 3 | La llum fa pampallugues. «Aquella bombeta falla.» «Falla molt bé.» No hi donen més voltes |
+| 4 | L'Iri arriba a la casa i la troba a l'altra banda del vidre, amb la taula parada. Parlen, però no la pot treure |
+| 5 | La Vet troba els plànols de la Draga: els números són amb la lletra de la Juana, i alguns són mal fets expressament |
+| 8 | Obrir les comportes ja no és només tornar el poble: és l'única manera d'obrir aquella porta |
+| 9 | Amb la quarta comporta, l'aigua baixa i la Juana obre la porta ella mateixa |
+| 10 | Pugen totes tres cap a la Cantimplora |
+
+**Compte fins al capítol 4:** cap frase, rètol ni pista no pot dir que hi ha algú, ni que la Juana ha desaparegut. Quadra amb
+Vesper, que passa després: allà ja és lliure, i la Kessel la saluda amb un «Senyora Juana. Quin plaer.»
 
 ## Els deu capítols (proposta)
 
@@ -29,17 +53,17 @@ i al 10 ja no n'hi ha.
 |---|---|---|---|---|---|---|
 | 1 | 1–10 | **La reixa** | Iri i Vet, alternes | `galeries` / `servei` | Entren, l'Iri per la claveguera i la Vet pel moll de servei | Caixes, rodes, aigua, plaques, càmeres, corrent |
 | 2 | 11–20 | **Les bombes** | alternes | `bombes` / `maquines` | Aprofundeixen. Per la finestra passa una cosa molt grossa | El que sap fer cadascuna (barres i fusibles), gravetat girada, vagonetes, miralls, ascensors, plataformes que van soles |
-| 3 | 21–30 | **Les parets senten** | separades, totes dues a la pantalla | `bombes` / `servei` | Es troben l'una a cada banda d'una paret, i descobreixen que el que fa una ho nota l'altra | Canviar d'una a l'altra; plaques i aigua compartides |
-| 4 | 31–40 | **El poble** | Iri sola; la Vet, de tant en tant | `poble` / `maquines` | L'Iri baixa a les cases inundades. Troba la taula parada d'algú | Cases de debò: portes, llum de ciri, corda |
-| 5 | 41–50 | **El nucli** | Vet sola; l'Iri, de tant en tant | `nucli` / `poble` | La Vet troba els plànols. La Draga és per enterrar el poble | Màquines que repeteixen el que fas (proposta de regla) |
+| 3 | 21–30 | **Les parets senten** | separades, totes dues a la pantalla | `bombes` / `servei` | Es troben l'una a cada banda d'una paret, i descobreixen que el que fa una ho nota l'altra. La finestra del poble fa pampallugues | Canviar d'una a l'altra; plaques i aigua compartides |
+| 4 | 31–40 | **El poble** | Iri sola; la Vet, de tant en tant | `poble` / `maquines` | L'Iri baixa a les cases inundades. Darrere la finestra encesa hi ha la Juana, i no la pot treure | Cases de debò: portes, llum de ciri, corda |
+| 5 | 41–50 | **El nucli** | Vet sola; l'Iri, de tant en tant | `nucli` / `poble` | La Vet troba els plànols, fets amb la lletra de la Juana. La Draga és per enterrar el poble | Màquines que repeteixen el que fas (proposta de regla) |
 | 6 | 51–60 | **Tancada** | una de tancada, l'altra lliure | `nucli` / `servei` | Salta l'alarma, cau una reixa i la Vet queda a dins | La tancada només té una palanca, una placa, un botó |
 | 7 | 61–70 | **La porta** | separades, cada cop més a prop | `maquines` / `galeries` | L'Iri l'hi va obrint. Al final del capítol es troben (sala 70, sense cap puzle) | Contrapesos entre totes dues, llum compartida |
-| 8 | 71–80 | **Juntes** | juntes | `bombes`, `nucli` | Decideixen obrir les comportes. Ara ja no han de sortir: han de tornar a baixar | Fer-se d'escala, aguantar-se la porta, portar-se amunt |
-| 9 | 81–90 | **Les quatre comportes** | juntes | `poble`, sense aigua | Cada comporta que obren buida una part del poble. Tornen a sales que ja coneixem, ara seques | Les mateixes sales del principi, capgirades |
-| 10 | 91–100 | **L'alba** | juntes | `alba` | Pugen per dins la torre del respirador mentre l'aigua se'n va. La Cantimplora les espera a dalt | Totes les regles; l'última sala no té cap puzle: només caminar |
+| 8 | 71–80 | **Juntes** | juntes | `bombes`, `nucli` | Decideixen obrir les comportes, que és com es treu la Juana. Ara ja no han de sortir: han de tornar a baixar | Fer-se d'escala, aguantar-se la porta, portar-se amunt |
+| 9 | 81–90 | **Les quatre comportes** | juntes | `poble`, sense aigua | Cada comporta que obren buida una part del poble. Amb l'última, la Juana surt. Tornen a sales que ja coneixem, ara seques | Les mateixes sales del principi, capgirades |
+| 10 | 91–100 | **L'alba** | juntes, amb la Juana | `alba` | Pugen per dins la torre del respirador mentre l'aigua se'n va. La Cantimplora les espera a dalt | Totes les regles; l'última sala no té cap puzle: només caminar |
 
 Les tres sales que s'han de recordar: la **70** (es troben), la **90** (l'última comporta: l'aigua baixa a totes les
-finestres) i la **100** (el poble a la llum del dia, i la nau).
+finestres i s'obre la porta de la Juana) i la **100** (el poble a la llum del dia, i la nau).
 
 ## Les sales fetes
 
@@ -66,7 +90,7 @@ Parlen pels comunicadors de canell, com a Aigua Verne. Les frases són a cada sa
 - **9. La cisterna.** Tot es prepara en sec, i després s'omple.
 - **10. La reixa.** L'aigua porta el corrent a la reixa i a la càmera alhora.
 - **Final.** Cauen les reixes per on han entrat. «I ara per on sortim?» «De moment, cap avall.» Al fons, una finestra del poble
-  té el llum encès. Encara no diem per què.
+  té el llum encès: és la de la Juana, però el joc no ho diu fins al capítol 4.
 
 ## El que sap fer cadascuna
 
