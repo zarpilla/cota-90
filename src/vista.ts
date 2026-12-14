@@ -12,7 +12,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import ambients from '../dades/ambients.json' with { type: 'json' };
 import { H, MATERIALS, W, type Bloc, type Cos, type Mon } from './sim.ts';
-import { Persona } from './persona.ts';
+import { Persona, type Gest } from './persona.ts';
 import { Vida, type Sona } from './vida.ts';
 import { Portada } from './portada.ts';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -574,16 +574,27 @@ export class Vista {
     }
   }
 
+  /** Si és quieta a tocar del buit: de quin costat és i a quina distància té el cantell (negativa: el centre del cos ja és a fora). */
+  private voraDe(m: Mon, e: Cos): Gest['vora'] {
+    if (!e.terra || e.vx || e.empeny || e.puja || e.prepara || e.duu >= 0 || m.e.mal) return null;
+    const hiHa = (x: number) => m.massis(Math.floor(x), Math.floor(e.y - 0.5)) || m.e.blocs.some((b) => x >= b.x && x <= b.x + 1 && Math.abs(b.y + 1 - e.y) < 0.2);
+    for (const s of [1, -1] as const) {
+      if (hiHa(e.x + s * 0.14) || hiHa(e.x + s * 0.25) || !hiHa(e.x - s * 0.24) || m.massis(Math.floor(e.x + s * 0.4), Math.floor(e.y + 0.3))) continue;
+      let d = 0.14; while (d > -0.25 && !hiHa(e.x + s * d)) d -= 0.01;
+      return { s, d };
+    }
+    return null;
+  }
   private estatDe(m: Mon, e: Cos) {
     const jo = e === m.e, ma = jo ? m.aMa() : null, p = e.puja, b = p && p.bloc >= 0 ? m.e.blocs[p.bloc] : null, dir = p ? (p.x1 + (b?.x ?? 0) > p.x0 ? 1 : -1) : 1;
     let mira: [number, number] | null = ma ? [ma.x + 0.5, ma.y + 0.6] : null;
     if (!mira) { const r = this.rodes.filter((q) => Math.abs(q.x - e.x) < 3 && Math.abs(q.y - e.y) < 2.5)[0]; if (r) mira = [r.x, r.y]; }
     const creua = this.onEs(e.qui), s = m.e.girat ? -1 : 1;
-    if (creua) return { prepara: false, espera: false, pes: 1, puja: null, x: creua.x, y: e.y, z: creua.z * s, rumb: Math.atan2(creua.dx, creua.dz * s), cara: e.cara, terra: true, vy: 0, empeny: false, vora: false, girat: m.e.girat, mal: '' as const, mira: null, toca: null };
+    if (creua) return { prepara: false, espera: false, pes: 1, puja: null, x: creua.x, y: e.y, z: creua.z * s, rumb: Math.atan2(creua.dx, creua.dz * s), cara: e.cara, terra: true, vy: 0, empeny: false, vora: null, girat: m.e.girat, mal: '' as const, mira: null, toca: null };
     return {
       z: 0, rumb: null, prepara: e.prepara > 0, espera: !jo, pes: e.duu >= 0 ? MATERIALS[m.e.blocs[e.duu].material].pes : 1,
       puja: p && { k: p.k, x: p.x1 + (b?.x ?? 0) - dir * 0.29, y: p.y1 + (b?.y ?? 0), alt: p.y1 + (b?.y ?? 0) - p.y0 },
-      x: e.x, y: e.y, cara: e.cara, terra: e.terra, vy: e.vy, empeny: e.empeny > 0.04 && e.terra, vora: e.alerta !== 0 && e.terra && e.empeny === 0 && e.vx === 0, girat: m.e.girat, mal: m.e.mal, mira, toca: jo && this.gest > 0 ? this.toca : null };
+      x: e.x, y: e.y, cara: e.cara, terra: e.terra, vy: e.vy, empeny: e.empeny > 0.04 && e.terra, vora: this.voraDe(m, e), girat: m.e.girat, mal: m.e.mal, mira, toca: jo && this.gest > 0 ? this.toca : null };
   }
   /** Ha fet anar una roda o una palanca: la mà hi va. */
   haTocat(x: number, y: number): void { this.gest = 0.45; this.toca = [x + 0.5, y + 0.55]; }
@@ -644,7 +655,7 @@ export class Vista {
     for (const g of this.gotes) { const q = (this.t * 0.45 + g.f) % 1; g.o.position.y = g.y0 - (g.y0 - g.y1) * Math.min(1, q * 2.2) ** 2; g.o.visible = q < 0.455; }
     for (const p of this.penjats) p.o.rotation.z = Math.sin(this.t * 0.9 + p.f) * 0.05;
     for (const b of this.bufs) { if (b.k >= 1) { b.o.visible = false; continue; } b.k += dt / b.dura; b.vx *= 1 - dt * 3; b.o.position.x += b.vx * dt; b.o.position.y += b.vy * dt; b.o.scale.setScalar(b.mida * (0.5 + b.k * 1.6)); b.o.material.opacity = b.op * Math.sin(Math.min(1, b.k) ** 0.6 * Math.PI); }
-    this.marcada = Math.max(0, this.marcada - dt); this.marca.visible = !!e.altra && !this.passa; if (e.altra) { const s = e.girat ? -1 : 1; this.marca.position.set(e.x, m.mon(e.y, 0.9) + 0.45 + s * (0.72 + Math.sin(this.t * 3.5) * 0.03), 0.1); this.marca.rotation.set(e.girat ? 0 : Math.PI, this.t * 1.5, 0); (this.marca.material as THREE.MeshBasicMaterial).opacity = 0.35 + Math.min(1, this.marcada) * 0.65; this.marca.scale.setScalar(1 + Math.max(0, this.marcada - 1.9) * 1.6); }
+    this.marcada = Math.max(0, this.marcada - dt); this.marca.visible = !!e.altra && !this.passa; if (e.altra) { const s = e.girat ? -1 : 1; this.marca.position.set(e.x + this.persones[e.qui]!.despl, m.mon(e.y, 0.9) + 0.45 + s * (0.72 + Math.sin(this.t * 3.5) * 0.03), 0.1); this.marca.rotation.set(e.girat ? 0 : Math.PI, this.t * 1.5, 0); (this.marca.material as THREE.MeshBasicMaterial).opacity = 0.35 + Math.min(1, this.marcada) * 0.65; this.marca.scale.setScalar(1 + Math.max(0, this.marcada - 1.9) * 1.6); }
     for (const h of this.herbes) h.o.rotation.z = Math.sin(this.t * 0.7 + h.f) * 0.035 + Math.sin(this.t * 1.9 + h.f * 2) * 0.012;
     this.agulles.forEach((a, i) => { a.rotation.z = a.userData.z + Math.sin(this.t * 1.3 + i) * 0.12 + (m.quiet() ? 0 : Math.sin(this.t * 31 + i) * 0.16); });
     this.vida.pinta(this.t, dt);
@@ -658,7 +669,7 @@ export class Vista {
     this.capgirada += ((e.girat ? 1 : 0) - this.capgirada) * (1 - Math.exp(-dt * 7));
     for (const { jo, suport } of this.elles) {
       const c = m.cossos().find((o) => o.qui === jo.qui)!, mig = 0.45, g = this.estatDe(m, c); jo.anima(g, dt);
-      jo.grup.position.set(0, -mig, 0); suport.position.set(g.x, m.mon(c.y, 0.9) + mig, m.e.girat ? -g.z : g.z); suport.rotation.x = this.capgirada * Math.PI;
+      jo.grup.position.set(0, -mig, 0); suport.position.set(g.x + jo.despl, m.mon(c.y, 0.9) + mig, m.e.girat ? -g.z : g.z); suport.rotation.x = this.capgirada * Math.PI;
     }
     if (passa?.corre) {
       const on = [...passa.qui.keys()].map((n) => this.onEs(n)!.z);
