@@ -111,10 +111,13 @@ export class Portada {
         caixa(0.34, 0.5, 0.05, on ? encesa : buit, X, Y, d / 2, g).castShadow = false; caixa(0.46, 0.05, 0.12, pedra, X, Y - 0.28, d / 2 + 0.02, g); for (const c of [-1, 1]) caixa(0.17, 0.52, 0.04, fusta, X + c * 0.26, Y, d / 2 + 0.04, g); if (on) { const b = brilla('#ffb45a', 1.7, 0.6, 0, 0, 0); g.add(b); b.position.set(X, Y, d / 2 + 0.2); this.mous.push((t) => { (b.material as THREE.SpriteMaterial).opacity = 0.45 + Math.sin(t * 2.3) * 0.05 + Math.sin(t * 7.1) * 0.03; }); } }
     };
     for (const [x, z, w, h, d, l] of [[-9.5, -4, 2.4, 2.2, 2, -1], [-6.4, -3, 2.2, 2.8, 2, -1], [-3.4, -4.6, 2.6, 2.3, 2.2, -1], [-0.6, -2.7, 2.1, 2.5, 1.9, -1], [2.1, -4.2, 2.5, 3.2, 2.2, -1], [4.9, -2.6, 2.3, 2.3, 1.9, 1], [10.6, -3.4, 2.2, 2.4, 2, -1], [-8, -9, 2.8, 3, 2.2, -1], [-2, -9.4, 3, 2.7, 2.2, -1], [1.4, -10.5, 2.6, 3.4, 2, -1], [4.6, -9, 2.9, 3, 2.2, -1], [10.9, -9.5, 2.8, 3.1, 2.2, -1], [-5, -14, 3, 3.6, 2, -1], [3.4, -15, 3, 3.5, 2, -1], [7, -14.5, 3, 3, 2, -1]] as const) casa(x, z, w, h, d, l);
-    // (el campanar: la punta surt de l'aigua)
-    { const x = 9.2, z = -5.4; caixa(1.5, 6, 1.5, pedra, x, 3, z); caixa(1.7, 0.14, 1.7, formigo, x, 5.05, z); caixa(1.66, 0.12, 1.66, formigo, x, 6.95, z); for (const a of [-1, 1]) for (const b of [-1, 1]) caixa(0.36, 1, 0.36, pedra, x + a * 0.57, 6.4, z + b * 0.57); caixa(0.9, 0.7, 0.9, buit, x, 6.2, z).castShadow = false;
-      const c = new THREE.Mesh(new THREE.ConeGeometry(1.18, 1.35, 4), teula); c.rotation.y = Math.PI / 4; c.position.set(x, 7.68, z); c.castShadow = true; E.add(c); caixa(0.04, 0.55, 0.04, fosc, x, 8.55, z); caixa(0.28, 0.04, 0.04, fosc, x, 8.62, z); caixa(2.6, 3, 4, guix, x + 0.4, 1.5, z - 2.6);
-      for (const y of [1.8, 3.6]) caixa(0.22, 0.6, 0.05, buit, x, y, z + 0.76).castShadow = false; }
+    // (la torre del poble: la Kessel hi va posar un respirador a dalt, que és l'única cosa que surt de l'aigua)
+    { const x = 9.2, z = -5.4, y0 = 6.1, y1 = 7.75; caixa(1.5, 6, 1.5, pedra, x, 3, z); caixa(1.7, 0.14, 1.7, formigo, x, 5.05, z); caixa(1.74, 0.16, 1.74, formigo, x, 6.06, z); caixa(2.6, 3, 4, guix, x + 0.4, 1.5, z - 2.6);
+      for (const y of [1.8, 3.6]) caixa(0.22, 0.6, 0.05, buit, x, y, z + 0.76).castShadow = false;
+      caixa(1.16, y1 - y0, 1.16, buit, x, (y0 + y1) / 2, z).castShadow = false; for (const a of [-1, 1]) for (const b of [-1, 1]) caixa(0.13, y1 - y0, 0.13, ferro, x + a * 0.67, (y0 + y1) / 2, z + b * 0.67);
+      for (let k = 0; k < 7; k++) { const y = y0 + 0.24 + k * 0.2; for (const c of [-1, 1]) { const f = caixa(1.24, 0.03, 0.2, ferro, x, y, z + c * 0.66); f.rotation.x = c * 0.75; const l = caixa(0.2, 0.03, 1.24, ferro, x + c * 0.66, y, z); l.rotation.z = -c * 0.75; } }
+      caixa(1.8, 0.1, 1.8, ferro, x, y1 + 0.05, z); caixa(1.3, 0.14, 1.3, fosc, x, y1 + 0.16, z); caixa(0.04, 0.42, 0.04, fosc, x - 0.55, y1 + 0.4, z + 0.4);
+      const v = llum('#ff5a3a', 4); caixa(0.1, 0.1, 0.1, v, x - 0.55, y1 + 0.64, z + 0.4).castShadow = false; const h = brilla('#ff5436', 0.9, 0.5, x - 0.55, y1 + 0.64, z + 0.5); this.mous.push((t) => { const k = Math.max(0, Math.sin(t * 1.6)) ** 2; v.emissiveIntensity = 0.5 + k * 4; h.material.opacity = k * 0.55; }); }
 
     // --- L'aigua ---
     const pell = new THREE.Mesh(new THREE.PlaneGeometry(64, 30), new THREE.ShaderMaterial({ uniforms: this.u, transparent: true, depthWrite: false, side: THREE.DoubleSide, vertexShader: V, fragmentShader: `uniform float t; varying vec3 p; varying vec2 u; ${ONES}

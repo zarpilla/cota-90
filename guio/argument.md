@@ -36,7 +36,7 @@ i al 10 ja no n'hi ha.
 | 7 | 61–70 | **La porta** | separades, cada cop més a prop | `maquines` / `galeries` | L'Iri l'hi va obrint. Al final del capítol es troben (sala 70, sense cap puzle) | Contrapesos entre totes dues, llum compartida |
 | 8 | 71–80 | **Juntes** | juntes | `bombes`, `nucli` | Decideixen obrir les comportes. Ara ja no han de sortir: han de tornar a baixar | Fer-se d'escala, aguantar-se la porta, portar-se amunt |
 | 9 | 81–90 | **Les quatre comportes** | juntes | `poble`, sense aigua | Cada comporta que obren buida una part del poble. Tornen a sales que ja coneixem, ara seques | Les mateixes sales del principi, capgirades |
-| 10 | 91–100 | **L'alba** | juntes | `alba` | Pugen pel campanar mentre l'aigua se'n va. La Cantimplora les espera a dalt | Totes les regles; l'última sala no té cap puzle: només caminar |
+| 10 | 91–100 | **L'alba** | juntes | `alba` | Pugen per dins la torre del respirador mentre l'aigua se'n va. La Cantimplora les espera a dalt | Totes les regles; l'última sala no té cap puzle: només caminar |
 
 Les tres sales que s'han de recordar: la **70** (es troben), la **90** (l'última comporta: l'aigua baixa a totes les
 finestres) i la **100** (el poble a la llum del dia, i la nau).

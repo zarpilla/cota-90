@@ -294,9 +294,9 @@ export class Vista {
         if (r() < 0.4) { const c = x + w * 0.7; s.push(poli([[c, h], [c + 0.25, h], [c + 0.25, h + t + 0.5], [c, h + t + 0.5]])); }
         s.push(poli(r() < 0.7 ? [[x, -4], [x + w, -4], [x + w, h], [x + w + 0.12, h], [x + w / 2, h + t], [x - 0.12, h], [x, h]] : [[x, -4], [x + w, -4], [x + w, h + t], [x, h]])); x += w + (r() < 0.3 ? 0.5 + r() : 0);
       }
-      // (el campanar: sempre darrere d'una finestra, i prou alt perquè s'hi vegi la punta)
+      // (la torre del respirador: sempre darrere d'una finestra, i prou alta perquè se'n vegi la tapa)
       const f = capa === 1 && A.fora.que === 'poble' ? [...forats].sort((a, b) => b.h - a.h)[0] : undefined;
-      if (f) { const k = (this.d - z) / (this.d + FONS), X = W / 2 + (f.x - f.w * 0.42 - W / 2) * k, Y = 6.45 + (f.y + f.h * 0.62 - 6.45) * k, a = Math.min(0.5, f.w * 0.42); s.push(poli([[X - a, -4], [X + a, -4], [X + a, Y - a * 2.6], [X + a * 1.2, Y - a * 2.6], [X, Y], [X - a * 1.2, Y - a * 2.6], [X - a, Y - a * 2.6]])); }
+      if (f) { const k = (this.d - z) / (this.d + FONS), X = W / 2 + (f.x - f.w * 0.42 - W / 2) * k, Y = 6.45 + (f.y + f.h * 0.62 - 6.45) * k, a = Math.min(0.5, f.w * 0.42); const b = Y - a * 2.1, t = a * 0.2; s.push(poli([[X - a, -4], [X + a, -4], [X + a, b], [X - a, b]]), poli([[X - a * 1.2, Y - t], [X + a * 1.2, Y - t], [X + a * 1.2, Y], [X - a * 1.2, Y]])); for (const c of [-0.82, 0.82]) s.push(poli([[X + (c - 0.12) * a, b], [X + (c + 0.12) * a, b], [X + (c + 0.12) * a, Y], [X + (c - 0.12) * a, Y]])); for (let q = 0; q < 4; q++) { const y = b + a * (0.22 + q * 0.43); s.push(poli([[X - a * 0.9, y], [X + a * 0.9, y], [X + a * 0.9, y + a * 0.2], [X - a * 0.9, y + a * 0.2]])); } }
       const o = new THREE.Mesh(new THREE.ShapeGeometry(s), new THREE.MeshBasicMaterial({ color: A.fora.cases[capa], fog: false })); o.position.z = z; this.sala.add(o);
     });
     // --- Decoració ---
