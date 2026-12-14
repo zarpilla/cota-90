@@ -3,7 +3,7 @@ import capitols from '../dades/capitols.json' with { type: 'json' };
 import type { Pla, Portada } from './portada.ts';
 
 export interface Frase { qui: string; diu: string }
-interface Moment extends Frase { on: Pla; fa?: 'obre' | 'tanca' }
+interface Moment extends Frase { on: Pla; fa?: 'obre' | 'tanca' | 'tremola' }
 export interface Capitol { nom: string; fet?: boolean; obertura?: Moment[]; final?: Moment[] }
 export const CAPITOLS = capitols as Capitol[];
 const NOMS: Record<string, string> = { iri: 'Iri', vet: 'Vet' };
@@ -36,6 +36,7 @@ export class Escena {
       if (m.on !== on) { this.p.mira(m.on); await espera(on ? 750 : 1300); on = m.on; }
       if (this.prou) break;
       if (m.fa === 'tanca') { this.p.obre(false); setTimeout(() => this.so('reixa', 1), 330); await espera(1300); }
+      if (m.fa === 'tremola') { this.p.sacseja(3.2); this.so('gravetat', 0.7); await espera(3000); }
       mostra(m); if (m.diu) { await espera(dura(m)); mostra(null); await espera(220); }
       if (m.fa === 'obre') { this.p.obre(true); this.so('motor', 0.4); await espera(1500); }
     }

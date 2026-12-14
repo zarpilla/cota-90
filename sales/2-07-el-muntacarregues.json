@@ -2,7 +2,7 @@
   "nom": "El muntacàrregues",
   "qui": "iri",
   "ambient": "bombes",
-  "vida": ["ventilador", "ganxo", "peixos"],
+  "vida": ["regalim", "peixos"],
   "mapa": [
     "####################",
     "#.................X#",
@@ -23,6 +23,11 @@
     "P": { "tipus": "bloc", "material": "pedra" }
   },
   "basses": [],
+  "frases": [
+    { "qui": "iri", "diu": "Aquí diu «Màxim, una persona i una caixa»." },
+    { "qui": "vet", "diu": "I tu què portes?" },
+    { "qui": "iri", "diu": "Dues caixes." }
+  ],
   "pistes": [
     "Hi caps tu i una caixa.",
     "A dalt et falten dues coses: un terra i un graó.",

@@ -28,7 +28,7 @@ i al 10 ja no n'hi ha.
 | # | Sales | Capítol | Qui | Ambient | Què passa | Què hi ha de nou |
 |---|---|---|---|---|---|---|
 | 1 | 1–10 | **La reixa** | Iri i Vet, alternes | `galeries` / `servei` | Entren, l'Iri per la claveguera i la Vet pel moll de servei | Caixes, rodes, aigua, plaques, càmeres, corrent |
-| 2 | 11–20 | **Les bombes** | alternes | `bombes` / `maquines` | Aprofundeixen. Per la finestra passa una cosa molt grossa | Gravetat girada, vagonetes, miralls, ascensors |
+| 2 | 11–20 | **Les bombes** | alternes | `bombes` / `maquines` | Aprofundeixen. Per la finestra passa una cosa molt grossa | El que sap fer cadascuna (barres i fusibles), gravetat girada, vagonetes, miralls, ascensors, plataformes que van soles |
 | 3 | 21–30 | **Les parets senten** | separades, totes dues a la pantalla | `bombes` / `servei` | Es troben l'una a cada banda d'una paret, i descobreixen que el que fa una ho nota l'altra | Canviar d'una a l'altra; plaques i aigua compartides |
 | 4 | 31–40 | **El poble** | Iri sola; la Vet, de tant en tant | `poble` / `maquines` | L'Iri baixa a les cases inundades. Troba la taula parada d'algú | Cases de debò: portes, llum de ciri, corda |
 | 5 | 41–50 | **El nucli** | Vet sola; l'Iri, de tant en tant | `nucli` / `poble` | La Vet troba els plànols. La Draga és per enterrar el poble | Màquines que repeteixen el que fas (proposta de regla) |
@@ -43,14 +43,14 @@ finestres) i la **100** (el poble a la llum del dia, i la nau).
 
 ## Les sales fetes
 
-El número del fitxer ja diu el capítol. El 1 és sencer; la resta són proves a l'espera de les seves companyes.
+El número del fitxer ja diu el capítol. L'1 i el 2 són sencers; la resta són proves a l'espera de les seves companyes.
 
 | Capítol | Sales fetes |
 |---|---|
 | 1, sencer | La claveguera, El moll, La caixa, El pont, L'ull, Fusta i pedra, La balança, Tall de llum, La cisterna, La reixa |
-| 2 | De cap per avall, La vagoneta, Paraigües, El reflex, El muntacàrregues, Terra i sostre |
+| 2, sencer | La canonada, El fusible, De cap per avall, La vagoneta, Paraigües, El vaivé, El muntacàrregues, El reflex, De mà en mà, El quadre elèctric |
 | 3 | Una i l'altra, Aigua per a tu, Passa'm la llum, Puja tu, baixo jo |
-| 4 i 5 | El teu pes, Dues vegades (poble); La resclosa (nucli) |
+| 4 i 5 | El teu pes, Dues vegades (poble); La resclosa, Terra i sostre (nucli) |
 | 6 | Tancada |
 | 8 | Juntes |
 
@@ -67,6 +67,29 @@ Parlen pels comunicadors de canell, com a Aigua Verne. Les frases són a cada sa
 - **10. La reixa.** L'aigua porta el corrent a la reixa i a la càmera alhora.
 - **Final.** Cauen les reixes per on han entrat. «I ara per on sortim?» «De moment, cap avall.» Al fons, una finestra del poble
   té el llum encès. Encara no diem per què.
+
+## El que sap fer cadascuna
+
+Decidit per en Jordi el 2026-12-14: **l'Iri es penja** (la grimpadora) i **la Vet porta un fusible** (la mecànica). L'altra no ho pot
+fer, i s'entén sense cap text: les barres porten cintes taronja, com l'Iri, i les caixes de fusible són blaves, com la Vet.
+Surten al capítol 2, cadascuna en una sala seva; a partir del capítol 7 es necessiten l'una a l'altra. El capítol 1 no en té.
+
+## El capítol 2, sala a sala (proposta)
+
+- **Obertura.** Dins de la presa. «Quants pisos té, això?» «Segons el pla d'incendis, sis.» Són al quart, i els plànols, al primer.
+- **11. La canonada** (Iri). Dos fossats i dues barres. Ensenya a penjar-se; si cau, surt pels esglaons i hi torna.
+- **12. El fusible** (Vet). Un sol fusible per a dues reixes, i una caixa per aguantar la que es tancarà. Ensenya a portar-lo.
+- **13. De cap per avall** (Iri). La palanca lila. «No la toquis.» «D'acord.»
+- **14. La vagoneta** (Vet). D'un embassament buit en treuen tones de fang: primera pista del que fa la Draga.
+- **15. Paraigües** (Iri). Càmeres al sostre i caixes que fan ombra.
+- **16. El vaivé** (Vet). Una plataforma que va i ve tota sola, sense ningú. Ensenya que es pot anar a buscar una cosa a l'altra banda.
+- **17. El muntacàrregues** (Iri). «Màxim, una persona i una caixa.» Cal fer més d'un viatge.
+- **18. El reflex** (Vet). La llum i dos miralls. La paret s'esquerda «una mica».
+- **19. De mà en mà** (Iri). L'Iri va per la barra, per sobre de la càmera, i la caixa creua sola per sota. Tot tremola: no és la Vet.
+- **20. El quadre elèctric** (Vet). La reixa vol corrent i pes. Si s'emporta el fusible, la plataforma s'atura; cal trobar què més
+  deixa passar el corrent.
+- **Final.** La Draga passa a tocar de la presa. «L'has vista?» «No. L'he sentida.» Després, uns cops a la paret: és la Vet, a l'altra
+  banda. Porta al capítol 3.
 
 ## Ambients
 

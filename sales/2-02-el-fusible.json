@@ -1,0 +1,41 @@
+{
+  "nom": "El fusible",
+  "qui": "vet",
+  "ambient": "maquines",
+  "vida": ["turbina", "espurnes"],
+  "mapa": [
+    "####################",
+    "####################",
+    "####-----T##---U####",
+    "#...=....G..=..H...#",
+    "#...=....G..=..H...#",
+    "#...=....G..=..H...#",
+    "#.S.P.F..G..Q..H.X.#",
+    "E------------#######",
+    "####################",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "E": { "tipus": "font" },
+    "P": { "tipus": "fusible", "ple": true },
+    "Q": { "tipus": "fusible", "ple": false },
+    "T": { "tipus": "motor", "obre": ["G"] },
+    "U": { "tipus": "motor", "obre": ["H"] },
+    "G": { "tipus": "reixa" },
+    "H": { "tipus": "reixa" },
+    "F": { "tipus": "bloc", "material": "fusta" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "vet", "diu": "Dues caixes i un sol fusible. Estalvien." },
+    { "qui": "iri", "diu": "Te'l quedaràs?" },
+    { "qui": "vet", "diu": "Per si de cas." }
+  ],
+  "pistes": [
+    "El fusible es treu d'una caixa i es posa a l'altra.",
+    "Sense fusible, la primera reixa cau.",
+    "Una reixa no es tanca a sobre de res. Què li pots posar a sota?"
+  ],
+  "sense_solucio_si_falta": ["F", "P"]
+}

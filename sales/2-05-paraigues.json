@@ -22,6 +22,9 @@
     "P": { "tipus": "bloc", "material": "pedra" }
   },
   "basses": [],
+  "frases": [
+    { "qui": "iri", "diu": "Càmeres al sostre. Fa dia de paraigua." }
+  ],
   "pistes": [
     "Les càmeres miren a través de la reixeta, però no a través de les caixes.",
     "El que poses a dalt et fa ombra a baix.",

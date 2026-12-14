@@ -23,6 +23,11 @@
     "F": { "tipus": "bloc", "material": "fusta" }
   },
   "basses": [],
+  "frases": [
+    { "qui": "vet", "diu": "D'aquí en treuen fang. Tones." },
+    { "qui": "iri", "diu": "D'un embassament buit?" },
+    { "qui": "vet", "diu": "Això mateix." }
+  ],
   "pistes": [
     "La càmera mira tot el fossat.",
     "La caixa també pot viatjar.",

@@ -2,7 +2,7 @@
   "nom": "El reflex",
   "qui": "vet",
   "ambient": "maquines",
-  "vida": ["turbina", "vapor"],
+  "vida": ["turbina", "rata"],
   "mapa": [
     "####################",
     "#..............#...#",
@@ -24,6 +24,11 @@
     "F": { "tipus": "bloc", "material": "fusta" }
   },
   "basses": [],
+  "frases": [
+    { "qui": "vet", "diu": "Amb aquesta llum miren si la paret s'esquerda." },
+    { "qui": "iri", "diu": "I s'esquerda?" },
+    { "qui": "vet", "diu": "Una mica." }
+  ],
   "pistes": [
     "La llum ha d'arribar a l'ull de vidre de la paret.",
     "A la passarel·la només hi ha un tros de reixeta.",

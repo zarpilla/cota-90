@@ -1,0 +1,35 @@
+{
+  "nom": "El vaivé",
+  "qui": "vet",
+  "ambient": "maquines",
+  "vida": ["turbina", "ganxo"],
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#.X................#",
+    "####...............#",
+    "####.S..........F..#",
+    "#######AA.....######",
+    "########.....#######",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "A": { "tipus": "plataforma", "recorregut": [5, 0], "sola": 3 },
+    "F": { "tipus": "bloc", "material": "fusta" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "vet", "diu": "Una plataforma que va i ve, sense ningú." },
+    { "qui": "iri", "diu": "Qui la fa anar?" },
+    { "qui": "vet", "diu": "Ningú. Però ningú no l'ha aturada." }
+  ],
+  "pistes": [
+    "S'espera una estona a cada banda.",
+    "La sortida és aquí mateix, però massa amunt.",
+    "A l'altra banda hi ha un bon esglaó."
+  ],
+  "sense_solucio_si_falta": ["A", "F"]
+}

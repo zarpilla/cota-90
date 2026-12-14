@@ -1,0 +1,33 @@
+{
+  "nom": "La canonada",
+  "qui": "iri",
+  "ambient": "bombes",
+  "vida": ["peixos", "vapor"],
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#..........bbbbb.X.#",
+    "#.S..bbbb.......####",
+    "#####....###....####",
+    "######...####...####",
+    "####################",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "b": { "tipus": "barra" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "iri", "diu": "Canonades al sostre. Com a la bodega de la Cantimplora." },
+    { "qui": "vet", "diu": "No t'hi pengis." },
+    { "qui": "iri", "diu": "Massa tard." }
+  ],
+  "pistes": [
+    "Camina cap al buit: les mans ja saben què han de fer.",
+    "A la segona s'hi arriba saltant."
+  ],
+  "sense_solucio_si_falta": ["b"]
+}

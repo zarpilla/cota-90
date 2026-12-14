@@ -9,10 +9,11 @@ import type { Persona } from './persona.ts';
 
 type Std = THREE.MeshStandardMaterial;
 type Pbr = (f: string, color: string, n?: number, extra?: THREE.MeshStandardMaterialParameters) => Promise<Std>;
-export type Pla = 'portada' | 'moll' | 'claveguera' | 'fons';
+export type Pla = 'portada' | 'moll' | 'claveguera' | 'fons' | 'presa' | 'prop';
 const NIVELL = 6.55, DAVANT = 1, TERRA = 1.2;                    // la pell de l'aigua; el tall, de cara; el terra de baix, fora de la presa
 const PLANS: Record<Pla, [x: number, y: number, alt: number]> = {  // on mira la càmera i quantes caselles d'alçada hi caben
   portada: [9.8, 5.45, 11], moll: [11.9, 7.95, 4], claveguera: [16.9, 2.15, 4], fons: [5.6, 3.2, 6.4],
+  presa: [13.9, 4.7, 3.6], prop: [6.4, 4.3, 6.2],              // (presa: la galeria de dins; prop: el fons, amb la Draga passant a tocar)
 };
 const atzar = (l: number) => () => { l = (l * 1664525 + 1013904223) % 4294967296; return l / 4294967296; };
 const ONES = `float o(vec2 q){ return sin(q.x * 2.1 + t * .8) * sin(q.y * 2.9 - t * .6) + .5 * sin(q.x * 5.3 - t * 1.4 + q.y * 3.1) + .25 * sin(q.x * 11. + t * 2. - q.y * 7.); }`;
@@ -22,7 +23,7 @@ export class Portada {
   escena = new THREE.Scene();
   cam = new THREE.PerspectiveCamera(22, 1, 1, 160);
   private t = 0; private u = { t: { value: 0 }, vist: { value: 1 } };
-  private reixa = new THREE.Group(); private oberta = 0; private meta = 0; private cau = 0; private tremola = 0; private passa = -4;   // passa: quan ha començat a passar la Draga
+  private reixa = new THREE.Group(); private oberta = 0; private meta = 0; private cau = 0; private tremola = 0; private passa = -4; private aTocar = false;   // passa: quan ha començat a passar la Draga
   private ara = [...PLANS.portada]; private cap: Pla = 'portada'; private mous: ((t: number, dt: number) => void)[] = [];
   private gent: { p: Persona; x: number; y: number; cara: 1 | -1; vist: boolean }[] = [];
 
@@ -148,8 +149,8 @@ export class Portada {
     const bg = new THREE.BufferGeometry(), bp = new Float32Array(60 * 3), bf = [...Array(60)].map(() => [r(), r(), r()]); bg.setAttribute('position', new THREE.BufferAttribute(bp, 3)); const bo = new THREE.Points(bg, new THREE.PointsMaterial({ size: 0.07, map: halo, color: '#bff2ea', transparent: true, opacity: 0.6, depthWrite: false })); bo.frustumCulled = false; E.add(bo);
     this.mous.push((t) => { bf.forEach(([a, b, c], i) => { const k = (t * (0.05 + c * 0.05) + a) % 1; bp.set([[-3.2, 3.4, 9.6][i % 3] + (b - 0.5) * 0.5 + Math.sin(t + i) * 0.07, 0.3 + k * (NIVELL - 0.4), -1.2 - c * 2], i * 3); }); bg.attributes.position.needsUpdate = true; });
     const draga = new THREE.Group(), md = new THREE.MeshBasicMaterial({ color: '#04191d', fog: false, transparent: true, opacity: 0.9 }); const sil = (pts: number[][]) => { const o = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)))), md); draga.add(o); };
-    sil([[-3.6, 0], [-3, 0.9], [0.8, 1.1], [1.4, 1.7], [2.4, 1.7], [2.8, 0.9], [3.6, 0.5], [3.4, -0.5], [-3, -0.6]]); sil([[3.2, 0.3], [4.8, -0.9], [5.3, -0.6], [5.6, -1.5], [4.7, -1.6], [4.4, -1.1], [3, -0.2]]); sil([[-2.6, -0.5], [-2.2, -1.2], [1.8, -1.2], [2.2, -0.5]]); draga.position.z = -17; draga.scale.setScalar(1.25); E.add(draga);
-    const ull = brilla('#cffff0', 2.4, 0.8, 0, 0, 0); draga.add(ull); ull.position.set(3.1, 0.6, 0.1); this.mous.push((t) => { const k = ((t - this.passa + 70) % 70) / 34; draga.visible = k < 1; draga.position.x = -20 + k * 32; draga.position.y = 4.1 + Math.sin(t * 0.4) * 0.15; if (draga.position.x > 8) (ull.material as THREE.SpriteMaterial).opacity = Math.max(0, 0.8 - (draga.position.x - 8) * 0.25); else (ull.material as THREE.SpriteMaterial).opacity = 0.8; md.opacity = Math.min(0.9, Math.max(0, (13 - draga.position.x) * 0.3)); });
+    sil([[-3.6, 0], [-3, 0.9], [0.8, 1.1], [1.4, 1.7], [2.4, 1.7], [2.8, 0.9], [3.6, 0.5], [3.4, -0.5], [-3, -0.6]]); sil([[3.2, 0.3], [4.8, -0.9], [5.3, -0.6], [5.6, -1.5], [4.7, -1.6], [4.4, -1.1], [3, -0.2]]); sil([[-2.6, -0.5], [-2.2, -1.2], [1.8, -1.2], [2.2, -0.5]]); draga.scale.setScalar(1.25); E.add(draga);
+    const ull = brilla('#cffff0', 2.4, 0.8, 0, 0, 0); draga.add(ull); ull.position.set(3.1, 0.6, 0.1); this.mous.push((t) => { const k = ((t - this.passa + 70) % 70) / (this.aTocar ? 22 : 34); draga.visible = k < 1; draga.position.z = this.aTocar ? -6.9 : -17; draga.position.x = -20 + k * 32; draga.position.y = (this.aTocar ? 5 : 4.1) + Math.sin(t * 0.4) * 0.15; if (draga.position.x > 8) (ull.material as THREE.SpriteMaterial).opacity = Math.max(0, 0.8 - (draga.position.x - 8) * 0.25); else (ull.material as THREE.SpriteMaterial).opacity = 0.8; md.opacity = Math.min(0.9, Math.max(0, (13 - draga.position.x) * 0.3)); });
     this.ajunta();
   }
 
@@ -170,7 +171,9 @@ export class Portada {
     for (const [qui, x, y, cara, vist] of [['vet', 11.35, 7.27, 1, vet], ['iri', 18, TERRA, -1, iri]] as const) { const p = this.persones[qui]!; if (!vist) continue; this.escena.add(p.grup); p.grup.visible = true; p.grup.position.set(x, y, 0.15); p.trepitja = p.sona = p.calla = () => {}; const g = { p, x, y, cara, vist }; this.gent.push(g); p.teletransporta(this.gest(g)); }
   }
   private gest(g: { x: number; y: number; cara: 1 | -1 }) { return { prepara: false, espera: false, pes: 1, puja: null, x: g.x, y: g.y, z: 0, rumb: null, cara: g.cara, terra: true, vy: 0, empeny: false, vora: null, girat: false, mal: '', mira: null, toca: null } as Parameters<Persona['anima']>[0]; }
-  mira(p: Pla, alMoment = false): void { this.cap = p; if (p === 'fons') this.passa = this.t - 20; if (alMoment) this.ara = [...PLANS[p]]; }
+  mira(p: Pla, alMoment = false): void { this.cap = p; if (p === 'fons' || p === 'prop') { this.passa = this.t - (p === 'prop' ? 9.8 : 20); this.aTocar = p === 'prop'; } if (alMoment) this.ara = [...PLANS[p]]; }
+  /** Tot tremola una estona (la Draga, que passa). */
+  sacseja(segons: number): void { this.tremola = segons; }
   obre(si: boolean): void { this.meta = si ? 1 : 0; this.cau = 0; if (!si) this.tremola = 0; }
 
   pinta(dt: number, aspecte: number): void {
@@ -179,7 +182,7 @@ export class Portada {
     this.reixa.position.y = TERRA + 0.63 + this.oberta * 1.12; this.tremola = Math.max(0, this.tremola - dt);
     for (const m of this.mous) m(t, dt); for (const g of this.gent) g.p.anima(this.gest(g), dt);
     const k = 1 - Math.exp(-dt * 2.2); PLANS[this.cap].forEach((v, i) => { this.ara[i] += (v - this.ara[i]) * k; });
-    const [x, y, alt] = this.ara, tan = Math.tan(THREE.MathUtils.degToRad(this.cam.fov / 2)), d = Math.max(alt / 2 / tan, (alt * 1.74) / 2 / tan / aspecte) + DAVANT, s = this.tremola * 0.06;
+    const [x, y, alt] = this.ara, tan = Math.tan(THREE.MathUtils.degToRad(this.cam.fov / 2)), d = Math.max(alt / 2 / tan, (alt * 1.74) / 2 / tan / aspecte) + DAVANT, s = Math.min(0.5, this.tremola) * 0.06;
     this.cam.aspect = aspecte; this.cam.updateProjectionMatrix(); const px = Math.sin(t * 0.17) * 0.25 * (alt / 11);
     this.cam.position.set(x + px + (Math.random() - 0.5) * s, y + 2.5 * (alt / 11) + (Math.random() - 0.5) * s, d); this.cam.lookAt(x + px * 0.3, y, 0);
     const f = this.escena.fog as THREE.Fog; f.near = d + 1; f.far = d + 34;

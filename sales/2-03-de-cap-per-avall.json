@@ -23,6 +23,11 @@
     "P": { "tipus": "bloc", "material": "pedra" }
   },
   "basses": [],
+  "frases": [
+    { "qui": "iri", "diu": "Hi ha una palanca lila." },
+    { "qui": "vet", "diu": "No la toquis." },
+    { "qui": "iri", "diu": "D'acord." }
+  ],
   "pistes": [
     "Quan gires la palanca, tot cau cap a l'altra banda.",
     "La placa és al sostre.",

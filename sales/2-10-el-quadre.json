@@ -1,0 +1,43 @@
+{
+  "nom": "El quadre elèctric",
+  "qui": "vet",
+  "ambient": "maquines",
+  "vida": ["turbina", "pantalla"],
+  "mapa": [
+    "####################",
+    "####################",
+    "###------#####E#####",
+    "#..=....=.....=..H.#",
+    "#..=....=.....=..H.#",
+    "#..=....=.....=..H.#",
+    "#S.PF..M=.....QB.HX#",
+    "E----.--TAA...-U####",
+    "#########.....######",
+    "#########.....######",
+    "####################"
+  ],
+  "peces": {
+    "E": { "tipus": "font" },
+    "P": { "tipus": "fusible", "ple": true },
+    "Q": { "tipus": "fusible", "ple": false },
+    "T": { "tipus": "motor", "obre": [], "mou": ["A"] },
+    "A": { "tipus": "plataforma", "recorregut": [3, 0], "sola": 3 },
+    "U": { "tipus": "motor", "obre": ["H"] },
+    "B": { "tipus": "placa", "obre": ["H"] },
+    "H": { "tipus": "reixa", "cal": "tot" },
+    "F": { "tipus": "bloc", "material": "fusta" },
+    "M": { "tipus": "bloc", "material": "metall" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "vet", "diu": "D'aquí surt el corrent de tota la planta." },
+    { "qui": "iri", "diu": "No el tallis." },
+    { "qui": "vet", "diu": "Només n'agafaré un tros." }
+  ],
+  "pistes": [
+    "La reixa vol dues coses alhora: corrent i pes.",
+    "Si t'emportes el fusible, la plataforma s'atura.",
+    "Què més deixa passar el corrent?"
+  ],
+  "sense_solucio_si_falta": ["P", "F", "M", "A"]
+}

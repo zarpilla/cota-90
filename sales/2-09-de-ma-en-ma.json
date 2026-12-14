@@ -1,0 +1,36 @@
+{
+  "nom": "De mà en mà",
+  "qui": "iri",
+  "ambient": "bombes",
+  "vida": ["ombra", "regalim"],
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#..................#",
+    "#.bbbbbbbbbb.......#",
+    "#................X.#",
+    "##...C......#..#####",
+    "###SF..........#####",
+    "######A........#####",
+    "######.........#####",
+    "######.........#####",
+    "####################"
+  ],
+  "peces": {
+    "b": { "tipus": "barra" },
+    "C": { "tipus": "raig", "mena": "camera", "cap": "dreta" },
+    "A": { "tipus": "plataforma", "recorregut": [7, 0], "sola": 3 },
+    "F": { "tipus": "bloc", "material": "fusta" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "iri", "diu": "Vet, tremola tot." },
+    { "qui": "vet", "diu": "No soc jo." }
+  ],
+  "pistes": [
+    "La plataforma et porta a l'altra banda, però et deixa massa avall.",
+    "La caixa hi pot anar sense tu.",
+    "Tu per dalt, i ella per baix."
+  ],
+  "sense_solucio_si_falta": ["b", "A", "F"]
+}
