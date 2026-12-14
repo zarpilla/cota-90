@@ -17,6 +17,7 @@ import { Vida, type Sona } from './vida.ts';
 import { Portada } from './portada.ts';
 import { alFons, altPorta, ANGLE, DAVANT, esVeu, FONS, lloc as onEs, quadre, ull } from './camera.ts';
 import { Davant } from './davant.ts';
+import { T } from './text.ts';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const ZB = -0.34;                       // les barres on es penja, una mica endins
@@ -111,6 +112,7 @@ export class Vista {
   persones: Partial<Record<'iri' | 'vet' | 'juana', Persona>> = {};
   private canonades: Std[] = []; private juana: { p: Persona; x: number; meta: number; casa: NonNullable<Mon['sala']['casa']>; volta: number; tapa: (Std | THREE.MeshBasicMaterial)[]; vista: boolean } | null = null;      // (les canonades, en l'ordre de les claus de pas)
   private elles: Ella[] = []; private capgirada = 0;
+  private enlluerna = 0;                 // quant cable hi ha encès (vegeu `halos`)
   private t = 0; private gir = 0; private mal = 0; private sacseja = 0; private d = 30;
   lupa = 0;                              // (per a les proves: la càmera, a aquesta distància de la jugadora)
   private portes: Porta[] = []; private fulles: { o: THREE.Object3D; s: number; p: Porta }[] = []; private passa: Passa | null = null;
@@ -132,7 +134,7 @@ export class Vista {
     this.contra = new THREE.DirectionalLight('#7fd0d6', 0.55); this.contra.position.set(6, 6, -12);
     this.escena.add(this.hemi, this.focus, this.focus.target, this.contra, this.sala);
     this.comp = new EffectComposer(this.r, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }));
-    this.bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), 0.42, 0.55, 0.9);
+    this.bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), 0.42, 0.55, 0.9); this.halos(0);
     this.grau = new ShaderPass(GRAU);
     this.pase = new RenderPass(this.escena, this.cam); this.comp.addPass(this.pase); this.comp.addPass(this.bloom); this.comp.addPass(new OutputPass()); this.comp.addPass(this.grau);
     addEventListener('resize', () => this.mida()); this.mida();
@@ -169,9 +171,12 @@ export class Vista {
     this.marca = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.13, 4), new THREE.MeshBasicMaterial({ color: '#ffe2a8', transparent: true, fog: false })); this.marca.rotation.x = Math.PI; this.marca.visible = false; this.escena.add(this.marca);
   }
 
+  /** El halo de cada cosa encesa se suma al de les altres: amb molt cable encès (`k`, de 0 a 1) ha de ser més fluix i més estret, o ho tenyeix tot. */
+  private halos(k: number): void { this.enlluerna = k; this.bloom.strength = 0.42 - 0.23 * k; this.bloom.radius = 0.55 - 0.35 * k; }
+
   /** La portada, en lloc de la sala. */
   pintaPortada(dt: number): void {
-    const p = this.portada; this.t += dt; p.pinta(dt, innerWidth / innerHeight); this.pase.scene = p.escena; this.pase.camera = p.cam;
+    const p = this.portada; this.t += dt; this.halos(0); p.pinta(dt, innerWidth / innerHeight); this.pase.scene = p.escena; this.pase.camera = p.cam;
     this.grau.uniforms.t.value = this.t % 10; this.grau.uniforms.mal.value = this.mal = 0; this.comp.render(dt);
   }
 
@@ -471,7 +476,7 @@ export class Vista {
     // --- El rètol de la Kessel ---
     if (lloc) {
       const cv = document.createElement('canvas'); cv.width = 512; cv.height = 256; const q = cv.getContext('2d')!; q.fillStyle = A.fora.que === 'poble' && A.llum === 'fluorescent' ? '#27424a' : '#d9d3c4';
-      q.font = '900 190px "Arial Narrow", "Helvetica Neue", Arial, sans-serif'; q.fillText(String(num + 1).padStart(2, '0'), 10, 168); q.font = '700 34px "Arial Narrow", Arial, sans-serif'; q.fillText('KESSEL S.A. · RESCLOSA 90', 14, 222);
+      q.font = '900 190px "Arial Narrow", "Helvetica Neue", Arial, sans-serif'; q.fillText(String(num + 1).padStart(2, '0'), 10, 168); q.font = '700 34px "Arial Narrow", Arial, sans-serif'; q.fillText(`${T.empresa} · ${T.titol}`.toUpperCase(), 14, 222, 490);
       q.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 900; i++) { q.globalAlpha = r() * 0.6; q.beginPath(); q.arc(r() * 512, r() * 256, r() * 5, 0, 7); q.fill(); }
       const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; const o = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 1.25), new THREE.MeshStandardMaterial({ map: t, transparent: true, opacity: 0.4, roughness: 1, depthWrite: false })); o.position.set(lloc[0], lloc[1], -FONS + 0.012); o.receiveShadow = true; this.sala.add(o);
     }
@@ -1015,7 +1020,8 @@ export class Vista {
     for (const p of this.plaques) p.o.position.y += (p.y - (actives.has(p.f as never) ? 0.055 * p.signe : 0) - p.o.position.y) * suau;
     for (const l of this.llums) { const on = actives.has(l.f as never); l.mat.emissive.set(on ? l.color : '#ff5640'); l.mat.emissiveIntensity = on ? 3 : 0.9; }
     for (const r of this.reixes) { const y = r.y + (e.obertes.includes(r.lletra) ? r.puja : 0); r.o.position.y += (y - r.o.position.y) * (1 - Math.exp(-dt * 6)); if (r.led) { const on = e.obertes.includes(r.lletra); r.led.emissive.set(on ? '#8dff9a' : '#ff5640'); r.led.emissiveIntensity = on ? 3 : 1.3; } }
-    for (const c of this.cables) c.m.material = corrent.has(c.k) ? this.encesos.cableOn : this.encesos.cableOff;
+    const encesos = new Set<number>(); for (const c of this.cables) { const on = corrent.has(c.k); c.m.material = on ? this.encesos.cableOn : this.encesos.cableOff; if (on) encesos.add(c.k); }
+    this.halos(this.enlluerna + (THREE.MathUtils.clamp((encesos.size - 6) / 18, 0, 1) - this.enlluerna) * (1 - Math.exp(-dt * 8)));
     this.encesos.cableOn.emissiveIntensity = 2.2 + Math.sin(this.t * 23) * 0.25;
     let k = 0; const vius = new Set(m.fixes.filter((f) => { const p = m.sala.peces[f.lletra]; return p.tipus === 'raig' && !e.apagats.includes(f.lletra) && (!p.corrent || corrent.has(f.y * W + f.x)); }).map((f) => f.lletra));
     for (const c of this.caps) c.mat.emissiveIntensity = vius.has(c.lletra) ? 4 : 0.05;

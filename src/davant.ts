@@ -10,21 +10,23 @@ import { aFondaria, DAVANT, eix, quadre } from './camera.ts';
 const PX = 64, MARGE = 0.6, LLUNY = 4000;       // píxels per casella; aire al voltant, perquè la vora es fongui; on es dibuixa la forma de la qual només es vol l'ombra
 
 export class Davant {
-  private pengen: { o: THREE.Object3D; f: number; a: number }[] = []; private giren: { o: THREE.Object3D; v: number }[] = [];
+  private pengen: { o: THREE.Object3D; f: number; a: number }[] = []; private giren: { o: THREE.Object3D; v: number }[] = []; private posades = 0;
 
   munta(m: Mon, pare: THREE.Group, boira: string): void {
-    this.pengen = []; this.giren = [];
-    const d = quadre(16 / 9).d;
-    for (const [i, s] of (m.sala.davant ?? []).entries()) {
-      const e = eix(s), xs = e.punts.map((p) => p[0]), ys = e.punts.map((p) => p[1]), g = e.gruix / 2 + MARGE;
-      const x0 = Math.min(...xs) - g, x1 = Math.max(...xs) + g, y0 = Math.min(...ys) - g, y1 = Math.max(...ys) + g, k = (d + DAVANT - s.z) / d;
-      const t = new THREE.CanvasTexture(this.pinta2d(s, x0, x1, y0, y1, boira)); t.colorSpace = THREE.SRGBColorSpace;
-      const pla = new THREE.Mesh(new THREE.PlaneGeometry((x1 - x0) * k, (y1 - y0) * k), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, fog: false })); pla.renderOrder = 20;
-      // (penja del seu punt de dalt, per poder-se gronxar)
-      const roda = s.que === 'engranatge', dalt: [number, number] = roda ? s.de : [(x0 + x1) / 2, y1], o = new THREE.Group(), [X, Y] = aFondaria(m, dalt, s.z); o.position.set(X, Y, s.z); pla.position.y = roda ? 0 : (-(y1 - y0) * k) / 2; o.add(pla); pare.add(o);
-      if (s.que === 'engranatge') this.giren.push({ o, v: i % 2 ? -0.07 : 0.07 });
-      if (s.que === 'cadena' || s.que === 'alga' || s.que === 'arrel' || s.que === 'cable') this.pengen.push({ o, f: i * 2.1, a: { cadena: 0.018, alga: 0.035, arrel: 0.006, cable: 0.004 }[s.que] });
-    }
+    this.pengen = []; this.giren = []; this.posades = 0;
+    for (const s of m.sala.davant ?? []) this.posa(s, pare, boira, quadre(16 / 9).d, (p, z) => aFondaria(m, p, z));
+  }
+  /** Una silueta, amb la càmera a `d` del tall; `on` diu on ha d'anar, a la seva fondària, un punt de la pantalla. */
+  posa(s: Silueta, pare: THREE.Object3D, boira: string, d: number, on: (p: [number, number], z: number) => [number, number]): THREE.MeshBasicMaterial {
+    const i = this.posades++, e = eix(s), xs = e.punts.map((p) => p[0]), ys = e.punts.map((p) => p[1]), g = e.gruix / 2 + MARGE;
+    const x0 = Math.min(...xs) - g, x1 = Math.max(...xs) + g, y0 = Math.min(...ys) - g, y1 = Math.max(...ys) + g, k = (d + DAVANT - s.z) / d;
+    const t = new THREE.CanvasTexture(this.pinta2d(s, x0, x1, y0, y1, boira)); t.colorSpace = THREE.SRGBColorSpace;
+    const mat = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, fog: false }), pla = new THREE.Mesh(new THREE.PlaneGeometry((x1 - x0) * k, (y1 - y0) * k), mat); pla.renderOrder = 20;
+    // (penja del seu punt de dalt, per poder-se gronxar)
+    const roda = s.que === 'engranatge', dalt: [number, number] = roda ? s.de : [(x0 + x1) / 2, y1], o = new THREE.Group(), [X, Y] = on(dalt, s.z); o.position.set(X, Y, s.z); pla.position.y = roda ? 0 : (-(y1 - y0) * k) / 2; o.add(pla); pare.add(o);
+    if (s.que === 'engranatge') this.giren.push({ o, v: i % 2 ? -0.07 : 0.07 });
+    if (s.que === 'cadena' || s.que === 'alga' || s.que === 'arrel' || s.que === 'cable') this.pengen.push({ o, f: i * 2.1, a: { cadena: 0.018, alga: 0.035, arrel: 0.006, cable: 0.004 }[s.que] });
+    return mat;
   }
   pinta(t: number): void { for (const q of this.giren) q.o.rotation.z = t * q.v; for (const q of this.pengen) q.o.rotation.z = Math.sin(t * 0.8 + q.f) * q.a + Math.sin(t * 1.7 + q.f) * q.a * 0.3; }
 
