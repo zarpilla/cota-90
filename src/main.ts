@@ -4,6 +4,7 @@ import { Vista } from './vista.ts';
 import { So } from './so.ts';
 import { MATERIALS, type Cos } from './sim.ts';
 import { CAPITOLS, Escena, calla, cartell, diu } from './historia.ts';
+import { statsFeta, statsJuga, statsSala } from './estadistiques.ts';
 import { ALTRE, T, canviaIdioma, compta, omple, posaText, posaTextos, salaEn } from './text.ts';
 
 const llegides = Object.entries(import.meta.glob<Sala>('../sales/*.json', { eager: true, import: 'default' })).sort(([a], [b]) => a.localeCompare(b));
@@ -15,7 +16,7 @@ const so = new So();
 const params = new URLSearchParams(location.search);
 
 /** El nom del fitxer diu quina sala és: «1-03-la-caixa» és la tercera del capítol 1. Cada capítol en tindrà deu. */
-const ID = fitxers.map((f) => f.slice(0, 4)), capDe = (n: number) => Number(ID[n][0]), numero = (n: number) => (capDe(n) - 1) * 10 + Number(ID[n].slice(2));
+const ID = fitxers.map((f) => f.slice(0, 4)), capDe = (n: number) => Number(ID[n][0]), NOM = fitxers.map((f) => f.replace('.json', '')), numero = (n: number) => (capDe(n) - 1) * 10 + Number(ID[n].slice(2));
 const provada = params.get('sala'), demo = params.has('demo');
 
 /** El que es recorda d'una visita a l'altra. */
@@ -96,6 +97,7 @@ async function obre(n: number, torna = false): Promise<void> {
 
 /** La pantalla s'aclareix i surten de la porta: fins que no hi són, no es juga. */
 async function entra(): Promise<void> {
+  if (!partida.fetes.includes(ID[num])) statsSala(NOM[num], 0);
   void fosc(false); canviant = true; so.toca('reixa', 0.22, mon.e.x, 1.3); await vista.creua(mon); so.toca('cop_metall', 0.2, mon.e.x, 0.8); canviant = false; espera = false;
 }
 
@@ -139,12 +141,12 @@ function mostraPista(): void {
   const p = sales[num].pistes[pista]; if (!p) pista = -1;
   $('pista').hidden = !p; $('pista').textContent = p ?? ''; $('b-pista').ariaExpanded = String(!!p);
 }
-$('b-pista').onclick = () => { pista++; mostraPista(); $('b-pista').blur(); };
+$('b-pista').onclick = () => { if (!partida.fetes.includes(ID[num])) statsSala(NOM[num], 1); pista++; mostraPista(); $('b-pista').blur(); };
 $('b-surt').onclick = () => { $('b-surt').blur(); if (!canviant) surt(); };
 
 const fosc = (si: boolean) => { $('vel').style.opacity = si ? '1' : '0'; return new Promise<void>((ok) => setTimeout(ok, si ? 420 : 0)); };
 async function seguent(): Promise<void> {
-  canviant = true; calla(); if (!partida.fetes.includes(ID[num])) partida.fetes.push(ID[num]); desa(); await vista.creua(mon); await fosc(true);
+  canviant = true; calla(); if (!partida.fetes.includes(ID[num])) { partida.fetes.push(ID[num]); statsFeta(NOM[num]); } desa(); await vista.creua(mon); await fosc(true);
   const ultima = num + 1 >= sales.length, cap = capDe(num);
   if (!demo && (ultima || capDe(num + 1) !== cap) && CAPITOLS[cap - 1].fet) { await tancaCapitol(cap); return; }
   if (!ultima) { await obre(num + 1); await entra(); return; }
@@ -166,14 +168,14 @@ function portada(): void {
   $(hiHa ? 'm-continua' : 'm-nova').focus({ preventScroll: true });
 }
 function surt(): void { so.toca('canvi', 0.3); void fosc(true).then(() => { portada(); void fosc(false); }); }
-async function juga(n: number): Promise<void> { so.desperta(); $('portada').classList.remove('hi'); await fosc(true); $('sales').hidden = true; await obre(n); await entra(); }
+async function juga(n: number): Promise<void> { statsJuga(partida.fetes.length === 0); so.desperta(); $('portada').classList.remove('hi'); await fosc(true); $('sales').hidden = true; await obre(n); await entra(); }
 async function representa(ms: NonNullable<(typeof CAPITOLS)[0]['obertura']>): Promise<void> {
   mode = 'escena'; escena = new Escena(vista.portada, (nom, vol) => (nom === 'motor' ? so.toca('palanca', vol, 16) : so.toca(nom, vol, 16)), fosc); $('salta').hidden = false;
   await escena.fes(ms); escena = null; $('salta').hidden = true;
 }
 /** Un capítol des del principi: l'obertura, el cartell i la primera sala. */
 async function comenca(cap = 1): Promise<void> {
-  const n = ID.findIndex((_, i) => capDe(i) === cap);
+  const n = ID.findIndex((_, i) => capDe(i) === cap); statsJuga(cap === 1);
   so.desperta(); partida.segons = partida.enreres = 0; partida.sala = ID[n]; if (cap === 1) partida.fetes = partida.fetes.filter((f) => !CAPITOLS[Number(f[0]) - 1].fet); desa();
   const ob = CAPITOLS[cap - 1].obertura ?? [];
   if (cap > 1) { await fosc(true); aPortada(false, false); if (cap === 9) vista.portada.comesta(4.6); $('fi').hidden = $('sales').hidden = true; if (ob[0]) vista.portada.mira(ob[0].on, true); }

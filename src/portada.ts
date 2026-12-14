@@ -21,7 +21,7 @@ export type Pla = 'portada' | 'moll' | 'claveguera' | 'fons' | 'presa' | 'prop';
 const NIVELL = 6.55, DAVANT = 1, TERRA = 1.2;                    // la pell de l'aigua; el tall, de cara; el terra de baix, fora de la presa
 const PLANS: Record<Pla, [x: number, y: number, alt: number]> = {  // on mira la càmera i quantes caselles d'alçada hi caben
   portada: [9.8, 6.5, 13], moll: [11.2, 8.1, 6.6], claveguera: [16.2, 3.3, 6.6], fons: [5.6, 3.2, 6.8],
-  presa: [13.9, 4.7, 4.6], prop: [6.4, 4.3, 6.6],              // (presa: la galeria de dins; prop: el fons, amb la Draga passant a tocar)
+  presa: [13.8, 4.6, 5.2], prop: [6.4, 4.3, 6.6],              // (presa: la galeria de dins; prop: el fons, amb la Draga passant a tocar)
 };
 const ALBA = 6.7, pos = (o: THREE.Object3D) => ({ o, y: o.position.y });
 const ULL = [-5, 2.7], AMPLE = 16 / 9;                            // quant se separa la càmera del mig, a la portada; a les escenes, en proporció
@@ -43,7 +43,7 @@ export class Portada {
   private reixa = new THREE.Group(); private oberta = 0; private meta = 0; private cau = 0; private tremola = 0; private passa = -4; private aTocar = false; private morse = -1;   // passa: quan ha començat a passar la Draga
   private nau = new THREE.Group(); private baixen: { o: THREE.Object3D; y: number }[] = []; private metaAigua = NIVELL;
   private ara = [...PLANS.portada]; private cap: Pla = 'portada'; private mous: ((t: number, dt: number) => void)[] = [];
-  private gent: { p: Persona; x: number; y: number; cara: 1 | -1 }[] = []; private tub!: Std; private llumGaleria!: THREE.PointLight;
+  private gent: { p: Persona; x: number; y: number; z: number; cara: 1 | -1 }[] = []; private tub!: Std; private llumGaleria!: THREE.PointLight;
 
   constructor(private persones: Partial<Record<'iri' | 'vet' | 'juana', Persona>>, entorn: THREE.Texture | null) {
     this.escena.environment = entorn; this.escena.environmentIntensity = 0.14;
@@ -89,12 +89,12 @@ export class Portada {
     });
 
     // --- La presa, tallada ---
-    const galeria = [[13.15, 4.15], [15.05, 4.15], [15.05, 5.35], [13.15, 5.35]];
+    const galeria = [[12.85, 3.5], [14.8, 3.5], [14.8, 5.55], [12.85, 5.55]];
     extrudeix([[12.4, -11], [12.4, 8], [14.5, 8], [14.5, 6.9], [16.12, 2.45], [14.1, 2.45], [14.1, TERRA], [16.6, TERRA], [21.05, -11]], [galeria], 34, [tall, formigo], DAVANT - 34);
-    for (const [x, y, w, h, c] of [[14.1, 4.75, 2, 1.3, '#f0b068'], [15.2, 1.8, 2.4, 1.4, '#3a4a44']] as const) { caixa(w, h, 0.1, formigo, x, y, -1.7); if (c !== '#3a4a44') { const l = new THREE.PointLight(c, 7, 4, 1.6); l.position.set(x - 0.2, y + 0.3, -0.4); E.add(l); this.llumGaleria = l; } }
+    for (const [x, y, w, h, c] of [[13.82, 4.52, 2.1, 2.2, '#f0b068'], [15.2, 1.8, 2.4, 1.4, '#3a4a44']] as const) { caixa(w, h, 0.1, formigo, x, y, c === '#3a4a44' ? -1.7 : -3); if (c !== '#3a4a44') { const l = new THREE.PointLight(c, 13, 6, 1.6); l.position.set(x - 0.15, y + 0.7, -0.7); E.add(l); this.llumGaleria = l; } }
     // (a la galeria: una escala, canonades i un llum)
-    for (const x of [14.5, 14.75]) caixa(0.04, 1.3, 0.04, fosc, x, 4.75, -1.2); for (let k = 0; k < 6; k++) caixa(0.25, 0.03, 0.03, fosc, 14.62, 4.25 + k * 0.2, -1.2);
-    this.tub = llum('#ffd9a0', 4); caixa(0.5, 0.05, 0.12, this.tub, 13.9, 5.28, -0.6).castShadow = false; for (const y of [4.95, 5.1]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.9, 10), ferro); c.rotation.z = Math.PI / 2; c.position.set(14.1, y, -1.45); E.add(c); }
+    for (const x of [14.35, 14.6]) caixa(0.04, 2.1, 0.04, fosc, x, 4.53, -2.6); for (let k = 0; k < 13; k++) caixa(0.25, 0.025, 0.03, fosc, 14.475, 3.6 + k * 0.155, -2.6);
+    this.tub = llum('#ffd9a0', 4); caixa(0.5, 0.05, 0.12, this.tub, 13.65, 5.49, -0.8).castShadow = false; for (const y of [5.15, 5.3]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.95, 10), ferro); c.rotation.z = Math.PI / 2; c.position.set(13.82, y, -2.8); E.add(c); }
     // (la corona: baranes i fanals que s'allunyen, i la caseta del moll)
     caixa(2.3, 0.14, 34.1, formigo, 13.45, 8.05, DAVANT - 17);
     for (const x of [12.45, 14.45]) { for (const y of [8.4, 8.75]) caixa(0.035, 0.035, 34, fosc, x, y, DAVANT - 17.1); for (let z = 0.8; z > -32; z -= 1.4) if (!(x < 13 && z > -0.9)) caixa(0.04, 0.7, 0.04, fosc, x, 8.45, z); }
@@ -211,13 +211,13 @@ export class Portada {
     this.oberta = this.meta = oberta ? 1 : 0; this.cau = 0; this.posa([...(vet ? [['vet', 11.35, 7.27, 1] as const] : []), ...(iri ? [['iri', 18, TERRA, -1] as const] : [])]);
   }
   /** Qui es veu, i on. Les altres surten de l'escena. */
-  private posa(qui: (readonly ['iri' | 'vet' | 'juana', x: number, y: number, cara: 1 | -1])[]): void {
+  private posa(qui: (readonly ['iri' | 'vet' | 'juana', x: number, y: number, cara: 1 | -1, z?: number])[]): void {
     for (const p of Object.values(this.persones)) if (p.grup.parent === this.escena) p.grup.removeFromParent();
-    this.gent = qui.map(([q, x, y, cara]) => { const p = this.persones[q]!, g = { p, x, y, cara }; this.escena.add(p.grup); p.grup.visible = true; p.trepitja = p.sona = p.calla = () => {}; p.teletransporta(this.gest(g)); return g; });
+    this.gent = qui.map(([q, x, y, cara, z = 0]) => { const p = this.persones[q]!, g = { p, x, y, cara, z }; this.escena.add(p.grup); p.grup.visible = true; p.trepitja = p.sona = p.calla = () => {}; p.teletransporta(this.gest(g)); return g; });
   }
   /** Qui hi ha a la galeria de la presa. Mentre estan separades, la de la Vet no és la de l'Iri: té la llum més freda. */
   galeria(qui: ('iri' | 'vet')[]): void {
-    const Y = 4.15; this.posa(qui.length > 1 ? [['iri', 13.72, Y, 1], ['vet', 14.38, Y, -1]] : qui[0] === 'vet' ? [['vet', 14.2, Y, -1]] : [['iri', 13.85, Y, 1]]);
+    const Y = 3.5, Z = -1.1; this.posa(qui.length > 1 ? [['iri', 13.5, Y, 1, Z], ['vet', 14.15, Y, -1, Z]] : qui[0] === 'vet' ? [['vet', 14, Y, -1, Z]] : [['iri', 13.6, Y, 1, Z]]);
     const freda = qui.length === 1 && qui[0] === 'vet'; this.tub.emissive.set(freda ? '#cfe6dc' : '#ffd9a0'); this.llumGaleria.color.set(freda ? '#a9cfc4' : '#f0b068');
   }
   private gest(g: { x: number; y: number; cara: 1 | -1 }) { return { prepara: false, espera: false, pes: 1, puja: null, x: g.x, y: g.y, z: 0, rumb: null, cara: g.cara, terra: true, vy: 0, empeny: false, vora: null, girat: false, mal: '', mira: null, toca: null } as Parameters<Persona['anima']>[0]; }
@@ -234,7 +234,7 @@ export class Portada {
     this.reixa.position.y = TERRA + 0.63 + this.oberta * 1.12; this.tremola = Math.max(0, this.tremola - dt);
     this.cel.passa(t, dt, this.cap === 'portada'); this.u.fosc.value = this.cel.nums.llums;
     { const d = this.metaAigua - this.u.nivell.value; this.u.nivell.value += Math.sign(d) * Math.min(Math.abs(d), dt * 0.9); for (const q of this.baixen) q.o.position.y = q.y + this.u.nivell.value - NIVELL; }
-    for (const m of this.mous) m(t, dt); for (const g of this.gent) g.p.anima(this.gest(g), dt);
+    for (const m of this.mous) m(t, dt); for (const g of this.gent) { g.p.anima(this.gest(g), dt); g.p.grup.position.z = g.z; }
     const k = 1 - Math.exp(-dt * 2.2); PLANS[this.cap].forEach((v, i) => { this.ara[i] += (v - this.ara[i]) * k; });
     const [x, y, alt] = this.ara, h = Math.max(alt, (alt * 1.74) / aspecte), w = h * aspecte, d = h / 2 / TAN, s = Math.min(0.5, this.tremola) * 0.06, e = alt / PLANS.portada[2];
     // (la càmera va i ve a poc a poc, i segueix una mica el ratolí; el tall no es mou de lloc)
