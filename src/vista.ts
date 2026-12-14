@@ -331,6 +331,9 @@ export class Vista {
     const sostre = (x: number) => { for (let y = H - 1; y >= 0; y--) if (m.tiles[y][Math.floor(x)] === '') return y + 1; return H; };
     const portes = this.portes.map((p) => [p.x, p.y + 0.8]), altaP = Math.max(...this.portes.map((p) => p.y));
     const aPorta = (x: number, y: number, mx: number, my: number) => portes.some(([a, b]) => Math.abs(a - x) < mx && Math.abs(b - y) < my);
+    // El tros de paret que queda darrere d'una reixa tancada. Va de la paret fins a tocar de qui mira: com més lluny del mig, més en tapa.
+    const reixes = m.reixes.map((f) => { const p = (v: number, mig: number) => mig + (v - mig) * 1.13, a = f.x + 0.5, b = p(a, W / 2); return [Math.min(a, b) - 0.15, Math.max(a, b) + 0.15, Math.min(f.y, p(f.y, 6.45)), Math.max(f.y + 1, p(f.y + 1, 6.45))]; });
+    const rereReixa = (x: number, y: number, mx: number, my: number) => reixes.some(([x0, x1, y0, y1]) => x + mx > x0 && x - mx < x1 && y + my > y0 && y - my < y1);
     // --- Finestres ---
     const [mena, quantes] = A.finestres;
     const contorn = (x: number, y: number, w: number, h: number): [number, number][] => {
@@ -338,14 +341,25 @@ export class Vista {
       if (mena === 'arc') return [[x - w, y - h], [x + w, y - h], ...[...Array(17)].map((_, k): [number, number] => [x + Math.cos(k * Math.PI / 16) * w, y + h - w + Math.sin(k * Math.PI / 16) * w])];
       return [[x - w, y - h], [x + w, y - h], [x + w, y + h], [x - w, y + h]];
     };
-    const forats: { x: number; y: number; w: number; h: number }[] = [];
-    for (let k = 0; k < 700 && forats.length < quantes; k++) {
-      const R = 1.05 + r() * 0.7, w = mena === 'tira' ? R * 1.75 : mena === 'cases' ? 0.42 + r() * 0.12 : mena === 'arc' ? R * 0.72 : R, h = mena === 'tira' ? 0.62 : mena === 'cases' ? 0.62 : mena === 'arc' ? R * 1.15 : R;
-      const x = 1.5 + w + r() * (W - 3 - 2 * w), y = 4.2 + r() * 4.8;
-      if (lliure(x - w, x + w, y - h, y + h) < 0.9 || forats.some((f) => Math.abs(f.x - x) < f.w + w + 0.7 && Math.abs(f.y - y) < f.h + h + 0.7)) continue;
-      if (aPorta(x, y, w + 1, h + 1.05)) continue;
-      const c = m.sala.casa; if (c && x + w > c.x0 - 1 && x - w < c.x1 && y + h > c.y && y - h < c.y + 3) continue;
-      forats.push({ x, y, w, h });
+    type Forat = { x: number; y: number; w: number; h: number };
+    const prova = (d: () => number, altres: Forat[], net: number): Forat | null => {
+      const R = 1.05 + d() * 0.7, w = mena === 'tira' ? R * 1.75 : mena === 'cases' ? 0.42 + d() * 0.12 : mena === 'arc' ? R * 0.72 : R, h = mena === 'tira' ? 0.62 : mena === 'cases' ? 0.62 : mena === 'arc' ? R * 1.15 : R;
+      const x = 1.5 + w + d() * (W - 3 - 2 * w), y = 4.2 + d() * 4.8;
+      if (lliure(x - w, x + w, y - h, y + h) < net || altres.some((f) => Math.abs(f.x - x) < f.w + w + 0.7 && Math.abs(f.y - y) < f.h + h + 0.7)) return null;
+      if (aPorta(x, y, w + 1, h + 1.05)) return null;
+      const c = m.sala.casa; if (c && x + w > c.x0 - 1 && x - w < c.x1 && y + h > c.y && y - h < c.y + 3) return null;
+      return { x, y, w, h };
+    };
+    const tapada = (f: Forat) => rereReixa(f.x, f.y, mena === 'cases' ? f.w * 2.15 : f.w + 0.2, f.h + (te('teulades') ? 0.5 : 0.2));      // (amb els porticons i la teuladeta)
+    const forats: Forat[] = [];
+    for (let k = 0; k < 700 && forats.length < quantes; k++) { const f = prova(r, forats, 0.9); if (f) forats.push(f); }
+    // Les que queden darrere d'una reixa van a un altre lloc o, si no n'hi ha, fora. Amb un sorteig a part, perquè la resta de la sala no es mogui.
+    const r2 = atzar(num * 977 + 14);
+    for (let i = forats.length - 1; i >= 0; i--) {
+      if (!tapada(forats[i])) continue;
+      const altres = forats.filter((_, k) => k !== i); let nova: Forat | null = null;
+      for (let k = 0; k < 700 && !nova; k++) { const f = prova(r2, altres, 1); if (f && !tapada(f)) nova = f; }
+      if (nova) forats[i] = nova; else forats.splice(i, 1);
     }
     const tapa = (x: number, marge: number) => forats.some((f) => Math.abs(f.x - x) < f.w + marge);
     const forma = new THREE.Shape([[0, 0], [W, 0], [W, H], [0, H]].map(([x, y]) => new THREE.Vector2(x, y)));
@@ -391,7 +405,7 @@ export class Vista {
       const o = new THREE.Mesh(new THREE.ShapeGeometry(s), new THREE.MeshBasicMaterial({ color: A.fora.cases[capa], fog: false })); o.position.z = z; this.sala.add(o);
     });
     // --- Decoració ---
-    const lloc = A.retol ? [...Array(80)].map(() => [2.6 + r() * 14, 5.2 + r() * 3.4]).find(([x, y]) => lliure(x - 1.2, x + 1.2, y - 0.7, y + 0.7) === 1 && !forats.some((f) => Math.abs(f.x - x) < f.w + 1.5 && Math.abs(f.y - y) < f.h + 0.8) && !aPorta(x, y, 2.2, 1.8)) : undefined;
+    const lloc = A.retol ? [...Array(80)].map(() => [2.6 + r() * 14, 5.2 + r() * 3.4]).find(([x, y]) => lliure(x - 1.2, x + 1.2, y - 0.7, y + 0.7) === 1 && !forats.some((f) => Math.abs(f.x - x) < f.w + 1.5 && Math.abs(f.y - y) < f.h + 0.8) && !aPorta(x, y, 2.2, 1.8) && !rereReixa(x, y, 1.2, 0.6) && !m.comandaments.some((c) => Math.abs(c.x + 0.5 - x) < 2 && Math.abs(c.y + 0.5 - y) < 1.2)) : undefined;
     const net = (x: number, marge: number) => !tapa(x, marge) && Math.abs((lloc?.[0] ?? -9) - x) > 1.5 && !aPorta(x, 0, Math.max(1, marge + 0.7), 99);
     if (te('pilars')) for (let x = 0.2 + r() * 2; x < W; x += 4 + r() * 2.5) if (net(x, 0.4)) this.caixa(0.5, H, 0.3, M.paret, x, H / 2, -FONS + 0.13);
     if (te('voltes')) for (let x = 1.5 + r() * 1.5; x < W; x += 4.4) {        // arcs de pedra que aguanten la volta
