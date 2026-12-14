@@ -97,5 +97,10 @@
   "cartell": [
     "L'AIGUA",
     "ÉS NOSTRA"
-  ]
+  ],
+  "gira": {
+    "titol": "Gira el mòbil",
+    "toca": "Toca la pantalla i es posarà de costat.",
+    "ma": "Posa'l de costat per jugar."
+  }
 }

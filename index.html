@@ -86,6 +86,11 @@
     #t-esq{left:18px}#t-dre{left:100px}#t-salt{right:18px}#t-usa{right:100px}#t-enr{right:18px;bottom:96px!important}#t-canvia{right:100px;bottom:96px!important}#t-ajup{right:182px}
     body:not(.dues) #t-canvia,body:not(.juntes) #t-ajup{display:none}
   }
+  #gira{display:none;position:fixed;inset:0;z-index:7;background:#0b0c0e;place-content:center;justify-items:center;gap:6px;text-align:center;padding:24px}
+  #gira i{width:44px;height:76px;border:3px solid #f2e6cc;border-radius:8px;margin-bottom:18px;animation:gira 2.4s ease-in-out infinite}
+  #gira h2{margin:0;font:400 34px/1.1 "Saira Stencil One",sans-serif}#gira p{margin:0;color:#c9d6d2}#gira .ma,#gira.ma .toca{display:none}#gira.ma .ma{display:block}
+  @keyframes gira{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
+  @media (pointer:coarse) and (orientation:portrait){#gira{display:grid}}
 </style>
 </head>
 <body>
@@ -114,6 +119,7 @@
 <button id="salta" data-t="menu.salta" hidden></button>
 <div id="frase" aria-live="polite"></div>
 <div id="capitol"><p id="cap-num"></p><h2 id="cap-nom"></h2></div>
+<div id="gira" role="alert"><i></i><h2 data-t="gira.titol"></h2><p class="toca" data-t="gira.toca"></p><p class="ma" data-t="gira.ma"></p></div>
 <div id="fi" hidden><h1 id="fi-titol"></h1><p id="fi-text"></p><div><button id="b-fi" data-t="fi.torna"></button><button id="b-mes" hidden></button></div></div>
 <script type="module" src="/src/main.ts"></script>
 </body>

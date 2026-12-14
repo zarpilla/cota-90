@@ -97,5 +97,10 @@
   "cartell": [
     "THE WATER",
     "IS OURS"
-  ]
+  ],
+  "gira": {
+    "titol": "Turn your phone",
+    "toca": "Tap the screen and it will turn sideways.",
+    "ma": "Hold it sideways to play."
+  }
 }
