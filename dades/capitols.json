@@ -31,7 +31,22 @@
       { "on": "presa", "qui": "vet", "diu": "Soc jo." }
     ]
   },
-  { "nom": "Les parets senten" },
+  {
+    "nom": "Les parets senten", "fet": true,
+    "obertura": [
+      { "on": "presa", "qui": "iri", "diu": "On ets?" },
+      { "on": "presa", "qui": "vet", "diu": "A l'altra banda d'una paret." },
+      { "on": "presa", "qui": "iri", "diu": "Gruixuda?" },
+      { "on": "presa", "qui": "vet", "diu": "De la Kessel. Més aviat prima." }
+    ],
+    "final": [
+      { "on": "presa", "qui": "vet", "diu": "Aquí s'acaba la paret. La meva galeria gira." },
+      { "on": "presa", "qui": "iri", "diu": "La meva baixa. Cap al poble." },
+      { "on": "fons", "qui": "iri", "diu": "Aquella bombeta falla.", "fa": "falla" },
+      { "on": "fons", "qui": "vet", "diu": "Falla molt bé." },
+      { "on": "fons", "qui": "iri", "diu": "Hi passo per davant. M'ho miraré." }
+    ]
+  },
   { "nom": "El poble" },
   { "nom": "El nucli" },
   { "nom": "Tancada" },

@@ -2,6 +2,7 @@
   "nom": "Aigua per a tu",
   "qui": "vet+iri",
   "ambient": "bombes",
+  "dificultat": 3,
   "vida": [
     "peixos",
     "regalim"
@@ -53,6 +54,11 @@
         2.95
       ]
     }
+  ],
+  "frases": [
+    { "qui": "vet", "diu": "Si n'obro aquí, en tindràs tu." },
+    { "qui": "iri", "diu": "I a tu, què et queda?" },
+    { "qui": "vet", "diu": "Els peus secs." }
   ],
   "pistes": [
     "L'aigua que surt d'una bassa va a parar a l'altra.",

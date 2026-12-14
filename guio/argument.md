@@ -33,12 +33,21 @@ Decidit per en Jordi el 2026-12-14: la llum del poble és de **la Juana**, la ci
 | Capítol | Què se'n sap |
 |---|---|
 | 1 i 2 | Només es veu la finestra encesa, des de la portada. Ningú no en diu res |
-| 3 | La llum fa pampallugues. «Aquella bombeta falla.» «Falla molt bé.» No hi donen més voltes |
+| 3 | Al final, la llum fa pampallugues. «Aquella bombeta falla.» «Falla molt bé.» L'Iri hi ha de passar per davant: ja s'ho mirarà |
 | 4 | L'Iri arriba a la casa i la troba a l'altra banda del vidre, amb la taula parada. Parlen, però no la pot treure |
 | 5 | La Vet troba els plànols de la Draga: els números són amb la lletra de la Juana, i alguns són mal fets expressament |
 | 8 | Obrir les comportes ja no és només tornar el poble: és l'única manera d'obrir aquella porta |
 | 9 | Amb la quarta comporta, l'aigua baixa i la Juana obre la porta ella mateixa |
 | 10 | Pugen totes tres cap a la Cantimplora |
+
+**Què fa ella, cap al final (proposta, per decidir).** Que no sigui només algú per rescatar, i sense que calgui portar-la:
+
+- **Capítol 9, des de la finestra.** A dins de la casa hi té la clau de pas de l'aire i de l'aigua. Quan l'Iri o la Vet piquen al vidre
+  (tecla E, com una roda), ella la gira i el nivell canvia. Ella és qui sap fins on baixa cada comporta: fa anys que ho mesura.
+- **L'última comporta l'obre ella.** Li falta una cosa que les altres dues li han de fer arribar: el fusible, per la bústia de la porta.
+- **Capítol 10, pujant la torre.** Camina amb elles, i en una o dues sales fa de tercer pes: es posa on li diuen i s'hi espera.
+- **El punt que tanca la història.** Els números mal fets expressament dels plànols són el que fa que la Draga s'encalli. Ho va
+  preparar ella abans que arribessin: no l'han salvat del tot, ja havia començat sola.
 
 **Compte fins al capítol 4:** cap frase, rètol ni pista no pot dir que hi ha algú, ni que la Juana ha desaparegut. Quadra amb
 Vesper, que passa després: allà ja és lliure, i la Kessel la saluda amb un «Senyora Juana. Quin plaer.»
@@ -67,13 +76,13 @@ finestres i s'obre la porta de la Juana) i la **100** (el poble a la llum del di
 
 ## Les sales fetes
 
-El número del fitxer ja diu el capítol. L'1 i el 2 són sencers; la resta són proves a l'espera de les seves companyes.
+El número del fitxer ja diu el capítol. L'1, el 2 i el 3 són sencers; la resta són proves a l'espera de les seves companyes.
 
 | Capítol | Sales fetes |
 |---|---|
 | 1, sencer | La claveguera, El moll, La caixa, El pont, L'ull, Fusta i pedra, La balança, Tall de llum, La cisterna, La reixa |
 | 2, sencer | La canonada, El fusible, De cap per avall, La vagoneta, Paraigües, El vaivé, El muntacàrregues, El reflex, De mà en mà, El quadre elèctric |
-| 3 | Una i l'altra, Aigua per a tu, Passa'm la llum, Puja tu, baixo jo |
+| 3, sencer | Una i l'altra, Fes-me ombra, Cops a la paret, Aigua per a tu, Puja tu, baixo jo, A mig camí, Passa'm la llum, L'aigua fa de cable, El correu, Les parets senten |
 | 4 i 5 | El teu pes, Dues vegades (poble); La resclosa, Terra i sostre (nucli) |
 | 6 | Tancada |
 | 8 | Juntes |
@@ -114,6 +123,25 @@ Surten al capítol 2, cadascuna en una sala seva; a partir del capítol 7 es nec
   deixa passar el corrent.
 - **Final.** La Draga passa a tocar de la presa. «L'has vista?» «No. L'he sentida.» Després, uns cops a la paret: és la Vet, a l'altra
   banda. Porta al capítol 3.
+
+## El capítol 3, sala a sala (proposta)
+
+Totes dues a la pantalla i sempre separades: hi ha una paret o un terra al mig, i no es troben. A les sales que fan servir les
+barres i els fusibles, calen totes dues coses.
+
+- **Obertura.** Ve dels cops del final del 2. «On ets?» «A l'altra banda d'una paret.»
+- **21. Una i l'altra.** La placa d'una obre la reixa de l'altra. Ensenya a canviar amb la Q.
+- **22. Fes-me ombra.** La Vet, a dalt, fa ombra amb una caixa; l'Iri, a baix, li apaga les càmeres.
+- **23. Cops a la paret.** La càmera de l'Iri va amb el corrent de la Vet. Primera sala on calen la barra i el fusible.
+- **24. Aigua per a tu.** L'aigua que surt d'una banda va a parar a l'altra.
+- **25. Puja tu, baixo jo.** Dos plats que pengen del mateix cable.
+- **26. A mig camí.** La plataforma i la càmera de l'Iri van amb el mateix fusible: cal treure'l quan ella ja ha sortit.
+- **27. Passa'm la llum.** Un raig i dos miralls, un cadascuna.
+- **28. L'aigua fa de cable.** La reixa de la Vet s'obre a través de la bassa de l'Iri. Importa qui passa abans de girar la roda.
+- **29. El correu.** La Vet envia una caixa a l'Iri per un forat on elles no poden passar.
+- **30. Les parets senten.** Un sol fusible que cal a dues bandes: l'Iri fa de pont amb una caixa de metall.
+- **Final.** Se separen: la galeria de la Vet gira i la de l'Iri baixa cap al poble. La finestra encesa fa pampallugues (són tres curtes,
+  tres llargues i tres curtes, però **ningú no ho diu**). «Aquella bombeta falla.» «Falla molt bé.»
 
 ## Ambients
 

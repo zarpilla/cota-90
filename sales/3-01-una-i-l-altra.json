@@ -2,6 +2,7 @@
   "nom": "Una i l'altra",
   "qui": "iri+vet",
   "ambient": "servei",
+  "dificultat": 1,
   "vida": [
     "peixos",
     "llum_falla"
@@ -40,6 +41,10 @@
     }
   },
   "basses": [],
+  "frases": [
+    { "qui": "iri", "diu": "Et sento sense comunicador." },
+    { "qui": "vet", "diu": "Doncs no cridis." }
+  ],
   "pistes": [
     "Amb la Q canvies d'una a l'altra. La que deixes es queda on és.",
     "La reixa d'una s'obre amb la placa de l'altra."

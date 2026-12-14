@@ -1,0 +1,44 @@
+{
+  "nom": "A mig camí",
+  "qui": "iri+vet",
+  "ambient": "maquines",
+  "dificultat": 3,
+  "vida": ["turbina"],
+  "mapa": [
+    "----------C#########",
+    "-.............J....#",
+    "-.............J....#",
+    "-S...........BJbbbX#",
+    "-##A.........#U...##",
+    "-###.........#-...##",
+    "--T-#######----#####",
+    "#..=....H..=.......#",
+    "#..=....H..=.......#",
+    "#s.P....H..Q.....X.#",
+    "###----E----########"
+  ],
+  "peces": {
+    "b": {"tipus": "barra"},
+    "P": {"tipus": "fusible", "ple": true},
+    "Q": {"tipus": "fusible", "ple": false},
+    "E": {"tipus": "font"},
+    "T": {"tipus": "motor", "obre": [], "mou": ["A"]},
+    "A": {"tipus": "plataforma", "recorregut": [9, 0], "sola": 3},
+    "C": {"tipus": "raig", "mena": "camera", "cap": "avall", "corrent": true},
+    "U": {"tipus": "motor", "obre": ["J"]},
+    "J": {"tipus": "reixa"},
+    "B": {"tipus": "placa", "obre": ["H"]},
+    "H": {"tipus": "reixa"}
+  },
+  "basses": [],
+  "frases": [
+    {"qui": "vet", "diu": "La teva plataforma i la teva càmera van amb el mateix cable."},
+    {"qui": "iri", "diu": "Doncs talla'l."},
+    {"qui": "vet", "diu": "Quan?"}
+  ],
+  "pistes": [
+    "Sense corrent, la plataforma no surt. Però si ja ha sortit, acaba el viatge.",
+    "Deixa la Vet al costat del fusible abans de pujar-hi."
+  ],
+  "sense_solucio_si_falta": ["b", "P", "A", "B"]
+}

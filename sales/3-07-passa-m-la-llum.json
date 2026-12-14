@@ -2,6 +2,7 @@
   "nom": "Passa'm la llum",
   "qui": "iri+vet",
   "ambient": "maquines",
+  "dificultat": 4,
   "vida": [
     "turbina",
     "llum_falla"
@@ -52,6 +53,11 @@
     }
   },
   "basses": [],
+  "frases": [
+    { "qui": "iri", "diu": "Tens llum?" },
+    { "qui": "vet", "diu": "Un raig." },
+    { "qui": "iri", "diu": "Passa-me'l." }
+  ],
   "pistes": [
     "Cadascuna té un mirall, i la llum ha de passar pels dos.",
     "La pedra que fa nosa a la Vet, a l'Iri li va bé.",

@@ -750,7 +750,7 @@ export class Vista {
       u.t.value = this.t; u.nivell.value = e.nivells[i]; u.fons.value = fons; u.mou.value += ((m.aiguaQuieta() ? 0 : 1) - u.mou.value) * Math.min(1, dt * 3);
     });
     if (!m.aiguaQuieta()) this.gir += dt * 4.5;
-    const ma = m.aMa(), quiet = m.quiet(), suau = 1 - Math.exp(-dt * 10);
+    const ma = m.aMa(), quiet = !!ma && m.llesta(ma), suau = 1 - Math.exp(-dt * 10);
     for (const r of this.rodes) {
       const p = m.sala.peces[r.lletra], prop = ma && quiet && ma.x + 0.5 === r.x && ma.y + 0.5 === r.y;
       if (r.tipus === 'roda') { r.o.rotation.z = -this.gir; r.mat.emissive.set('#ff4a20'); r.mat.emissiveIntensity = prop ? 0.5 + Math.sin(this.t * 5) * 0.25 : 0; }

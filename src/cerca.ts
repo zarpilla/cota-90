@@ -10,7 +10,7 @@ export function fes(m: Mon, nom: string): Pas[] | null {
   const p = (dir: number, salta = false, usa = false) => { out.push([dir as Pas[0], salta ? 1 : 0, usa ? 1 : 0]); m.pas({ dir, salta, usa } as Entrada); };
   const be = () => !m.e.mal && !m.e.fet, ferma = () => m.e.terra || m.e.penja;
   if (nom.includes('@')) {                          // anant damunt d'una plataforma sola: fer-ho a mig camí, quan n'ha fet tantes caselles
-    const [k, q] = nom.split('@'), i = m.plataformes.findIndex((p) => p.i === m.e.sobre); if (i < 0) return null;
+    const [k, q] = nom.split('@'), on = (o?: Cos | null) => m.plataformes.findIndex((p) => p.sola && p.i === o?.sobre), jo = on(m.e), i = jo < 0 && q === 'roda' && m.aMa() ? on(m.e.altra) : jo; if (i < 0) return null;      // (o tocar una cosa mentre hi va l'altra)
     const en = () => m.e.avanc[i] !== 0 && m.e.avanc[i] !== m.plataformes[i].llarg && Math.abs(m.e.avanc[i] - Number(k)) < 0.02;
     let n = 0; while (be() && !en() && n++ < 700) p(0); if (!en()) return null;
     const mes = fes(m, q); return mes && [...out, ...mes];

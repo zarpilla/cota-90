@@ -36,6 +36,11 @@ await Promise.all([...Array(Math.max(1, Math.min(cpus().length - 2, 8)))].map(as
     Object.assign(ara[g], JSON.parse(r)); console.log(`${ara[g].text}   [${((Date.now() - t) / 1000).toFixed(0)} s]`); desa();
   }
 }));
+// Les dificultats, una al costat de l'altra: es veu si un capítol puja a poc a poc. (* encara només és una estimació)
+console.log('\nDificultat (d\'1 a 5; amb *, estimada i no jugada encara per ningú més)');
+for (const c of new Set(fitxers.map((f) => f[0]))) {
+  console.log(`  capítol ${c}: ` + fitxers.filter((f) => f[0] === c).map((f) => { const s = JSON.parse(readFileSync(dir + f, 'utf8')) as Sala; if (!s.dificultat) { process.exitCode = 1; return `${f.slice(0, 4)} SENSE DIFICULTAT`; } return `${f.slice(2, 4)}:${s.dificultat}${s.dificultat_confirmada ? '' : '*'}`; }).join('  '));
+}
 const malament = fitxers.filter((f) => !ara[f].be);
 console.log(malament.length ? `\n✗ MALAMENT: ${malament.join(', ')}` : `\n✓ totes ${fitxers.length} tenen solució i cap drecera`);
 if (malament.length) process.exitCode = 1;

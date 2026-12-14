@@ -2,6 +2,7 @@
   "nom": "El vaivé",
   "qui": "vet",
   "ambient": "maquines",
+  "dificultat": 2,
   "vida": ["turbina", "ganxo"],
   "mapa": [
     "####################",

@@ -2,6 +2,7 @@
   "nom": "Terra i sostre",
   "qui": "vet",
   "ambient": "nucli",
+  "dificultat": 4,
   "vida": ["pantalla", "llum_falla"],
   "mapa": [
     "####################",

@@ -59,6 +59,8 @@ export interface Sala {
   pistes: string[];
   frases?: { qui: Qui; diu: string }[];   // el que es diuen en entrar-hi
   sense_caigudes?: boolean;      // aquí es cau a poc a poc i ningú no es fa mal (sales amb gravetat)
+  dificultat?: number;           // d'1 (ensenya una cosa) a 5; confirmada: ho ha dit algú que l'ha jugada, i no és només una estimació
+  dificultat_confirmada?: boolean;
   sense_solucio_si_falta: string[];   // peces imprescindibles: ho comprova eines/comprova.ts
 }
 export interface Entrada { dir: -1 | 0 | 1; salta: boolean; usa: boolean; canvia?: boolean }
@@ -195,6 +197,12 @@ export class Mon {
   }
   aiguaQuieta(): boolean { return this.sala.basses.every((b, i) => Math.abs(this.e.nivells[i] - b.nivells[this.e.fases[i]]) < EPS); }
   quiet(): boolean { return this.aiguaQuieta() && this.plataformes.every((_, k) => this.e.avanc[k] === this.meta(k)) && this.e.blocs.every((b) => b.desti === null && Math.abs(b.vy) < EPS); }
+
+  /** Es pot fer anar ara? Les rodes i palanques, quan tot és quiet (les plataformes que van soles no compten: no paren mai).
+   *  Els fusibles, sempre: es poden treure mentre el que alimenten es mou. */
+  llesta(f: Fixa): boolean {
+    return this.sala.peces[f.lletra].tipus === 'fusible' || (this.aiguaQuieta() && this.plataformes.every((p, k) => p.sola || this.e.avanc[k] === this.meta(k)) && this.e.blocs.every((b) => b.desti === null && Math.abs(b.vy) < EPS));
+  }
 
   private meta(k: number): number { const p = this.plataformes[k]; return this.e.mogudes.includes(p.lletra) ? p.llarg : 0; }
 
@@ -338,7 +346,9 @@ export class Mon {
       if ([...grup].some((j) => { const c = e.blocs[j]; return toca(c.x + mx, c.y + my) || (!bases.has(j) && mur(c.x + mx, c.y + my, 1, 1)); })) continue;
       if (cossos.some((o) => o.puja && grup.has(o.puja.bloc))) continue;      // (algú s'hi està enfilant)
       const xafa = (x: number, y: number, q = 0.02) => [...grup].some((j) => { const c = e.blocs[j]; return x - AMPLE / 2 < c.x + mx + 1 - q && x + AMPLE / 2 > c.x + mx + q && y < c.y + my + 1 - q && y + ALT > c.y + my + q; });
-      if (cossos.some((o) => (porta(o) ? mur(o.x + mx - AMPLE / 2, o.y + my, AMPLE, ALT) : xafa(o.x, o.y) || (o.puja && o.puja.bloc < 0 && xafa(o.puja.x1, o.puja.y1, -0.02))))) continue;      // (ni a qui s'enfila, ni el lloc on va)
+      // (qui hi va a sobre també pot topar amb una caixa de fora; si ja s'hi tocaven, només compta quan s'hi acosta)
+      const topa = (o: Cos) => e.blocs.some((c, j) => !grup.has(j) && Math.abs(o.x + mx - c.x - 0.5) < 0.5 + AMPLE / 2 - 0.02 && o.y + my < c.y + 0.98 && o.y + my + ALT > c.y + 0.02 && (mx * (c.x + 0.5 - o.x) > 0 || my * (c.y - o.y) > 0));
+      if (cossos.some((o) => (porta(o) ? mur(o.x + mx - AMPLE / 2, o.y + my, AMPLE, ALT) || topa(o) : xafa(o.x, o.y) || (o.puja && o.puja.bloc < 0 && xafa(o.puja.x1, o.puja.y1, -0.02))))) continue;      // (ni a qui s'enfila, ni el lloc on va)
       const ara = Math.abs(d) <= Math.abs(pas) + EPS ? meta : e.avanc[ks[0]] + pas;
       const portades = cossos.filter(porta);
       ks.forEach((k, n) => {
@@ -372,7 +382,12 @@ export class Mon {
         b.vx = s * Math.min(Math.abs(b.vx) + ARRENCA * DT, EMPENTA / MATERIALS[b.material].pes ** 0.6);
         if (Math.abs(d) <= Math.abs(b.vx) * DT) { b.x = b.desti; b.desti = null; b.vy = -0.01; }   // (-0.01: abans de tornar-la a empènyer, que caigui si ha de caure)
         else b.x += b.vx * DT;
-        for (const o of this.cossos()) if (o.sobre === i && !o.puja) o.x += b.x - abans;             // (qui hi va a sobre)
+        // (si algú hi ha caigut al davant, la caixa l'aparta; si no hi ha lloc, torna enrere)
+        for (const o of this.cossos()) if (o.sobre !== i && !o.puja && s * (o.x - b.x - 0.5) > 0 && Math.abs(o.x - b.x - 0.5) < 0.5 + AMPLE / 2 - EPS && o.y < b.y + 0.95 && o.y + ALT > b.y + 0.05) {
+          const x = b.x + 0.5 + s * (0.5 + AMPLE / 2);
+          if (this.xoca(x, o.y + 0.01) === null) o.x = x; else { b.x = abans; b.vx = 0; b.desti = s > 0 ? Math.floor(abans) : Math.ceil(abans); break; }
+        }
+        for (const o of this.cossos()) if (o.sobre === i && !o.puja && this.xoca(o.x + b.x - abans, o.y + 0.01) === null) o.x += b.x - abans;             // (qui hi va a sobre)
         return;
       }
       b.vx = Math.abs(b.vx) < 0.2 ? 0 : b.vx * 0.8;
@@ -409,8 +424,8 @@ export class Mon {
     if (e.mal || e.fet) return;
     if (t.canvia && e.altra && !e.puja && e.duu < 0 && !e.prepara) { this.canvia(); this.succeeix('canvi'); t = { dir: 0, salta: false, usa: false }; }
     // 1 · Rodes, palanques i aigua
-    const ma = t.usa && this.quiet() ? this.aMa() : null;
-    if (ma) {
+    const ma = t.usa ? this.aMa() : null;
+    if (ma && this.llesta(ma)) {
       const p = this.sala.peces[ma.lletra];
       if (p.tipus === 'roda') this.sala.basses.forEach((b, i) => { if (p.mou.includes(b.id)) e.fases[i] = (e.fases[i] + 1) % b.nivells.length; });
       if (p.tipus === 'fusible') { const i = this.caixes.indexOf(ma); e.fusibles[i] = !e.fusibles[i]; e.fusible = !e.fusible; }
@@ -432,6 +447,12 @@ export class Mon {
     // 2 · Els blocs (i qui hi va a sobre)
     this.mouBlocs();
     for (const o of this.cossos()) if (o.sobre >= 0) { const b = e.blocs[o.sobre]; if (Math.abs(b.x + 0.5 - o.x) < 0.5 + AMPLE / 2) o.y = b.y + 1; }
+    for (const o of this.cossos()) if (!o.puja) e.blocs.forEach((b, i) => {
+      if (o.sobre === i || o.x + AMPLE / 2 <= b.x + 0.02 || o.x - AMPLE / 2 >= b.x + 0.98) return;
+      const puja = b.y + 1 - o.y;
+      if (o.terra && puja > 0.01 && puja < 0.25) { o.y = b.y + 1; o.sobre = i; }                                    // (un plat o una caixa que puja, i hi té un peu a sobre: l'aixeca)
+      else if (b.vy < -2 && b.y > o.y && b.y < o.y + ALT - 0.1) e.mal = 'caiguda';                                   // (li ha caigut una caixa al cap)
+    });
     // 3 · El que obre les reixes (que no es tanquen mentre hi hagi algú a sota)
     const corrent = this.corrent();
     let raigs = this.raigs(corrent);
@@ -454,8 +475,14 @@ export class Mon {
 
   /** La que s'espera no fa res ni li passa res: no cal calcular-la. */
   private reposa(o: Cos, raigs: Raig[]): boolean {
-    if (o.penja && !o.vx) return !raigs.some((r) => r.mena === 'camera') && (this.aigua(o.x, o.y) ?? -1) < o.y;
-    return o.terra && !o.vx && !o.vy && !o.puja && o.duu < 0 && !o.pausa && !o.prepara && !o.empeny && !o.alerta && this.aiguaQuieta() && (this.aigua(o.x, o.y) ?? -1) < o.y && !raigs.some((r) => r.mena === 'camera') && this.xoca(o.x, o.y - 0.005) !== null;
+    if (this.esVeu(o, raigs)) return false;
+    if (o.penja && !o.vx) return (this.aigua(o.x, o.y) ?? -1) < o.y;
+    return o.terra && !o.vx && !o.vy && !o.puja && o.duu < 0 && !o.pausa && !o.prepara && !o.empeny && !o.alerta && this.aiguaQuieta() && (this.aigua(o.x, o.y) ?? -1) < o.y && this.xoca(o.x, o.y - 0.005) !== null;
+  }
+  /** La toca algun raig de càmera? */
+  private esVeu(o: Cos, raigs: Raig[]): boolean {
+    const y0 = this.mon(o.y, ALT) + 0.05, y1 = y0 + ALT - 0.1, x0 = o.x - AMPLE / 2 + 0.05, x1 = o.x + AMPLE / 2 - 0.05;
+    return raigs.some((r) => r.mena === 'camera' && r.trams.some((s) => Math.min(s.x0, s.x1) < x1 && Math.max(s.x0, s.x1) > x0 && Math.min(s.y0, s.y1) < y1 && Math.max(s.y0, s.y1) > y0));
   }
   aLaSortida(o: Cos): boolean { return o.terra && this.sortides.some(([x, y]) => Math.abs(o.x - x - 0.5) < 0.3 && Math.abs(o.y - this.mon(y, 1)) < 0.1); }
 
@@ -541,9 +568,7 @@ export class Mon {
     // L'aigua i les càmeres
     const n = this.aigua(e.x, e.y);
     if (n !== null && n - e.y > FONDARIA) e.mal = 'aigua';
-    const y0 = this.mon(e.y, ALT) + 0.05, y1 = y0 + ALT - 0.1, x0 = e.x - AMPLE / 2 + 0.05, x1 = e.x + AMPLE / 2 - 0.05;
-    for (const r of raigs) if (r.mena === 'camera') for (const s of r.trams)
-      if (Math.min(s.x0, s.x1) < x1 && Math.max(s.x0, s.x1) > x0 && Math.min(s.y0, s.y1) < y1 && Math.max(s.y0, s.y1) > y0) e.mal = 'vista';
+    if (this.esVeu(e, raigs)) e.mal = 'vista';
   }
 
   /** Si té una barra a l'abast de les mans, s'hi agafa. */

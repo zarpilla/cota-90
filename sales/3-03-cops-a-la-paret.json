@@ -1,0 +1,43 @@
+{
+  "nom": "Cops a la paret",
+  "qui": "iri+vet",
+  "ambient": "bombes",
+  "dificultat": 2,
+  "vida": ["peixos"],
+  "mapa": [
+    "#####-----------####",
+    "#####-#########-####",
+    "#####C##U-----#-####",
+    "#.......J.#..=.=.H.#",
+    "#.......J.#..=.=.H.#",
+    "#.......J.#..=.=.H.#",
+    "#S.bbbbBJX#s.Q.P.HX#",
+    "###....######-E-####",
+    "####...#############",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "b": {"tipus": "barra"},
+    "P": {"tipus": "fusible", "ple": true},
+    "Q": {"tipus": "fusible", "ple": false},
+    "E": {"tipus": "font"},
+    "C": {"tipus": "raig", "mena": "camera", "cap": "avall", "corrent": true},
+    "U": {"tipus": "motor", "obre": ["J"]},
+    "J": {"tipus": "reixa"},
+    "B": {"tipus": "placa", "obre": ["H"]},
+    "H": {"tipus": "reixa"}
+  },
+  "basses": [],
+  "frases": [
+    {"qui": "iri", "diu": "Un cop vol dir sí. Dos, no."},
+    {"qui": "vet", "diu": "I tres?"},
+    {"qui": "iri", "diu": "Que m'he fet mal."}
+  ],
+  "pistes": [
+    "La càmera de l'Iri va amb el corrent de la Vet.",
+    "El fusible pot apagar una cosa i encendre'n una altra.",
+    "Qui surt primer?"
+  ],
+  "sense_solucio_si_falta": ["b", "P", "B"]
+}

@@ -2,6 +2,7 @@
   "nom": "Juntes",
   "qui": "iri+vet",
   "ambient": "bombes",
+  "dificultat": 4,
   "vida": [
     "ombra",
     "vapor"

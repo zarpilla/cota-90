@@ -2,6 +2,7 @@
   "nom": "La caixa",
   "qui": "iri",
   "ambient": "galeries",
+  "dificultat": 2,
   "vida": ["peixos", "rata"],
   "mapa": [
     "####################",

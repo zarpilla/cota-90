@@ -2,6 +2,7 @@
   "nom": "L'ull",
   "qui": "iri",
   "ambient": "galeries",
+  "dificultat": 2,
   "vida": ["bombolles", "regalim"],
   "mapa": [
     "####################",

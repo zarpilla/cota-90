@@ -1,0 +1,46 @@
+{
+  "nom": "El correu",
+  "qui": "vet+iri",
+  "ambient": "servei",
+  "dificultat": 4,
+  "vida": ["rata"],
+  "mapa": [
+    "##----------------##",
+    "##-##############U##",
+    "##-###T####......J.#",
+    "#.=.H.=..##......J.#",
+    "#.=.H.=..##......J.#",
+    "#.=.H.=..##..bbbBJX#",
+    "#.=.H.=..#C.....####",
+    "#XQ.HSPF........s..#",
+    "##--E--#A....#######",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "b": {"tipus": "barra"},
+    "P": {"tipus": "fusible", "ple": true},
+    "Q": {"tipus": "fusible", "ple": false},
+    "E": {"tipus": "font"},
+    "T": {"tipus": "motor", "obre": [], "mou": ["A"]},
+    "A": {"tipus": "plataforma", "recorregut": [4, 0], "sola": 3},
+    "C": {"tipus": "raig", "mena": "camera", "cap": "avall"},
+    "F": {"tipus": "bloc", "material": "fusta"},
+    "U": {"tipus": "motor", "obre": ["J"]},
+    "J": {"tipus": "reixa"},
+    "B": {"tipus": "placa", "obre": ["H"]},
+    "H": {"tipus": "reixa"}
+  },
+  "basses": [],
+  "frases": [
+    {"qui": "iri", "diu": "Aquí no hi ha ni una caixa."},
+    {"qui": "vet", "diu": "Aquí n'hi ha una que no em serveix."},
+    {"qui": "iri", "diu": "Fas enviaments?"}
+  ],
+  "pistes": [
+    "Pel forat no hi podeu passar vosaltres. Una caixa, sí.",
+    "La barra és massa amunt per arribar-hi des de terra.",
+    "El fusible s'ha de quedar fins que la caixa hagi arribat."
+  ],
+  "sense_solucio_si_falta": ["b", "P", "F", "A", "B"]
+}

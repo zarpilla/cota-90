@@ -1,0 +1,46 @@
+{
+  "nom": "Les parets senten",
+  "qui": "iri+vet",
+  "ambient": "maquines",
+  "dificultat": 4,
+  "vida": ["turbina"],
+  "mapa": [
+    "------C#############",
+    "-...............J..#",
+    "-S..bbbb.M.....BJ.X#",
+    "-###....##-.-E##U###",
+    "-####...##-#####-###",
+    "----T------#####-###",
+    "#..=............=H.#",
+    "#s.P............QHX#",
+    "##E-#A........##E###",
+    "######........######",
+    "####################"
+  ],
+  "peces": {
+    "b": {"tipus": "barra"},
+    "P": {"tipus": "fusible", "ple": true},
+    "Q": {"tipus": "fusible", "ple": false},
+    "E": {"tipus": "font"},
+    "T": {"tipus": "motor", "obre": [], "mou": ["A"]},
+    "A": {"tipus": "plataforma", "recorregut": [8, 0], "sola": 3},
+    "C": {"tipus": "raig", "mena": "camera", "cap": "avall", "corrent": true},
+    "M": {"tipus": "bloc", "material": "metall"},
+    "U": {"tipus": "motor", "obre": ["J"]},
+    "J": {"tipus": "reixa"},
+    "B": {"tipus": "placa", "obre": ["H"]},
+    "H": {"tipus": "reixa"}
+  },
+  "basses": [],
+  "frases": [
+    {"qui": "vet", "diu": "Si me'n vaig, em quedo sense plataforma."},
+    {"qui": "iri", "diu": "Si te'n vas, em quedo sense càmera."},
+    {"qui": "vet", "diu": "Ho dius com si fos dolent."}
+  ],
+  "pistes": [
+    "Un sol fusible, i a la Vet li cal a totes dues bandes.",
+    "A l'Iri li va bé que no hi hagi corrent. De moment.",
+    "Què més deixa passar el corrent?"
+  ],
+  "sense_solucio_si_falta": ["b", "P", "M", "A", "B"]
+}

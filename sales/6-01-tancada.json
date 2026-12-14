@@ -2,6 +2,7 @@
   "nom": "Tancada",
   "qui": "vet+iri",
   "ambient": "nucli",
+  "dificultat": 2,
   "vida": [
     "giratori",
     "llum_falla"

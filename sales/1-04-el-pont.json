@@ -2,6 +2,7 @@
   "nom": "El pont",
   "qui": "vet",
   "ambient": "servei",
+  "dificultat": 2,
   "vida": ["espurnes", "pantalla"],
   "mapa": [
     "####################",

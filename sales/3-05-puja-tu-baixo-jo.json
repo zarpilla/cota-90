@@ -2,6 +2,7 @@
   "nom": "Puja tu, baixo jo",
   "qui": "iri+vet",
   "ambient": "poble",
+  "dificultat": 3,
   "vida": [
     "plancton",
     "rata"
@@ -36,6 +37,11 @@
     }
   },
   "basses": [],
+  "frases": [
+    { "qui": "iri", "diu": "Quant peses?" },
+    { "qui": "vet", "diu": "Igual que tu." },
+    { "qui": "iri", "diu": "Ho has dit molt de pressa." }
+  ],
   "pistes": [
     "Els dos plats pengen del mateix cable.",
     "La Vet pesa igual que l'Iri. Fa falta una mica més de pes.",

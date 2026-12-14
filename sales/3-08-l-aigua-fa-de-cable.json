@@ -1,0 +1,46 @@
+{
+  "nom": "L'aigua fa de cable",
+  "qui": "iri+vet",
+  "ambient": "bombes",
+  "dificultat": 3,
+  "vida": ["regalim"],
+  "mapa": [
+    "-------C############",
+    "-..................#",
+    "-S...bbbbb..V....X.#",
+    "-###-.....-#########",
+    "-###-#....-#.......#",
+    "---#-#####U#.......#",
+    "#.=.=.....H......X.#",
+    "#.P.Q..s..H....#####",
+    "##-E-#######...#####",
+    "############.F.#####",
+    "####################"
+  ],
+  "peces": {
+    "b": {"tipus": "barra"},
+    "P": {"tipus": "fusible", "ple": true},
+    "Q": {"tipus": "fusible", "ple": false},
+    "E": {"tipus": "font"},
+    "C": {"tipus": "raig", "mena": "camera", "cap": "avall", "corrent": true},
+    "V": {"tipus": "roda", "mou": ["dalt", "baix"]},
+    "U": {"tipus": "motor", "obre": ["H"]},
+    "H": {"tipus": "reixa"},
+    "F": {"tipus": "bloc", "material": "fusta"}
+  },
+  "basses": [
+    {"id": "dalt", "x0": 5, "x1": 10, "fons": 6, "nivells": [7.95, 6]},
+    {"id": "baix", "x0": 12, "x1": 15, "fons": 1, "nivells": [1, 2.95]}
+  ],
+  "frases": [
+    {"qui": "vet", "diu": "Falta un tros de cable, i hi ha un toll."},
+    {"qui": "iri", "diu": "No em diguis que el faràs servir."},
+    {"qui": "vet", "diu": "No t'hi banyis."}
+  ],
+  "pistes": [
+    "L'aigua deixa passar el corrent. Si n'hi ha.",
+    "La reixa de la Vet s'obre a través de la bassa de l'Iri.",
+    "Qui ha de passar abans de girar la roda?"
+  ],
+  "sense_solucio_si_falta": ["b", "P", "V", "F"]
+}

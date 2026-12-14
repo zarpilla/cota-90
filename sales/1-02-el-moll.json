@@ -2,6 +2,7 @@
   "nom": "El moll",
   "qui": "vet",
   "ambient": "servei",
+  "dificultat": 1,
   "vida": ["llum_falla", "peixos"],
   "mapa": [
     "####################",

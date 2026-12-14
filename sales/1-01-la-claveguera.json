@@ -2,6 +2,7 @@
   "nom": "La claveguera",
   "qui": "iri",
   "ambient": "galeries",
+  "dificultat": 1,
   "vida": ["rata", "regalim"],
   "mapa": [
     "####################",

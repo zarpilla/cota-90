@@ -1,0 +1,38 @@
+{
+  "nom": "Fes-me ombra",
+  "qui": "vet+iri",
+  "ambient": "servei",
+  "dificultat": 2,
+  "vida": ["rata", "llum_falla"],
+  "mapa": [
+    "#######C#####D######",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#S..F.............X#",
+    "#%%%%%%%%%%%%%%%%%%#",
+    "#..................#",
+    "#..................#",
+    "#s........K.....L.X#",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "C": {"tipus": "raig", "mena": "camera", "cap": "avall"},
+    "D": {"tipus": "raig", "mena": "camera", "cap": "avall"},
+    "K": {"tipus": "palanca", "commuta": ["C"]},
+    "L": {"tipus": "palanca", "commuta": ["D"]},
+    "F": {"tipus": "bloc", "material": "fusta"}
+  },
+  "basses": [],
+  "frases": [
+    {"qui": "iri", "diu": "Soc aquí sota."},
+    {"qui": "vet", "diu": "Ja ho veig. I la càmera, també."}
+  ],
+  "pistes": [
+    "Les càmeres veuen a través de la reixeta.",
+    "La caixa de la Vet també fa ombra a baix.",
+    "Cada palanca apaga una càmera."
+  ],
+  "sense_solucio_si_falta": ["F", "K", "L"]
+}

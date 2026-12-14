@@ -2,6 +2,8 @@
   "nom": "De mà en mà",
   "qui": "iri",
   "ambient": "bombes",
+  "dificultat": 3,
+  "dificultat_confirmada": true,
   "vida": ["ombra", "regalim"],
   "mapa": [
     "####################",
