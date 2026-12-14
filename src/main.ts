@@ -49,6 +49,8 @@ function passa(s: string, quant = 0, bloc = -1): void {
     if (n !== null && n > b.y + 0.2) so.toca('xap', 0.35 + f * 0.4, b.x); else { so.toca(b.material === 'fusta' ? 'cop_fusta' : b.material === 'pedra' ? 'cop_pedra' : 'cop_metall', 0.35 + f * 0.6, b.x); vista.polseguera(b.x + 0.5, mon.mon(b.y, 0), f, 0.5); vista.cop(0.2 + f * 0.6); }
   } else if (s === 'empeny') { so.anima(); vista.polseguera(x + e.cara * 0.3, mon.mon(e.y, 0), 0.1, 0.2); }
   else if (s === 'porta') { so.toca('reixa', 0.5, mon.reixes[0]?.x ?? x, 1, 0.5); vista.cop(0.5); }
+  else if (s === 'copia') { so.toca('palanca', 0.14, e.blocs[mon.carros[quant].parts[0].i].x, 1.9); vista.haCopiat(quant, true); }
+  else if (s === 'topa') { so.toca('cop_metall', 0.16, e.blocs[mon.carros[quant].parts[0].i].x, 1.35); vista.haCopiat(quant, false); }
   else if (s === 'canvi') { so.toca('canvi', 0.3, x); so.anima(); vista.haCanviat(); }
   else {
     if (s === 'fusible') { so.toca('espurna', 0.35, x); so.toca('palanca', 0.4, x, 1.5); }
@@ -61,7 +63,7 @@ function passa(s: string, quant = 0, bloc = -1): void {
 function sonsLlargs(): void {
   const e = mon.e, viu = !canviant && !tornant && !premut.has('enr');
   for (const m of ['fusta', 'pedra', 'metall']) { const b = e.blocs.find((q) => q.desti !== null && Math.abs(q.vx) > 0.1 && (q.material === m || (m === 'metall' && !['fusta', 'pedra'].includes(q.material)))); so.dura(`arrossega_${m}_bucle`, viu && b ? 0.18 + Math.abs(b.vx) * 0.12 : 0, b ? 0.75 + Math.abs(b.vx) * 0.18 : 1); }
-  const mogut = e.blocs.map((b, i) => b.material === 'plat' && (Math.abs(b.vy) > 0.01 || mou[i] !== b.x * 100 + b.y)), sola = (i: number) => mon.plataformes.some((p) => p.i === i && p.sola);
+  const mogut = e.blocs.map((b, i) => b.material === 'plat' && (Math.abs(b.vy) > 0.01 || mou[i] !== b.x * 100 + b.y)), sola = (i: number) => mon.plataformes.some((p) => p.i === i && p.sola) || mon.carros.some((c) => c.parts.some((p) => p.i === i));
   so.dura('motor_bucle', !viu ? 0 : mogut.some((q, i) => q && !sola(i)) ? 0.3 : mogut.some(Boolean) ? 0.1 : 0);      // (les que van soles no paren: molt més fluix)
   mou = e.blocs.map((b) => b.x * 100 + b.y);
   so.dura('aigua_bucle', viu && !mon.aiguaQuieta() ? 0.5 : 0);

@@ -57,6 +57,8 @@ const GRAU = {
       gl_FragColor = vec4(c, 1.);
     }`,
 };
+/** Cada tauler té un color, i el carro porta un llum del mateix. */
+const colorTauler = (m: Mon, l: string): string => ['#3fb8ff', '#ff5fa8', '#b6ff5a'][Object.keys(m.sala.peces).filter((k) => m.sala.peces[k].tipus === 'tauler').indexOf(l) % 3];
 const AIGUA_V = 'varying vec3 p; varying vec3 n; void main(){ vec4 w = modelMatrix * vec4(position, 1.); p = w.xyz; n = normal; gl_Position = projectionMatrix * viewMatrix * w; }';
 const AIGUA_F = `uniform float t, nivell, fons, mou; varying vec3 p; varying vec3 n;
   float o(vec2 q){ return sin(q.x * 3.1 + t * 1.3) * sin(q.y * 4.3 - t * .9) + .5 * sin(q.x * 7.7 - t * 2.1 + q.y * 5.); }
@@ -94,6 +96,8 @@ export class Vista {
   private caps: { mat: Std; lletra: string; lent: THREE.Object3D }[] = [];
   private raigs: { nucli: THREE.Mesh; halo: THREE.Mesh }[] = [];
   private fusibles: { o: THREE.Object3D; cos: Std; led: Std; f: { x: number; y: number }; i: number }[] = [];      // les caixes de fusible: el que hi ha a dins es veu si és plena
+  private taulers: { mat: Std; x: number; y: number; k: number }[] = [];                              // les caselles dels pantògrafs: `k`, com d'encesa és
+  private carros: { llums: Std[]; mou: number; topa: number }[] = []; private fil: { cells: [number, number][]; trams: THREE.Mesh[]; mat: THREE.MeshBasicMaterial } | null = null;      // (els carros, i el que dibuixa el que va en totes direccions)
   private topalls: { mat: Std; k: number; final: boolean }[] = [];                                   // els llums de les puntes de les plataformes que van soles
   private cadenes: { m: THREE.Mesh; i: number }[] = [];
   private penjats: { o: THREE.Object3D; f: number }[] = [];
@@ -495,7 +499,8 @@ export class Vista {
   private feBloc(b: Bloc, i: number, m: Mon): void {
     const g = new THREE.Group(), M = this.mats; let coure: Std | undefined;
     if (b.material === 'plat') {
-      const pl = m.plataformes.find((p) => p.i === i), mur = { w: 0.998 };
+      const pl = m.plataformes.find((p) => p.i === i), mur = { w: 0.998 }, kc = m.carros.findIndex((c) => c.parts.some((q) => q.i === i));
+      if (kc >= 0) { this.feCarro(m, kc, i, g); this.sala.add(g); this.blocs.push({ o: g, sura: { y: 0, vy: 0, a: 0, va: 0 } }); return; }
       this.caixa(mur.w, 0.14, 1.7, M.ferro, 0, 0.43, 0, g); this.caixa(mur.w, 0.1, 0.04, M.groc, 0, 0.44, 0.87, g);
       for (let k = 0; k < 4; k++) { const f = this.caixa(0.1, 0.1, 0.045, M.negre, -0.375 + k * 0.25, 0.44, 0.871, g); f.rotation.z = 0.5; f.scale.y = 0.96; }
       this.caixa(mur.w, 0.09, 0.09, M.fosc, 0, -0.42, 0.7, g); for (const s of [-1, 1]) { const t = this.caixa(0.06, 1.15, 0.06, M.fosc, 0, 0, 0.72, g); t.rotation.z = s * 0.85; this.caixa(0.07, 0.9, 0.07, M.fosc, s * 0.46, 0, 0.72, g); }
@@ -601,7 +606,7 @@ export class Vista {
         this.reixes.push({ o: g, lletra: f.lletra, y, puja: (amunt ? 1 : -1) * (reixesDe.get(f.lletra)! - 0.08) });
       }
     }
-    this.feBarres(m); this.feTopalls(m);
+    this.feBarres(m); this.feTopalls(m); this.feTaulers(m);
     for (const p of this.portes) this.fePorta(p);
   }
 
@@ -634,6 +639,56 @@ export class Vista {
         this.caixa(0.06, t - y + 0.04, 0.06, M.fosc, x, (t + y) / 2 - 0.02, ZB - 0.3); this.caixa(0.06, 0.06, 0.34, M.fosc, x, y - 0.02, ZB - 0.15); this.caixa(0.24, 0.05, 0.24, M.fosc, x, t - 0.025, ZB - 0.3);
       }
     }
+  }
+  /** Els taulers dels pantògrafs: una tira de vidre quadriculat, com paper de plànol, que s'encén allà on es trepitja. Cada tauler té un color. */
+  private feTaulers(m: Mon): void {
+    const M = this.mats, es = (x: number, y: number) => (m.tiles[y]?.[x] && m.sala.peces[m.tiles[y][x]]?.tipus === 'tauler' ? m.tiles[y][x] : '');
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const l = es(x, y); if (!l) continue;
+      const mat = new THREE.MeshStandardMaterial({ color: '#0b1f2c', emissive: colorTauler(m, l), emissiveIntensity: 0.3, roughness: 0.25 }), z = (DAVANT - FONS) / 2 + 0.1, L = FONS + DAVANT - 0.5;
+      const o = this.caixa(0.94, 0.05, L, mat, x + 0.5, y + 1.0, z); o.castShadow = false;
+      for (const q of [-0.16, 0.16]) this.caixa(0.018, 0.056, L, M.negre, x + 0.5 + q, y + 1.0, z).castShadow = false;
+      for (let k = 1; k < 9; k++) this.caixa(0.94, 0.056, 0.018, M.negre, x + 0.5, y + 1.0, z - L / 2 + (k * L) / 9).castShadow = false;
+      const f = this.caixa(0.94, 0.13, 0.05, mat, x + 0.5, y + 0.9, DAVANT + 0.03); f.castShadow = false;                              // (el cantell, que és el que es veu de cara)
+      this.caixa(0.03, 0.17, 0.07, M.fosc, x, y + 0.9, DAVANT + 0.03); if (!es(x + 1, y)) this.caixa(0.03, 0.17, 0.07, M.fosc, x + 1, y + 0.9, DAVANT + 0.03);
+      this.taulers.push({ mat, x, y, k: 0 });
+    }
+  }
+  /** El carro d'un pantògraf: la taula, el llum del color del tauler que copia i el braç que el porta, amb el carril a la paret. */
+  private feCarro(m: Mon, k: number, i: number, g: THREE.Group): void {
+    const M = this.mats, c = m.carros[k], q = c.parts.find((p) => p.i === i)!, cols = Object.keys(c.copia).map((l) => colorTauler(m, l)), hi = (dx: number, dy: number) => c.parts.some((p) => p.x === q.x + dx && p.y === q.y + dy);
+    const llums = (this.carros[k] ??= { llums: cols.map((e) => new THREE.MeshStandardMaterial({ color: '#0b1f2c', emissive: e, emissiveIntensity: 1 })), mou: 0, topa: 0 }).llums;
+    this.caixa(0.998, 0.14, 1.7, M.ferro, 0, 0.43, 0, g);
+    llums.forEach((l, n) => { this.caixa(0.998 / llums.length - 0.04, 0.075, 0.04, l, (n + 0.5) / llums.length - 0.5, 0.44, 0.87, g).castShadow = false; });
+    this.caixa(0.998, 0.09, 1.5, M.fosc, 0, 0.2, 0, g); this.caixa(0.998, 0.12, 0.12, M.fosc, 0, -0.43, 0.6, g);
+    for (const s of [-1, 1]) if (!hi(s, 0)) this.caixa(0.09, 0.95, 0.1, M.ferro, s * 0.45, -0.03, 0.6, g);
+    for (const s of [-1, 1]) { const t = this.caixa(0.05, 1.0, 0.05, M.cantell, 0, -0.1, 0.62, g); t.rotation.z = s * 0.95; }          // (les tisores del pantògraf)
+    const pern = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.08, 14), M.groc); pern.rotation.x = Math.PI / 2; pern.position.set(0, -0.1, 0.66); g.add(pern);
+    this.caixa(0.16, 0.16, FONS - 0.5, M.fosc, 0, 0.1, -FONS / 2 - 0.3, g);
+    // El carril: fins allà on el carro pot arribar
+    const lliure = (x: number, y: number) => x >= 0 && x < W && y >= 0 && y < H && m.tiles[y][x] === '', abast = (dx: number, dy: number) => { let n = 0; while (c.parts.every((p) => lliure(p.x + dx * (n + 1), p.y + dy * (n + 1)))) n++; return n; };
+    const eixos = Object.values(c.copia), z = -FONS + 0.12, carril = (x0: number, x1: number, y0: number, y1: number) => { this.caixa(x1 - x0 + 0.12, y1 - y0 + 0.12, 0.1, M.cantell, (x0 + x1) / 2, (y0 + y1) / 2, z); };
+    if (eixos.some((v) => v[0]) && eixos.some((v) => v[1])) {                          // de costat i amunt: un carril a cada passadís on pot entrar
+      const vist = new Set([`${q.x},${q.y}`]), cua = [[q.x, q.y]];
+      for (const [x, y] of cua) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { if (!lliure(x + dx, y + dy)) continue; if (dx + dy > 0) carril(x + 0.5, x + dx + 0.5, y + 0.6, y + dy + 0.6); if (!vist.has(`${x + dx},${y + dy}`)) { vist.add(`${x + dx},${y + dy}`); cua.push([x + dx, y + dy]); } }
+      const mat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#bfe9ff').multiplyScalar(1.5), fog: false }); this.fil = { cells: [[q.x, q.y]], trams: [], mat };
+    } else if (eixos[0][0]) { if (!hi(-1, 0)) { const n = c.parts.length; carril(q.x + 0.1 - abast(-1, 0), q.x + n - 0.1 + abast(1, 0), q.y + 0.6, q.y + 0.6); } }
+    else if (!hi(-1, 0) || !hi(1, 0)) carril(q.x + 0.5, q.x + 0.5, q.y + 0.1 - abast(0, -1), q.y + 0.9 + abast(0, 1));
+  }
+  /** Un carro ha fet un pas, o ha topat i no l'ha pogut fer. */
+  haCopiat(k: number, be: boolean): void { const c = this.carros[k]; if (be) c.mou = 1; else c.topa = 1; }
+  private mouPantografs(m: Mon, dt: number): void {
+    const e = m.e, peus = m.cossos().filter((o) => o.tauler >= 0).map((o) => [o.tauler, Math.floor(o.y + 1e-4) - 1]);
+    for (const t of this.taulers) { const on = peus.some(([x, y]) => x === t.x && y === t.y); t.k += ((on ? 1 : 0) - t.k) * (1 - Math.exp(-dt * (on ? 22 : 3.2))); t.mat.emissiveIntensity = 0.3 + t.k * 1.9; }
+    for (const c of this.carros) { c.mou = Math.max(0, c.mou - dt * 2.2); c.topa = Math.max(0, c.topa - dt * 2.6); for (const l of c.llums) l.emissiveIntensity = c.topa > 0 ? (Math.sin(this.t * 45) > 0 ? 0.1 : 2.6) : 0.45 + c.mou * 2; }
+    // El que va en totes direccions deixa un fil allà on ha passat, i el recull si torna enrere
+    const f = this.fil; if (!f) return;
+    const k = m.carros.findIndex((c) => Object.values(c.copia).some((v) => v[0]) && Object.values(c.copia).some((v) => v[1])), b = e.blocs[m.carros[k].parts[0].i], x = Math.round(b.x), y = Math.round(b.y), [ux, uy] = f.cells[f.cells.length - 1];
+    if (x === ux && y === uy) return;
+    const vell = f.cells.findIndex(([a, c]) => a === x && c === y);
+    if (vell >= 0) { f.cells.length = vell + 1; for (const o of f.trams.splice(vell)) this.sala.remove(o); return; }
+    if (Math.abs(x - ux) + Math.abs(y - uy) !== 1) return;
+    f.cells.push([x, y]); const o = this.caixa(x === ux ? 0.07 : 1.07, y === uy ? 0.07 : 1.07, 0.03, f.mat, (x + ux) / 2 + 0.5, (y + uy) / 2 + 0.6, -FONS + 0.2); o.castShadow = false; f.trams.push(o);
   }
   /** Les plataformes que van soles: a cada punta, un topall amb un llum. El de la punta on s'espera fa pampallugues, més de pressa com menys falta. */
   private feTopalls(m: Mon): void {
@@ -707,7 +762,7 @@ export class Vista {
     const fixos = new Set<THREE.Material>([...Object.values(this.mats), ...Object.values(this.encesos), ...[...this.pells.values()].flatMap((p) => Object.values(p))]);
     this.sala.traverse((o) => { if (o instanceof THREE.Mesh) { o.geometry.dispose(); for (const x of [o.material].flat() as THREE.Material[]) if (!fixos.has(x)) { (x as Std).map?.image instanceof HTMLCanvasElement && (x as Std).map!.dispose(); x.dispose(); } } });
     this.sala.clear();
-    this.blocs = []; this.aigues = []; this.rodes = []; this.plaques = []; this.llums = []; this.reixes = []; this.cables = []; this.caps = []; this.raigs = []; this.cadenes = []; this.penjats = []; this.gotes = []; this.bombetes = []; this.agulles = []; this.herbes = []; this.fulles = []; this.fusibles = []; this.topalls = []; this.canonades = []; this.passa = null; this.portes = this.onSonLesPortes(m);
+    this.blocs = []; this.aigues = []; this.rodes = []; this.plaques = []; this.llums = []; this.reixes = []; this.cables = []; this.caps = []; this.raigs = []; this.cadenes = []; this.penjats = []; this.gotes = []; this.bombetes = []; this.agulles = []; this.herbes = []; this.fulles = []; this.fusibles = []; this.topalls = []; this.taulers = []; this.carros = []; this.fil = null; this.canonades = []; this.passa = null; this.portes = this.onSonLesPortes(m);
     this.murs(m); this.vidres(m); this.fons(m, num); this.peces(m); this.feCanonades(m); if (m.sala.casa) this.feCasa(m.sala.casa); this.cablejat(m); m.e.blocs.forEach((b, i) => this.feBloc(b, i, m));
     this.ajunta();
     if (this.juana) this.escena.remove(this.juana.p.grup); this.juana = null;
@@ -875,7 +930,7 @@ export class Vista {
       else if (p.tipus === 'palanca') { const on = p.gravetat ? e.girat : p.mou ? e.mogudes.includes(p.mou[0]) : e.apagats.includes(p.commuta![0]); r.o.rotation.z += ((on ? -0.65 : 0.65) - r.o.rotation.z) * suau; r.mat.emissiveIntensity = prop ? 3 + Math.sin(this.t * 5) * 1.6 : 1.1; }
     }
     this.canonades.forEach((c, i) => { const l = [...new Set(m.comandaments.filter((f) => m.sala.peces[f.lletra].tipus === 'clau').map((f) => f.lletra))][i], on = e.claus.includes(l); c.emissiveIntensity += ((on ? (m.aiguaQuieta() ? 0.16 : 0.6 + Math.sin(this.t * 9) * 0.2) : 0) - c.emissiveIntensity) * suau; });
-    this.mouJuana(m, dt);
+    this.mouJuana(m, dt); this.mouPantografs(m, dt);
     for (const q of this.fusibles) {
       const ple = e.fusibles[q.i], viu = corrent.has(q.f.y * W + q.f.x), prop = !!ma && quiet && ma.x === q.f.x && ma.y === q.f.y; q.o.visible = ple;
       q.cos.emissiveIntensity = (viu ? 2.1 + Math.sin(this.t * 23) * 0.15 : 0.5) + (prop ? 0.8 + Math.sin(this.t * 5) * 0.7 : 0); q.led.emissiveIntensity = prop ? 3 + Math.sin(this.t * 5) * 2 : viu ? 2.4 : 0.08;

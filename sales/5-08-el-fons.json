@@ -1,0 +1,47 @@
+{
+  "nom": "El fons",
+  "qui": "iri",
+  "ambient": "poble",
+  "valoracio": { "dificultat": 4, "originalitat": 5, "sorpresa": 5, "claredat": 2, "imatge": 4, "relat": 4 },
+  "vida": ["plancton", "bombolles"],
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#.......bb........X#",
+    "#SU...V.....########",
+    "###TTT#F....#......#",
+    "#...###.....#......#",
+    "#...###C....#......#",
+    "#...###.....#......#",
+    "####################"
+  ],
+  "peces": {
+    "T": { "tipus": "tauler" },
+    "C": {
+      "tipus": "carro",
+      "copia": { "T": [1, 0] }
+    },
+    "F": { "tipus": "bloc", "material": "fusta" },
+    "b": { "tipus": "barra" },
+    "U": { "tipus": "clau", "uneix": ["pou", "buit"] },
+    "V": { "tipus": "clau", "uneix": ["pou", "ple"] }
+  },
+  "basses": [
+    { "id": "pou", "x0": 7, "x1": 12, "nivells": [4.2], "fons": 1 },
+    { "id": "buit", "x0": 1, "x1": 4, "nivells": [1], "fons": 1 },
+    { "id": "ple", "x0": 13, "x1": 19, "nivells": [4.95], "fons": 1 }
+  ],
+  "frases": [
+    { "qui": "iri", "diu": "Aquí també n'hi ha un. Remou el fons del pou." },
+    { "qui": "vet", "diu": "Per treure'n què?" },
+    { "qui": "iri", "diu": "Fang. Encara en queda." }
+  ],
+  "pistes": [
+    "El carro és sota l'aigua. La caixa hi ha de seure a sobre.",
+    "Buida una mica el pou, mou la caixa, i torna'l a omplir.",
+    "Abans d'obrir la segona clau, tanca la primera: si no, no hi haurà prou aigua."
+  ],
+  "sense_solucio_si_falta": ["C", "F", "U", "V", "b"]
+}

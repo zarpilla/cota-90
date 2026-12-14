@@ -1,8 +1,8 @@
 # Resclosa Kessel
 
 Joc de puzles de pantalla fixa al món d'Aigua Verne i Vesper: 2D per jugar, diorama 3D per mirar. L'Iri i la Vet entren per
-separat en una resclosa de la Kessel ([guio/argument.md](guio/argument.md)). Els capítols de l'1 al 4 (quaranta sales) són sencers, amb
-obertura i final. Hi ha 5 sales més, de prova, dels capítols que vindran. N'hi haurà unes 100.
+separat en una resclosa de la Kessel ([guio/argument.md](guio/argument.md)). Els capítols de l'1 al 5 (cinquanta sales) són sencers, amb
+obertura i final. Hi ha 2 sales més, de prova, dels capítols que vindran. N'hi haurà 90, en nou capítols.
 
 ```bash
 npm install
@@ -43,6 +43,7 @@ començar), M (so), Esc (portada).
   - `barra`: l'Iri s'hi penja (vegeu «Què sap fer cadascuna»)
   - `fusible` (`ple`: si n'hi ha un a dins): el corrent només hi passa si és plena
   - `plataforma` (`recorregut`; `sola`: va i ve sense palanca, i s'atura aquests segons a cada punta) i `plat` (contrapès: `parella`, `puja`)
+  - `tauler` (massís) i `carro` (`copia`: de cada tauler, cap on va): vegeu «Pantògrafs»
   - `placa`, `motor` i `receptor` (`obre`: reixes), `reixa` (`cal`: `una` o `tot`)
   - `motor` també pot portar `mou`: plataformes soles, que sense corrent no surten (si ja han sortit, acaben el viatge)
   - `font` (corrent) i `raig` (`mena`: `llum` o `camera`, `cap`, `corrent`)
@@ -80,9 +81,21 @@ El joc calcula els nivells a partir de la forma del mapa (compta les caselles bu
 amb clau només poden tenir un nivell, el del principi, i no s'hi pot posar cap `roda`. Una bassa amb sostre pot ser «plena» per sobre del sostre:
 com a celler tapat, val. El tub el dibuixa sol `src/vista.ts`, pel camí més curt; cada clau té el seu color.
 
+## Pantògrafs
+
+Surten al capítol 5. Un `tauler` és un tros de terra que fa llum, i copia els passos que s'hi fan: cada cop que algú hi passa d'una casella a
+la del costat, els `carro`s que el copien es mouen una casella. `copia` diu cap on quan el pas és a la dreta: `{"T": [1, 0]}` (igual), `[-1, 0]`
+(al revés), `[0, 1]` (amunt). Un carro pot copiar dos taulers, un per a cada direcció (`5-10-l-original`), i un tauler pot moure més d'un carro.
+
+- **Entrar al tauler o sortir-ne no compta**, només els passos d'una casella del tauler a una altra. **Els salts tampoc**: és la manera de
+  moure's sense moure el carro. En un túnel d'una casella d'alt no es pot saltar, i allà cada pas compta.
+- **Si el carro topa** (amb una paret, una caixa o una persona que no porti a sobre), aquell pas es perd. El carro no empeny ni aixafa ningú.
+- Un carro porta el que té a sobre (caixes, miralls, persones), fa pes a les plaques, talla la llum i va per sota l'aigua.
+- No poden anar en una sala amb `gravetat`. El carril i el color (un per a cada tauler) els posa sol `src/vista.ts`.
+
 ## Què sap fer cadascuna
 
-Una cosa cadascuna que l'altra no pot fer. Surten a partir del capítol 2, i són el que fa que a partir del 7 es necessitin.
+Una cosa cadascuna que l'altra no pot fer. Surten a partir del capítol 2, i són el que fa que a partir del 6 es necessitin.
 
 - **L'Iri es penja** de les barres i canonades marcades amb cintes taronja. S'hi agafa sola si hi salta; avança amb ← →, en surt
   d'un salt amb Espai i es deixa caure amb ↓ o E. De les vores no s'hi penja: s'hi enfila, com sempre. Hi arriba saltant si els
@@ -96,4 +109,4 @@ de sortir. No surten si algú hi empeny una caixa o s'hi enfila, i s'aturen si a
 d'esperar-se prou estona (3 segons) perquè no calgui ser ràpid.
 
 Amb dues a la sala: una reixa no es tanca mai a sobre de ningú, i per tant qui és al pas l'aguanta oberta per a l'altra. Si no
-ha de poder ser, calen dues reixes seguides amb lletres diferents (vegeu `8-01-juntes`).
+ha de poder ser, calen dues reixes seguides amb lletres diferents (vegeu `7-01-juntes`).

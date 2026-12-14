@@ -1,0 +1,38 @@
+{
+  "nom": "A peu coix",
+  "qui": "vet",
+  "ambient": "nucli",
+  "valoracio": { "dificultat": 2, "originalitat": 4, "sorpresa": 4, "claredat": 4, "imatge": 4, "relat": 2 },
+  "vida": ["pantalla", "espurnes"],
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#.S..............X.#",
+    "####TTTT#CCCCC######",
+    "#########.....######",
+    "#########.....######",
+    "#########.....######",
+    "####################"
+  ],
+  "peces": {
+    "T": { "tipus": "tauler" },
+    "C": {
+      "tipus": "carro",
+      "copia": { "T": [0, -1] }
+    }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "vet", "diu": "Quan m'hi acosto, el pont baixa." },
+    { "qui": "iri", "diu": "No t'ho prenguis malament." }
+  ],
+  "pistes": [
+    "El pont baixa amb cada pas que fas a la llum.",
+    "El carro copia els passos. I els salts?",
+    "Si el pont ja és avall, torna enrere caminant: pujarà."
+  ],
+  "sense_solucio_si_falta": ["C"]
+}

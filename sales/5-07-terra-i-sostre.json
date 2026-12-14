@@ -2,7 +2,7 @@
   "nom": "Terra i sostre",
   "qui": "vet",
   "ambient": "nucli",
-  "valoracio": { "dificultat": 4, "originalitat": 3, "sorpresa": 4, "claredat": 2, "imatge": 3, "relat": 1 },
+  "valoracio": { "dificultat": 4, "originalitat": 3, "sorpresa": 4, "claredat": 2, "imatge": 3, "relat": 2 },
   "vida": ["pantalla", "llum_falla"],
   "mapa": [
     "####################",
@@ -25,6 +25,11 @@
     "F": { "tipus": "bloc", "material": "fusta" }
   },
   "basses": [],
+  "frases": [
+    { "qui": "vet", "diu": "Hi ha petjades al sostre." },
+    { "qui": "iri", "diu": "Grosses?" },
+    { "qui": "vet", "diu": "Són meves." }
+  ],
   "pistes": [
     "La placa vol pes mentre ets al sostre.",
     "La pedra i la fusta no són al mateix costat del graó. Quina va a la placa?",

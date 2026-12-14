@@ -1,0 +1,41 @@
+{
+  "nom": "Fes de topall",
+  "qui": "vet+iri",
+  "ambient": "nucli",
+  "valoracio": { "dificultat": 4, "originalitat": 5, "sorpresa": 5, "claredat": 3, "imatge": 3, "relat": 4 },
+  "vida": ["giratori", "llum_falla"],
+  "mapa": [
+    "####################",
+    "####################",
+    "#...######.........#",
+    "#.S......H.......X.#",
+    "####TTTTT###########",
+    "#.................X#",
+    "#................###",
+    "#.s....C....B....###",
+    "####################",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "T": { "tipus": "tauler" },
+    "C": {
+      "tipus": "carro",
+      "copia": { "T": [1, 0] }
+    },
+    "B": { "tipus": "placa", "obre": ["H"] },
+    "H": { "tipus": "reixa" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "iri", "diu": "Un carro m'empaita." },
+    { "qui": "vet", "diu": "Soc jo. Camino." },
+    { "qui": "iri", "diu": "Doncs camina més fluix." }
+  ],
+  "pistes": [
+    "El carro ha d'arribar més lluny del que camina la Vet.",
+    "Si el carro topa amb alguna cosa, aquell pas es perd.",
+    "L'Iri també és alguna cosa. Posa-la darrere del carro quan la Vet torni enrere."
+  ],
+  "sense_solucio_si_falta": ["C", "B"]
+}

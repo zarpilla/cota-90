@@ -1,0 +1,45 @@
+{
+  "nom": "Dos alhora",
+  "qui": "vet",
+  "ambient": "nucli",
+  "valoracio": { "dificultat": 3, "originalitat": 4, "sorpresa": 4, "claredat": 3, "imatge": 3, "relat": 2 },
+  "vida": ["turbina"],
+  "mapa": [
+    "####################",
+    "#####..A..B.########",
+    "####################",
+    "####..C....E....####",
+    "####################",
+    "#................G.#",
+    "#................G.#",
+    "#.S..............GX#",
+    "####TTTTTTT#########",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "T": { "tipus": "tauler" },
+    "A": {
+      "tipus": "carro",
+      "copia": { "T": [1, 0] }
+    },
+    "C": {
+      "tipus": "carro",
+      "copia": { "T": [1, 0] }
+    },
+    "B": { "tipus": "placa", "obre": ["G"] },
+    "E": { "tipus": "placa", "obre": ["G"] },
+    "G": { "tipus": "reixa", "cal": "tot" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "vet", "diu": "N'hi ha dos. Em copien tots dos." },
+    { "qui": "iri", "diu": "Amb una ja n'hi havia prou." }
+  ],
+  "pistes": [
+    "Les dues plaques han de tenir un carro a sobre alhora.",
+    "Quan un carro topa, l'altre continua.",
+    "Porta'ls tots dos cap a la dreta fins que el de dalt no pugui més, i continua."
+  ],
+  "sense_solucio_si_falta": ["A", "C"]
+}

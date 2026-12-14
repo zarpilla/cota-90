@@ -2,7 +2,7 @@
   "nom": "Tres cellers",
   "qui": "iri",
   "ambient": "poble",
-  "valoracio": { "dificultat": 4, "originalitat": 5, "sorpresa": 5, "claredat": 2, "imatge": 4, "relat": 2 },
+  "valoracio": { "dificultat": 4, "originalitat": 5, "sorpresa": 5, "claredat": 2, "imatge": 4, "relat": 2, "confirmades": ["dificultat", "originalitat", "sorpresa"] },
   "vida": [
     "plancton",
     "ombra"

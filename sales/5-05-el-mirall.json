@@ -1,0 +1,42 @@
+{
+  "nom": "El mirall",
+  "qui": "vet",
+  "ambient": "nucli",
+  "valoracio": { "dificultat": 3, "originalitat": 4, "sorpresa": 4, "claredat": 3, "imatge": 5, "relat": 2 },
+  "vida": ["pantalla", "giratori"],
+  "mapa": [
+    "####################",
+    "############R#######",
+    "#..................#",
+    "L.SM...............#",
+    "#.###C.............#",
+    "#..................#",
+    "##........##########",
+    "#..............G..X#",
+    "###TTTT####TTTT#####",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "L": { "tipus": "raig", "mena": "llum", "cap": "dreta" },
+    "R": { "tipus": "receptor", "obre": ["G"] },
+    "T": { "tipus": "tauler" },
+    "M": { "tipus": "bloc", "material": "mirall" },
+    "C": {
+      "tipus": "carro",
+      "copia": { "T": [1, 0] }
+    },
+    "G": { "tipus": "reixa" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "vet", "diu": "Per què hi tenen un mirall, aquí?" },
+    { "qui": "iri", "diu": "Per veure si treballen." }
+  ],
+  "pistes": [
+    "Posa el mirall damunt del carro.",
+    "Al túnel no s'hi pot saltar: el mirall es mourà amb tu.",
+    "Abans d'entrar al túnel, deixa la llum tres caselles abans d'on ha d'arribar."
+  ],
+  "sense_solucio_si_falta": ["C", "M", "R"]
+}

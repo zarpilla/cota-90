@@ -67,9 +67,31 @@
       { "on": "fons", "qui": "vet", "diu": "Ah. Només això." }
     ]
   },
-  { "nom": "El nucli" },
+  {
+    "nom": "El nucli", "fet": true,
+    "obertura": [
+      { "on": "presa", "qui": "vet", "diu": "Soc al nucli. Hi ha màquines que fan plànols soles." },
+      { "on": "fons", "qui": "iri", "diu": "I la gent?" },
+      { "on": "presa", "qui": "vet", "diu": "Només un paper a la porta: «No trepitgeu el terra»." },
+      { "on": "fons", "qui": "iri", "diu": "I què faràs?" },
+      { "on": "presa", "qui": "vet", "diu": "Trepitjar-lo." }
+    ],
+    "final": [
+      { "on": "presa", "qui": "vet", "diu": "Tinc els plànols de la Draga." },
+      { "on": "presa", "qui": "vet", "diu": "No neteja el fons. L'ha d'enfonsar vint metres." },
+      { "on": "fons", "qui": "iri", "diu": "Amb el poble a sota." },
+      { "on": "presa", "qui": "vet", "diu": "Els números són amb la lletra de la Juana." },
+      { "on": "fons", "qui": "iri", "diu": "L'hi obliguen." },
+      { "on": "presa", "qui": "vet", "diu": "Tres són mal fets." },
+      { "on": "fons", "qui": "iri", "diu": "La Juana no s'equivoca." },
+      { "on": "presa", "qui": "vet", "diu": "No. Per això." },
+      { "on": "presa", "qui": "", "diu": "", "fa": "tremola" },
+      { "on": "presa", "qui": "vet", "diu": "Ara sona una alarma." },
+      { "on": "fons", "qui": "iri", "diu": "Per tu?" },
+      { "on": "presa", "qui": "vet", "diu": "Aquí no hi ha ningú més." }
+    ]
+  },
   { "nom": "Tancada" },
-  { "nom": "La porta" },
   { "nom": "Juntes" },
   { "nom": "Les quatre comportes" },
   { "nom": "L'alba" }

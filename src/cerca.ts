@@ -54,6 +54,9 @@ const rellotges = (m: Mon, e: Estat) => m.plataformes.map((p, k) => (p.sola && e
 const aigua = (e: Estat) => (e.claus.length || e.fites.some((f, i) => f !== e.nivells[i]) ? 'c' + [...e.claus].sort().join('') : '') + e.fites.map((f) => Math.round(f * 10)).join('.');
 /** El que és nou del capítol 2 (a les altres sales no hi surt, i no canvia res). */
 const nou = (m: Mon, e: Estat) => (e.penja ? 'p' : '') + (e.fusible ? 'f' : '') + (e.altra?.penja ? 'P' : '') + (e.altra?.fusible ? 'F' : '') + e.fusibles.map(Number).join('') + rellotges(m, e) + aigua(e);
+/** Amb un pantògraf, importa a quina casella del tauler és: caminar-hi mou el carro. */
+const alTauler = (o: Cos) => (o.tauler >= 0 ? `t${Math.floor(o.x)}` : '');
+const abansDe = (m: Mon, o: Cos) => (m.carros.length ? m.tiles[Math.max(0, Math.round(o.y) - 1)].filter((t, x) => x < o.x && m.sala.peces[t]?.tipus === 'tauler').length : 0);
 const clau = (m: Mon, e: Estat) => [nou(m, e), e.altra ? e.qui : '', Math.round(e.x * 4), Math.round(e.y * 4), e.altra ? [Math.round(e.altra.x * 4), Math.round(e.altra.y * 4)] : '', e.fases, e.obertes, e.girat, e.apagats, e.mogudes, e.plats.map((d) => Math.round(d * 4)), ...e.blocs.map((b) => `${Math.round(b.x)},${Math.round(b.y * 4)}`)].join('|');
 
 /** Amb dues jugadores, caminar l'una i després l'altra dona el mateix en qualsevol ordre: només val la pena canviar si, des
@@ -61,16 +64,16 @@ const clau = (m: Mon, e: Estat) => [nou(m, e), e.altra ? e.qui : '', Math.round(
 function signe(m: Mon): string {
   const e = m.e, on = (xs: number[]) => xs.filter((x) => x < e.x).length;
   return [e.fusibles.map(Number).join(''), e.fusible, aigua(e), e.fases, e.obertes, e.girat, e.apagats, e.mogudes, e.plats.map((d) => Math.round(d * 4)), ...e.blocs.map((b) => `${Math.round(b.x)},${Math.round(b.y * 4)}`)].join('|')
-    + `#${on(m.reixes.map((r) => r.x))},${on(m.sala.basses.map((b) => b.x0))},${on(m.plataformes.map((p) => p.x))},${Math.round(e.y)},${m.aLaSortida(e)},${e.sobre}`;
+    + `#${on(m.reixes.map((r) => r.x))},${on(m.sala.basses.map((b) => b.x0))},${on(m.plataformes.map((p) => p.x))},${Math.round(e.y)},${m.aLaSortida(e)},${e.sobre}${alTauler(e)}`;
 }
 
 /** A quin tros de la sala és la que s'espera. Dins d'un mateix tros tant li fa on sigui (hi pot anar quan vulgui), tret de
  *  si és damunt d'alguna cosa, al pas d'una reixa, en una placa o a la sortida: llavors compta la casella justa. */
 function tros(m: Mon, o: Cos): string {
   const y = Math.round(m.mon(o.y, 1)), c = Math.floor(o.x), on = (xs: number[]) => xs.filter((x) => x < o.x).length;
-  if (o.penja || o.sobre >= 0 || m.aLaSortida(o) || m.fixes.some((f) => f.x === c && Math.abs(f.y - y) < 1)) return `${c},${Math.round(o.y * 4)}`;
+  if (o.penja || o.sobre >= 0 || o.tauler >= 0 || m.aLaSortida(o) || m.fixes.some((f) => f.x === c && Math.abs(f.y - y) < 1)) return `${c},${Math.round(o.y * 4)}`;
   let forats = 0; for (let x = 0; x < c; x++) if (!m.tiles[y - 1]?.[x]) forats++;
-  return `~${Math.round(o.y)},${forats},${on(m.reixes.map((q) => q.x))},${on(m.plataformes.map((q) => q.x))},${on(m.sala.basses.map((b) => b.x0))},${on(m.e.blocs.filter((b) => Math.abs(b.y - o.y) < 0.6).map((b) => b.x))}`;
+  return `~${Math.round(o.y)},${forats + abansDe(m, o) * 100},${on(m.reixes.map((q) => q.x))},${on(m.plataformes.map((q) => q.x))},${on(m.sala.basses.map((b) => b.x0))},${on(m.e.blocs.filter((b) => Math.abs(b.y - o.y) < 0.6).map((b) => b.x))}`;
 }
 
 export function resol(sala: Sala): { passos: string[]; entrades: Pas[]; estats: number } | { estats: number } {

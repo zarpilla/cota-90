@@ -1,0 +1,42 @@
+{
+  "nom": "L'original",
+  "qui": "vet",
+  "ambient": "nucli",
+  "valoracio": { "dificultat": 3, "originalitat": 5, "sorpresa": 4, "claredat": 4, "imatge": 5, "relat": 5 },
+  "vida": ["turbina"],
+  "mapa": [
+    "####################",
+    "####################",
+    "######.#...#..B#####",
+    "######.#.#.#.#######",
+    "######C..#.....#####",
+    "####################",
+    "#..............G...#",
+    "#..............G...#",
+    "#.S............G.X.#",
+    "####TTT##UUU########",
+    "####################"
+  ],
+  "peces": {
+    "T": { "tipus": "tauler" },
+    "U": { "tipus": "tauler" },
+    "C": {
+      "tipus": "carro",
+      "copia": { "T": [1, 0], "U": [0, 1] }
+    },
+    "B": { "tipus": "placa", "obre": ["G"] },
+    "G": { "tipus": "reixa" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "vet", "diu": "Aquí copien els plànols. L'original és a l'altra banda." },
+    { "qui": "iri", "diu": "De qui és la lletra?" },
+    { "qui": "vet", "diu": "Espera't." }
+  ],
+  "pistes": [
+    "Un tauler mou el carro de costat, i l'altre, amunt i avall.",
+    "Quan el carro és en un passadís estret, hi ha passos que es perden. Van bé.",
+    "Per tornar enrere sense desfer el que has fet, salta."
+  ],
+  "sense_solucio_si_falta": ["C", "B"]
+}

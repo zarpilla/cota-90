@@ -2,7 +2,7 @@
   "nom": "Dues vegades",
   "qui": "vet",
   "ambient": "nucli",
-  "valoracio": { "dificultat": 3, "originalitat": 3, "sorpresa": 3, "claredat": 3, "imatge": 3, "relat": 1 },
+  "valoracio": { "dificultat": 3, "originalitat": 3, "sorpresa": 3, "claredat": 3, "imatge": 3, "relat": 2 },
   "vida": ["giratori", "pantalla"],
   "mapa": [
     "####################",
@@ -25,6 +25,11 @@
     "F": { "tipus": "bloc", "material": "fusta" }
   },
   "basses": [],
+  "frases": [
+    { "qui": "vet", "diu": "Una palanca lila." },
+    { "qui": "iri", "diu": "No la toquis." },
+    { "qui": "vet", "diu": "D'acord." }
+  ],
   "pistes": [
     "Cada caixa ha de ser al lloc just abans de girar.",
     "Una caixa pot fer de graó al sostre.",

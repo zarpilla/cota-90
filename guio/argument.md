@@ -1,7 +1,7 @@
 # Resclosa Kessel: argument
 
 Decidit per en Jordi el 2026-12-13: el títol, l'argument del primer paràgraf, els dos ambients que van canviant i la mida
-(unes 100 sales). La resta és una proposta meva per omplir-ho, i porta **(proposta)**.
+(al principi, unes 100 sales; des del 2026-12-14, 90). La resta és una proposta meva per omplir-ho, i porta **(proposta)**.
 
 L'Iri i la Vet entren en una instal·lació de la Kessel a sabotejar o robar alguna cosa, una per cada costat. Les sales
 alternen l'una i l'altra. De tant en tant, el que fa una permet a l'altra fer alguna cosa. Una queda atrapada i l'altra
@@ -28,7 +28,7 @@ Decidit per en Jordi el 2026-12-14: la llum del poble és de **la Juana**, la ci
   «contracte de recerca». Li fan calcular fins on s'ha d'enfonsar el fons: és la feina que necessita la Draga.
 - **On és.** En una casa del poble, sota l'aigua, amb aire bombat des de la presa. La porta no es pot obrir mentre hi hagi aigua a
   fora. Per això no la poden treure fins que obren les comportes.
-- **Com surt.** Sempre darrere d'un vidre fins al capítol 9. No es porta mai i no demana cap regla nova, però sí un model 3D propi.
+- **Com surt.** Sempre darrere d'un vidre fins al capítol 8. No es porta mai i no demana cap regla nova, però sí un model 3D propi.
 
 | Capítol | Què se'n sap |
 |---|---|
@@ -36,27 +36,27 @@ Decidit per en Jordi el 2026-12-14: la llum del poble és de **la Juana**, la ci
 | 3 | Al final, la llum fa pampallugues. «Aquella bombeta falla.» «Falla molt bé.» L'Iri hi ha de passar per davant: ja s'ho mirarà |
 | 4 | L'Iri arriba a la casa i la troba a l'altra banda del vidre, amb la taula parada. Parlen, però no la pot treure |
 | 5 | La Vet troba els plànols de la Draga: els números són amb la lletra de la Juana, i alguns són mal fets expressament |
-| 8 | Obrir les comportes ja no és només tornar el poble: és l'única manera d'obrir aquella porta |
-| 9 | Amb la quarta comporta, l'aigua baixa i la Juana obre la porta ella mateixa |
-| 10 | Pugen totes tres cap a la Cantimplora |
+| 7 | Obrir les comportes ja no és només tornar el poble: és l'única manera d'obrir aquella porta |
+| 8 | Amb la quarta comporta, l'aigua baixa i la Juana obre la porta ella mateixa |
+| 9 | Pugen totes tres cap a la Cantimplora |
 
 **Què fa ella, cap al final** (decidit per en Jordi el 2026-12-14). Que no sigui només algú per rescatar, i sense que calgui portar-la:
 
-- **Capítol 9, des de la finestra.** A dins de la casa hi té la clau de pas de l'aire i de l'aigua. Quan l'Iri o la Vet piquen al vidre
+- **Capítol 8, des de la finestra.** A dins de la casa hi té la clau de pas de l'aire i de l'aigua. Quan l'Iri o la Vet piquen al vidre
   (tecla E, com una roda), ella la gira i el nivell canvia. Ella és qui sap fins on baixa cada comporta: fa anys que ho mesura.
 - **L'última comporta l'obre ella.** Li falta una cosa que les altres dues li han de fer arribar: el fusible, per la bústia de la porta.
-- **Capítol 10, pujant la torre.** Camina amb elles, i en una o dues sales fa de tercer pes: es posa on li diuen i s'hi espera.
+- **Capítol 9, pujant la torre.** Camina amb elles, i en una o dues sales fa de tercer pes: es posa on li diuen i s'hi espera.
 - **El punt que tanca la història.** Els números mal fets expressament dels plànols són el que fa que la Draga s'encalli. Ho va
   preparar ella abans que arribessin: no l'han salvat del tot, ja havia començat sola.
 
 **Compte fins al capítol 4:** cap frase, rètol ni pista no pot dir que hi ha algú, ni que la Juana ha desaparegut. Quadra amb
 Vesper, que passa després: allà ja és lliure, i la Kessel la saluda amb un «Senyora Juana. Quin plaer.»
 
-## Els deu capítols (proposta)
+## Els nou capítols (proposta)
 
 Cada capítol són unes deu sales. En cada un hi ha **una regla o una combinació nova**, dues o tres sales fàcils per
 entendre-la, i una de difícil al final. L'aigua baixa a mesura que avancen: al capítol 1 és a dalt de tot de les finestres,
-i al 10 ja no n'hi ha.
+i al 9 ja no n'hi ha.
 
 | # | Sales | Capítol | Qui | Ambient | Què passa | Què hi ha de nou |
 |---|---|---|---|---|---|---|
@@ -64,19 +64,36 @@ i al 10 ja no n'hi ha.
 | 2 | 11–20 | **Les bombes** | alternes | `bombes` / `maquines` | Aprofundeixen. Per la finestra passa una cosa molt grossa | El que sap fer cadascuna (barres i fusibles), gravetat girada, vagonetes, miralls, ascensors, plataformes que van soles |
 | 3 | 21–30 | **Les parets senten** | separades, totes dues a la pantalla | `bombes` / `servei` | Es troben l'una a cada banda d'una paret, i descobreixen que el que fa una ho nota l'altra. La finestra del poble fa pampallugues | Canviar d'una a l'altra; plaques i aigua compartides |
 | 4 | 31–40 | **El poble** | Iri sola; la Vet, de tant en tant | `poble` / `maquines` | L'Iri baixa a les cases inundades. Darrere la finestra encesa hi ha la Juana, i no la pot treure | Vasos comunicants: claus de pas que igualen l'aigua de dos cellers |
-| 5 | 41–50 | **El nucli** | Vet sola; l'Iri, de tant en tant | `nucli` / `poble` | La Vet troba els plànols, fets amb la lletra de la Juana. La Draga és per enterrar el poble | Màquines que repeteixen el que fas (proposta de regla) |
-| 6 | 51–60 | **Tancada** | una de tancada, l'altra lliure | `nucli` / `servei` | Salta l'alarma, cau una reixa i la Vet queda a dins | La tancada només té una palanca, una placa, un botó |
-| 7 | 61–70 | **La porta** | separades, cada cop més a prop | `maquines` / `galeries` | L'Iri l'hi va obrint. Al final del capítol es troben (sala 70, sense cap puzle) | Contrapesos entre totes dues, llum compartida |
-| 8 | 71–80 | **Juntes** | juntes | `bombes`, `nucli` | Decideixen obrir les comportes, que és com es treu la Juana. Ara ja no han de sortir: han de tornar a baixar | Fer-se d'escala, aguantar-se la porta, portar-se amunt |
-| 9 | 81–90 | **Les quatre comportes** | juntes | `poble`, sense aigua | Cada comporta que obren buida una part del poble. Amb l'última, la Juana surt. Tornen a sales que ja coneixem, ara seques | Les mateixes sales del principi, capgirades |
-| 10 | 91–100 | **L'alba** | juntes, amb la Juana | `alba` | Pugen per dins la torre del respirador mentre l'aigua se'n va. La Cantimplora les espera a dalt | Totes les regles; l'última sala no té cap puzle: només caminar |
+| 5 | 41–50 | **El nucli** | Vet sola; l'Iri, de tant en tant | `nucli` / `poble` | La Vet troba els plànols, fets amb la lletra de la Juana. La Draga és per enterrar el poble | Pantògrafs: un terra que copia els teus passos i els fa fer a un carro (proposta) |
+| 6 | 51–60 | **Tancada** | una de tancada, l'altra lliure; separades | `nucli` / `servei`, `maquines` | Salta l'alarma, cau una reixa i la Vet queda a dins. L'Iri l'hi va obrint, cada cop més a prop. Al final es troben (sala 60, sense cap puzle) | La tancada només té una palanca, una placa, un botó. Després, contrapesos i llum compartits a banda i banda de la paret |
+| 7 | 61–70 | **Juntes** | juntes | `bombes`, `nucli` | Decideixen obrir les comportes, que és com es treu la Juana. Ara ja no han de sortir: han de tornar a baixar | Fer-se d'escala, aguantar-se la porta, portar-se amunt |
+| 8 | 71–80 | **Les quatre comportes** | juntes | `poble`, sense aigua | Cada comporta que obren buida una part del poble. Amb l'última, la Juana surt. Tornen a sales que ja coneixem, ara seques | Les mateixes sales del principi, capgirades |
+| 9 | 81–90 | **L'alba** | juntes, amb la Juana | `alba` | Pugen per dins la torre del respirador mentre l'aigua se'n va. La Cantimplora les espera a dalt | La Juana fa de tercer pes; l'aigua que se'n va (proposta); l'última sala no té cap puzle: només caminar |
 
-Les tres sales que s'han de recordar: la **70** (es troben), la **90** (l'última comporta: l'aigua baixa a totes les
-finestres i s'obre la porta de la Juana) i la **100** (el poble a la llum del dia, i la nau).
+Les tres sales que s'han de recordar: la **60** (es troben), la **80** (l'última comporta: l'aigua baixa a totes les
+finestres i s'obre la porta de la Juana) i la **90** (el poble a la llum del dia, i la nau).
+
+**Per què nou.** Decidit per en Jordi el 2026-12-14: nou capítols de deu sales, 90 en total. N'hi havia deu, però «Tancada» i «La porta» eren la mateixa
+situació (una de tancada, i l'altra que li obre el camí), i vint sales d'això feien farciment. Ara són un sol capítol. Tampoc no volia un final de
+deu sales de repàs, amb la història ja resolta.
+
+**El 6, perquè la situació canviï en lloc de repetir-se** (proposta):
+- 51–53: la Vet, tancada, només té una palanca o una placa, i mou coses per a l'Iri sense poder sortir.
+- 54–57: al revés. L'Iri li fa arribar coses (aigua, llum, un fusible), i la cel·la es va convertint en una sala de debò.
+- 58–59: a banda i banda de la mateixa paret, cada moviment val per a totes dues.
+- 60: es troben.
+
+**El 9, perquè no sigui un repàs** (proposta). Necessita coses pròpies: la Juana i l'aigua que se'n va.
+- 81–83: la Juana camina amb elles i s'espera on li diuen. Tres pesos en lloc de dos.
+- 84–87: l'aigua baixa un tros cada cop que fan una cosa i ja no torna a pujar. El que sura serveix mentre hi és, i importa l'ordre.
+- 88–89: totes dues coses alhora. La 89 és la darrera de difícil de tot el joc.
+- 90: només caminar.
+
+**Compte amb el 8:** tornar a una sala coneguda només val si, sense aigua, el puzle és un altre.
 
 ## Les sales fetes
 
-El número del fitxer ja diu el capítol. De l'1 al 4 són sencers; la resta són proves a l'espera de les seves companyes.
+El número del fitxer ja diu el capítol. De l'1 al 5 són sencers; la resta són proves a l'espera de les seves companyes.
 
 | Capítol | Sales fetes |
 |---|---|
@@ -84,9 +101,9 @@ El número del fitxer ja diu el capítol. De l'1 al 4 són sencers; la resta só
 | 2, sencer | La canonada, El fusible, De cap per avall, La vagoneta, Paraigües, El vaivé, El muntacàrregues, El reflex, De mà en mà, El quadre elèctric |
 | 3, sencer | Una i l'altra, Fes-me ombra, Cops a la paret, Aigua per a tu, Puja tu, baixo jo, A mig camí, Passa'm la llum, L'aigua fa de cable, El correu, Les parets senten |
 | 4, sencer | El celler, Baixa amb mi, Tanca la porta, Fer el pont, El teu pes, La corda d'estendre, Puja'm, Tres cellers, La llum d'algú, La finestra encesa |
-| 5 | La resclosa, Terra i sostre, Dues vegades |
+| 5, sencer | El pantògraf, A peu coix, Dos alhora, Dues vegades, El mirall, La resclosa, Terra i sostre, El fons, Fes de topall, L'original |
 | 6 | Tancada |
-| 8 | Juntes |
+| 7 | Juntes |
 
 ## El capítol 1, sala a sala (proposta)
 
@@ -106,7 +123,7 @@ Parlen pels comunicadors de canell, com a Aigua Verne. Les frases són a cada sa
 
 Decidit per en Jordi el 2026-12-14: **l'Iri es penja** (la grimpadora) i **la Vet porta un fusible** (la mecànica). L'altra no ho pot
 fer, i s'entén sense cap text: les barres porten cintes taronja, com l'Iri, i les caixes de fusible són blaves, com la Vet.
-Surten al capítol 2, cadascuna en una sala seva; a partir del capítol 7 es necessiten l'una a l'altra. El capítol 1 no en té.
+Surten al capítol 2, cadascuna en una sala seva; a partir del capítol 6 es necessiten l'una a l'altra. El capítol 1 no en té.
 
 ## El capítol 2, sala a sala (proposta)
 
@@ -162,10 +179,30 @@ queda la seva. Tot surt d'aquí: l'aigua que fa nosa en un lloc és la que fa fa
   endavant), combinat amb la regla nova de cada capítol i no repetit tal qual.
 - **39. La llum d'algú.** La llum que surt d'una finestra obre la porta. És la primera ajuda de la Juana, i ningú no ho sap.
 - **40. La finestra encesa.** Baixant sobre la caixa, l'Iri passa per davant del vidre. La façana es fon i hi ha la Juana, amb la taula parada
-  per a dos, la pissarra plena de números i una clau vermella a la paret (la que farà servir al capítol 9). «Fa setmanes que demano un electricista.»
+  per a dos, la pissarra plena de números i una clau vermella a la paret (la que farà servir al capítol 8). «Fa setmanes que demano un electricista.»
 - **Final.** «És la Juana. Feia senyals.» «Què cal?» «Buidar el pantà.» «Ah. Només això.»
 
 «Dues vegades» (la gravetat girada) era una prova d'aquest capítol i ha passat al 5: en un poble, no hi feia res.
+
+## El capítol 5, sala a sala (proposta)
+
+La Vet és al nucli, on la Kessel fa els plànols. La regla nova és el **pantògraf**, l'aparell de copiar dibuixos: camines pel tauler i un carro fa
+els mateixos passos en un altre lloc. Els salts no els copia, i si el carro topa, aquell pas es perd. De les dues coses surten totes les sales.
+
+- **Obertura.** A la porta hi ha un paper: «No trepitgeu el terra». «I què faràs?» «Trepitjar-lo.»
+- **41. El pantògraf.** Camines i el pont puja. Ensenya la regla, sense res més.
+- **42. A peu coix.** El pont baixa a mesura que t'hi acostes. Ensenya que els salts no es copien.
+- **43. Dos alhora.** Un sol tauler i dos carros. Ensenya que el que topa s'atura i l'altre continua.
+- **44. Dues vegades.** Descans de pantògrafs: la palanca lila. La Vet i l'Iri repeteixen la conversa de la 13, al revés.
+- **45. El mirall.** El carro porta un mirall. Al túnel no s'hi pot saltar: cal deixar la llum just abans d'on ha d'arribar.
+- **46. La resclosa.** Una resclosa petita, «per provar la grossa».
+- **47. Terra i sostre.** La palanca lila, la difícil.
+- **48. El fons** (Iri, al poble). Un carro sota l'aigua. El pou s'ha de buidar només fins que la caixa segui al carro, i tornar-lo a omplir. Surt de
+  la 38, que a l'usuari li va agradar.
+- **49. Fes de topall** (totes dues). El carro va on camina la Vet, però ha d'arribar més lluny: l'Iri s'hi posa al darrere, i fa de paret.
+- **50. L'original.** El carro va de costat amb un tauler i amunt i avall amb l'altre, i deixa dibuixat el camí. A l'altra banda hi ha els plànols.
+- **Final.** La Draga no neteja el fons: l'ha d'enfonsar vint metres, amb el poble a sota. Els números són amb la lletra de la Juana, i tres són mal
+  fets. «La Juana no s'equivoca.» «No. Per això.» I sona una alarma: porta al capítol 6.
 
 ## Ambients
 
