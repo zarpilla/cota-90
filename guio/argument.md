@@ -1,4 +1,6 @@
-# Resclosa Kessel: argument
+# Resclosa 4: argument
+
+El títol és «Resclosa 4», amb «Una història de Vesper» a sota (decidit per en Jordi el 2026-12-14; abans, «Resclosa Kessel»).
 
 Decidit per en Jordi el 2026-12-13: el títol, l'argument del primer paràgraf, els dos ambients que van canviant i la mida
 (al principi, unes 100 sales; des del 2026-12-14, 90). La resta és una proposta meva per omplir-ho, i porta **(proposta)**.

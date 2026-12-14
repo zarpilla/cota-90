@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-La música de Resclosa Kessel, a public/so/musica/ (.ogg, estèreo). Tot sintetitzat, i sempre igual.
+La música de Resclosa 4, a public/so/musica/ (.ogg, estèreo). Tot sintetitzat, i sempre igual.
 
 És el tema d'Aigua Verne, molt més lent i mig amagat: s'ha de poder pensar. Cada ambient té dues capes que duren el mateix
 (16 compassos, 58 s) i sonen alhora: `<ambient>-fons`, que hi és sempre, i `<ambient>-tema`, que entra quan la sala es posa

@@ -136,14 +136,14 @@ export class Portada {
         float raig = pow(max(0., sin(p.x * .9 + p.y * .55 + sin(t * .13) * .6) * sin(p.x * .37 + p.y * .22 - t * .07)), 3.); c += raig * .13 * (1. - k * .8) * vec3(.6, 1., .95);
         float v = smoothstep(.075, .0, d); gl_FragColor = vec4(c + v * vec3(.45, .62, .58), mix(.3, .6, k) + v * .5); }` })); cara.position.set(12.39 - 32, NIVELL + 0.1 - 8, DAVANT); cara.renderOrder = 5; E.add(cara);
 
-    // --- El títol: una paraula a sobre de l'aigua i l'altra a sota ---
-    const AM = 7.15;
-    for (const [text, dins] of [['RESCLOSA', 0], ['KESSEL', 1]] as const) {
-      const c = document.createElement('canvas'); c.width = 2048; const x = c.getContext('2d')!; x.font = '400px "Saira Stencil One"'; const m0 = x.measureText(text), mida = (400 * 2030) / m0.width; x.font = `${mida}px "Saira Stencil One"`; const m = x.measureText(text), a = m.actualBoundingBoxAscent, b = m.actualBoundingBoxDescent; c.height = Math.ceil(a + b + 24);
-      x.font = `${mida}px "Saira Stencil One"`; x.fillStyle = '#fff'; x.fillText(text, 9, a + 12); const tex = new THREE.CanvasTexture(c); tex.anisotropy = 8; const alt = (AM * c.height) / 2048;
+    // --- El títol: el nom a sobre de l'aigua i el subtítol a sota ---
+    // (text, lletra, dins de l'aigua, amplada, x, i quant baixa des de la superfície)
+    for (const [text, lletra, dins, AM, X, baixa] of [['RESCLOSA 4', '"Saira Stencil One"', 0, 7.15, 0.75, 0], ['Una història de Vesper', '"Saira Condensed"', 1, 4.4, 0.75, 0.22]] as const) {
+      const c = document.createElement('canvas'); c.width = 2048; const x = c.getContext('2d')!; const estil = lletra.includes('Stencil') ? '' : '700 '; x.font = `${estil}400px ${lletra}`; const m0 = x.measureText(text), mida = (400 * 2030) / m0.width; x.font = `${estil}${mida}px ${lletra}`; const m = x.measureText(text), a = m.actualBoundingBoxAscent, b = m.actualBoundingBoxDescent; c.height = Math.ceil(a + b + 24);
+      x.font = `${estil}${mida}px ${lletra}`; x.fillStyle = '#fff'; x.fillText(text, 9, a + 12); const tex = new THREE.CanvasTexture(c); tex.anisotropy = 8; const alt = (AM * c.height) / 2048;
       const o = new THREE.Mesh(new THREE.PlaneGeometry(AM, alt), new THREE.ShaderMaterial({ uniforms: { ...this.u, m: { value: tex } }, transparent: true, depthWrite: false, vertexShader: V, fragmentShader: `uniform sampler2D m; uniform float t, vist; varying vec3 p; varying vec2 u;
         void main(){ vec2 q = u; ${dins ? 'q.x += sin(p.y * 5. + t * 1.1) * .0035; q.y += sin(p.x * 3. + t * .9) * .008;' : ''} float a = texture2D(m, q).a; vec3 c = ${dins ? 'mix(vec3(.34, .68, .64), vec3(.6, .82, .77), u.y)' : 'mix(vec3(.62, .52, .38), vec3(.74, .66, .53), u.y)'}; gl_FragColor = vec4(c, a * vist * ${dins ? '.92' : '1.'}); }` }));
-      o.position.set(0.75 + AM / 2, dins ? NIVELL - 0.12 - alt / 2 : NIVELL + 0.1 + alt / 2, DAVANT + (dins ? -0.02 : 0.03)); o.renderOrder = dins ? 4 : 6; E.add(o);
+      o.position.set(X + AM / 2, dins ? NIVELL - baixa - alt / 2 : NIVELL + 0.1 + alt / 2, DAVANT + (dins ? -0.02 : 0.03)); o.renderOrder = dins ? 4 : 6; E.add(o);
     }
 
     // --- El que es mou: peixos, bombolles i una cosa molt grossa al fons ---

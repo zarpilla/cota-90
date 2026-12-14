@@ -1,4 +1,6 @@
-# Resclosa Kessel
+# Resclosa 4
+
+*Una història de Vesper.*
 
 Joc de puzles de pantalla fixa al món d'Aigua Verne i Vesper: 2D per jugar, diorama 3D per mirar. L'Iri i la Vet entren per
 separat en una resclosa de la Kessel ([guio/argument.md](guio/argument.md)). Els capítols de l'1 al 5 (cinquanta sales) són sencers, amb
