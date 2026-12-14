@@ -44,8 +44,26 @@ function tapat(m: Mon, punts: Punt[], ux: number, uy: number): number {
   }
   return n / punts.length;
 }
-/** Si un tros de la paret del fons d'aquesta mida es veu sencer en entrar a la sala. */
-export const esVeu = (m: Mon, x: number, y: number, w: number, h: number): boolean => { const e = m.cossos()[0]; return tapat(m, graella(x, y, -FONS, w, h), ...ull(lloc(m), e.x, m.mon(e.y, 0.9))) === 0; };
+/** Quina part d'un tros de la paret del fons d'aquesta mida no es veu en entrar a la sala. */
+export function amagat(m: Mon, x: number, y: number, w: number, h: number): number {
+  const e = m.cossos()[0], n = Math.ceil(w / 0.4), k = Math.ceil(h / 0.4), p = [...Array((n + 1) * (k + 1))].map((_, i): Punt => [x + w * ((i % (n + 1)) / n - 0.5), y + h * (Math.floor(i / (n + 1)) / k - 0.5), -FONS]);
+  return tapat(m, p, ...ull(lloc(m), e.x, m.mon(e.y, 0.9)));
+}
+/** Si en entrar no hi ha cap cable, raig, peça, aigua ni silueta per davant d'aquest tros de la paret del fons. */
+export function net(m: Mon, x: number, y: number, w: number, h: number): boolean {
+  const e = m.cossos()[0], [ux, uy] = ull(lloc(m), e.x, m.mon(e.y, 0.9)), k = (z: number) => D / (D + DAVANT - z), a = k(-FONS), X = ux + (x - ux) * a, Y = uy + (y - uy) * a;
+  const toca = (px: number, py: number, r: number) => Math.abs(px - X) < (w * a) / 2 + r && Math.abs(py - Y) < (h * a) / 2 + r, cosa = (px: number, py: number, z: number, r: number) => toca(ux + (px - ux) * k(z), uy + (py - uy) * k(z), r);
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) if (m.cables[j][i] && cosa(i + 0.5, j + 0.5, m.tiles[j][i] === '' ? -0.95 : DAVANT, 0.3)) return false;
+  if (m.raigs().some((r) => r.trams.some((t) => [...Array(25)].some((_, q) => cosa(t.x0 + ((t.x1 - t.x0) * q) / 24, t.y0 + ((t.y1 - t.y0) * q) / 24, 0, 0.45))))) return false;
+  if (m.plataformes.some((p) => [...Array(p.llarg + 1)].some((_, i) => cosa(p.x + p.dx * i + 0.5, p.y + p.dy * i + 0.3, 0, 0.6)))) return false;
+  for (const q of m.carros) {                      // (el carril dels pantògrafs va clavat a la paret, fins allà on poden arribar)
+    const v = Object.values(q.copia), dirs = [...(v.some((d) => d[0]) ? [[1, 0], [-1, 0]] : []), ...(v.some((d) => d[1]) ? [[0, 1], [0, -1]] : [])], cua = q.parts.map((p) => [p.x, p.y]), vist = new Set(cua.map(String));
+    for (let i = 0; i < cua.length; i++) { const [a, b] = cua[i]; if (Math.abs(a + 0.5 - x) < w / 2 + 0.2 && Math.abs(b + 0.6 - y) < h / 2 + 0.2) return false; for (const [dx, dy] of dirs) { const n = [a + dx, b + dy]; if (m.tiles[n[1]]?.[n[0]] === '' && !vist.has(String(n))) { vist.add(String(n)); cua.push(n); } } }
+  }
+  if (m.sala.basses.some((b) => x + w / 2 > b.x0 - 0.5 && x - w / 2 < b.x1 + 0.5 && y - h / 2 < Math.max(b.nivells[0], alFons(m, x, b.nivells[0])[1]) && y + h / 2 > (b.fons ?? 0))) return false;
+  if (m.fixes.some((f) => m.tiles[f.y][f.x] === '' && cosa(f.x + 0.5, f.y + 0.5, -0.7, 0.45)) || m.e.blocs.some((b) => cosa(b.x + 0.5, b.y + 0.5, 0.5, 0.5))) return false;
+  return !(m.sala.davant ?? []).some((s) => { const { punts, gruix } = eix(s); return punts.some(([bx, by], i) => i > 0 && [...Array(13)].some((_, q) => toca(punts[i - 1][0] + ((bx - punts[i - 1][0]) * q) / 12, punts[i - 1][1] + ((by - punts[i - 1][1]) * q) / 12, gruix / 2 + 0.1))); });
+}
 /** El que s'ha de veure en entrar: les sortides, tot el que es toca i les caixes. */
 function coses(m: Mon): Cosa[] {
   const r: Cosa[] = m.sortides.map(([x, y]) => ({ nom: 'la sortida', punts: graella(x + 0.5, y + 0.5 * altPorta(m, x, y), -FONS, 0.8, altPorta(m, x, y) - 0.14), pes: 5, avisa: 0.51 }));
@@ -74,6 +92,20 @@ export function mira(m: Mon, l: Lloc): { nota: number; amagat: string[] } {
   const cantell = [...new Set(d.filter((q) => ull(l, q.x + 0.5, q.y)[1] - q.y < PICAT * 0.4).map((q) => q.y))]; if (cantell.length) amagat.push(`el terra de l'alçada ${cantell.join(', ')} es veu de cantell`);
   if (pitjor.length) amagat.push(`qui és a ${pitjor.slice(0, 4).map((q) => `(${q.x}, ${q.y})`).join(' ')}${pitjor.length > 4 ? ` i ${pitjor.length - 4} llocs més` : ''}`);
   return { nota, amagat };
+}
+/**
+ * Les sortides que el pis de sobre tapa tant que no se'n veu el llum, i on va el senyal que diu que són allà: al tall de davant, a la
+ * paret de sobre, dret amunt de la porta, o al costat si a sobre no hi cap. `cap` és cap on va la fletxa: avall (0), o cap a un costat (-1, 1). `on` és null si no hi ha lloc.
+ */
+export function senyals(m: Mon): { x: number; y: number; on: [x: number, y: number, cap: number] | null }[] {
+  const e = m.cossos()[0], [ux] = ull(lloc(m), e.x, m.mon(e.y, 0.9)), k = D / (D + DAVANT + FONS);
+  return m.sortides.filter(([x, y]) => { const a = altPorta(m, x, y); return amagat(m, x + 0.5, y + a * 0.8, 0.85, a * 0.4) >= 0.6; }).map(([x, y]) => {
+    const X = ux + (x + 0.5 - ux) * k, lliure = (a: number, j: number) => a > 0.5 && a < W - 0.5 && [a - 0.47, a + 0.47].every((q) => { const i = Math.floor(q); return m.tiles[j]?.[i] === '#' && !m.cables[j][i] && !m.fixes.some((f) => f.x === i && f.y === j) && !m.reixes.some((r) => r.x === i && Math.abs(r.y - j) < 2); });
+    const aire = (a: number, j: number) => [a - 0.3, a + 0.3].every((q) => m.tiles[j]?.[Math.floor(q)] === ''), prop = [0, 0.3, -0.3, 0.6, -0.6, 0.9, -0.9, 1.3, -1.3, 1.7, -1.7, 2.2, -2.2];
+    for (let j = y + 1; j < Math.min(H, y + 4); j++) for (const d of prop) if (lliure(X + d, j) && aire(X + d, j - 1)) return { x, y, on: [X + d, j + 0.36, 0] };
+    for (const d of prop) if (lliure(X + d, y)) return { x, y, on: [X + d, y + 0.62, -Math.sign(d)] };
+    return { x, y, on: null };
+  });
 }
 const triats = new WeakMap<object, Lloc>();
 /** La càmera d'aquesta sala: la que diu el JSON o, si no en diu cap, la més desplaçada que no amagui res. */

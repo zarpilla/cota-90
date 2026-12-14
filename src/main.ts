@@ -81,7 +81,7 @@ let mou: number[] = [];
 
 async function obre(n: number, torna = false): Promise<void> {
   const amb = params.get('ambient') ?? sales[n].ambient;
-  canviant = true; await vista.vesteix(amb); canviant = false;
+  canviant = true; await vista.vesteix(amb, !!sales[n].casa); canviant = false;
   num = n; mon = new Mon(sales[n]); passat = []; passos = 0; mal = 0; tornant = false; pista = -1; quieta = 0; trobades = false;
   $('avis').hidden = true; mostraPista(); $('nom').textContent = `${numero(n)} · ${sales[n].nom} · ${quines(n)}`;
   vista.munta(mon, numero(n) - 1); document.body.classList.toggle('dues', !!mon.e.altra); document.body.classList.toggle('barres', mon.barres.length > 0); document.body.classList.toggle('juntes', !!mon.sala.juntes); $('a-usa').textContent = mon.e.juana ? T.ajuda.usa_juana : mon.caixes.length ? T.ajuda.usa_fusible : T.ajuda.usa;

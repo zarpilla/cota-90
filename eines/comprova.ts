@@ -11,7 +11,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { buildSync } from 'esbuild';
-import { davantTapa, lloc, mira } from '../src/camera.ts';
+import { davantTapa, lloc, mira, senyals } from '../src/camera.ts';
 import { Mon, NOTES, type Sala } from '../src/sim.ts';
 
 const arrel = new URL('../', import.meta.url).pathname, dir = arrel + 'sales/', desat = arrel + 'eines/solucions.json', cau = arrel + 'node_modules/.cache/comprova/';
@@ -52,12 +52,14 @@ for (const c of new Set(fitxers.map((f) => f[0]))) {
 const fluixes = notes.filter(({ s }) => s.valoracio && s.valoracio.originalitat + s.valoracio.sorpresa <= 4 && s.valoracio.relat <= 2).map(({ f, s }) => `${f.slice(0, 4)} ${s.nom}`);
 if (fluixes.length) console.log(`Per repassar (poc originals, poca sorpresa i poc relat): ${fluixes.join(', ')}`);
 // On és la càmera de cada sala i què hi queda tapat per una vora o per una silueta de davant (src/camera.ts)
-const tapades: string[] = []; let esquerra = 0;
+const tapades: string[] = [], ambSenyal: string[] = []; let esquerra = 0;
 for (const { f, s } of notes) {
   const m = new Mon(s), l = lloc(m), d = davantTapa(m); if (l[0] < 0) esquerra++;
-  for (const t of [...mira(m, l).amagat, ...d]) tapades.push(`  ${f.slice(0, 4)} ${s.nom}: ${t}`);
+  // (una sortida tapada ha de dur el seu senyal: només s'avisa si no hi cap)
+  const q = senyals(m); if (q.length) ambSenyal.push(f.slice(0, 4)); const falta = q.filter((p) => !p.on).map((p) => `la sortida (${p.x}, ${p.y}), i no hi cap el senyal`), vistes = mira(m, l).amagat.filter((t) => !q.length || !t.startsWith('la sortida'));
+  for (const t of [...vistes, ...falta, ...d]) tapades.push(`  ${f.slice(0, 4)} ${s.nom}: ${t}`);
 }
-console.log(`\nCàmera: ${fitxers.length - esquerra} sales des de la dreta i ${esquerra} des de l'esquerra. ${tapades.length ? `Coses que no es veuen prou:\n${tapades.join('\n')}` : 'No hi queda res tapat.'}`);
+console.log(`\nCàmera: ${fitxers.length - esquerra} sales des de la dreta i ${esquerra} des de l'esquerra. ${tapades.length ? `Coses que no es veuen prou:\n${tapades.join('\n')}` : 'No hi queda res tapat.'}${ambSenyal.length ? `\n  Amb senyal de sortida al davant: ${ambSenyal.join(', ')}.` : ''}`);
 // Cada ambient ha de tenir les dues capes de música (eines/musica.py)
 for (const a of [...new Set(notes.map(({ s }) => s.ambient))]) for (const c of ['fons', 'tema']) if (!existsSync(`${arrel}public/so/musica/${a}-${c}.ogg`)) { process.exitCode = 1; console.log(`✗ falta la música ${a}-${c}.ogg`); }
 const malament = fitxers.filter((f) => !ara[f].be);

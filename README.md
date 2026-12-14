@@ -24,10 +24,10 @@ començar), M (so), Esc (portada).
 - `dades/capitols.json`: els capítols. `fet`: ja és sencer. `obertura` i `final`: què s'hi diu, i on mira la càmera (`on`: `moll`,
   `claveguera`, `fons`, `presa`, `prop`: el fons amb la Draga passant a tocar) i què hi passa (`fa`: `obre`, `tanca`, `tremola`, `falla`: la finestra encesa fa pampallugues).
 - `dades/materials.json`: de què són els blocs (si suren, quant pesen, si condueixen o reflecteixen).
-- `dades/ambients.json`: l'aspecte de cada ambient (materials, llum, finestres, què es veu a fora, decoració).
+- `dades/ambients.json`: l'aspecte de cada ambient (materials, llum, finestres, què es veu a fora, decoració; `realca`, de 0 a 1: com de ressaltades surten elles, on la paret és fosca). Cada ambient nou ha de tenir les dues capes de música.
 - `src/sim.ts`: les regles, sense dibuix. `src/main.ts`: tecles, dits, anar enrere.
 - `src/vista.ts`: el diorama. Es construeix sol a partir del mapa: parets, finestres, canonades, llums i peces.
-- `src/camera.ts`: on és la càmera a cada sala, i què hi queda tapat. És a un costat i una mica amunt, però no es gira: el tall de davant es veu recte i sempre al mateix lloc.
+- `src/camera.ts`: on és la càmera a cada sala, i què hi queda tapat. És a un costat i una mica amunt, però no es gira: el tall de davant es veu recte i sempre al mateix lloc. Si un pis tapa una sortida, hi posa sol un senyal verd al davant.
 - `src/davant.ts`: les siluetes de primer pla (a totes les sales, una o dues a cada una: cables, cadenes, llums, roba estesa, joncs...). No han de tapar ningú, ni res que es toqui, ni els cables encesos.
 - `src/portada.ts`: la portada, que també és l'escenari de l'obertura i del final. `src/peixos.ts`: els peixos del pantà. `src/rierol.ts`: el rierol de la claveguera. `src/cel.ts` i `dades/hores.json`: el cel i els colors de cada hora; si s'hi queda algú mirant, s'hi fa de nit i de dia (per veure'n una, a la consola: `joc.vista.portada.cel.hora = 13`). `src/historia.ts`: les frases i el cartell.
 - `src/persona.ts`: els moviments de l'Iri, la Vet i la Juana, calculats en directe. Els models els fa `models/persones.py` (Blender).

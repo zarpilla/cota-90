@@ -12,6 +12,7 @@ export interface Lloc {                    // el que sap el dibuix de com ha que
   finestres: { x: number; y: number; w: number; h: number }[];
   lliure: (x0: number, x1: number, y0: number, y1: number) => number;      // quina part d'aquest rectangle és aire
   ocupat: (x: number, y: number, marge: number) => boolean;                  // hi ha una porta, una finestra o el rètol
+  sencer: (x: number, y: number, w: number, h: number) => boolean;          // en entrar es veu sencer, sense res per davant
   sostre: (x: number) => number;
   mats: { ferro: THREE.Material; fosc: THREE.Material; negre: THREE.Material; cantell: THREE.Material; groc: THREE.Material };
   bombetes: { mat: THREE.MeshStandardMaterial; llum: THREE.PointLight; e: number; i: number }[];
@@ -34,10 +35,10 @@ function nuvol(pare: THREE.Object3D, n: number, mida: number, color: string, opa
   return { p, mat: o.material as THREE.PointsMaterial, nou: () => { g.attributes.position.needsUpdate = true; } };
 }
 /** Un tros de paret buida d'aquesta mida, prou amunt perquè no s'hi confongui res del joc. */
-function paret(l: Lloc, w: number, h: number, y0 = 3, y1 = 9.4): [number, number] | null {
-  for (let k = 0; k < 160; k++) {
+function paret(l: Lloc, w: number, h: number, y0 = 3, y1 = 9.4, sencer = false): [number, number] | null {
+  for (let k = 0; k < (sencer ? 900 : 160); k++) {
     const x = 1.4 + w / 2 + l.r() * (17.2 - w), y = y0 + h / 2 + l.r() * (y1 - y0 - h);
-    if (l.lliure(x - w / 2, x + w / 2, y - h / 2, y + h / 2) === 1 && !l.ocupat(x, y, Math.max(w, h) / 2 + 0.15)) return [x, y];
+    if (l.lliure(x - w / 2, x + w / 2, y - h / 2, y + h / 2) === 1 && !l.ocupat(x, y, Math.max(w, h) / 2 + 0.15) && (!sencer || l.sencer(x, y, w, h))) return [x, y];
   }
   return null;
 }
@@ -137,9 +138,9 @@ const COSES: Record<string, (l: Lloc, sona: Sona) => Viu | null> = {
     return (t) => { u.t.value = t; bassal.scale.x = 1 + Math.sin(t * 3) * 0.03; };
   },
   pantalla(l) {
-    const lloc = paret(l, 1.5, 1, 4); if (!lloc) return null; const p = fora(l, lloc, 1.35, 0.9);
-    const c = document.createElement('canvas'); c.width = 128; c.height = 80; const x = c.getContext('2d')!, tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; const caixa = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.9, 0.22), l.mats.fosc); caixa.position.set(p[0], p[1], -l.fons + 0.1); caixa.castShadow = true;
-    const v = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.75), new THREE.MeshBasicMaterial({ map: tex })); v.position.set(p[0], p[1], -l.fons + 0.215); l.pare.add(caixa, v); let seg = 0;
+    let lloc: [number, number] | null = null, k = 1; for (k of [1, 0.8, 0.65]) if ((lloc = paret(l, 1.5 * k, k, 2.2, 9.4, true))) break; if (!lloc) return null; const p = fora(l, lloc, 1.35 * k, 0.9 * k);
+    const c = document.createElement('canvas'); c.width = 128; c.height = 80; const x = c.getContext('2d')!, tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; const caixa = new THREE.Mesh(new THREE.BoxGeometry(1.35 * k, 0.9 * k, 0.22), l.mats.fosc); caixa.position.set(p[0], p[1], -l.fons + 0.1); caixa.castShadow = true;
+    const v = new THREE.Mesh(new THREE.PlaneGeometry(1.2 * k, 0.75 * k), new THREE.MeshBasicMaterial({ map: tex })); v.position.set(p[0], p[1], -l.fons + 0.215); l.pare.add(caixa, v); let seg = 0;
     return (t, dt) => { seg -= dt; if (seg > 0) return; seg = 0.1; x.fillStyle = '#071512'; x.fillRect(0, 0, 128, 80); x.strokeStyle = '#5affc0'; x.lineWidth = 2; x.beginPath(); for (let i = 0; i <= 128; i += 4) x.lineTo(i, 34 + Math.sin(i * 0.09 + t * 2) * 10 + Math.sin(i * 0.31 - t * 3.3) * 5); x.stroke(); x.fillStyle = '#2f8f6c'; for (let i = 0; i < 10; i++) x.fillRect(8 + i * 12, 74 - (8 + Math.abs(Math.sin(t * 0.7 + i * 1.7)) * 12), 8, 20); x.fillStyle = '#0006'; for (let i = 0; i < 80; i += 3) x.fillRect(0, i, 128, 1); if (Math.random() < 0.04) { x.fillStyle = '#bfffe640'; x.fillRect(0, Math.random() * 80, 128, 6); } tex.needsUpdate = true; };
   },
   comportes(l) {                            // les quatre comportes, a baix de tot: tancades, amb el volant parat i el llum vermell que va d'una a l'altra
