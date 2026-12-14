@@ -290,7 +290,7 @@ export class Vista {
     if (this.guix !== M.paret) {                                      // la Kessel va construir al voltant de la casa: per dins és la de sempre, emblanquinada i amb terra de fusta
       const folra = (w: number, h: number, mat: THREE.Material, x: number, yy: number, z: number, rx = 0, ry = 0) => { const g = new THREE.PlaneGeometry(w, h), u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * w * 0.2, u.getY(i) * h * 0.2); const o = new THREE.Mesh(g, mat); o.position.set(x, yy, z); o.rotation.set(rx, ry, 0); o.receiveShadow = true; this.sala.add(o); };
       const L = FONS + DAVANT, z = (DAVANT - FONS) / 2, q = Math.PI / 2, w = c.x1 - c.x0 - 0.5, mig = (c.x0 + 0.5 + c.x1) / 2;
-      folra(w, 3, this.guix, mig, y + 1.5, -FONS + 0.02); folra(L, 3, this.guix, c.x1 - 0.01, y + 1.5, z, 0, -q); folra(w, L, this.guix, mig, y + 2.99, z, q); folra(w, L, M.fusta, mig, y + 0.008, z, -q);
+      folra(w, 3, this.guix, mig, y + 1.5, -FONS + 0.03); folra(L, 3, this.guix, c.x1 - 0.01, y + 1.5, z, 0, -q); folra(w, L, this.guix, mig, y + 2.99, z, q); folra(w, L, M.fusta, mig, y + 0.008, z, -q);
     }
     const blanc = llis('#d8d4c6', 0.4), vidre = new THREE.MeshStandardMaterial({ color: '#9fd0c4', transparent: true, opacity: 0.5, roughness: 0.1 }), pa = llis('#b07a3c', 0.9);
     this.caixa(2.1, 0.07, 1.0, M.fusta, tx, y + 0.56, -1.15); for (const a of [-0.95, 0.95]) for (const z of [-0.4, 0.4]) this.caixa(0.08, 0.54, 0.08, M.fusta, tx + a, y + 0.27, -1.15 + z);
@@ -476,10 +476,11 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
       for (const a of [0.25, 0.75]) this.cilindre(R + 0.03, 0.07, M.fosc, x, y + 0.15 + h * a, -FONS + 0.25).scale.z = 0.8; this.cilindre(0.07, H, M.ferro, x, y + h + H / 2, -FONS + 0.25);
     }
     if (te('safates')) { const y = 8.6 + r() * 0.6; if (altaP <= 7) { this.caixa(W, 0.04, 0.5, M.cantell, W / 2, y, -FONS + 0.4); this.caixa(W, 0.14, 0.03, M.cantell, W / 2, y + 0.06, -FONS + 0.66); for (let k = 0; k < 4; k++) this.cilindre(0.035, W, k % 2 ? M.negre : M.ferro, W / 2, y + 0.07, -FONS + 0.28 + k * 0.1, 'x').castShadow = false; for (let x = 1; x < W; x += 2.4) this.caixa(0.04, H - y, 0.04, M.fosc, x, (H + y) / 2, -FONS + 0.62); } }
+    const aCasa = (x: number) => !!casa && x > casa.x0 && x < casa.x1 && sostre(x) === casa.y + 3;      // (els cables i els fluorescents de la Kessel no hi entren)
     const garlandes: number[][] = [];
     if (te('cables')) for (let k = 0; k < 3; k++) {
       const x = 1.5 + r() * 14, l = 2 + r() * 3, y = sostre(x), c = new THREE.QuadraticBezierCurve3(new THREE.Vector3(x, y, -1.9), new THREE.Vector3(x + l / 2, y - 1.8 - r() * 0.9, -1.9), new THREE.Vector3(x + l, y, -2));
-      if (x + l > W - 1 || [0.25, 0.5, 0.75, 1].some((q) => sostre(x + l * q) !== y) || (lloc && lloc[0] + 1.6 > x && lloc[0] - 1.6 < x + l && lloc[1] + 1 > y - 1.6)) continue;      // (ni per davant del número)
+      if (x + l > W - 1 || aCasa(x) || aCasa(x + l) || [0.25, 0.5, 0.75, 1].some((q) => sostre(x + l * q) !== y) || (lloc && lloc[0] + 1.6 > x && lloc[0] - 1.6 < x + l && lloc[1] + 1 > y - 1.6)) continue;      // (ni per davant del número)
       garlandes.push([x, x + l, y - 1.5, H]); const o = new THREE.Mesh(new THREE.TubeGeometry(c, 18, 0.028, 5), M.negre); o.castShadow = true; this.sala.add(o);
     }
     /** El tros d'una casella on es pot pintar el sòcol: ni davant d'una porta, ni d'una finestra, ni a sobre del número. */
@@ -535,7 +536,7 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
     }
     // --- Els llums ---
     const on = [5, 9, 13, 7, 11, 3, 15].map((v) => v + r() * 2).filter((x) => lliure(x - 0.5, x + 0.5, sostre(x) - 2, sostre(x)) === 1);
-    if (A.llum === 'fluorescent') for (const x of on.filter((x, i) => on.findIndex((y) => Math.abs(y - x) < 4.5) === i).slice(0, 3)) {
+    if (A.llum === 'fluorescent') for (const x of on.filter((x) => !aCasa(x)).filter((x, i) => on.findIndex((y) => Math.abs(y - x) < 4.5) === i).slice(0, 3)) {
       const y = sostre(x) - 0.22, v = new THREE.MeshStandardMaterial({ color: '#000', emissive: A.focus[0], emissiveIntensity: 4 }); this.caixa(1.7, 0.08, 0.2, M.cantell, x, y + 0.09, -1.5); const t = this.cilindre(0.035, 1.6, v, x, y, -1.5, 'x'); t.castShadow = false;
       const l = new THREE.PointLight(A.focus[0], 9, 7, 1.7); l.position.set(x, y - 0.35, -1.4); this.sala.add(l); this.bombetes.push({ mat: v, llum: l, e: 4, i: 9 });
     } else if (A.llum !== 'cap' && on.length) {
