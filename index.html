@@ -49,6 +49,11 @@
   #sales li button{width:100%;text-align:left;display:grid;grid-template-columns:2.1em 1fr;column-gap:.3em;align-items:baseline;background:#10282b;border:1px solid #ffffff14;border-radius:5px;padding:8px 12px}
   #sales li button:hover{background:#1a3f43}#sales li b{font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums;grid-row:span 2}#sales li small{opacity:.72;grid-column:2}
   #sales li.feta b{color:#8fe0a8}
+  #s-ordre{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#s-ordre[hidden]{display:none}#s-ordre span{opacity:.8;margin-right:.3em}
+  #s-ordre button[aria-pressed=true]{background:#f2e6cc;color:#0c2326}
+  #sales .notes{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);margin-top:7px;padding-top:6px;border-top:1px solid #ffffff1c;text-align:center;font-size:17px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+  #sales .notes i{font-style:normal;color:#c9d6d2}#sales .notes i::before{content:attr(data-n);display:block;font-size:12px;font-weight:500;opacity:.8}
+  #sales .notes i.si{color:#8fe0a8}#sales .notes i.ara{background:#f2e6cc;color:#0c2326;border-radius:3px}
   #capitol{position:fixed;inset:0;z-index:4;background:#050a0b;display:grid;place-content:center;text-align:center;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
   #capitol.hi{opacity:1;visibility:visible}
   #capitol p{margin:0;font-size:clamp(20px,3.4vh,30px);color:#9fc4c0}
@@ -100,7 +105,7 @@
   <nav id="menu" aria-label="Menú"><button id="m-continua" hidden></button><button id="m-nova">Comença</button><button id="m-sales">Sales</button><button id="m-so">So</button></nav>
   <p id="segell">Mala Herba Soft</p>
 </main>
-<section id="sales" aria-label="Sales" hidden><header><h2>Sales</h2><button id="s-tanca">Torna</button></header><div id="s-llista"></div></section>
+<section id="sales" aria-label="Sales" hidden><header><h2>Sales</h2><button id="s-tanca">Torna</button></header><div id="s-ordre" role="group" aria-label="Ordena les sales" hidden></div><div id="s-llista"></div></section>
 <button id="salta" hidden>Salta-ho</button>
 <div id="frase" aria-live="polite"></div>
 <div id="capitol"><p id="cap-num"></p><h2 id="cap-nom"></h2></div>

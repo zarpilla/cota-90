@@ -52,7 +52,8 @@ començar), M (so), Esc (portada).
 - `frases`: el que es diuen en entrar-hi (`qui`, `diu`). Una o dues, tres com a molt, i sense explicar el puzle.
 - `valoracio`: notes d'1 a 5, per comparar sales i revisar-les al final. Són estimacions fins que algú la juga i ho diu: llavors la nota
   s'apunta a `confirmades` (per exemple, `"confirmades": ["dificultat"]`). `comprova` les ensenya totes en una taula, amb la mitjana de cada
-  capítol, els passos i els segons de la solució més curta, i una llista de les més fluixes.
+  capítol, els passos i els segons de la solució més curta, i una llista de les més fluixes. En desenvolupament (o amb `?notes` a
+  l'adreça), la pantalla Sales també les ensenya i s'hi pot ordenar per cada nota; en verd, les confirmades.
   - `dificultat`: 1, ensenya una cosa; 2, fàcil; 3, normal; 4, difícil; 5, la més difícil
   - `originalitat`: si la idea surt en alguna altra sala d'aquí, o en molts altres jocs (1), o no l'hem vista enlloc (5)
   - `sorpresa`: si hi ha un moment de «ah, és això!» (1: es fa sense pensar; 5: es recorda l'endemà)

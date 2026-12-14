@@ -1,5 +1,5 @@
 import { atrapada } from './cerca.ts';
-import { DT, Mon, type Entrada, type Estat, type Sala } from './sim.ts';
+import { DT, Mon, NOTES, type Entrada, type Estat, type Sala } from './sim.ts';
 import { Vista } from './vista.ts';
 import { So } from './so.ts';
 import { MATERIALS, type Cos } from './sim.ts';
@@ -179,17 +179,37 @@ async function tancaCapitol(cap: number): Promise<void> {
   acaba(`Fi del capítol ${cap}`, `${m} ${m === 1 ? 'minut' : 'minuts'} · has anat enrere ${e} ${e === 1 ? 'vegada' : 'vegades'}`, true);
   $('b-mes').textContent = CAPITOLS[cap]?.fet ? `Capítol ${cap + 1}` : 'Sales de prova'; if (CAPITOLS[cap]?.fet) $('b-mes').focus({ preventScroll: true });
 }
+/** Les notes de cada sala (`valoracio`), per comparar-les mentre es fa el joc: només en desenvolupament, o amb ?notes. */
+const ambNotes = import.meta.env.DEV || params.has('notes');
+type Nota = (typeof NOTES)[number];
+let ordre: Nota | null = null;      // null: per capítols
+const lletres = (s: string) => s[0].toUpperCase() + s.slice(1);
+function fitxa(n: number): HTMLLIElement {
+  const li = document.createElement('li'), b = document.createElement('button'), q = document.createElement('b'), nom = document.createElement('span'), s = document.createElement('small'), feta = partida.fetes.includes(ID[n]);
+  q.textContent = String(numero(n)); nom.textContent = sales[n].nom; s.textContent = QUI[sales[n].qui] + (feta ? ' · feta' : ''); li.classList.toggle('feta', feta); b.append(q, nom, s); b.onclick = () => void juga(n); li.append(b);
+  const v = sales[n].valoracio;
+  if (ambNotes && v) {
+    const t = document.createElement('span'); t.className = 'notes';
+    for (const k of NOTES) { const i = document.createElement('i'), si = !!v.confirmades?.includes(k); i.dataset.n = lletres(k.slice(0, 3)); i.textContent = String(v[k]); i.title = `${lletres(k)}: ${v[k]}${si ? ' (confirmada)' : ' (estimada)'}`; i.classList.toggle('si', si); i.classList.toggle('ara', k === ordre); t.append(i); }
+    b.append(t);
+  }
+  return li;
+}
 function llista(): void {
-  const l = $('s-llista'); l.replaceChildren();
-  CAPITOLS.forEach((c, i) => {
-    const seves = sales.map((_, n) => n).filter((n) => capDe(n) === i + 1); if (!seves.length) return;
-    const h = document.createElement('h3'), ol = document.createElement('ol'); h.textContent = `${i + 1}. ${c.nom}`; if (!c.fet) { const s = document.createElement('small'); s.textContent = 'en obres'; h.append(s); }
-    for (const n of seves) {
-      const li = document.createElement('li'), b = document.createElement('button'), q = document.createElement('b'), nom = document.createElement('span'), s = document.createElement('small'), feta = partida.fetes.includes(ID[n]);
-      q.textContent = String(numero(n)); nom.textContent = sales[n].nom; s.textContent = QUI[sales[n].qui] + (feta ? ' · feta' : ''); li.classList.toggle('feta', feta); b.append(q, nom, s); b.onclick = () => void juga(n); li.append(b); ol.append(li);
-    }
-    l.append(h, ol);
-  });
+  const l = $('s-llista'), totes = sales.map((_, n) => n); l.replaceChildren();
+  const grup = (titol: string, seves: number[], nota = '') => {
+    if (!seves.length) return;
+    const h = document.createElement('h3'), ol = document.createElement('ol'); h.textContent = titol; if (nota) { const s = document.createElement('small'); s.textContent = nota; h.append(s); }
+    ol.append(...seves.map(fitxa)); l.append(h, ol);
+  };
+  const o = ordre;
+  if (o) for (let v = 5; v >= 1; v--) { const seves = totes.filter((n) => sales[n].valoracio?.[o] === v); grup(`${lletres(o)} ${v}`, seves, seves.length === 1 ? '1 sala' : `${seves.length} sales`); }
+  else CAPITOLS.forEach((c, i) => grup(`${i + 1}. ${c.nom}`, totes.filter((n) => capDe(n) === i + 1), c.fet ? '' : 'en obres'));
+  if (ambNotes) {
+    const que = document.createElement('span'); que.textContent = 'Ordena per';
+    $('s-ordre').replaceChildren(que, ...[null, ...NOTES].map((k) => { const b = document.createElement('button'); b.textContent = k ? lletres(k) : 'Capítol'; b.setAttribute('aria-pressed', String(k === ordre)); b.onclick = () => { ordre = k; llista(); $('s-ordre').querySelector<HTMLElement>('[aria-pressed=true]')?.focus({ preventScroll: true }); }; return b; }));
+    $('s-ordre').hidden = false;
+  }
   $('sales').hidden = false; l.querySelector('button')?.focus({ preventScroll: true });
 }
 const tancaSales = () => { $('sales').hidden = true; $('m-sales').focus({ preventScroll: true }); };

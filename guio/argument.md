@@ -158,6 +158,8 @@ queda la seva. Tot surt d'aquí: l'aigua que fa nosa en un lloc és la que fa fa
 - **36. La corda d'estendre.** L'aigua puja la caixa, la caixa puja l'Iri, i l'Iri s'agafa a la corda.
 - **37. Puja'm.** Les dues galeries es toquen un moment: l'aigua que li sobra a la Vet és la que li falta a l'Iri.
 - **38. Tres cellers.** La difícil. La clau que sembla la bona no fa res: primer s'ha de fer lloc al celler del mig.
+  A l'usuari li va agradar molt, sobretot omplir els pous només fins a mig: s'ha d'aprofitar més a les sales que vinguin (capítols 5 en
+  endavant), combinat amb la regla nova de cada capítol i no repetit tal qual.
 - **39. La llum d'algú.** La llum que surt d'una finestra obre la porta. És la primera ajuda de la Juana, i ningú no ho sap.
 - **40. La finestra encesa.** Baixant sobre la caixa, l'Iri passa per davant del vidre. La façana es fon i hi ha la Juana, amb la taula parada
   per a dos, la pissarra plena de números i una clau vermella a la paret (la que farà servir al capítol 9). «Fa setmanes que demano un electricista.»
