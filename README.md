@@ -29,7 +29,7 @@ començar), M (so), Esc (portada).
 - `src/vista.ts`: el diorama. Es construeix sol a partir del mapa: parets, finestres, canonades, llums i peces.
 - `src/camera.ts`: on és la càmera a cada sala, i què hi queda tapat. És a un costat i una mica amunt, però no es gira: el tall de davant es veu recte i sempre al mateix lloc.
 - `src/davant.ts`: les siluetes de primer pla (a la meitat de les sales, les que no van plenes: si fossin a totes, deixarien de fer efecte).
-- `src/portada.ts`: la portada, que també és l'escenari de l'obertura i del final. `src/peixos.ts`: els peixos del pantà. `src/cel.ts` i `dades/hores.json`: el cel i els colors de cada hora; si s'hi queda algú mirant, s'hi fa de nit i de dia (per veure'n una, a la consola: `joc.vista.portada.cel.hora = 13`). `src/historia.ts`: les frases i el cartell.
+- `src/portada.ts`: la portada, que també és l'escenari de l'obertura i del final. `src/peixos.ts`: els peixos del pantà. `src/rierol.ts`: el rierol de la claveguera. `src/cel.ts` i `dades/hores.json`: el cel i els colors de cada hora; si s'hi queda algú mirant, s'hi fa de nit i de dia (per veure'n una, a la consola: `joc.vista.portada.cel.hora = 13`). `src/historia.ts`: les frases i el cartell.
 - `src/persona.ts`: els moviments de l'Iri, la Vet i la Juana, calculats en directe. Els models els fa `models/persones.py` (Blender).
 - `src/vida.ts`: el que es mou sol a cada sala (peixos, vapor, una rata...). Cada sala diu què hi ha, a `vida`.
 - `src/so.ts`: el so. Els fitxers són a `public/so`, tots sintetitzats amb `eines/sons.py` i `eines/musica.py`.

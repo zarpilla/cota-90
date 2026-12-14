@@ -11,6 +11,7 @@ import { T } from './text.ts';
 import { Cel } from './cel.ts';
 import { ANGLE } from './camera.ts';
 import { Peixos } from './peixos.ts';
+import { Rierol } from './rierol.ts';
 import { Davant } from './davant.ts';
 import type { Silueta } from './sim.ts';
 
@@ -109,13 +110,12 @@ export class Portada {
     const ret = new THREE.CanvasTexture(cv); ret.colorSpace = THREE.SRGBColorSpace; const rt = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.7), new THREE.MeshStandardMaterial({ map: ret, transparent: true, opacity: 0.75, roughness: 1, depthWrite: false })); rt.position.set(13.5, 6.55, DAVANT + 0.01); E.add(rt); this.mous.push(() => { rt.material.color.setScalar(1 - this.cel.nums.dia * 0.5); });      // (de dia, a ple sol, enlluernaria)
 
     // --- La banda seca: el terra, la claveguera i la reixa ---
-    const roca = [[16.6, TERRA], [19.4, TERRA], [20.3, TERRA + 0.25], [21.6, TERRA + 0.1], [23.2, TERRA + 0.9], [25, TERRA + 0.7], [28, TERRA + 2.2], [40, TERRA + 4], [40, -12], [14, -12], [14, -2]]; extrudeix(roca, [], 30, pedra, DAVANT - 30.02, 0.16);
-    for (let k = 0; k < 26; k++) { const s = 0.12 + r() * 0.4, o = new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), pedra); o.position.set(17.2 + r() * 8, TERRA + s * 0.3 + (k > 16 ? 0.4 : 0), -1.4 - r() * 9); o.rotation.set(r() * 6, r() * 6, 0); o.castShadow = o.receiveShadow = true; E.add(o); }
+    const roca = [[16.6, TERRA], [21, TERRA], [21.7, TERRA + 0.2], [23.2, TERRA + 0.9], [25, TERRA + 0.7], [28, TERRA + 2.2], [40, TERRA + 4], [40, -12], [14, -12], [14, -2]]; extrudeix(roca, [], 30, pedra, DAVANT - 30.02, 0.16);
+    const rierol = new Rierol(E, TERRA, new THREE.Vector3(18.95, TERRA + 1.46, -1.2), pedra, cel, this.u, atzar(31));
+    for (let k = 0; k < 26; k++) { const s = 0.12 + r() * 0.4, x = 17.2 + r() * 8, z = -1.4 - r() * 9, o = new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), pedra); o.position.set(x, TERRA + s * 0.3 + (x > 21.7 ? 0.4 : 0), z); o.rotation.set(r() * 6, r() * 6, 0); o.castShadow = o.receiveShadow = true; if (!rierol.mulla(x, z, s)) E.add(o); }
     this.reixa.position.set(16.2, 0, 0); for (let z = -1.5; z < DAVANT; z += 0.28) caixa(0.07, 1.25, 0.07, ferro, 0, 0, z, this.reixa); for (const y of [-0.4, 0.1, 0.5]) caixa(0.12, 0.08, 2.6, ferro, 0, y, -0.3, this.reixa); E.add(this.reixa);
     caixa(0.06, 1.6, 0.06, fosc, 19.25, TERRA + 0.8, -1.2); caixa(0.4, 0.05, 0.05, fosc, 19.1, TERRA + 1.6, -1.2); const mb = llum('#ffb057', 6); caixa(0.15, 0.2, 0.15, mb, 18.95, TERRA + 1.46, -1.2).castShadow = false; const hb = brilla('#ffa94f', 1.8, 0.55, 18.95, TERRA + 1.46, -1.0);
     const baix = new THREE.PointLight('#ffb057', 24, 8, 1.6); baix.position.set(18.7, TERRA + 1.5, -0.5); E.add(baix); let kb = 1; fanalet(mb, hb); nocturn((k) => { kb = k; }); this.mous.push((t) => { baix.intensity = (24 + Math.sin(t * 9) * 0.8 + Math.sin(t * 5.3) * 0.8) * kb; });
-    // (un fil d'aigua que en surt)
-    const fil = new THREE.Mesh(new THREE.PlaneGeometry(9, 0.7), new THREE.ShaderMaterial({ uniforms: this.u, transparent: true, depthWrite: false, vertexShader: V, fragmentShader: `uniform float t; varying vec3 p; varying vec2 u; ${ONES} void main(){ float b = smoothstep(0., .25, u.y) * smoothstep(1., .75, u.y) * smoothstep(1., .55, u.x); gl_FragColor = vec4(mix(vec3(.03, .1, .11), vec3(.75, .6, .4), pow(max(0., o(vec2(p.x * 2. - t * 2., p.z * 6.)) * .6), 3.)), b * .75); }` })); fil.rotation.x = -Math.PI / 2; fil.position.set(18.6, TERRA + 0.015, 0.45); E.add(fil);
 
     // --- El poble ---
     const fons = new THREE.PlaneGeometry(50, 34, 50, 24); { const p = fons.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin(p.getX(i) * 0.5) * 0.2 + Math.sin(p.getY(i) * 0.7 + p.getX(i) * 0.3) * 0.22 + r() * 0.1); const u = fons.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * 10, u.getY(i) * 7); fons.computeVertexNormals(); }
