@@ -3,6 +3,10 @@
   "qui": "vet",
   "ambient": "servei",
   "valoracio": { "dificultat": 3, "originalitat": 3, "sorpresa": 4, "claredat": 3, "imatge": 4, "relat": 4 },
+  "davant": [
+    { "que": "cable", "de": [-1, 11.7], "a": [10.1, 11.7], "cau": 2.9, "gruix": 0.2, "z": 4.3 },
+    { "que": "tub", "de": [-0.6, 6.8], "a": [11, 11.8], "gruix": 0.5, "z": 4.5 }
+  ],
   "vida": ["pantalla", "ombra"],
   "mapa": [
     "##########C---------",

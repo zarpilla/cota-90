@@ -3,6 +3,12 @@
   "qui": "iri",
   "ambient": "poble",
   "valoracio": { "dificultat": 4, "originalitat": 5, "sorpresa": 5, "claredat": 2, "imatge": 4, "relat": 4 },
+  "davant": [
+    { "que": "alga", "de": [11.6, 11.7], "llarg": 7, "z": 3.4 },
+    { "que": "alga", "de": [12.4, 11.7], "llarg": 5.6, "z": 3.8 },
+    { "que": "alga", "de": [10.8, 11.7], "llarg": 4.1, "z": 4.8 },
+    { "que": "alga", "de": [10.1, 11.7], "llarg": 3.8, "z": 4.8 }
+  ],
   "vida": ["plancton", "bombolles"],
   "mapa": [
     "####################",

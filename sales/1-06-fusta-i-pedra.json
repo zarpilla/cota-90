@@ -3,6 +3,10 @@
   "qui": "vet",
   "ambient": "servei",
   "valoracio": { "dificultat": 2, "originalitat": 3, "sorpresa": 3, "claredat": 4, "imatge": 3, "relat": 2 },
+  "davant": [
+    { "que": "barana", "de": [-0.6, -0.3], "a": [7.8, 0.5], "alt": 1.7, "z": 4.2 },
+    { "que": "cable", "de": [1.1, 11.7], "a": [13, 11.7], "cau": 3.9, "gruix": 0.2, "z": 4.2 }
+  ],
   "vida": ["ventilador", "llum_falla"],
   "mapa": [
     "####################",

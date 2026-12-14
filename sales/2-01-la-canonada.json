@@ -3,6 +3,9 @@
   "qui": "iri",
   "ambient": "bombes",
   "valoracio": { "dificultat": 1, "originalitat": 2, "sorpresa": 1, "claredat": 5, "imatge": 3, "relat": 2 },
+  "davant": [
+    { "que": "engranatge", "de": [3.8, 9], "radi": 1.6, "z": 4 }
+  ],
   "vida": ["peixos", "vapor"],
   "mapa": [
     "####################",

@@ -3,6 +3,10 @@
   "qui": "iri",
   "ambient": "galeries",
   "valoracio": { "dificultat": 3, "originalitat": 3, "sorpresa": 3, "claredat": 3, "imatge": 4, "relat": 3 },
+  "davant": [
+    { "que": "arc", "de": [6.8, 3.6], "radi": 6.4, "gruix": 1.1, "cap": 1, "z": 4.2 },
+    { "que": "cadena", "de": [9.2, 11.7], "llarg": 5, "z": 4.2 }
+  ],
   "vida": ["bombolles", "rata"],
   "mapa": [
     "####################",

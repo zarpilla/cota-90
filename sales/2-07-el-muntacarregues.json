@@ -3,6 +3,9 @@
   "qui": "iri",
   "ambient": "bombes",
   "valoracio": { "dificultat": 3, "originalitat": 3, "sorpresa": 3, "claredat": 3, "imatge": 3, "relat": 2 },
+  "davant": [
+    { "que": "engranatge", "de": [2.9, 8.6], "radi": 1.5, "z": 4 }
+  ],
   "vida": ["regalim", "peixos"],
   "mapa": [
     "####################",

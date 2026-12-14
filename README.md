@@ -28,12 +28,21 @@ començar), M (so), Esc (portada).
 - `src/sim.ts`: les regles, sense dibuix. `src/main.ts`: tecles, dits, anar enrere.
 - `src/vista.ts`: el diorama. Es construeix sol a partir del mapa: parets, finestres, canonades, llums i peces.
 - `src/camera.ts`: on és la càmera a cada sala, i què hi queda tapat. És a un costat i una mica amunt, però no es gira: el tall de davant es veu recte i sempre al mateix lloc.
-- `src/davant.ts`: les siluetes de primer pla (de moment, només a la 1-03 i la 6-01, de prova).
+- `src/davant.ts`: les siluetes de primer pla (a la meitat de les sales, les que no van plenes: si fossin a totes, deixarien de fer efecte).
 - `src/portada.ts`: la portada, que també és l'escenari de l'obertura i del final. `src/historia.ts`: les frases i el cartell.
 - `src/persona.ts`: els moviments de l'Iri, la Vet i la Juana, calculats en directe. Els models els fa `models/persones.py` (Blender).
 - `src/vida.ts`: el que es mou sol a cada sala (peixos, vapor, una rata...). Cada sala diu què hi ha, a `vida`.
 - `src/so.ts`: el so. Els fitxers són a `public/so`, tots sintetitzats amb `eines/sons.py` i `eines/musica.py`.
 - `src/cerca.ts`: prova tot el que es pot fer. El fan servir el comprovador i l'avís de quan et quedes atrapat.
+
+## Idiomes
+
+En català i en anglès. S'obre en l'idioma triat al menú o, si no, en el del navegador (en castellà, surt en català; en qualsevol altre, en anglès). `?lang=ca` i `?lang=en` manen.
+
+- Les sales i els capítols s'escriuen en català, als seus JSON. La traducció de cada nom, frase i pista va a
+  `textos/en/sales.json` o `textos/en/capitols.json` («català»: «anglès»).
+- Els textos del menú i de l'ajuda són a `textos/ca/joc.json` i `textos/en/joc.json`.
+- `npm run textos` diu què falta o què sobra.
 
 ## Una sala
 
@@ -69,8 +78,9 @@ començar), M (so), Esc (portada).
   la tapa fins que algú arriba al vidre. `trobada` (`y`, `frases`): el que es diuen quan qui juga baixa fins a aquesta alçada.
   Sense `y`, quan ja són totes dues a la sortida: s'ho diuen cara a cara i després surten (`6-10-cara-a-cara`).
 - `camera` (opcional): `[dreta, amunt]`, quant se separa la càmera del mig, en caselles. Si no hi és, la tria `src/camera.ts`, i normalment ja
-  està bé. `comprova` diu de quin costat es mira cada sala i avisa si una sortida, un comandament, una caixa o qui juga no es veu prou.
-- `davant` (opcional): siluetes entre la càmera i la sala: `biga`, `tub`, `cable` i `cadena`. Els punts són de la pantalla, en caselles; `z`, com de
+  està bé. `comprova` diu de quin costat es mira cada sala i avisa si una sortida, un comandament, una caixa o qui juga no es veu prou, o si un terra es veu de cantell.
+- `davant` (opcional): siluetes entre la càmera i la sala: `biga`, `tub`, `cable`, `cadena`, `arrel`, `alga`, `arc`, `engranatge`, `barana` i
+  `fanal`. Cada ambient té les seves: arrels i arcs a les galeries, algues i fanals al poble, cables al nucli. Cap fanal on la llum d'algú sigui la història. Els punts són de la pantalla, en caselles; `z`, com de
   prop és (3 a 7). Només es veuen sobre una part amb llum. `comprova` avisa si tapen res que s'hagi de veure.
 - `pistes`: surten una a una amb el botó.
 - `sense_caigudes`: en aquesta sala ningú no es fa mal en caure (les de gravetat).

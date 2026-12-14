@@ -60,7 +60,11 @@ export type Valoracio = Record<(typeof NOTES)[number], number> & { confirmades?:
 export type Silueta =
   | { que: 'biga' | 'tub'; de: [number, number]; a: [number, number]; gruix: number; z: number }
   | { que: 'cable'; de: [number, number]; a: [number, number]; cau: number; gruix: number; z: number }      // penja entre dos punts
-  | { que: 'cadena'; de: [number, number]; llarg: number; z: number };                                   // amb un ganxo a la punta
+  | { que: 'arc'; de: [number, number]; radi: number; gruix: number; cap: -1 | 1; z: number }              // un arc de pedra trencat: `de`, el centre; `cap`, de quin costat s'aguanta
+  | { que: 'engranatge'; de: [number, number]; radi: number; z: number }                                 // `de`, el centre; gira a poc a poc
+  | { que: 'barana'; de: [number, number]; a: [number, number]; alt: number; z: number }                 // `de` i `a`, on toca a terra
+  | { que: 'fanal'; de: [number, number]; llarg: number; cap: -1 | 1; z: number }                        // surt d'una paret cap a la dreta (1) o cap a l'esquerra (-1); encès
+  | { que: 'cadena' | 'arrel' | 'alga'; de: [number, number]; llarg: number; z: number };                // pengen; la cadena, amb un ganxo a la punta
 export interface Sala {
   nom: string;
   qui: Qui | 'iri+vet' | 'vet+iri';   // qui hi juga; si són dues, la primera surt a S i l'altra a s

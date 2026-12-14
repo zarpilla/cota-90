@@ -3,6 +3,10 @@
   "qui": "vet",
   "ambient": "maquines",
   "valoracio": { "dificultat": 2, "originalitat": 2, "sorpresa": 2, "claredat": 4, "imatge": 3, "relat": 2 },
+  "davant": [
+    { "que": "biga", "de": [8.1, 11.8], "a": [20.6, 6.4], "gruix": 1, "z": 4.5 },
+    { "que": "cadena", "de": [17.3, 11.7], "llarg": 5, "z": 4.8 }
+  ],
   "vida": ["turbina", "ganxo"],
   "mapa": [
     "####################",

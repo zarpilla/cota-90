@@ -3,6 +3,7 @@
   "qui": "iri+vet",
   "ambient": "nucli",
   "valoracio": { "dificultat": 4, "originalitat": 5, "sorpresa": 3, "claredat": 4, "imatge": 4, "relat": 4 },
+  "camera": [5, 4.6],
   "vida": ["regalim", "giratori"],
   "mapa": [
     "####################",

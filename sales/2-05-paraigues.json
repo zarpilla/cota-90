@@ -3,6 +3,9 @@
   "qui": "iri",
   "ambient": "bombes",
   "valoracio": { "dificultat": 3, "originalitat": 3, "sorpresa": 3, "claredat": 4, "imatge": 3, "relat": 2 },
+  "davant": [
+    { "que": "cadena", "de": [16, 11.7], "llarg": 5, "z": 3.5 }
+  ],
   "vida": ["ombra", "bombolles"],
   "mapa": [
     "######C#####C#######",

@@ -3,6 +3,10 @@
   "qui": "iri",
   "ambient": "bombes",
   "valoracio": { "dificultat": 2, "originalitat": 3, "sorpresa": 4, "claredat": 3, "imatge": 4, "relat": 2 },
+  "davant": [
+    { "que": "tub", "de": [-0.6, 6.1], "a": [9.9, 11.8], "gruix": 0.6, "z": 4.5 },
+    { "que": "cadena", "de": [3.6, 11.7], "llarg": 5, "z": 3.9 }
+  ],
   "vida": ["vapor", "peixos"],
   "mapa": [
     "####################",

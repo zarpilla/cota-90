@@ -3,6 +3,9 @@
   "qui": "iri+vet",
   "ambient": "maquines",
   "valoracio": { "dificultat": 2, "originalitat": 3, "sorpresa": 3, "claredat": 4, "imatge": 3, "relat": 3 },
+  "davant": [
+    { "que": "cadena", "de": [10.1, 11.7], "llarg": 5, "z": 4.9 }
+  ],
   "vida": ["giratori", "espurnes"],
   "mapa": [
     "####################",

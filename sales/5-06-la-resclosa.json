@@ -3,6 +3,10 @@
   "qui": "vet",
   "ambient": "nucli",
   "valoracio": { "dificultat": 4, "originalitat": 3, "sorpresa": 4, "claredat": 3, "imatge": 4, "relat": 3 },
+  "davant": [
+    { "que": "cable", "de": [5.6, 11.7], "a": [17.1, 11.7], "cau": 4, "gruix": 0.2, "z": 4.9 },
+    { "que": "cable", "de": [3.5, 11.7], "a": [15.5, 11.7], "cau": 3.5, "gruix": 0.2, "z": 3.5 }
+  ],
   "vida": ["giratori", "espurnes"],
   "mapa": [
     "####################",

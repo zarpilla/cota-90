@@ -3,6 +3,10 @@
   "qui": "vet",
   "ambient": "nucli",
   "valoracio": { "dificultat": 4, "originalitat": 3, "sorpresa": 4, "claredat": 2, "imatge": 3, "relat": 2 },
+  "davant": [
+    { "que": "barana", "de": [-0.6, -0.2], "a": [11, 0.4], "alt": 1.7, "z": 4.2 },
+    { "que": "cable", "de": [6.8, 11.7], "a": [18.7, 11.7], "cau": 4, "gruix": 0.2, "z": 4.1 }
+  ],
   "vida": ["pantalla", "llum_falla"],
   "mapa": [
     "####################",
