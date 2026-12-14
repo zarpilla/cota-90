@@ -32,6 +32,7 @@ començar), M (so), Esc (portada).
 - `src/portada.ts`: la portada, que també és l'escenari de l'obertura i del final. `src/peixos.ts`: els peixos del pantà. `src/rierol.ts`: el rierol de la claveguera. `src/cel.ts` i `dades/hores.json`: el cel i els colors de cada hora; si s'hi queda algú mirant, s'hi fa de nit i de dia (per veure'n una, a la consola: `joc.vista.portada.cel.hora = 13`). `src/historia.ts`: les frases i el cartell.
 - `src/persona.ts`: els moviments de l'Iri, la Vet i la Juana, calculats en directe. Els models els fa `models/persones.py` (Blender).
 - `src/vida.ts`: el que es mou sol a cada sala (peixos, vapor, una rata...). Cada sala diu què hi ha, a `vida`.
+- `src/estadistiques.ts`: els avisos anònims al panell de Mala Herba Soft (partides, temps i, de cada sala, qui hi entra, qui demana una pista i qui se'n surt). Ni en local, ni amb `?demo` o `?sala`.
 - `src/so.ts`: el so. Els fitxers són a `public/so`, tots sintetitzats amb `eines/sons.py` i `eines/musica.py`.
 - `src/cerca.ts`: prova tot el que es pot fer. El fan servir el comprovador i l'avís de quan et quedes atrapat.
 
