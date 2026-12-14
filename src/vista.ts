@@ -91,7 +91,7 @@ export class Vista {
   private rodes: { o: THREE.Object3D; lletra: string; mat: Std; tipus: string; x: number; y: number }[] = [];
   private plaques: { o: THREE.Object3D; mat: Std; f: object; y: number; signe: number }[] = [];
   private llums: { mat: Std; f: object; color: string }[] = [];
-  private reixes: { o: THREE.Object3D; lletra: string; y: number; puja: number }[] = [];
+  private reixes: { o: THREE.Object3D; lletra: string; y: number; puja: number; led?: Std }[] = [];
   private cables: { m: THREE.Mesh; k: number }[] = [];
   private caps: { mat: Std; lletra: string; lent: THREE.Object3D }[] = [];
   private raigs: { nucli: THREE.Mesh; halo: THREE.Mesh }[] = [];
@@ -599,17 +599,59 @@ export class Vista {
         }
         if (p.tipus === 'font') v.emissiveIntensity = 3; else if (p.tipus === 'raig') this.caps.push({ mat: v, lletra: f.lletra, lent: ar }); else this.llums.push({ mat: v, f, color: '#8dff9a' });
       } else if (p.tipus === 'reixa') {
-        const g = new THREE.Group(); g.position.set(x, y, 0);
-        for (let z = -FONS + 0.2; z < DAVANT; z += 0.36) this.caixa(0.09, 1.0, 0.09, M.ferro, 0, 0, z, g);
-        this.caixa(0.16, 0.12, FONS + DAVANT - 0.1, M.fosc, 0, -0.3, (DAVANT - FONS) / 2, g); this.caixa(0.16, 0.12, FONS + DAVANT - 0.1, M.fosc, 0, 0.3, (DAVANT - FONS) / 2, g); this.caixa(0.2, 1, 0.05, M.groc, 0, 0, DAVANT - 0.04, g);
-        const amunt = [...Array(H)].some((_, k) => f.y + k < H && m.tiles[f.y + k][f.x] !== ''); this.sala.add(g);
-        this.reixes.push({ o: g, lletra: f.lletra, y, puja: (amunt ? 1 : -1) * (reixesDe.get(f.lletra)! - 0.08) });
+        this.feReixa(m, f, reixesDe.get(f.lletra)!);
       }
     }
     this.feBarres(m); this.feTopalls(m); this.feTaulers(m);
     for (const p of this.portes) this.fePorta(p);
   }
 
+  /** Una casella de reixa: barrots d'acer i, de cara, el muntant amb la franja de perill. A la punta hi ha les pues, i allà on s'amaga, la caixa del motor amb un llum. */
+  private feReixa(m: Mon, f: { x: number; y: number; lletra: string }, quantes: number): void {
+    const M = this.mats, x = f.x + 0.5, y = f.y + 0.5, g = new THREE.Group(), hi = (d: number) => m.reixes.some((q) => q.x === f.x && q.y === f.y + d && q.lletra === f.lletra);
+    const amunt = [...Array(H)].some((_, k) => f.y + k < H && m.tiles[f.y + k][f.x] !== ''), s = amunt ? 1 : -1, L = FONS + DAVANT - 0.35, zm = (DAVANT - FONS) / 2 - 0.12;      // s: cap on s'amaga
+    g.position.set(x, y, 0);
+    for (let z = -FONS + 0.2; z < DAVANT - 0.2; z += 0.3) { const o = this.cilindre(0.045, 1, M.ferro, 0, 0, z, 'y', g); if (!hi(-s)) { const pua = new THREE.Mesh(new THREE.ConeGeometry(0.062, 0.17, 8), M.cantell); pua.position.set(0, -s * 0.405, z); pua.rotation.x = s > 0 ? Math.PI : 0; g.add(pua); o.scale.y = 0.82; o.position.y = s * 0.09; } }
+    for (const q of [-0.25, 0.25]) this.caixa(0.15, 0.08, L, M.fosc, 0, q, zm, g);
+    // El muntant: dues ales d'acer i, a dins, la franja; un collar amb reblons a cada junta
+    const z = DAVANT - 0.16, peu = hi(-s) ? 0 : 0.1;
+    for (const q of [-1, 1]) this.caixa(0.055, 1 - peu, 0.2, M.ferro, q * 0.125, (s * peu) / 2, z, g);
+    this.caixa(0.2, 1 - peu, 0.1, this.franja(), 0, (s * peu) / 2, z + 0.02, g);
+    for (const q of [-1, 1]) {
+      if (q === -s && peu) continue;
+      this.caixa(0.33, 0.07, 0.23, M.fosc, 0, q * 0.465, z, g);
+      for (const k of [-0.11, 0.11]) this.cilindre(0.02, 0.03, M.cantell, k, q * 0.465, z + 0.12, 'z', g);
+    }
+    if (peu) {                                                        // el peu: una sabata que s'acaba en punta
+      const forma = new THREE.Shape([[-0.17, 0.12], [0.17, 0.12], [0.17, 0.02], [0.05, -0.1], [-0.05, -0.1], [-0.17, 0.02]].map(([a, c]) => new THREE.Vector2(a, c * s)));
+      const o = new THREE.Mesh(new THREE.ExtrudeGeometry(forma, { depth: 0.24, bevelEnabled: false }), M.cantell); o.position.set(0, -s * 0.39, z - 0.12); o.castShadow = true; g.add(o);
+    }
+    this.sala.add(g);
+    // La caixa del motor, a la paret, si no hi ha res més en aquella casella
+    let led: Std | undefined; const c = f.y + s;
+    if (!hi(s) && m.tiles[c]?.[f.x] === '#' && !m.cables[c][f.x] && !m.fixes.some((q) => q.x === f.x && q.y === c)) {
+      led = new THREE.MeshStandardMaterial({ color: '#111', emissive: '#ff5640', emissiveIntensity: 1 }); const yy = y + s * 0.72;
+      this.caixa(0.56, 0.4, 0.14, M.ferro, x, yy, DAVANT + 0.04, this.sala, 0.04); this.caixa(0.4, 0.05, 0.03, M.negre, x, yy - s * 0.12, DAVANT + 0.12);
+      this.caixa(0.24, 0.07, 0.04, led, x, yy + s * 0.06, DAVANT + 0.12).castShadow = false;
+      for (const k of [-0.22, 0.22]) this.cilindre(0.022, 0.03, M.cantell, x + k, yy + s * 0.13, DAVANT + 0.12, 'z');
+    }
+    // Oberta, s'amaga a la paret; si la paret és més prima que la reixa, es plega com un telescopi per no sortir per l'altra banda
+    let n = 1, gruix = 0; while (hi(s * n)) n++;
+    for (let k = f.y + s * n; k >= 0 && k < H && m.tiles[k][f.x] !== ''; k += s) gruix++;
+    const prima = f.y + s * (n + gruix) >= 0 && f.y + s * (n + gruix) < H && gruix < quantes;
+    this.reixes.push({ o: g, lletra: f.lletra, y, puja: s * ((prima ? n : quantes) - 0.08), led });
+  }
+  /** Franges de perill, negres i grogues, amb la pintura saltada. Es fa un cop i serveix per a totes les reixes. */
+  private pintura: Std | null = null;
+  private franja(): Std {
+    if (this.pintura) return this.pintura;
+    const c = document.createElement('canvas'); c.width = 64; c.height = 256; const q = c.getContext('2d')!, r = atzar(41);
+    q.fillStyle = '#16181a'; q.fillRect(0, 0, 64, 256); q.fillStyle = '#c99226';
+    for (let y = -128; y < 320; y += 128) { q.beginPath(); q.moveTo(0, y + 64); q.lineTo(64, y); q.lineTo(64, y + 64); q.lineTo(0, y + 128); q.fill(); }
+    for (let i = 0; i < 90; i++) { const a = r() * 64, b = r() * 256, k = 1 + r() * r() * 9; q.globalAlpha = 0.25 + r() * 0.5; q.fillStyle = r() < 0.6 ? '#3a3128' : '#6f7272'; q.beginPath(); q.ellipse(a, b, k * 0.5, k, r() * 3, 0, 7); q.fill(); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    return this.pintura = new THREE.MeshStandardMaterial({ map: t, roughness: 0.7, metalness: 0.25 });
+  }
   /** Una caixa de fusible: blava, com la Vet, i oberta. Plena, hi ha el tub; buida, dues pinces de coure i el forat negre. */
   private feCaixaFusible(f: { x: number; y: number }, i: number): void {
     const M = this.mats, g = new THREE.Group(), blau = new THREE.MeshStandardMaterial({ color: '#2d6ea8', roughness: 0.5, metalness: 0.25, emissive: '#123a5e', emissiveIntensity: 0.5 }), led = new THREE.MeshStandardMaterial({ color: '#111', emissive: '#4aa8ff', emissiveIntensity: 0.1 });
@@ -941,7 +983,7 @@ export class Vista {
     }
     for (const p of this.plaques) p.o.position.y += (p.y - (actives.has(p.f as never) ? 0.055 * p.signe : 0) - p.o.position.y) * suau;
     for (const l of this.llums) { const on = actives.has(l.f as never); l.mat.emissive.set(on ? l.color : '#ff5640'); l.mat.emissiveIntensity = on ? 3 : 0.9; }
-    for (const r of this.reixes) { const y = r.y + (e.obertes.includes(r.lletra) ? r.puja : 0); r.o.position.y += (y - r.o.position.y) * (1 - Math.exp(-dt * 6)); }
+    for (const r of this.reixes) { const y = r.y + (e.obertes.includes(r.lletra) ? r.puja : 0); r.o.position.y += (y - r.o.position.y) * (1 - Math.exp(-dt * 6)); if (r.led) { const on = e.obertes.includes(r.lletra); r.led.emissive.set(on ? '#8dff9a' : '#ff5640'); r.led.emissiveIntensity = on ? 3 : 1.3; } }
     for (const c of this.cables) c.m.material = corrent.has(c.k) ? this.encesos.cableOn : this.encesos.cableOff;
     this.encesos.cableOn.emissiveIntensity = 2.2 + Math.sin(this.t * 23) * 0.25;
     let k = 0; const vius = new Set(m.fixes.filter((f) => { const p = m.sala.peces[f.lletra]; return p.tipus === 'raig' && !e.apagats.includes(f.lletra) && (!p.corrent || corrent.has(f.y * W + f.x)); }).map((f) => f.lletra));
