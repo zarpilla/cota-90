@@ -17,6 +17,7 @@ import { Vida, type Sona } from './vida.ts';
 import { Portada } from './portada.ts';
 import { alFons, altPorta, ANGLE, DAVANT, esVeu, FONS, lloc as onEs, quadre, ull } from './camera.ts';
 import { Davant } from './davant.ts';
+import { T } from './text.ts';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const ZB = -0.34;                       // les barres on es penja, una mica endins
@@ -471,7 +472,7 @@ export class Vista {
     // --- El rètol de la Kessel ---
     if (lloc) {
       const cv = document.createElement('canvas'); cv.width = 512; cv.height = 256; const q = cv.getContext('2d')!; q.fillStyle = A.fora.que === 'poble' && A.llum === 'fluorescent' ? '#27424a' : '#d9d3c4';
-      q.font = '900 190px "Arial Narrow", "Helvetica Neue", Arial, sans-serif'; q.fillText(String(num + 1).padStart(2, '0'), 10, 168); q.font = '700 34px "Arial Narrow", Arial, sans-serif'; q.fillText('KESSEL S.A. · RESCLOSA 90', 14, 222);
+      q.font = '900 190px "Arial Narrow", "Helvetica Neue", Arial, sans-serif'; q.fillText(String(num + 1).padStart(2, '0'), 10, 168); q.font = '700 34px "Arial Narrow", Arial, sans-serif'; q.fillText(`${T.empresa} · ${T.titol}`.toUpperCase(), 14, 222, 490);
       q.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 900; i++) { q.globalAlpha = r() * 0.6; q.beginPath(); q.arc(r() * 512, r() * 256, r() * 5, 0, 7); q.fill(); }
       const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; const o = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 1.25), new THREE.MeshStandardMaterial({ map: t, transparent: true, opacity: 0.4, roughness: 1, depthWrite: false })); o.position.set(lloc[0], lloc[1], -FONS + 0.012); o.receiveShadow = true; this.sala.add(o);
     }

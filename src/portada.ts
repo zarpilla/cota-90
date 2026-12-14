@@ -89,7 +89,7 @@ export class Portada {
     for (let k = 0; k < 4; k++) caixa(0.3, 0.06, 1.2, ferro, 12.1 + k * 0.12, 7.36 + k * 0.19, -0.1);
     caixa(0.05, 1.5, 0.05, fosc, 10.15, 7.95, -0.75); caixa(0.16, 0.2, 0.16, llum('#ffc070', 5), 10.15, 8.75, -0.75).castShadow = false; brilla('#ffb668', 1.5, 0.55, 10.15, 8.75, -0.6); const fanal = new THREE.PointLight('#ffb768', 13, 6, 1.7); fanal.position.set(10.2, 8.7, -0.2); E.add(fanal);
     // (el rètol, pintat al tall)
-    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 512; const q = cv.getContext('2d')!; q.fillStyle = '#e4dcc8'; q.textAlign = 'center'; q.font = '300px "Saira Stencil One"'; q.fillText('90', 256, 290); q.font = '700 70px "Saira Condensed"'; q.fillText('KESSEL S.A.', 256, 400);
+    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 512; const q = cv.getContext('2d')!; q.fillStyle = '#e4dcc8'; q.textAlign = 'center'; q.font = '300px "Saira Stencil One"'; q.fillText('90', 256, 290); q.font = '700 70px "Saira Condensed"'; q.fillText(T.empresa.toUpperCase(), 256, 400);
     q.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 1500; i++) { q.globalAlpha = r() * 0.5; q.beginPath(); q.arc(r() * 512, r() * 512, r() * 5, 0, 7); q.fill(); }
     const ret = new THREE.CanvasTexture(cv); ret.colorSpace = THREE.SRGBColorSpace; const rt = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.7), new THREE.MeshStandardMaterial({ map: ret, transparent: true, opacity: 0.75, roughness: 1, depthWrite: false })); rt.position.set(13.5, 6.55, DAVANT + 0.01); E.add(rt);
 
