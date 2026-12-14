@@ -1,0 +1,42 @@
+{
+  "nom": "Treu-lo quan t'ho digui",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "nucli",
+  "valoracio": { "dificultat": 3, "originalitat": 4, "sorpresa": 3, "claredat": 3, "imatge": 4, "relat": 3 },
+  "vida": ["espurnes", "pantalla"],
+  "mapa": [
+    "####################",
+    "#...............H..#",
+    "#...............H..#",
+    "#...............H..#",
+    "#...............H..#",
+    "#...............H..#",
+    "Y........Q==....H.X#",
+    "-......##-#M..######",
+    "-==P.s.##-###.G.S..#",
+    "#Z#N------##########",
+    "####################"
+  ],
+  "peces": {
+    "P": { "tipus": "fusible", "ple": true },
+    "Q": { "tipus": "fusible", "ple": false },
+    "N": { "tipus": "font" },
+    "Z": { "tipus": "motor", "obre": ["G"] },
+    "M": { "tipus": "motor", "obre": ["H"] },
+    "G": { "tipus": "reixa" },
+    "H": { "tipus": "reixa" },
+    "Y": { "tipus": "raig", "mena": "camera", "cap": "dreta", "corrent": true }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "iri", "diu": "Treu-lo quan t'ho digui." },
+    { "qui": "vet", "diu": "I si no et sento?" }
+  ],
+  "pistes": [
+    "El mateix fusible obre la reixa de l'Iri i encén la càmera de dalt.",
+    "L'Iri ha de passar la reixa abans que la Vet tregui el fusible.",
+    "Sense càmera, l'Iri pot arribar a la vora i donar la mà a la Vet."
+  ],
+  "sense_solucio_si_falta": ["P", "Q"]
+}

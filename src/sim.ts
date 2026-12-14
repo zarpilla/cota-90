@@ -17,6 +17,9 @@ const CAMINA = 3.1, G = 22;
 const AGAFA = 20, FRENA = 26, GIRA_AIRE = 5;       // acceleració en arrencar, en aturar-se i a l'aire
 const G_JO = 18, SALT = 5.3, SALT_PARADA = 2.3, PREPARA = 0.1;   // salta 0,78 amunt; parada, primer s'ajup
 const ABAST_TERRA = 1.3, ABAST_AIRE = 0.5;       // fins on arriba amb les mans per enfilar-se, des dels peus
+const ABAST_AJUDA = 2.25, A_PROP = 1.35;         // amb l'altra agenollada: fins on arriba, i de com de lluny la pot fer servir
+const ESGLAO = 0.42;                             // a quina alçada li posa el peu, a l'esquena
+export const AJUPIDA = 0.45;                     // quant fa d'alt, agenollada: només per a les càmeres
 const BAIXA = 1.3;                                 // qui surt caminant d'una vora no es llança: es deixa caure
 const ATERRA = 0.2;                                // si cau de més d'una casella, aquest temps no es mou
 const GRAO = 0.4;                // una caixa que sura es pot pujar a la vora, si només li falta això
@@ -48,7 +51,7 @@ export type Peca =
   | { tipus: 'receptor'; obre: string[] }                     // mentre hi toca la llum (massís)
   | { tipus: 'motor'; obre: string[]; mou?: string[] }        // mentre li arriba el corrent (massís); mou: plataformes soles, que sense corrent no surten
   | { tipus: 'font' }                                         // d'on surt el corrent (massís)
-  | { tipus: 'raig'; mena: 'llum' | 'camera'; cap: Cap; corrent?: boolean; finestra?: boolean }   // massís; la càmera atrapa qui hi passa
+  | { tipus: 'raig'; mena: 'llum' | 'camera'; cap: Cap; corrent?: boolean; finestra?: boolean; apagat?: boolean }   // (apagat: al principi no fa llum) massís; la càmera atrapa qui hi passa
   | { tipus: 'plat'; parella: string; puja: number; gabia?: boolean }          // contrapès: quan la parella pesa més, aquest puja (o baixa, si és negatiu)
   | { tipus: 'reixa'; cal?: 'una' | 'tot' }                   // s'obre amb una de les coses que l'obren, o les demana totes
   | { tipus: 'bloc'; material: Material };
@@ -80,19 +83,20 @@ export interface Sala {
   trobada?: { y?: number; frases: { qui: Qui | 'juana'; diu: string }[] };   // el que es diuen quan qui juga baixa fins aquí; sense y, quan ja són totes dues a la sortida
   camera?: [number, number];     // quant se separa la càmera del mig (dreta, amunt). Si no hi és, la tria src/camera.ts
   davant?: Silueta[];            // el que hi ha entre la càmera i la sala, fosc i desenfocat. Només és dibuix (src/davant.ts)
+  juntes?: boolean;              // ↓: s'agenollen. L'una fa d'escala o dona la mà a l'altra, i les càmeres de mitja alçada no la veuen (capítol 7)
   sense_caigudes?: boolean;      // aquí es cau a poc a poc i ningú no es fa mal (sales amb gravetat)
   valoracio?: Valoracio;
   sense_solucio_si_falta: string[];   // peces imprescindibles: ho comprova eines/comprova.ts
 }
-export interface Entrada { dir: -1 | 0 | 1; salta: boolean; usa: boolean; canvia?: boolean }
+export interface Entrada { dir: -1 | 0 | 1; salta: boolean; usa: boolean; canvia?: boolean; ajup?: boolean }
 export interface Bloc { material: Material; x: number; y: number; vx: number; vy: number; desti: number | null }
 /** Enfilar-se a una vora: d'on surt, on va (si és un bloc, respecte del bloc) i quina part n'ha fet. */
-export interface Puja { x0: number; y0: number; x1: number; y1: number; bloc: number; k: number; temps: number }
+export interface Puja { x0: number; y0: number; x1: number; y1: number; bloc: number; k: number; temps: number; xm?: number }   // xm: on és la que li fa d'escala; primer hi posa el peu
 export interface Cos {
   qui: Qui; x: number; y: number; vx: number; vy: number; cara: -1 | 1; terra: boolean; sobre: number;   // sobre: el bloc que trepitja, o -1
   coiot: number; cim: number; empeny: number;
   alerta: -1 | 0 | 1;              // ha empès cap aquí i encara no ha deixat anar: no camina més enllà de la vora
-  prepara: number; pausa: number; puja: Puja | null; duu: number; penja: boolean; solta: number; fusible: boolean; tauler: number; ferma: number;   // s'ajup per saltar; es refà d'una caiguda; s'enfila; el bloc que empeny, o -1
+  prepara: number; pausa: number; puja: Puja | null; duu: number; penja: boolean; solta: number; fusible: boolean; tauler: number; ferma: number; ajupida: boolean;   // s'ajup per saltar; es refà d'una caiguda; s'enfila; el bloc que empeny, o -1
                                    // penja: és en una barra; solta: s'acaba de deixar anar; fusible: en porta un; tauler: la columna del tauler que trepitja, o -1; ferma: quanta estona fa que toca a terra (fins a FERMA)
 }
 export interface Estat extends Cos {
@@ -106,8 +110,8 @@ export interface Estat extends Cos {
 }
 export interface Tram { x0: number; y0: number; x1: number; y1: number }
 export interface Raig { mena: 'llum' | 'camera'; trams: Tram[]; toca: [number, number] | null }
-export type So = 'salt' | 'roda' | 'palanca' | 'empeny' | 'porta' | 'enfila' | 'terra' | 'cop' | 'canvi' | 'penja' | 'fusible' | 'copia' | 'topa';
-const COS: (keyof Cos)[] = ['qui', 'x', 'y', 'vx', 'vy', 'cara', 'terra', 'sobre', 'coiot', 'cim', 'empeny', 'alerta', 'prepara', 'pausa', 'puja', 'duu', 'penja', 'solta', 'fusible', 'tauler', 'ferma'];
+export type So = 'salt' | 'roda' | 'palanca' | 'empeny' | 'porta' | 'enfila' | 'terra' | 'cop' | 'canvi' | 'penja' | 'fusible' | 'copia' | 'topa' | 'ajup';
+const COS: (keyof Cos)[] = ['qui', 'x', 'y', 'vx', 'vy', 'cara', 'terra', 'sobre', 'coiot', 'cim', 'empeny', 'alerta', 'prepara', 'pausa', 'puja', 'duu', 'penja', 'solta', 'fusible', 'tauler', 'ferma', 'ajupida'];
 const SENSE = new Set<number>();
 interface Fixa { x: number; y: number; lletra: string }
 const VEC: Record<Cap, [number, number]> = { dreta: [1, 0], esquerra: [-1, 0], amunt: [0, 1], avall: [0, -1] };
@@ -130,7 +134,7 @@ export class Mon {
   succeeix: (s: So, quant?: number, bloc?: number) => void = () => {};
   private lletres: string[] = [];
   private fonts: Fixa[] = [];      // d'on surt el corrent, i d'on surten els raigs
-  private focus: Fixa[] = [];
+  focus: Fixa[] = [];
   private conegut: string | null = null; private passa = SENSE;
   private obridors = new Map<string, Fixa[]>();
 
@@ -200,10 +204,10 @@ export class Mon {
     this.lletres = [...new Set(this.reixes.map((r) => r.lletra))];
     const noms = sala.qui.split('+') as Qui[];
     if ((noms.length > 1) !== (s2 !== null)) falla('si hi juguen totes dues, al mapa hi ha d\'haver una S i una s');
-    const cos = (qui: Qui, [x, y]: [number, number]): Cos => ({ qui, x: x + 0.5, y, vx: 0, vy: 0, cara: 1, terra: true, sobre: blocs.findIndex((b) => b.x === x && b.y === y - 1), coiot: 0, cim: y, empeny: 0, alerta: 0, prepara: 0, pausa: 0, puja: null, duu: -1, penja: false, solta: 0, fusible: false, tauler: -1, ferma: FERMA });
+    const cos = (qui: Qui, [x, y]: [number, number]): Cos => ({ qui, x: x + 0.5, y, vx: 0, vy: 0, cara: 1, terra: true, sobre: blocs.findIndex((b) => b.x === x && b.y === y - 1), coiot: 0, cim: y, empeny: 0, alerta: 0, prepara: 0, pausa: 0, puja: null, duu: -1, penja: false, solta: 0, fusible: false, tauler: -1, ferma: FERMA, ajupida: false });
     this.e = {
       ...cos(noms[0], s), altra: s2 ? cos(noms[1], s2) : null, blocs,
-      nivells: sala.basses.map((b) => b.nivells[0]), fases: sala.basses.map(() => 0), obertes: [], girat: false, apagats: [], claus: [], fites: sala.basses.map((b) => b.nivells[0]),
+      nivells: sala.basses.map((b) => b.nivells[0]), fases: sala.basses.map(() => 0), obertes: [], girat: false, apagats: Object.entries(sala.peces).flatMap(([l, p]) => (p.tipus === 'raig' && p.apagat ? [l] : [])), claus: [], fites: sala.basses.map((b) => b.nivells[0]),
       mogudes: [], avanc: this.plataformes.map(() => 0), rellotge: this.plataformes.map(() => 0), fusibles: this.caixes.map((c) => (sala.peces[c.lletra] as { ple: boolean }).ple), carros: this.carros.flatMap(() => [0, 0]), plats: this.parelles.map(() => 0), mal: '', fet: false,
     };
   }
@@ -566,6 +570,14 @@ export class Mon {
     if (e.mal || e.fet) return;
     if (t.canvia && e.altra && !e.puja && e.duu < 0 && !e.prepara) { this.canvia(); this.succeeix('canvi'); t = { dir: 0, salta: false, usa: false }; }
     // 1 · Rodes, palanques i aigua
+    if (t.ajup && this.sala.juntes && !e.puja && !e.penja && e.duu < 0 && !e.prepara) {
+      if (e.ajupida) e.ajupida = false; else if (e.terra && Math.abs(e.vx) < 0.5) {
+        // (es gira cap a on farà servei: la paret, o el buit)
+        const c = Math.floor(e.x), y = Math.floor(e.y + EPS), cap = (d: number) => this.massis(c + d, y) || !this.terraSota(c + d + 0.5, e.y);
+        if (!cap(e.cara) && cap(-e.cara)) e.cara = -e.cara as 1 | -1;
+        e.ajupida = true; e.vx = 0; this.succeeix('ajup');
+      }
+    } else if (e.ajupida && (t.dir || t.salta || (t.usa && this.aMa()))) e.ajupida = false;      // (qualsevol altra cosa, i es posa dreta)
     const ma = t.usa ? this.aMa() : null;
     if (ma && this.llesta(ma)) {
       const p = this.sala.peces[ma.lletra];
@@ -592,6 +604,7 @@ export class Mon {
     // 2 · Els blocs (i qui hi va a sobre)
     this.mouBlocs();
     for (const o of this.cossos()) if (o.sobre >= 0) { const b = e.blocs[o.sobre]; if (Math.abs(b.x + 0.5 - o.x) < 0.5 + AMPLE / 2) { if (b.y + 1 < o.y && this.xoca(o.x, b.y + 1) === 'mur') o.sobre = -1; else o.y = b.y + 1; } }      // (si baixa i té un peu en una vora, s'hi queda)
+    for (const o of this.cossos()) if (o.ajupida && (!o.terra || (this.aigua(o.x, o.y) ?? -1) - o.y > 0.3)) o.ajupida = false;      // (si cau, o si l'aigua li arriba a la cara, s'aixeca)
     for (const o of this.cossos()) if (!o.puja) e.blocs.forEach((b, i) => {
       if (o.sobre === i || o.x + AMPLE / 2 <= b.x + 0.02 || o.x - AMPLE / 2 >= b.x + 0.98) return;
       const puja = b.y + 1 - o.y;
@@ -627,7 +640,7 @@ export class Mon {
   }
   /** La toca algun raig de càmera? */
   private esVeu(o: Cos, raigs: Raig[]): boolean {
-    const y0 = this.mon(o.y, ALT) + 0.05, y1 = y0 + ALT - 0.1, x0 = o.x - AMPLE / 2 + 0.05, x1 = o.x + AMPLE / 2 - 0.05;
+    const y0 = this.mon(o.y, ALT) + 0.05, y1 = y0 + (o.ajupida ? AJUPIDA : ALT) - 0.1, x0 = o.x - AMPLE / 2 + 0.05, x1 = o.x + AMPLE / 2 - 0.05;
     return raigs.some((r) => r.mena === 'camera' && r.trams.some((s) => Math.min(s.x0, s.x1) < x1 && Math.max(s.x0, s.x1) > x0 && Math.min(s.y0, s.y1) < y1 && Math.max(s.y0, s.y1) > y0));
   }
   aLaSortida(o: Cos): boolean { return o.terra && (!this.gabies.includes(o.sobre) || this.carrosQuiets()) && this.sortides.some(([x, y]) => Math.abs(o.x - x - 0.5) < 0.3 && Math.abs(o.y - this.mon(y, 1)) < 0.1); }
@@ -645,9 +658,22 @@ export class Mon {
     }
     return null;
   }
-  private enfila(v: { x: number; y: number; bloc: number }, dir: number): void {
+  /** Amb l'altra agenollada, arriba a una vora de dues caselles: si és a baix, li fa d'escala; si és a dalt, a la vora, li dona la mà. (Damunt d'una mateixa caixa no hi ha lloc per a totes dues.) */
+  voraAmbAjuda(dir: number): { x: number; y: number; bloc: number; xm?: number } | null {
+    const e = this.e, o = e.altra; if (!o?.ajupida || !o.terra || this.engabiada(e) || this.engabiada(o)) return null;
+    const baix = (o.sobre < 0 || o.sobre !== e.sobre) && Math.abs(o.y - e.y) < 0.12 && Math.abs(o.x - e.x) < A_PROP && (o.x - e.x) * dir > -0.3;
+    const des = baix ? Math.max(e.x * dir, o.x * dir) * dir : e.x, cx = Math.floor(des) + dir, px = cx + 0.5, tries: { x: number; y: number; bloc: number }[] = [];
+    for (let k = Math.ceil(e.y + ABAST_TERRA - EPS); k <= e.y + ABAST_AJUDA; k++) if (this.massis(cx, k - 1) && !this.tancada(cx, this.mon(k - 1, 1)) && !this.massis(cx, k)) tries.push({ x: dir > 0 ? cx : cx + 1, y: k, bloc: -1 });
+    e.blocs.forEach((b, i) => { if (b.desti === null && Math.abs(b.vy) < EPS && px > b.x && px < b.x + 1 && b.y + 1 > e.y + ABAST_TERRA && b.y + 1 < e.y + ABAST_AJUDA && !this.gabies.includes(i)) tries.push({ x: dir > 0 ? b.x : b.x + 1, y: b.y + 1, bloc: i }); });
+    for (const v of tries) {                                       // (i que no hi hagi cap sostre entremig)
+      const x = v.x + dir * (AMPLE / 2 + 0.04), dalt = Math.abs(o.y - v.y) < 0.12 && (o.x - v.x) * dir > 0 && (o.x - v.x) * dir < 1;
+      if ((baix || dalt) && [x, des, e.x].every((q) => this.xoca(q, v.y + EPS) === null) && [des, e.x].every((q) => [0.5, 1, 1.5].every((d) => this.xoca(q, e.y + d) === null))) return { ...v, x, xm: baix ? o.x : undefined };
+    }
+    return null;
+  }
+  private enfila(v: { x: number; y: number; bloc: number; xm?: number }, dir: number): void {
     const e = this.e, b = e.blocs[v.bloc];
-    e.puja = { x0: e.x, y0: e.y, x1: v.x - (b?.x ?? 0), y1: v.y - (b?.y ?? 0), bloc: v.bloc, k: 0, temps: 0.3 + 0.38 * (v.y - e.y) };
+    e.puja = { x0: e.x, y0: e.y, x1: v.x - (b?.x ?? 0), y1: v.y - (b?.y ?? 0), bloc: v.bloc, k: 0, temps: 0.3 + 0.38 * (v.y - e.y) + (v.xm === undefined ? 0 : 0.25), xm: v.xm };
     e.vx = e.vy = 0; e.terra = false; e.sobre = -1; e.prepara = 0; e.empeny = 0; e.coiot = 0; if (dir) e.cara = dir as 1 | -1;
     this.succeeix('enfila');
   }
@@ -667,7 +693,7 @@ export class Mon {
       const salta = () => { e.vy = SALT; if (dir) { e.vx = dir * Math.max(SALT_PARADA, e.vx * dir); e.cara = dir; } e.terra = false; e.sobre = -1; e.coiot = -1; e.prepara = 0; e.cim = e.y; this.succeeix('salt'); };
       if (e.prepara > 0) { e.prepara -= DT; if (e.prepara <= 0) salta(); else dir = 0; }
       else if (t.salta && e.coiot > 0 && !e.pausa) {
-        const v = this.vora(dir || e.cara, ABAST_TERRA);
+        const v = this.vora(dir || e.cara, ABAST_TERRA) ?? this.voraAmbAjuda(dir || e.cara);
         if (v) { this.enfila(v, dir || e.cara); return; }
         if (e.vx * dir > 1.5 || !e.terra) salta(); else { e.prepara = PREPARA; dir = 0; }
       }
@@ -740,7 +766,8 @@ export class Mon {
     const e = this.e, p = e.puja!, b = e.blocs[p.bloc], k = Math.min(1, p.k + DT / p.temps), suau = (v: number) => { const c = Math.min(1, Math.max(0, v)); return c * c * (3 - 2 * c); };
     const x1 = p.x1 + (b?.x ?? 0), y1 = p.y1 + (b?.y ?? 0);
     e.puja = { ...p, k };
-    e.x = p.x0 + (x1 - p.x0) * suau((k - 0.45) / 0.5); e.y = p.y0 + (y1 - p.y0) * suau(k / 0.72);
+    if (p.xm === undefined) { e.x = p.x0 + (x1 - p.x0) * suau((k - 0.45) / 0.5); e.y = p.y0 + (y1 - p.y0) * suau(k / 0.72); }
+    else { const a = suau(k / 0.38), b = suau((k - 0.4) / 0.4); e.x = p.x0 + (p.xm - p.x0) * a + (x1 - p.xm) * suau((k - 0.62) / 0.36); e.y = p.y0 + ESGLAO * a + (y1 - p.y0 - ESGLAO) * b; }
     if (k < 1) return;
     e.puja = null; e.cim = e.y;
     if (this.xoca(e.x, e.y + EPS) !== null) { e.x = p.x0; if (this.xoca(e.x, e.y + EPS) !== null) e.y = e.cim = p.y0; e.terra = false; return; }   // (mentre pujava, s'hi ha posat alguna cosa)

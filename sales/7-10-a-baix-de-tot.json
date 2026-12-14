@@ -1,0 +1,42 @@
+{
+  "nom": "A baix de tot",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "nucli",
+  "valoracio": { "dificultat": 2, "originalitat": 3, "sorpresa": 3, "claredat": 4, "imatge": 5, "relat": 5 },
+  "davant": [
+    { "que": "cable", "de": [2.2, 11.7], "a": [14.2, 11.7], "cau": 1.8, "gruix": 0.2, "z": 4.6 }
+  ],
+  "vida": ["comportes"],
+  "mapa": [
+    "####################",
+    "#.............######",
+    "#.S.s.........######",
+    "#####A#######.######",
+    "#####.#######.######",
+    "#####..............#",
+    "#####..............#",
+    "#####..............#",
+    "#####...........XX.#",
+    "#####.#######B######",
+    "####################"
+  ],
+  "peces": {
+    "B": { "tipus": "plat", "parella": "A", "puja": 6 },
+    "A": { "tipus": "plat", "parella": "B", "puja": -6 }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "vet", "diu": "Una baixa i l'altra s'espera." },
+    { "qui": "iri", "diu": "Ja ho fem, això." }
+  ],
+  "trobada": { "frases": [
+    { "qui": "iri", "diu": "Quatre." },
+    { "qui": "vet", "diu": "Al plànol semblaven més petites." }
+  ] },
+  "pistes": [
+    "Els dos plats van lligats: quan un baixa, l'altre puja.",
+    "Qui s'espera ja tindrà el plat a dalt."
+  ],
+  "sense_solucio_si_falta": []
+}

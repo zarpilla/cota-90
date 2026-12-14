@@ -32,6 +32,7 @@
     "usa": "E rodes i palanques",
     "usa_fusible": "E agafar i posar",
     "deixa": " · ↓ deixar-se anar",
+    "ajup": " · ↓ agenollar-se",
     "canvia": " · Q canviar d'una a l'altra",
     "enrere": " · Z (mantén premut) anar enrere en el temps"
   },
@@ -45,7 +46,8 @@
     "usa": "Usa",
     "salta": "Salta",
     "enrere": "Enrere",
-    "canvia": "Canvia"
+    "canvia": "Canvia",
+    "ajup": "Ajup-te"
   },
   "sales": {
     "titol": "Sales",

@@ -32,6 +32,7 @@
     "usa": "E wheels and levers",
     "usa_fusible": "E take and place",
     "deixa": " · ↓ let go",
+    "ajup": " · ↓ kneel",
     "canvia": " · Q switch between them",
     "enrere": " · Z (hold) go back in time"
   },
@@ -45,7 +46,8 @@
     "usa": "Use",
     "salta": "Jump",
     "enrere": "Back",
-    "canvia": "Switch"
+    "canvia": "Switch",
+    "ajup": "Kneel"
   },
   "sales": {
     "titol": "Rooms",

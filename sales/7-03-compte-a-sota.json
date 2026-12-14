@@ -1,0 +1,40 @@
+{
+  "nom": "Compte a sota",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "bombes",
+  "valoracio": { "dificultat": 4, "originalitat": 4, "sorpresa": 4, "claredat": 4, "imatge": 3, "relat": 3 },
+  "davant": [
+    { "que": "engranatge", "de": [3.1, 8.5], "radi": 2.5, "z": 4 }
+  ],
+  "vida": ["regalim", "llum_falla"],
+  "mapa": [
+    "####################",
+    "####################",
+    "####################",
+    "####################",
+    "#........G.........#",
+    "#........G.........#",
+    "#........G..F....X.#",
+    "#.......############",
+    "#.S.s..B############",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "B": { "tipus": "placa", "obre": ["G"] },
+    "G": { "tipus": "reixa" },
+    "F": { "tipus": "bloc", "material": "fusta" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "iri", "diu": "Compte a sota." },
+    { "qui": "vet", "diu": "Sempre soc a sota." }
+  ],
+  "pistes": [
+    "La placa necessita un pes que no sigui cap de vosaltres.",
+    "La caixa és a l'altra banda de la reixa. Empeny-la cap a fora.",
+    "Mentre la caixa és a sota de la reixa, la reixa no es pot tancar. La de baix té temps d'apartar-se."
+  ],
+  "sense_solucio_si_falta": ["F", "B"]
+}

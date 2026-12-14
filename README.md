@@ -3,8 +3,8 @@
 *Una història de Vesper.*
 
 Joc de puzles de pantalla fixa al món d'Aigua Verne i Vesper: 2D per jugar, diorama 3D per mirar. L'Iri i la Vet entren per
-separat en una resclosa de la Kessel ([guio/argument.md](guio/argument.md)). Els capítols de l'1 al 6 (seixanta sales) són sencers, amb
-obertura i final. Hi ha una sala més, de prova, del capítol 7. N'hi haurà 90, en nou capítols.
+separat en una resclosa de la Kessel ([guio/argument.md](guio/argument.md)). Els capítols de l'1 al 7 (setanta sales) són sencers, amb
+obertura i final. N'hi haurà 90, en nou capítols.
 
 ```bash
 npm install
@@ -59,7 +59,7 @@ En català i en anglès. S'obre en l'idioma triat al menú o, si no, en el del n
   - `tauler` (massís) i `carro` (`copia`: de cada tauler, cap on va): vegeu «Pantògrafs»
   - `placa`, `motor` i `receptor` (`obre`: reixes), `reixa` (`cal`: `una` o `tot`)
   - `motor` també pot portar `mou`: plataformes soles, que sense corrent no surten (si ja han sortit, acaben el viatge)
-  - `font` (corrent) i `raig` (`mena`: `llum` o `camera`, `cap`, `corrent`)
+  - `font` (corrent) i `raig` (`mena`: `llum` o `camera`, `cap`, `corrent`; `apagat`: al principi no fa llum)
 - `basses`: de la columna `x0` a la `x1` (sense incloure-la), i els `nivells` per on passa l'aigua; comença al primer. Si n'hi ha una a sobre de
   l'altra, cadascuna ha de dir el seu `fons` (la y de baix de tot).
 - `vida`: com a mínim una cosa de `src/vida.ts` que es mogui. `comprova` es queixa si no n'hi ha cap.
@@ -82,6 +82,7 @@ En català i en anglès. S'obre en l'idioma triat al menú o, si no, en el del n
 - `davant` (opcional): siluetes entre la càmera i la sala: `biga`, `tub`, `cable`, `cadena`, `arrel`, `alga`, `arc`, `engranatge`, `barana` i
   `fanal`. Cada ambient té les seves: arrels i arcs a les galeries, algues i fanals al poble, cables al nucli. Cap fanal on la llum d'algú sigui la història. Els punts són de la pantalla, en caselles; `z`, com de
   prop és (3 a 7). Només es veuen sobre una part amb llum. `comprova` avisa si tapen res que s'hagi de veure.
+- `juntes`: s'hi poden agenollar (vegeu «Agenollar-se»). Cal en totes les sales a partir de la 61.
 - `pistes`: surten una a una amb el botó.
 - `sense_caigudes`: en aquesta sala ningú no es fa mal en caure (les de gravetat).
 - `sense_solucio_si_falta`: les peces imprescindibles. Si la sala es pot resoldre sense, `comprova` ho diu: hi ha una drecera.
@@ -141,4 +142,18 @@ de sortir. No surten si algú hi empeny una caixa o s'hi enfila, i s'aturen si a
 d'esperar-se prou estona (3 segons) perquè no calgui ser ràpid.
 
 Amb dues a la sala: una reixa no es tanca mai a sobre de ningú, i per tant qui és al pas l'aguanta oberta per a l'altra. Si no
-ha de poder ser, calen dues reixes seguides amb lletres diferents (vegeu `7-01-juntes`).
+ha de poder ser, calen dues reixes seguides amb lletres diferents (vegeu `7-06-juntes`).
+
+## Agenollar-se
+
+Amb ↓ (a les sales amb `juntes`, a partir del capítol 7), la que es porta s'agenolla i s'hi queda quan es canvia a l'altra. Es posa
+dreta tan bon punt camina, salta o fa anar una cosa. Agenollada fa tres coses:
+
+- **D'escala.** Al peu d'una paret de dues caselles, l'altra hi puja per sobre. Han de ser a la mateixa alçada.
+- **Dona la mà.** Agenollada a dalt, a la vora, l'altra s'enfila des de dues caselles més avall.
+- **Es fa petita.** Les càmeres que miren de costat li passen per sobre. Les que miren avall la veuen igual.
+
+Coses que cal saber per dissenyar-hi: una paret de dues caselles sempre es pot passar si totes dues hi són juntes, i no se'n pot tornar si hi baixa una de sola.
+Una paret de tres es passa amb una caixa a sota de cadascuna; damunt d'una mateixa caixa no hi ha lloc per a totes dues. Qui s'agenolla
+al pas d'una reixa l'aguanta oberta i, si és a la vora, hi pot donar la mà. Entremig no hi pot haver cap sostre. Si l'aigua li arriba a la cara, s'aixeca sola.
+

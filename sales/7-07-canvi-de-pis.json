@@ -1,0 +1,41 @@
+{
+  "nom": "Canvi de pis",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "bombes",
+  "valoracio": { "dificultat": 4, "originalitat": 4, "sorpresa": 5, "claredat": 3, "imatge": 4, "relat": 4 },
+  "davant": [
+    { "que": "cadena", "de": [15.4, 11.7], "llarg": 5, "z": 4.5 }
+  ],
+  "vida": ["turbina", "regalim"],
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#...hhhhhh.........#",
+    "#S.s........F.....X#",
+    "####......####B#####",
+    "#####.....####.#####",
+    "#####.....####.#####",
+    "#########A####.#####",
+    "####################"
+  ],
+  "peces": {
+    "h": { "tipus": "barra" },
+    "A": { "tipus": "plat", "parella": "B", "puja": 3 },
+    "B": { "tipus": "plat", "parella": "A", "puja": -3 },
+    "F": { "tipus": "bloc", "material": "fusta" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "vet", "diu": "Puja tu primer." },
+    { "qui": "iri", "diu": "Sempre ho dius abans de baixar." }
+  ],
+  "pistes": [
+    "La Vet pesa igual que la caixa. L'Iri i la caixa, juntes, pesen més.",
+    "Amb la Vet al plat de baix, l'Iri pot baixar amb la caixa, i la Vet pujarà.",
+    "Ara és l'Iri qui és a baix. Damunt de la caixa, arriba a la mà de la Vet."
+  ],
+  "sense_solucio_si_falta": ["F", "A", "h"]
+}

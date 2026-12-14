@@ -112,7 +112,27 @@
       { "on": "presa", "qui": "iri", "diu": "És clar." }
     ]
   },
-  { "nom": "Juntes" },
+  {
+    "nom": "Juntes", "fet": true,
+    "obertura": [
+      { "on": "presa", "qui": "vet", "diu": "Les comportes són sota el nucli." },
+      { "on": "presa", "qui": "iri", "diu": "Doncs cap avall." },
+      { "on": "presa", "qui": "vet", "diu": "Acabem de pujar." },
+      { "on": "fons", "qui": "iri", "diu": "I si les obrim, què passa amb la casa?" },
+      { "on": "presa", "qui": "vet", "diu": "Ho diu el plànol. Amb la seva lletra." },
+      { "on": "fons", "qui": "vet", "diu": "«Quan l'aigua baixi, la porta s'obrirà sola.»" },
+      { "on": "fons", "qui": "iri", "diu": "Fa anys que ho sap." },
+      { "on": "presa", "qui": "vet", "diu": "I que ella sola no hi arriba." }
+    ],
+    "final": [
+      { "on": "presa", "qui": "vet", "diu": "Quatre comportes." },
+      { "on": "presa", "qui": "iri", "diu": "I nosaltres som dues." },
+      { "on": "presa", "qui": "vet", "diu": "Comencem per la primera." },
+      { "on": "presa", "qui": "iri", "diu": "Quina és, la primera?" },
+      { "on": "presa", "qui": "vet", "diu": "La que fa més soroll." },
+      { "on": "fons", "qui": "iri", "diu": "Que ens senti, doncs." }
+    ]
+  },
   { "nom": "Les quatre comportes" },
   { "nom": "L'alba" }
 ]

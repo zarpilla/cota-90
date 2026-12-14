@@ -521,9 +521,84 @@
     "Camina.": "Walk."
   },
   "7-01": {
+    "Fes-me d'esglaó": "Give me a step",
+    "Aquí hi havia una escala.": "There used to be a ladder here.",
+    "Ara hi soc jo.": "Now there's me.",
+    "Amb ↓, la que portes s'agenolla i s'hi queda. Canvia a l'altra i puja-hi.": "With ↓, the one you're playing kneels and stays there. Switch to the other one and climb up.",
+    "Des de dalt també es pot ajudar: agenolla't a la vora.": "You can help from above, too: kneel at the edge."
+  },
+  "7-02": {
+    "Aguanta la porta": "Hold the door",
+    "Aguanta la porta.": "Hold the door.",
+    "Amb què?": "What with?",
+    "Qui fa d'esglaó també pesa a la placa.": "Whoever is the step also weighs on the plate.",
+    "Una reixa no es tanca mai a sobre de ningú.": "A gate never closes on anyone.",
+    "Agenolla't al llindar, amb la reixa oberta a sobre, i dona la mà a l'altra.": "Kneel in the doorway, with the gate open above you, and give the other one a hand."
+  },
+  "7-03": {
+    "Compte a sota": "Look out below",
+    "Compte a sota.": "Look out below.",
+    "Sempre soc a sota.": "I'm always below.",
+    "La placa necessita un pes que no sigui cap de vosaltres.": "The plate needs a weight that isn't either of you.",
+    "La caixa és a l'altra banda de la reixa. Empeny-la cap a fora.": "The crate is on the other side of the gate. Push it out.",
+    "Mentre la caixa és a sota de la reixa, la reixa no es pot tancar. La de baix té temps d'apartar-se.": "While the crate is under the gate, the gate can't close. The one below has time to move away."
+  },
+  "7-04": {
+    "Treu-lo quan t'ho digui": "Pull it when I say",
+    "Treu-lo quan t'ho digui.": "Pull it when I say.",
+    "I si no et sento?": "And if I can't hear you?",
+    "El mateix fusible obre la reixa de l'Iri i encén la càmera de dalt.": "The same fuse opens Iri's gate and powers the camera above.",
+    "L'Iri ha de passar la reixa abans que la Vet tregui el fusible.": "Iri has to get through the gate before Vet takes the fuse.",
+    "Sense càmera, l'Iri pot arribar a la vora i donar la mà a la Vet.": "With the camera off, Iri can reach the edge and give Vet a hand."
+  },
+  "7-05": {
+    "Ningú no mira a terra": "No one looks down",
+    "Aquesta càmera no mira a terra.": "This camera doesn't look at the floor.",
+    "Ningú no mira mai a terra.": "No one ever looks at the floor.",
+    "La palanca apaga la càmera de dalt i encén la de baix.": "The lever turns the top camera off and the bottom one on.",
+    "Agenollada, la càmera de baix no la veu. Però s'hi ha de posar abans que s'encengui.": "The bottom camera can't see someone kneeling. But she has to kneel before it turns on.",
+    "La Vet, a la placa i de genolls. Llavors, l'Iri fa anar la palanca i passa.": "Vet on the plate, on her knees. Then Iri pulls the lever and goes through."
+  },
+  "7-06": {
+    "L'ascensor és d'una plaça.": "The lift only takes one.",
+    "I la caixa, què paga?": "And what does the crate pay?",
     "Juntes": "Together",
     "L'ascensor només hi va amb la palanca, i la palanca és lluny.": "The lift only works with the lever, and the lever is a long way off.",
     "Una a dalt i una a baix.": "One up and one down.",
     "La caixa també ha de pujar, i a dalt algú l'ha d'empènyer.": "The crate has to go up too, and someone has to push it up there."
+  },
+  "7-07": {
+    "Canvi de pis": "Changing floors",
+    "Puja tu primer.": "You go up first.",
+    "Sempre ho dius abans de baixar.": "You always say that before we go down.",
+    "La Vet pesa igual que la caixa. L'Iri i la caixa, juntes, pesen més.": "Vet weighs the same as the crate. Iri and the crate together weigh more.",
+    "Amb la Vet al plat de baix, l'Iri pot baixar amb la caixa, i la Vet pujarà.": "With Vet on the lower plate, Iri can ride down with the crate, and Vet will go up.",
+    "Ara és l'Iri qui és a baix. Damunt de la caixa, arriba a la mà de la Vet.": "Now Iri is the one at the bottom. From on top of the crate, she can reach Vet's hand."
+  },
+  "7-08": {
+    "Avall el cap": "Heads down",
+    "Abaixa el cap.": "Keep your head down.",
+    "Ja l'he abaixat.": "It is down.",
+    "Més.": "More.",
+    "Les palanques de les puntes mouen la plataforma i, alhora, canvien la càmera. Les altres dues només canvien la càmera.": "The outer levers move the platform and switch the camera at the same time. The other two only switch the camera.",
+    "Qui fa el viatge ha d'anar de genolls abans que s'encengui.": "Whoever makes the trip has to be kneeling before it turns on.",
+    "A l'altra banda hi ha les mateixes dues palanques: la que arriba primer pot fer tornar la plataforma.": "The same two levers are on the other side: whoever gets there first can send the platform back."
+  },
+  "7-09": {
+    "La paret alta": "The high wall",
+    "Aquesta no la pugem ni l'una damunt l'altra.": "We won't get up this one even on each other's shoulders.",
+    "Per això hi ha caixes.": "That's what crates are for.",
+    "La paret és de tres caselles. Amb un esglaó a sota de cadascuna, en queden dues.": "The wall is three squares high. With a step under each of you, that leaves two.",
+    "Calen dues caixes, l'una al costat de l'altra. N'hi ha una a la lleixa.": "You need two crates, side by side. One of them is on the ledge.",
+    "Mentre una aguanta la placa, l'altra passa les caixes a l'altra banda.": "While one holds the plate, the other takes the crates through."
+  },
+  "7-10": {
+    "A baix de tot": "Right at the bottom",
+    "Una baixa i l'altra s'espera.": "One goes down and the other waits.",
+    "Ja ho fem, això.": "We already do that.",
+    "Quatre.": "Four.",
+    "Al plànol semblaven més petites.": "They looked smaller on the plan.",
+    "Els dos plats van lligats: quan un baixa, l'altre puja.": "The two plates are tied together: when one goes down, the other comes up.",
+    "Qui s'espera ja tindrà el plat a dalt.": "Whoever waits will find the plate up there."
   }
 }

@@ -1,0 +1,36 @@
+{
+  "nom": "Aguanta la porta",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "bombes",
+  "valoracio": { "dificultat": 3, "originalitat": 3, "sorpresa": 4, "claredat": 4, "imatge": 3, "relat": 4 },
+  "vida": ["giratori", "vapor"],
+  "mapa": [
+    "####################",
+    "####################",
+    "#.........G........#",
+    "#.........G........#",
+    "#.........G........#",
+    "#.........G......X.#",
+    "#.........##########",
+    "#.S.s....B##########",
+    "####################",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "B": { "tipus": "placa", "obre": ["G"] },
+    "G": { "tipus": "reixa" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "vet", "diu": "Aguanta la porta." },
+    { "qui": "iri", "diu": "Amb què?" }
+  ],
+  "pistes": [
+    "Qui fa d'esglaó també pesa a la placa.",
+    "Una reixa no es tanca mai a sobre de ningú.",
+    "Agenolla't al llindar, amb la reixa oberta a sobre, i dona la mà a l'altra."
+  ],
+  "sense_solucio_si_falta": ["B"]
+}

@@ -102,7 +102,7 @@ El número del fitxer ja diu el capítol. De l'1 al 5 són sencers; la resta só
 | 4, sencer | El celler, Baixa amb mi, Tanca la porta, Fer el pont, El teu pes, La corda d'estendre, Puja'm, Tres cellers, La llum d'algú, La finestra encesa |
 | 5, sencer | El pantògraf, A peu coix, Dos alhora, Dues vegades, El mirall, La resclosa, Terra i sostre, El fons, Fes de topall, L'original |
 | 6, sencer | Tancada, El passeig, Una sola palanca, La gàbia, Contrapès, Les mans i les cames, Em trepitges, Tu per mi, Paraigua de ferro, Cara a cara |
-| 7 | Juntes |
+| 7, sencer | Fes-me d'esglaó, Aguanta la porta, Compte a sota, Treu-lo quan t'ho digui, Ningú no mira a terra, Juntes, Canvi de pis, Avall el cap, La paret alta, A baix de tot |
 
 ## El capítol 1, sala a sala (proposta)
 
@@ -223,6 +223,25 @@ l'altra (58 i 59). La regla nova és la gàbia: qui hi és no en pot sortir, per
 - **60. Cara a cara.** Cap puzle. Cada pas de l'Iri acosta la gàbia. «Hola.» «Hola.» «Has trigat.» «Pesaves.»
 - **Final.** La sortida és per allà, i cap de les dues no hi va: la finestra encara té el llum encès. Al plànol hi ha quatre comportes, a baix de tot.
   «És clar.» Porta al capítol 7.
+
+## El capítol 7, sala a sala (proposta)
+
+Per primer cop són totes dues al mateix lloc, i han de tornar a baixar. La regla nova és **agenollar-se** (↓): l'una fa d'escala, dona la mà o
+s'amaga per sota d'una càmera mentre es porta l'altra. És més difícil que els capítols d'abans, expressament: en Jordi va dir que a la sala 31 era massa fàcil.
+La situació canvia tres vegades: pujar-se l'una a l'altra (61 a 64), no ser vistes (65 i 68) i fer de pes (66, 67 i 70).
+
+- **Obertura.** «Les comportes són sota el nucli.» «Acabem de pujar.» Al plànol, amb la lletra de la Juana: «Quan l'aigua baixi, la porta s'obrirà sola.»
+- **61. Fes-me d'esglaó.** Ensenya les dues maneres: des de baix i des de dalt. «Aquí hi havia una escala.» «Ara hi soc jo.»
+- **62. Aguanta la porta.** Qui fa d'esglaó pesa a la placa. L'altra s'agenolla al llindar: aguanta la reixa i dona la mà alhora.
+- **63. Compte a sota.** La caixa surt per la reixa i cau a la placa. Mentre és al pas, la de baix té temps d'apartar-se.
+- **64. Treu-lo quan t'ho digui.** Un fusible obre la reixa de l'Iri i encén la càmera que li barra el pas. Importa l'ordre.
+- **65. Ningú no mira a terra.** La palanca canvia una càmera per l'altra. La Vet, de genolls a la placa, deixa que la mirin.
+- **66. Juntes.** L'ascensor d'una plaça. Era la sala de prova.
+- **67. Canvi de pis.** L'Iri baixa amb la caixa i puja la Vet. Ara és l'Iri qui necessita la mà.
+- **68. Avall el cap.** Cada palanca que mou la plataforma també canvia la càmera. Dos viatges.
+- **69. La paret alta.** Tres caselles: cadascuna, damunt de la seva caixa. La difícil.
+- **70. A baix de tot.** Curta i tranquil·la. Una baixa, i el seu pes deixa el plat a punt per a l'altra. A baix hi ha les quatre comportes. «Quatre.» «Al plànol semblaven més petites.»
+- **Final.** «I nosaltres som dues.» «Comencem per la primera.» «Quina és, la primera?» «La que fa més soroll.» «Que ens senti, doncs.» Porta al capítol 8.
 
 ## Ambients
 

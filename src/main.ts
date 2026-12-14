@@ -43,6 +43,7 @@ function sola(c: Cos): 'pedra' | 'fusta' | 'ferro' {
 function passa(s: string, quant = 0, bloc = -1): void {
   const e = mon.e, x = e.x;
   if (s === 'salt') so.toca('salt', 0.4, x);
+  else if (s === 'ajup') so.toca('enfila', 0.25, x, 0.8);
   else if (s === 'penja') so.toca('enfila', 0.4, x, 1.25);
   else if (s === 'enfila') so.toca('enfila', 0.45, x);
   else if (s === 'terra') { so.toca(quant > 1.15 ? 'terra_fort' : 'terra', Math.min(0.75, 0.2 + quant * 0.25), x); vista.polseguera(x, mon.mon(e.y, 0), Math.min(1, quant * 0.4), 0.2); if (quant > 1.6) vista.cop(0.3); }
@@ -77,7 +78,7 @@ async function obre(n: number, torna = false): Promise<void> {
   canviant = true; await vista.vesteix(amb); canviant = false;
   num = n; mon = new Mon(sales[n]); passat = []; passos = 0; mal = 0; tornant = false; pista = -1; quieta = 0; trobades = false;
   $('avis').hidden = true; mostraPista(); $('nom').textContent = `${numero(n)} · ${sales[n].nom} · ${QUI[sales[n].qui]}`;
-  vista.munta(mon, numero(n) - 1); document.body.classList.toggle('dues', !!mon.e.altra); document.body.classList.toggle('barres', mon.barres.length > 0); $('a-usa').textContent = mon.caixes.length ? T.ajuda.usa_fusible : T.ajuda.usa;
+  vista.munta(mon, numero(n) - 1); document.body.classList.toggle('dues', !!mon.e.altra); document.body.classList.toggle('barres', mon.barres.length > 0); document.body.classList.toggle('juntes', !!mon.sala.juntes); $('a-usa').textContent = mon.caixes.length ? T.ajuda.usa_fusible : T.ajuda.usa;
   mon.succeeix = passa; so.posaMusica(amb); mode = 'joc'; document.body.classList.add('joc');
   if (!torna) { if (CAPITOLS[capDe(n) - 1].fet) partida.sala = ID[n]; desa(); if (sales[n].frases && !demo) void diu(sales[n].frases!); else calla(); }
   for (const c of mon.cossos()) {
@@ -95,8 +96,8 @@ async function entra(): Promise<void> {
 }
 
 // --- Entrada: teclat i dits ---
-const premut = new Set<string>(); let salta = 0, usa = false, canvia = false;
-const TECLES: Record<string, string> = { ArrowLeft: 'esq', KeyA: 'esq', ArrowRight: 'dre', KeyD: 'dre', Space: 'salt', ArrowUp: 'salt', KeyW: 'salt', KeyE: 'usa', Enter: 'usa', ArrowDown: 'usa', KeyS: 'usa', KeyQ: 'canvia', Tab: 'canvia', KeyZ: 'enr', Backspace: 'enr' };
+const premut = new Set<string>(); let salta = 0, usa = false, canvia = false, ajup = 0;
+const TECLES: Record<string, string> = { ArrowLeft: 'esq', KeyA: 'esq', ArrowRight: 'dre', KeyD: 'dre', Space: 'salt', ArrowUp: 'salt', KeyW: 'salt', KeyE: 'usa', Enter: 'usa', ArrowDown: 'baixa', KeyS: 'baixa', KeyQ: 'canvia', Tab: 'canvia', KeyZ: 'enr', Backspace: 'enr' };
 addEventListener('pointerdown', () => so.desperta());
 document.addEventListener('visibilitychange', () => so.dorm(document.hidden));
 const posaSo = () => { const nom = so.apagat ? T.menu.so_no : T.menu.so_si; $('m-so').textContent = nom; $('b-so').classList.toggle('no', so.apagat); $('b-so').ariaLabel = nom; posaText($('b-so').querySelector('span')!, nom); };
@@ -107,6 +108,7 @@ function prem(a: string): void {
   premut.add(a);
   if (a === 'salt') salta = 8;                        // (si es prem una mica abans de tocar a terra, també val)
   if (a === 'usa') usa = true;
+  if (a === 'baixa') { if (mon.sala.juntes && !mon.e.penja) ajup = 8; else usa = true; }      // (↓: agenollar-se, o deixar-se anar de la barra)
   if (a === 'canvia') canvia = true;
   if (a === 'enr') partida.enreres++;
 }
@@ -121,7 +123,7 @@ addEventListener('keydown', (ev) => {
 addEventListener('keyup', (ev) => { const a = TECLES[ev.code]; if (a) premut.delete(a); });
 addEventListener('blur', () => premut.clear());
 addEventListener('contextmenu', (ev) => ev.preventDefault());
-for (const [id, a] of [['t-esq', 'esq'], ['t-dre', 'dre'], ['t-salt', 'salt'], ['t-usa', 'usa'], ['t-enr', 'enr'], ['t-canvia', 'canvia']]) {
+for (const [id, a] of [['t-esq', 'esq'], ['t-dre', 'dre'], ['t-salt', 'salt'], ['t-usa', 'usa'], ['t-enr', 'enr'], ['t-canvia', 'canvia'], ['t-ajup', 'baixa']]) {
   const b = $(id);
   b.addEventListener('pointerdown', (ev) => { ev.preventDefault(); b.setPointerCapture(ev.pointerId); b.classList.add('on'); prem(a); });
   for (const f of ['pointerup', 'pointercancel']) b.addEventListener(f, () => { b.classList.remove('on'); premut.delete(a); });
@@ -140,7 +142,7 @@ const fosc = (si: boolean) => { $('vel').style.opacity = si ? '1' : '0'; return 
 async function seguent(): Promise<void> {
   canviant = true; calla(); if (!partida.fetes.includes(ID[num])) partida.fetes.push(ID[num]); desa(); await vista.creua(mon); await fosc(true);
   const ultima = num + 1 >= sales.length, cap = capDe(num);
-  if (!demo && !ultima && capDe(num + 1) !== cap && CAPITOLS[cap - 1].fet) { await tancaCapitol(cap); return; }
+  if (!demo && (ultima || capDe(num + 1) !== cap) && CAPITOLS[cap - 1].fet) { await tancaCapitol(cap); return; }
   if (!ultima) { await obre(num + 1); await entra(); return; }
   acaba(T.fi.prou, T.fi.prou_text, false); void fosc(false);
 }
@@ -180,8 +182,8 @@ function continua(): void { const n = ID.indexOf(partida.sala), c = capDe(n); if
 async function tancaCapitol(cap: number): Promise<void> {
   const fi = CAPITOLS[cap - 1].final ?? []; aPortada(false, false, cap === 1); vista.portada.mira(fi[0]?.on ?? 'fons', true); await fosc(false); await representa(fi);
   const m = Math.max(1, Math.round(partida.segons / 60)), e = partida.enreres; mode = 'portada';
-  acaba(omple(T.fi.capitol, cap), `${compta(T.fi.minuts, m)} · ${compta(T.fi.enreres, e)}`, true);
-  $('b-mes').textContent = CAPITOLS[cap]?.fet ? omple(T.capitol, cap + 1) : T.fi.proves; if (CAPITOLS[cap]?.fet) $('b-mes').focus({ preventScroll: true });
+  acaba(omple(T.fi.capitol, cap), `${compta(T.fi.minuts, m)} · ${compta(T.fi.enreres, e)}`, ID.some((_, i) => capDe(i) > cap));
+  $('b-mes').textContent = CAPITOLS[cap]?.fet ? omple(T.capitol, cap + 1) : T.fi.proves; if (CAPITOLS[cap]?.fet) $('b-mes').focus({ preventScroll: true });      // (si encara no hi ha cap sala del següent, no hi surt)
 }
 /** Les notes de cada sala (`valoracio`), per comparar-les mentre es fa el joc: només en desenvolupament, o amb ?notes. */
 const ambNotes = import.meta.env.DEV || params.has('notes');
@@ -252,17 +254,17 @@ function pas(): void {
     if (f.segur) { mon.e = f.e; mon.e = mon.copia(); tornant = false; espera = true; }
     return;
   }
-  if (premut.has('enr')) { quieta = 0; $('avis').hidden = true; if (++passos % 2 === 0) enrere(); espera = true; salta = 0; usa = canvia = false; return; }
+  if (premut.has('enr')) { quieta = 0; $('avis').hidden = true; if (++passos % 2 === 0) enrere(); espera = true; salta = ajup = 0; usa = canvia = false; return; }
   let dir = (premut.has('dre') ? 1 : 0) - (premut.has('esq') ? 1 : 0);
   if (espera) { if (dir === 0) espera = false; else dir = 0; }   // (cal deixar anar la tecla abans de tornar a caminar)
-  let t: Entrada = { dir: dir as Entrada['dir'], salta: salta > 0, usa, canvia };
+  let t: Entrada = { dir: dir as Entrada['dir'], salta: salta > 0, usa, canvia, ajup: ajup > 0 };
   if (prova) t = { ...prova };
-  if (guio) { const g = guio.shift(); t = g ? { dir: g[0] as Entrada['dir'], salta: !!g[1], usa: !!g[2], canvia: !!g[3] } : { dir: 0, salta: false, usa: false }; }
+  if (guio) { const g = guio.shift(); t = g ? { dir: g[0] as Entrada['dir'], salta: !!g[1], usa: !!g[2], canvia: !!g[3], ajup: !!g[4] } : { dir: 0, salta: false, usa: false }; }
   if (salta > 0) salta--;
   usa = canvia = false;
   if (passos++ % 6 === 0) { passat.push({ e: mon.copia(), segur: mon.segur() }); if (passat.length > 6000) passat.shift(); }
   const vy = mon.e.vy;
-  mon.pas(t);
+  const dreta = !mon.e.ajupida; mon.pas(t); if (ajup > 0) ajup = mon.e.ajupida === dreta ? 0 : ajup - 1;
   if ((mon.e.vy > 0 && vy <= 0) || mon.e.prepara > 0 || mon.e.puja) salta = 0;
   quieta = !t.dir && !t.salta && mon.e.terra && mon.quiet() ? quieta + 1 : 0;
   if (quieta === 60 && !guio) $('avis').hidden = !atrapada(sales[num], mon.copia());

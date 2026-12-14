@@ -1,0 +1,38 @@
+{
+  "nom": "La paret alta",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "bombes",
+  "valoracio": { "dificultat": 5, "originalitat": 4, "sorpresa": 4, "claredat": 3, "imatge": 4, "relat": 3 },
+  "vida": ["giratori", "ombra"],
+  "mapa": [
+    "####################",
+    "#...........G......#",
+    "#...........G......#",
+    "#...........G......#",
+    "#...........G......#",
+    "#...........G.....X#",
+    "#..F........G..#####",
+    "#####.......G..#####",
+    "#..S.s.P..E.G..#####",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "E": { "tipus": "bloc", "material": "fusta" },
+    "F": { "tipus": "bloc", "material": "fusta" },
+    "P": { "tipus": "placa", "obre": ["G"] },
+    "G": { "tipus": "reixa" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "iri", "diu": "Aquesta no la pugem ni l'una damunt l'altra." },
+    { "qui": "vet", "diu": "Per això hi ha caixes." }
+  ],
+  "pistes": [
+    "La paret és de tres caselles. Amb un esglaó a sota de cadascuna, en queden dues.",
+    "Calen dues caixes, l'una al costat de l'altra. N'hi ha una a la lleixa.",
+    "Mentre una aguanta la placa, l'altra passa les caixes a l'altra banda."
+  ],
+  "sense_solucio_si_falta": ["E", "F", "P"]
+}

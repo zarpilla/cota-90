@@ -23,8 +23,8 @@ mkdirSync(cau, { recursive: true });
 // (compilat i no interpretat: va dues vegades més de pressa)
 buildSync({ entryPoints: [arrel + 'eines/juga.ts'], bundle: true, platform: 'node', format: 'esm', outfile: cau + 'juga.mjs' });
 const cua = fitxers.filter((f) => {
-  const s = JSON.parse(readFileSync(dir + f, 'utf8')) as Sala, { mapa, peces, basses, qui, sense_caigudes, sense_solucio_si_falta } = s;
-  const clau = createHash('sha1').update(regles + JSON.stringify([mapa, peces, basses, qui, sense_caigudes, sense_solucio_si_falta])).digest('hex');
+  const s = JSON.parse(readFileSync(dir + f, 'utf8')) as Sala, { mapa, peces, basses, qui, juntes, sense_caigudes, sense_solucio_si_falta } = s;
+  const clau = createHash('sha1').update(regles + JSON.stringify([mapa, peces, basses, qui, sense_caigudes, sense_solucio_si_falta, ...(juntes ? ['juntes'] : [])])).digest('hex');
   if (!s.vida?.length) { console.log(`✗ ${f}: no hi ha res que es mogui (camp «vida»)`); process.exitCode = 1; }
   ara[f] = abans[f]?.clau === clau ? abans[f] : { clau, be: false, text: 'no comprovada', entrades: [] };
   return ara[f].clau !== abans[f]?.clau && (!tria.length || tria.some((t) => f.startsWith(t)));

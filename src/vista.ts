@@ -442,7 +442,7 @@ export class Vista {
     const fora = (x: number, y: number) => this.portes.filter((p) => p.y === y).reduce((ts, p) => ts.flatMap(([a, c]) => [[a, Math.min(c, p.x - 0.5)], [Math.max(a, p.x + 0.5), c]].filter(([q, w]) => w > q)), [[x, x + 1]]);
     if (te('socol')) { const b = new THREE.MeshStandardMaterial({ color: A.fora.que === 'turbines' ? '#8c2a22' : '#33606b', roughness: 0.6 }); for (let x = 0; x < W; x++) for (let y = 1; y < H; y++) if (m.tiles[y][x] === '' && m.tiles[y - 1][x] !== '' && !m.sala.basses.some((q) => x >= q.x0 && x < q.x1)) for (const [a, c] of fora(x, y)) this.caixa(c - a + 0.001, 0.1, 0.02, b, (a + c) / 2, y + 1.15, -FONS + 0.012).castShadow = false; }
     if (te('manometres')) for (let k = 0; k < 5; k++) { const x = 1.5 + r() * 17, y = 5 + r() * 3.5; if (lliure(x - 0.4, x + 0.4, y - 0.4, y + 0.4) < 1 || !net(x, 0.5)) continue; this.cilindre(0.2, 0.12, M.fosc, x, y, -FONS + 0.1, 'z'); const c = this.cilindre(0.165, 0.02, new THREE.MeshStandardMaterial({ color: '#e8dfc4', emissive: '#ffcf8a', emissiveIntensity: 0.35 }), x, y, -FONS + 0.17, 'z'); c.castShadow = false; const g = new THREE.Group(); g.position.set(x, y, -FONS + 0.19); g.rotation.z = r() * 3 - 1.5; g.userData.z = g.rotation.z; this.caixa(0.02, 0.15, 0.01, M.negre, 0, 0.05, 0, g); this.sala.add(g); this.agulles.push(g); }
-    if (te('servidors')) for (let k = 0, n = 0; k < 60 && n < 5; k++) {
+    if (te('servidors') && !m.sala.vida.includes('comportes')) for (let k = 0, n = 0; k < 60 && n < 5; k++) {
       const x = 1.6 + r() * 16.6, y = [...Array(H)].findIndex((_, q) => q > 0 && m.tiles[q][Math.floor(x)] === '' && m.tiles[q - 1][Math.floor(x)] !== ''); if (y < 1 || !net(x, 0.6) || lliure(x - 0.5, x + 0.5, y, y + 2.4) < 1 || m.sala.basses.some((b) => x > b.x0 - 0.6 && x < b.x1 + 0.6)) continue;
       n++; this.caixa(0.9, 2.3, 0.5, M.fosc, x, y + 1.15, -FONS + 0.25, this.sala, 0.03);
       for (let q = 0; q < 9; q++) { const on = r() < 0.75; this.caixa(0.08 + r() * 0.4, 0.035, 0.01, new THREE.MeshStandardMaterial({ color: '#111', emissive: r() < 0.25 ? '#ff5640' : '#7fd0ff', emissiveIntensity: on ? 1.6 : 0.1 }), x - 0.15, y + 0.3 + q * 0.23, -FONS + 0.51).castShadow = false; }
@@ -891,7 +891,7 @@ export class Vista {
 
   /** Si és quieta a tocar del buit: de quin costat és i a quina distància té el cantell (negativa: el centre del cos ja és a fora). */
   private voraDe(m: Mon, e: Cos): Gest['vora'] {
-    if (!e.terra || e.vx || e.empeny || e.puja || e.prepara || e.duu >= 0 || m.e.mal) return null;
+    if (!e.terra || e.ajupida || e.vx || e.empeny || e.puja || e.prepara || e.duu >= 0 || m.e.mal) return null;
     const hiHa = (x: number) => m.massis(Math.floor(x), Math.floor(e.y - 0.5)) || m.e.blocs.some((b) => x >= b.x && x <= b.x + 1 && Math.abs(b.y + 1 - e.y) < 0.2);
     for (const s of [1, -1] as const) {
       if (hiHa(e.x + s * 0.14) || hiHa(e.x + s * 0.25) || !hiHa(e.x - s * 0.24) || m.massis(Math.floor(e.x + s * 0.4), Math.floor(e.y + 0.3))) continue;
@@ -901,6 +901,8 @@ export class Vista {
     return null;
   }
   private blocsAbans: number[] = [];      // on era cada bloc (x) a la imatge d'abans: qui va sobre una plataforma no camina
+  /** Té un buit al davant? (agenollada, li dona la mà a qui hi ha a baix) */
+  private aLaVora(m: Mon, e: Cos): boolean { const c = Math.floor(e.x) + e.cara, y = Math.floor(e.y + 0.01); return !m.massis(c, y) && !m.massis(c, y - 1) && !m.e.blocs.some((b) => Math.abs(b.x - c) < 0.5 && Math.abs(b.y + 1 - e.y) < 0.3); }
   private estatDe(m: Mon, e: Cos) {
     const jo = e === m.e, ma = jo ? m.aMa() : null, p = e.puja, b = p && p.bloc >= 0 ? m.e.blocs[p.bloc] : null, dir = p ? (p.x1 + (b?.x ?? 0) > p.x0 ? 1 : -1) : 1;
     let mira: [number, number] | null = ma ? [ma.x + 0.5, ma.y + 0.6] : null;
@@ -911,7 +913,7 @@ export class Vista {
       z: 0, rumb: null, prepara: e.prepara > 0, espera: !jo, pes: e.duu >= 0 ? MATERIALS[m.e.blocs[e.duu].material].pes : 1,
       puja: p && { k: p.k, x: p.x1 + (b?.x ?? 0) - dir * 0.29, y: p.y1 + (b?.y ?? 0), alt: p.y1 + (b?.y ?? 0) - p.y0 },
       duta: e.sobre >= 0 ? m.e.blocs[e.sobre].x - (this.blocsAbans[e.sobre] ?? m.e.blocs[e.sobre].x) : 0,
-      x: e.x, y: e.y, cara: e.cara, terra: e.terra, vy: e.vy, penja: e.penja ? MANS : 0, fusible: e.fusible, empeny: e.empeny > 0.04 && e.terra, vora: this.voraDe(m, e), girat: m.e.girat, mal: m.e.mal, mira, toca: jo && this.gest > 0 ? this.toca : null };
+      x: e.x, y: e.y, cara: e.cara, terra: e.terra, vy: e.vy, ajupida: e.ajupida ? (this.aLaVora(m, e) ? 'ma' as const : 'escala' as const) : undefined, penja: e.penja ? MANS : 0, fusible: e.fusible, empeny: e.empeny > 0.04 && e.terra, vora: this.voraDe(m, e), girat: m.e.girat, mal: m.e.mal, mira, toca: jo && this.gest > 0 ? this.toca : null };
   }
   /** Quant pot baixar una caixa que sura abans de tocar el que té a sota; 0 si no sura. */
   private aire(m: Mon, i: number): number {

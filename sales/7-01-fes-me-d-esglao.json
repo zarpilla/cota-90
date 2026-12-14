@@ -1,0 +1,36 @@
+{
+  "nom": "Fes-me d'esglaó",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "bombes",
+  "valoracio": { "dificultat": 2, "originalitat": 3, "sorpresa": 3, "claredat": 4, "imatge": 3, "relat": 4 },
+  "davant": [
+    { "que": "cadena", "de": [9.5, 11.7], "llarg": 5, "z": 4.6 },
+    { "que": "cable", "de": [-0.7, 11.7], "a": [11.1, 11.7], "cau": 3.9, "gruix": 0.2, "z": 4.1 }
+  ],
+  "vida": ["ombra", "vapor"],
+  "mapa": [
+    "####################",
+    "####################",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#................X.#",
+    "#.........##....####",
+    "#.s.S.....##....####",
+    "####################",
+    "####################",
+    "####################"
+  ],
+  "peces": {},
+  "basses": [],
+  "frases": [
+    { "qui": "iri", "diu": "Aquí hi havia una escala." },
+    { "qui": "vet", "diu": "Ara hi soc jo." }
+  ],
+  "pistes": [
+    "Amb ↓, la que portes s'agenolla i s'hi queda. Canvia a l'altra i puja-hi.",
+    "Des de dalt també es pot ajudar: agenolla't a la vora."
+  ],
+  "sense_solucio_si_falta": []
+}

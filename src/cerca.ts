@@ -1,8 +1,8 @@
 /** Prova tot el que pot fer la jugadora, amb les regles de debò. Ho fan servir el comprovador de sales i l'avís d'«atrapada». */
 import { Mon, type Cos, type Entrada, type Estat, type Sala } from './sim.ts';
 
-export type Pas = [dir: -1 | 0 | 1, salta: 0 | 1, usa: 0 | 1, canvia?: 0 | 1];
-const MACROS = ['←', '→', 'salt←', 'salt→', 'saltllarg←', 'saltllarg→', 'roda', 'canvia', 'deixa', 'espera'] as const;
+export type Pas = [dir: -1 | 0 | 1, salta: 0 | 1, usa: 0 | 1, canvia?: 0 | 1, ajup?: 0 | 1];
+const MACROS = ['←', '→', 'salt←', 'salt→', 'saltllarg←', 'saltllarg→', 'roda', 'canvia', 'deixa', 'espera', 'ajup'] as const;
 const FRE = 26;                         // com de pressa s'atura (FRENA, a sim.ts)
 
 export function fes(m: Mon, nom: string): Pas[] | null {
@@ -22,6 +22,9 @@ export function fes(m: Mon, nom: string): Pas[] | null {
   } else if (nom === 'deixa') {
     if (!m.e.penja) return null;
     p(0, false, true);
+  } else if (nom === 'ajup') {                      // (posar-se dreta ja ho fa tot sol, en moure's)
+    if (!m.sala.juntes || m.e.ajupida || !m.e.terra || !serveix(m)) return null;
+    out.push([0, 0, 0, 0, 1]); m.pas({ dir: 0, salta: false, usa: false, ajup: true });
   } else if (nom === 'espera') {                    // fins que les plataformes que van soles són a l'altra punta
     const k = m.plataformes.findIndex((q) => q.sola); if (k < 0) return null;
     const a = m.e.mogudes.includes(m.plataformes[k].lletra); let n = 0; while (be() && m.e.mogudes.includes(m.plataformes[k].lletra) === a && n++ < 600) p(0); if (n >= 600) return null;
@@ -47,13 +50,20 @@ export function fes(m: Mon, nom: string): Pas[] | null {
   n = 0; while (be() && (!m.quiet() || !ferma()) && n++ < 600) p(0);      // (potser ara pesa en un plat)
   return m.e.mal ? null : out;
 }
+/** Agenollar-se aquí pot servir de res? Només al peu d'una paret de dues caselles o a dalt, a la vora, o si hi ha càmeres. */
+function serveix(m: Mon): boolean {
+  const { x, y } = m.e, c = Math.floor(x), t = Math.floor(y + 0.01), paret = (q: number) => m.massis(q, t) && m.massis(q, t + 1) && !m.massis(q, t + 2);
+  return m.focus.some((f) => { const p = m.sala.peces[f.lletra]; return p.tipus === 'raig' && p.mena === 'camera'; })
+    || [-1, 1].some((d) => paret(c + d) || paret(c + 2 * d) || (!m.massis(c + d, t) && !m.massis(c + d, t - 1) && !m.massis(c + d, t - 2)))
+    || m.e.blocs.some((b) => Math.abs(b.x + 0.5 - x) < 2.6 && b.y + 1 - y > 1.3 && b.y + 1 - y < 2.3);
+}
 /** Quanta estona fa que la plataforma sola és a la punta: només importa si la jugadora hi és a prop, i només si acaba
  *  d'arribar o no (si li convé l'altra cosa, sempre es pot esperar una volta). */
 const rellotges = (m: Mon, e: Estat) => m.plataformes.map((p, k) => (p.sola && e.x > Math.min(p.x, p.x + p.dx * p.llarg) - 2 && e.x < Math.max(p.x, p.x + p.dx * p.llarg) + 3 ? (e.rellotge[k] < p.sola / 2 ? 'a' : 'z') : '')).join('');
 /** Amb claus de pas: quines són obertes i quanta aigua hi ha a cada banda. */
 const aigua = (e: Estat) => (e.claus.length || e.fites.some((f, i) => f !== e.nivells[i]) ? 'c' + [...e.claus].sort().join('') : '') + e.fites.map((f) => Math.round(f * 10)).join('.');
 /** El que és nou del capítol 2 (a les altres sales no hi surt, i no canvia res). */
-const nou = (m: Mon, e: Estat) => (e.penja ? 'p' : '') + (e.fusible ? 'f' : '') + (e.altra?.penja ? 'P' : '') + (e.altra?.fusible ? 'F' : '') + e.fusibles.map(Number).join('') + rellotges(m, e) + aigua(e);
+const nou = (m: Mon, e: Estat) => (e.penja ? 'p' : '') + (e.fusible ? 'f' : '') + (e.altra?.penja ? 'P' : '') + (e.altra?.fusible ? 'F' : '') + (e.ajupida ? 'j' : '') + e.fusibles.map(Number).join('') + rellotges(m, e) + aigua(e);
 /** Amb un pantògraf, importa a quina casella del tauler és: caminar-hi mou el carro. */
 const alTauler = (o: Cos) => (o.tauler >= 0 ? `t${Math.floor(o.x)}` : '');
 const abansDe = (m: Mon, o: Cos) => (m.carros.length ? m.tiles[Math.max(0, Math.round(o.y) - 1)].filter((t, x) => x < o.x && m.sala.peces[t]?.tipus === 'tauler').length : 0);
@@ -63,7 +73,7 @@ const clau = (m: Mon, e: Estat) => [nou(m, e), e.altra ? e.qui : '', Math.round(
  *  que porta aquesta, ha canviat alguna cosa de la sala, ha passat a un altre tros, o és a la sortida o damunt d'alguna cosa. */
 function signe(m: Mon): string {
   const e = m.e, on = (xs: number[]) => xs.filter((x) => x < e.x).length;
-  return [e.fusibles.map(Number).join(''), e.fusible, aigua(e), e.fases, e.obertes, e.girat, e.apagats, e.mogudes, e.plats.map((d) => Math.round(d * 4)), ...e.blocs.map((b) => `${Math.round(b.x)},${Math.round(b.y * 4)}`)].join('|')
+  return [e.fusibles.map(Number).join(''), e.fusible, e.ajupida ? 'j' : '', aigua(e), e.fases, e.obertes, e.girat, e.apagats, e.mogudes, e.plats.map((d) => Math.round(d * 4)), ...e.blocs.map((b) => `${Math.round(b.x)},${Math.round(b.y * 4)}`)].join('|')
     + `#${on(m.reixes.map((r) => r.x))},${on(m.sala.basses.map((b) => b.x0))},${on(m.plataformes.map((p) => p.x))},${Math.round(e.y)},${m.aLaSortida(e)},${e.sobre}${alTauler(e)}`;
 }
 
@@ -71,7 +81,7 @@ function signe(m: Mon): string {
  *  si és damunt d'alguna cosa, al pas d'una reixa, en una placa o a la sortida: llavors compta la casella justa. */
 function tros(m: Mon, o: Cos): string {
   const y = Math.round(m.mon(o.y, 1)), c = Math.floor(o.x), on = (xs: number[]) => xs.filter((x) => x < o.x).length;
-  if (o.penja || o.sobre >= 0 || o.tauler >= 0 || m.aLaSortida(o) || m.fixes.some((f) => f.x === c && Math.abs(f.y - y) < 1)) return `${c},${Math.round(o.y * 4)}`;
+  if (o.ajupida || o.penja || o.sobre >= 0 || o.tauler >= 0 || m.aLaSortida(o) || m.fixes.some((f) => f.x === c && Math.abs(f.y - y) < 1)) return `${o.ajupida ? 'j' : ''}${c},${Math.round(o.y * 4)}`;
   let forats = 0; for (let x = 0; x < c; x++) if (!m.tiles[y - 1]?.[x]) forats++;
   return `~${Math.round(o.y)},${forats + abansDe(m, o) * 100},${on(m.reixes.map((q) => q.x))},${on(m.plataformes.map((q) => q.x))},${on(m.sala.basses.map((b) => b.x0))},${on(m.e.blocs.filter((b) => Math.abs(b.y - o.y) < 0.6).map((b) => b.x))}`;
 }
@@ -80,7 +90,7 @@ export function resol(sala: Sala): { passos: string[]; entrades: Pas[]; estats: 
   const m = new Mon(sala); for (let i = 0; i < 3; i++) m.pas({ dir: 0, salta: false, usa: false });
   const cua: { e: Estat; de: number; nom: string; ref: string; ent: Pas[] }[] = [{ e: m.copia(), de: -1, nom: '', ref: '', ent: [[0, 0, 0], [0, 0, 0], [0, 0, 0]] }];
   const vist = new Set([clau(m, m.e)]);
-  const mig = m.plataformes.filter((p) => p.sola).flatMap((p) => [...Array(p.llarg - 1)].flatMap((_, k) => MACROS.filter((q) => q !== 'espera' && q !== 'canvia').map((q) => `${k + 1}@${q}`)));
+  const mig = m.plataformes.filter((p) => p.sola).flatMap((p) => [...Array(p.llarg - 1)].flatMap((_, k) => MACROS.filter((q) => q !== 'espera' && q !== 'canvia' && q !== 'ajup').map((q) => `${k + 1}@${q}`)));
   const noms: string[] = [...MACROS, ...new Set(mig)];
   for (let i = 0; i < cua.length && i < 500000; i++) for (const nom of noms) {
     m.e = cua[i].e; m.e = m.copia();

@@ -142,6 +142,22 @@ const COSES: Record<string, (l: Lloc, sona: Sona) => Viu | null> = {
     const v = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.75), new THREE.MeshBasicMaterial({ map: tex })); v.position.set(p[0], p[1], -l.fons + 0.215); l.pare.add(caixa, v); let seg = 0;
     return (t, dt) => { seg -= dt; if (seg > 0) return; seg = 0.1; x.fillStyle = '#071512'; x.fillRect(0, 0, 128, 80); x.strokeStyle = '#5affc0'; x.lineWidth = 2; x.beginPath(); for (let i = 0; i <= 128; i += 4) x.lineTo(i, 34 + Math.sin(i * 0.09 + t * 2) * 10 + Math.sin(i * 0.31 - t * 3.3) * 5); x.stroke(); x.fillStyle = '#2f8f6c'; for (let i = 0; i < 10; i++) x.fillRect(8 + i * 12, 74 - (8 + Math.abs(Math.sin(t * 0.7 + i * 1.7)) * 12), 8, 20); x.fillStyle = '#0006'; for (let i = 0; i < 80; i += 3) x.fillRect(0, i, 128, 1); if (Math.random() < 0.04) { x.fillStyle = '#bfffe640'; x.fillRect(0, Math.random() * 80, 128, 6); } tex.needsUpdate = true; };
   },
+  comportes(l) {                            // les quatre comportes, a baix de tot: tancades, amb el volant parat i el llum vermell que va d'una a l'altra
+    const y = terra(l, 8.5), alt = Math.min(3.3, l.sostre(8.5) - y - 0.3), caixa = (g: THREE.Group, w: number, h: number, d: number, x: number, v: number, z: number, m: THREE.Material) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, v, z); o.castShadow = o.receiveShadow = true; g.add(o); };
+    const planxa = new THREE.MeshStandardMaterial({ color: '#5d6a72', metalness: 0.55, roughness: 0.55 }), marc = new THREE.MeshStandardMaterial({ color: '#2b3136', metalness: 0.5, roughness: 0.6 }), volant = new THREE.MeshStandardMaterial({ color: '#a8402c', metalness: 0.3, roughness: 0.5 });
+    const llums = [7.1, 9.2, 11.3, 14.6].map((x) => {
+      const g = new THREE.Group(), led = pla('#ff3a26'); g.position.set(x, y, -l.fons + 0.16); l.pare.add(g);
+      caixa(g, 1.95, alt + 0.2, 0.2, 0, alt / 2 + 0.1, 0, marc); caixa(g, 1.6, alt - 0.1, 0.16, 0, alt / 2, 0.12, planxa);
+      for (let k = 1; k < 5; k++) caixa(g, 1.6, 0.09, 0.1, 0, (alt * k) / 5, 0.22, marc);
+      caixa(g, 1.6, 0.16, 0.12, 0, 0.09, 0.22, l.mats.groc);
+      const v = new THREE.Group(); v.position.set(0, alt * 0.5, 0.42); v.rotation.z = x; g.add(v);
+      const cercle = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.05, 10, 32), volant); cercle.castShadow = true; v.add(cercle);
+      for (let k = 0; k < 3; k++) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.9, 8), volant); r.rotation.z = (k * Math.PI) / 3; v.add(r); }
+      const eix = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.3, 14), marc); eix.rotation.x = Math.PI / 2; eix.position.z = -0.1; v.add(eix);
+      const o = new THREE.Mesh(new THREE.CircleGeometry(0.07, 16), led); o.position.set(0.62, alt - 0.24, 0.29); g.add(o); return led;
+    });
+    return (t) => llums.forEach((m, i) => { const k = Math.max(0, Math.cos(((t * 0.5 - i / 4) % 1) * Math.PI * 2)) ** 6; m.color.setRGB(0.35 + k * 1.6, 0.05 + k * 0.16, 0.04 + k * 0.1); });
+  },
   bandera(l) {                              // una lona de la Kessel que es gronxa
     const p = paret(l, 1.3, 2.4, 4.4, 10); if (!p) return null;
     const c = document.createElement('canvas'); c.width = 128; c.height = 256; const x = c.getContext('2d')!; x.fillStyle = '#7c2a20'; x.fillRect(0, 0, 128, 256); x.fillStyle = '#e8dcc0'; x.font = '900 112px "Arial Narrow", Arial, sans-serif'; x.textAlign = 'center'; x.fillText('K', 64, 124); x.font = '700 22px "Arial Narrow", Arial, sans-serif'; x.fillText(T.cartell[0], 64, 168); x.fillText(T.cartell[1], 64, 194); for (let i = 0; i < 260; i++) { x.fillStyle = `rgba(30,14,10,${Math.random() * 0.3})`; x.fillRect(Math.random() * 128, Math.random() * 256, 4, 14); }
