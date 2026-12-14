@@ -92,7 +92,7 @@ export class Vista {
   private bombetes: { mat: Std; llum: THREE.PointLight; e: number; i: number }[] = []; private agulles: THREE.Object3D[] = []; private herbes: { o: THREE.Object3D; f: number }[] = []; private vida = new Vida();
   sona: Sona = () => {};                 // el so de les coses que es mouen soles
   private bufs: { o: THREE.Sprite; vx: number; vy: number; k: number; dura: number; mida: number; op: number }[] = []; private marca!: THREE.Mesh; private marcada = 0;
-  private gotes: { o: THREE.Object3D; y0: number; y1: number; f: number }[] = [];
+  private gotes: { o: THREE.Object3D; bassal: THREE.Object3D; ona: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>; x: number; y0: number; y1: number; f: number }[] = [];
   private pols!: THREE.Points;
   private focus: THREE.SpotLight; private hemi: THREE.HemisphereLight; private contra: THREE.DirectionalLight;
   persones: Partial<Record<'iri' | 'vet', Persona>> = {};
@@ -350,7 +350,20 @@ export class Vista {
     if (te('arrels')) penja(26, '#3d2e20', 0.4, 2.1, 0.03);
     if (te('algues')) { penja(16, '#2f4a35', 0.3, 1.3, 0.035); }
     if (te('teulades')) for (const f of forats) { const b = this.caixa(f.w * 3.4, 0.09, 0.55, M.fusta, f.x, f.y + f.h + 0.35, -FONS + 0.25); b.rotation.x = 0.35; for (let k = 0; k < 7; k++) this.cilindre(0.1, 0.6, new THREE.MeshStandardMaterial({ color: '#6a4334', roughness: 0.9 }), f.x - f.w * 1.55 + (k * f.w * 3.1) / 6, f.y + f.h + 0.42, -FONS + 0.27, 'z').rotation.x = Math.PI / 2 + 0.35; }
-    if (te('degoteig')) { const mat = new THREE.MeshStandardMaterial({ color: '#9fd6d2', emissive: '#5fa7a0', emissiveIntensity: 0.7 }); for (let k = 0; k < 5; k++) { const x = 1.5 + r() * 17, y0 = sostre(x); let y1 = y0 - 1; while (y1 > 0 && m.tiles[y1 - 1][Math.floor(x)] === '') y1--; const o = new THREE.Mesh(new THREE.SphereGeometry(0.028, 6, 6), mat); o.scale.y = 2.4; o.position.set(x, y0, -0.8); this.sala.add(o); this.gotes.push({ o, y0, y1, f: r() }); } }
+    if (te('degoteig')) {
+      const mat = new THREE.MeshStandardMaterial({ color: '#9fd6d2', emissive: '#5fa7a0', emissiveIntensity: 0.7 }), moll = new THREE.MeshStandardMaterial({ color: '#1c2726', emissive: '#3b5a5c', emissiveIntensity: 0.32, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.8, depthWrite: false, envMapIntensity: 4 });
+      for (let k = 0, n = 0; k < 60 && n < 5; k++) {
+        // (el bassal ha de cabre sencer a la casella, i no en terra de reixeta ni davant d'una porta)
+        const c = 1 + Math.floor(r() * 18), x = c + 0.37 + r() * 0.26, y0 = sostre(x); let y1 = y0 - 1; while (y1 > 0 && m.tiles[y1 - 1][c] === '') y1--;
+        if (y1 < 1 || m.tiles[y1 - 1][c] !== '#' || m.tiles[y1][c] !== '' || this.gotes.some((g) => Math.abs(g.x - x) < 1.2) || aPorta(x, y1 + 0.8, 0.8, 0.5)) continue;
+        const z = -0.8, R = 0.2 + r() * 0.08, f1 = r() * 6; n++;
+        const o = new THREE.Mesh(new THREE.SphereGeometry(0.019, 6, 6), mat); o.scale.y = 2.2; o.position.set(x, y0, z); this.sala.add(o);
+        const bassal = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape([...Array(28)].map((_, i) => { const a = (i * Math.PI) / 14, q = R * (1 + 0.14 * Math.sin(a * 2 + f1) + 0.09 * Math.sin(a * 3 + f1 * 2)); return new THREE.Vector2(Math.cos(a) * q, Math.sin(a) * q * 1.25); }))), moll);
+        bassal.rotation.x = -Math.PI / 2; bassal.position.set(x, y1 + 0.011, z); bassal.receiveShadow = true; this.sala.add(bassal);
+        const ona = new THREE.Mesh(new THREE.RingGeometry(0.78, 1, 28), new THREE.MeshBasicMaterial({ color: '#cfe6e0', transparent: true, opacity: 0, depthWrite: false })); ona.rotation.x = -Math.PI / 2; ona.position.set(x, y1 + 0.014, z); ona.userData.r = R * 0.95; ona.renderOrder = 4; this.sala.add(ona);
+        this.gotes.push({ o, bassal, ona, x, y0, y1, f: r() });
+      }
+    }
     // --- El rètol de la Kessel ---
     if (lloc) {
       const cv = document.createElement('canvas'); cv.width = 512; cv.height = 256; const q = cv.getContext('2d')!; q.fillStyle = A.fora.que === 'poble' && A.llum === 'fluorescent' ? '#27424a' : '#d9d3c4';
@@ -652,7 +665,11 @@ export class Vista {
       (q.halo.material as THREE.MeshBasicMaterial).opacity = cam ? 0.15 + Math.sin(this.t * 3) * 0.025 : 0.22;
     }
     for (; k < this.raigs.length; k++) this.raigs[k].nucli.visible = this.raigs[k].halo.visible = false;
-    for (const g of this.gotes) { const q = (this.t * 0.45 + g.f) % 1; g.o.position.y = g.y0 - (g.y0 - g.y1) * Math.min(1, q * 2.2) ** 2; g.o.visible = q < 0.455; }
+    for (const g of this.gotes) {                                    // cau, i allà on toca (el bassal, o l'aigua si n'hi ha) fa una ona
+      const q = (this.t * 0.45 + g.f) % 1, n = m.aigua(g.x, g.y1), moll = n !== null && n > g.y1 + 0.03, y = moll ? Math.min(n, g.y0) : g.y1, k = (q - 0.455) / 0.3;
+      g.o.position.y = g.y0 - (g.y0 - y) * Math.min(1, q * 2.2) ** 2; g.o.visible = q < 0.455; g.bassal.visible = !moll;
+      g.ona.visible = k > 0 && k < 1; g.ona.position.y = y + 0.014; g.ona.scale.setScalar(Math.max(0.01, g.ona.userData.r * (moll ? 1.7 : 1) * (0.15 + 0.85 * k))); g.ona.material.opacity = 0.5 * (1 - k) ** 1.5;
+    }
     for (const p of this.penjats) p.o.rotation.z = Math.sin(this.t * 0.9 + p.f) * 0.05;
     for (const b of this.bufs) { if (b.k >= 1) { b.o.visible = false; continue; } b.k += dt / b.dura; b.vx *= 1 - dt * 3; b.o.position.x += b.vx * dt; b.o.position.y += b.vy * dt; b.o.scale.setScalar(b.mida * (0.5 + b.k * 1.6)); b.o.material.opacity = b.op * Math.sin(Math.min(1, b.k) ** 0.6 * Math.PI); }
     this.marcada = Math.max(0, this.marcada - dt); this.marca.visible = !!e.altra && !this.passa; if (e.altra) { const s = e.girat ? -1 : 1; this.marca.position.set(e.x + this.persones[e.qui]!.despl, m.mon(e.y, 0.9) + 0.45 + s * (0.72 + Math.sin(this.t * 3.5) * 0.03), 0.1); this.marca.rotation.set(e.girat ? 0 : Math.PI, this.t * 1.5, 0); (this.marca.material as THREE.MeshBasicMaterial).opacity = 0.35 + Math.min(1, this.marcada) * 0.65; this.marca.scale.setScalar(1 + Math.max(0, this.marcada - 1.9) * 1.6); }
