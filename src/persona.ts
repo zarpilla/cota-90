@@ -17,6 +17,7 @@ export interface Gest {
   puja: { k: number; x: number; y: number; alt: number } | null;    // enfilant-se: quina part, la vora on s'agafa i quant puja
   vora: { s: 1 | -1; d: number } | null;                            // quieta a tocar del buit: de quin costat és, i on té el cantell
   rumb: number | null;                                              // si creua una porta, cap on va (0, cap a qui juga; π, cap al fons)
+  duta?: number;                                                    // quant l'ha moguda de costat el que trepitja: això no ho ha caminat
   espera: boolean;                                                  // és la que s'espera: fa gestos més sovint
   penja?: number;                                                   // penjada d'una barra: a quina alçada la té, des dels peus
   fusible?: boolean;                                                // en porta un a la mà
@@ -156,7 +157,7 @@ export class Persona {
   anima(g: Gest, dt: number): void {
     if (dt <= 0) return;
     this.t += dt;
-    const dx = g.rumb === null ? g.x - this.xAbans : Math.hypot(g.x - this.xAbans, g.z - this.zAbans) * g.cara; this.xAbans = g.x; this.zAbans = g.z; const velAbans = this.vel;
+    const dx = g.rumb === null ? g.x - this.xAbans - (g.duta ?? 0) : Math.hypot(g.x - this.xAbans, g.z - this.zAbans) * g.cara; this.xAbans = g.x; this.zAbans = g.z; const velAbans = this.vel;
     this.vel = suau(this.vel, Math.abs(dx) > 1 || g.puja ? 0 : dx / dt, 26, dt);
     this.acc = suau(this.acc, g.terra ? THREE.MathUtils.clamp(((this.vel - velAbans) / dt) * g.cara, -22, 22) : 0, 12, dt);
     const v = Math.abs(this.vel), mou = g.terra && v > 0.25 && !g.vora;          // (a la vora d'una plataforma que es mou, no camina)

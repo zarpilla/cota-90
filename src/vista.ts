@@ -812,6 +812,7 @@ export class Vista {
   private posades(m: Mon): void { this.elles.forEach((q) => { const c = m.cossos().find((o) => o.qui === q.jo.qui)!; q.jo.teletransporta(this.estatDe(m, c)); }); }
 
   munta(m: Mon, num: number): void {
+    this.blocsAbans = [];
     const fixos = new Set<THREE.Material>([...Object.values(this.mats), ...Object.values(this.encesos), ...[...this.pells.values()].flatMap((p) => Object.values(p))]);
     this.sala.traverse((o) => { if (o instanceof THREE.Mesh) { o.geometry.dispose(); for (const x of [o.material].flat() as THREE.Material[]) if (!fixos.has(x)) { (x as Std).map?.image instanceof HTMLCanvasElement && (x as Std).map!.dispose(); x.dispose(); } } });
     this.sala.clear();
@@ -884,6 +885,7 @@ export class Vista {
     }
     return null;
   }
+  private blocsAbans: number[] = [];      // on era cada bloc (x) a la imatge d'abans: qui va sobre una plataforma no camina
   private estatDe(m: Mon, e: Cos) {
     const jo = e === m.e, ma = jo ? m.aMa() : null, p = e.puja, b = p && p.bloc >= 0 ? m.e.blocs[p.bloc] : null, dir = p ? (p.x1 + (b?.x ?? 0) > p.x0 ? 1 : -1) : 1;
     let mira: [number, number] | null = ma ? [ma.x + 0.5, ma.y + 0.6] : null;
@@ -893,6 +895,7 @@ export class Vista {
     return {
       z: 0, rumb: null, prepara: e.prepara > 0, espera: !jo, pes: e.duu >= 0 ? MATERIALS[m.e.blocs[e.duu].material].pes : 1,
       puja: p && { k: p.k, x: p.x1 + (b?.x ?? 0) - dir * 0.29, y: p.y1 + (b?.y ?? 0), alt: p.y1 + (b?.y ?? 0) - p.y0 },
+      duta: e.sobre >= 0 ? m.e.blocs[e.sobre].x - (this.blocsAbans[e.sobre] ?? m.e.blocs[e.sobre].x) : 0,
       x: e.x, y: e.y, cara: e.cara, terra: e.terra, vy: e.vy, penja: e.penja ? MANS : 0, fusible: e.fusible, empeny: e.empeny > 0.04 && e.terra, vora: this.voraDe(m, e), girat: m.e.girat, mal: m.e.mal, mira, toca: jo && this.gest > 0 ? this.toca : null };
   }
   /** Quant pot baixar una caixa que sura abans de tocar el que té a sota; 0 si no sura. */
@@ -1034,6 +1037,7 @@ export class Vista {
       q.fons += ((c.penja ? ZB : 0) - q.fons) * (1 - Math.exp(-dt * (c.penja ? 18 : 9)));     // (la barra és una mica endins: s'hi acosta en agafar-s'hi)
       jo.grup.position.set(0, -mig, 0); suport.position.set(g.x + jo.despl, m.mon(c.y, 0.9) + mig + avall * baixa, m.e.girat ? -g.z : g.z + q.fons); suport.rotation.x = this.capgirada * Math.PI;
     }
+    this.blocsAbans = m.e.blocs.map((b) => b.x);
     if (passa?.corre) {
       const on = [...passa.qui.keys()].map((n) => this.onEs(n)!.z);
       if (passa.endins ? on.every((z) => z < -FONS + 0.3) : on.every((z) => z > -0.001)) { if (!passa.endins) this.passa = null; passa.ok(); }
