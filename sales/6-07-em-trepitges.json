@@ -1,0 +1,45 @@
+{
+  "nom": "Em trepitges",
+  "qui": "iri+vet",
+  "ambient": "servei",
+  "valoracio": { "dificultat": 3, "originalitat": 4, "sorpresa": 4, "claredat": 4, "imatge": 5, "relat": 4 },
+  "vida": ["vapor", "llum_falla"],
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#...............G..#",
+    "#S..............G.X#",
+    "##TTTT....TTTTTTM###",
+    "#.sP.........Q===X.#",
+    "#.C..........=.....#",
+    "#############N######",
+    "####################",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "T": { "tipus": "tauler" },
+    "C": {
+      "tipus": "carro",
+      "copia": { "T": [1, 0] },
+      "gabia": true
+    },
+    "P": { "tipus": "fusible", "ple": true },
+    "Q": { "tipus": "fusible", "ple": false },
+    "N": { "tipus": "font" },
+    "M": { "tipus": "motor", "obre": ["G"] },
+    "G": { "tipus": "reixa" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "vet", "diu": "Em trepitges." },
+    { "qui": "iri", "diu": "És el sostre." },
+    { "qui": "vet", "diu": "És el meu sostre." }
+  ],
+  "pistes": [
+    "La gàbia fa els passos de qualsevol dels dos taulers.",
+    "Al mig del forat, la gàbia pot aguantar l'Iri.",
+    "La Vet s'ha d'emportar el fusible abans de marxar."
+  ],
+  "sense_solucio_si_falta": ["C", "P", "Q"]
+}

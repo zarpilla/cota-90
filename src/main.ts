@@ -232,6 +232,11 @@ function enrere(): void {
   if (!passat.length) passat.push({ e: mon.copia(), segur: true });
 }
 
+/** Ja són juntes a la sortida: es miren, es diuen el que s'han de dir, i llavors surten. */
+async function esTroben(fs: Parameters<typeof diu>[0]): Promise<void> {
+  const e = mon.e, o = e.altra, n = num; if (o) { e.cara = o.x > e.x ? 1 : -1; o.cara = o.x > e.x ? -1 : 1; e.vx = o.vx = 0; }
+  canviant = true; await diu(fs); if (num === n && mode === 'joc' && mon.e.fet) void seguent();
+}
 let prova: Entrada | null = null, aturat = false;      // (proves: window.joc.fes avança pas a pas amb aquestes tecles)
 function pas(): void {
   if (canviant) return;
@@ -259,9 +264,9 @@ function pas(): void {
   if ((mon.e.vy > 0 && vy <= 0) || mon.e.prepara > 0 || mon.e.puja) salta = 0;
   quieta = !t.dir && !t.salta && mon.e.terra && mon.quiet() ? quieta + 1 : 0;
   if (quieta === 60 && !guio) $('avis').hidden = !atrapada(sales[num], mon.copia());
-  const tr = sales[num].trobada; if (tr && !trobades && mon.e.y <= tr.y && mon.e.terra && mon.quiet()) { trobades = true; const c = sales[num].casa; if (c) mon.e.cara = c.x0 > mon.e.x ? 1 : -1; void diu(tr.frases); }
+  const tr = sales[num].trobada; if (tr?.y !== undefined && !trobades && mon.e.y <= tr.y && mon.e.terra && mon.quiet()) { trobades = true; const c = sales[num].casa; if (c) mon.e.cara = c.x0 > mon.e.x ? 1 : -1; void diu(tr.frases); }
   if (mon.e.mal) { mal = 0.6; so.toca(mon.e.mal === 'vista' ? 'vista' : mon.e.mal === 'aigua' ? 'ofega' : 'terra_fort', 0.6, mon.e.x); }
-  if (mon.e.fet) { so.toca('surt', 0.5, mon.e.x); void seguent(); }
+  if (mon.e.fet) { so.toca('surt', 0.5, mon.e.x); if (tr && tr.y === undefined && !guio) void esTroben(tr.frases); else void seguent(); }
 }
 
 let abans = performance.now(), deute = 0;

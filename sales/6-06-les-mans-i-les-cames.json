@@ -1,0 +1,45 @@
+{
+  "nom": "Les mans i les cames",
+  "qui": "iri+vet",
+  "ambient": "servei",
+  "valoracio": { "dificultat": 3, "originalitat": 4, "sorpresa": 4, "claredat": 3, "imatge": 4, "relat": 4 },
+  "vida": ["regalim", "rata"],
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#..................#",
+    "#S......TTT......X.#",
+    "#TTTT.F.####...#####",
+    "#####...####...#####",
+    "#####...####.E.#####",
+    "#....###....###....#",
+    "#...s...V..X.......#",
+    "#...C..............#",
+    "####################"
+  ],
+  "peces": {
+    "T": { "tipus": "tauler" },
+    "C": {
+      "tipus": "carro",
+      "copia": { "T": [1, 0] },
+      "gabia": true
+    },
+    "F": { "tipus": "bloc", "material": "fusta" },
+    "E": { "tipus": "bloc", "material": "fusta" },
+    "V": { "tipus": "clau", "uneix": ["a", "b"] }
+  },
+  "basses": [
+    { "id": "a", "x0": 5, "x1": 8, "nivells": [6.7], "fons": 4 },
+    { "id": "b", "x0": 12, "x1": 15, "nivells": [4], "fons": 4 }
+  ],
+  "frases": [
+    { "qui": "iri", "diu": "Tu les mans i jo les cames." },
+    { "qui": "vet", "diu": "I qui pensa?" }
+  ],
+  "pistes": [
+    "La Vet pot obrir la clau quan la gàbia hi passa pel costat.",
+    "L'aigua que sobra al primer pou és la que falta al segon.",
+    "Amb el primer pou a mig omplir, l'Iri no pot pujar a l'altra banda. Que hi passi abans."
+  ],
+  "sense_solucio_si_falta": ["C", "F", "E", "V"]
+}

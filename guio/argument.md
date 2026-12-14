@@ -67,7 +67,7 @@ i al 9 ja no n'hi ha.
 | 3 | 21–30 | **Les parets senten** | separades, totes dues a la pantalla | `bombes` / `servei` | Es troben l'una a cada banda d'una paret, i descobreixen que el que fa una ho nota l'altra. La finestra del poble fa pampallugues | Canviar d'una a l'altra; plaques i aigua compartides |
 | 4 | 31–40 | **El poble** | Iri sola; la Vet, de tant en tant | `poble` / `maquines` | L'Iri baixa a les cases inundades. Darrere la finestra encesa hi ha la Juana, i no la pot treure | Vasos comunicants: claus de pas que igualen l'aigua de dos cellers |
 | 5 | 41–50 | **El nucli** | Vet sola; l'Iri, de tant en tant | `nucli` / `poble` | La Vet troba els plànols, fets amb la lletra de la Juana. La Draga és per enterrar el poble | Pantògrafs: un terra que copia els teus passos i els fa fer a un carro (proposta) |
-| 6 | 51–60 | **Tancada** | una de tancada, l'altra lliure; separades | `nucli` / `servei`, `maquines` | Salta l'alarma, cau una reixa i la Vet queda a dins. L'Iri l'hi va obrint, cada cop més a prop. Al final es troben (sala 60, sense cap puzle) | La tancada només té una palanca, una placa, un botó. Després, contrapesos i llum compartits a banda i banda de la paret |
+| 6 | 51–60 | **Tancada** | una de tancada, l'altra lliure; separades | `nucli` / `servei`, `maquines` | Salta l'alarma, cau una reixa i la Vet queda a dins. L'Iri l'hi va obrint, cada cop més a prop. Al final es troben (sala 60, sense cap puzle) | La tancada té molt poca cosa a mà. A mig capítol la cel·la es torna una gàbia que es mou: la Vet hi posa les mans, i l'Iri, les cames |
 | 7 | 61–70 | **Juntes** | juntes | `bombes`, `nucli` | Decideixen obrir les comportes, que és com es treu la Juana. Ara ja no han de sortir: han de tornar a baixar | Fer-se d'escala, aguantar-se la porta, portar-se amunt |
 | 8 | 71–80 | **Les quatre comportes** | juntes | `poble`, sense aigua | Cada comporta que obren buida una part del poble. Amb l'última, la Juana surt. Tornen a sales que ja coneixem, ara seques | Les mateixes sales del principi, capgirades |
 | 9 | 81–90 | **L'alba** | juntes, amb la Juana | `alba` | Pugen per dins la torre del respirador mentre l'aigua se'n va. La Cantimplora les espera a dalt | La Juana fa de tercer pes; l'aigua que se'n va (proposta); l'última sala no té cap puzle: només caminar |
@@ -79,11 +79,8 @@ finestres i s'obre la porta de la Juana) i la **90** (el poble a la llum del dia
 situació (una de tancada, i l'altra que li obre el camí), i vint sales d'això feien farciment. Ara són un sol capítol. Tampoc no volia un final de
 deu sales de repàs, amb la història ja resolta.
 
-**El 6, perquè la situació canviï en lloc de repetir-se** (proposta):
-- 51–53: la Vet, tancada, només té una palanca o una placa, i mou coses per a l'Iri sense poder sortir.
-- 54–57: al revés. L'Iri li fa arribar coses (aigua, llum, un fusible), i la cel·la es va convertint en una sala de debò.
-- 58–59: a banda i banda de la mateixa paret, cada moviment val per a totes dues.
-- 60: es troben.
+**El 6, perquè la situació canviï en lloc de repetir-se**: la cel·la quieta, la cel·la que es mou i el camí de l'una en mans de l'altra. El detall és a
+«El capítol 6, sala a sala».
 
 **El 9, perquè no sigui un repàs** (proposta). Necessita coses pròpies: la Juana i l'aigua que se'n va.
 - 81–83: la Juana camina amb elles i s'espera on li diuen. Tres pesos en lloc de dos.
@@ -104,7 +101,7 @@ El número del fitxer ja diu el capítol. De l'1 al 5 són sencers; la resta só
 | 3, sencer | Una i l'altra, Fes-me ombra, Cops a la paret, Aigua per a tu, Puja tu, baixo jo, A mig camí, Passa'm la llum, L'aigua fa de cable, El correu, Les parets senten |
 | 4, sencer | El celler, Baixa amb mi, Tanca la porta, Fer el pont, El teu pes, La corda d'estendre, Puja'm, Tres cellers, La llum d'algú, La finestra encesa |
 | 5, sencer | El pantògraf, A peu coix, Dos alhora, Dues vegades, El mirall, La resclosa, Terra i sostre, El fons, Fes de topall, L'original |
-| 6 | Tancada |
+| 6, sencer | Tancada, El passeig, Una sola palanca, La gàbia, Contrapès, Les mans i les cames, Em trepitges, Tu per mi, Paraigua de ferro, Cara a cara |
 | 7 | Juntes |
 
 ## El capítol 1, sala a sala (proposta)
@@ -205,6 +202,27 @@ els mateixos passos en un altre lloc. Els salts no els copia, i si el carro topa
 - **50. L'original.** El carro va de costat amb un tauler i amunt i avall amb l'altre, i deixa dibuixat el camí. A l'altra banda hi ha els plànols.
 - **Final.** La Draga no neteja el fons: l'ha d'enfonsar vint metres, amb el poble a sota. Els números són amb la lletra de la Juana, i tres són mal
   fets. «La Juana no s'equivoca.» «No. Per això.» I sona una alarma: porta al capítol 6.
+
+## El capítol 6, sala a sala (proposta)
+
+Les reixes han baixat soles i la Vet és a dins. Perquè no siguin deu sales d'obrir portes, la situació canvia dues vegades: primer la cel·la no es
+mou i la Vet mou coses de fora (51 a 53); després la cel·la és una **gàbia** i és l'Iri qui la porta (54 a 57); i al final cadascuna fa el camí de
+l'altra (58 i 59). La regla nova és la gàbia: qui hi és no en pot sortir, però arriba al que té al costat.
+
+- **Obertura.** «Ja no sona.» «T'han trobat?» No ha vingut ningú: han baixat les reixes, soles. Les de davant i les de darrere. «Pujo.»
+- **51. Tancada.** Una palanca i prou.
+- **52. El passeig.** La Vet passeja per la cel·la, i els seus passos porten l'Iri i una caixa per davant d'una càmera.
+- **53. Una sola palanca.** Mou tres coses alhora, i cap no és on cal.
+- **54. La gàbia.** La cel·la es mou. «Soc jo. Camino.» «Doncs camina més fluix.» És la conversa de la 49, al revés.
+- **55. Contrapès.** La caixa i l'Iri pesen més que la Vet. Si l'aigua aguanta la caixa, la gàbia s'atura a mig camí, on cal.
+- **56. Les mans i les cames.** L'Iri porta la Vet fins a la clau de pas. Un pou a mig omplir ja no serveix per pujar, però l'altre, sí: surt de la 38,
+  que a l'usuari li va agradar.
+- **57. Em trepitges.** La gàbia fa de pont. «És el sostre.» «És el meu sostre.»
+- **58. Tu per mi.** Totes dues lliures un moment. El tauler de cadascuna mou el pont de l'altra.
+- **59. Paraigua de ferro.** Els mateixos passos mouen el paraigua de l'Iri i la gàbia de la Vet. La difícil.
+- **60. Cara a cara.** Cap puzle. Cada pas de l'Iri acosta la gàbia. «Hola.» «Hola.» «Has trigat.» «Pesaves.»
+- **Final.** La sortida és per allà, i cap de les dues no hi va: la finestra encara té el llum encès. Al plànol hi ha quatre comportes, a baix de tot.
+  «És clar.» Porta al capítol 7.
 
 ## Ambients
 

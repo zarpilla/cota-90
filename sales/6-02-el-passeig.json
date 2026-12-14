@@ -1,0 +1,43 @@
+{
+  "nom": "El passeig",
+  "qui": "iri+vet",
+  "ambient": "nucli",
+  "valoracio": { "dificultat": 3, "originalitat": 4, "sorpresa": 4, "claredat": 4, "imatge": 4, "relat": 4 },
+  "vida": ["pantalla"],
+  "mapa": [
+    "####################",
+    "####################",
+    "#.......G..#########",
+    "#.s.....G.X#########",
+    "###TTTT#############",
+    "#..................#",
+    "#.SF...........B.X.L",
+    "######CC......######",
+    "######........######",
+    "######........######",
+    "####################"
+  ],
+  "peces": {
+    "T": { "tipus": "tauler" },
+    "C": {
+      "tipus": "carro",
+      "copia": { "T": [1, 0] }
+    },
+    "F": { "tipus": "bloc", "material": "fusta" },
+    "B": { "tipus": "placa", "obre": ["G"] },
+    "G": { "tipus": "reixa" },
+    "L": { "tipus": "raig", "mena": "camera", "cap": "esquerra" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "iri", "diu": "Què fas?" },
+    { "qui": "vet", "diu": "Passejo." },
+    { "qui": "iri", "diu": "No t'aturis." }
+  ],
+  "pistes": [
+    "Els passos que fa la Vet a la llum, els fa el carro.",
+    "L'Iri pot anar damunt del carro, amb la caixa al davant.",
+    "La càmera mira de costat. La caixa la tapa."
+  ],
+  "sense_solucio_si_falta": ["C", "F", "B"]
+}

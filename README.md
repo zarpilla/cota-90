@@ -3,8 +3,8 @@
 *Una història de Vesper.*
 
 Joc de puzles de pantalla fixa al món d'Aigua Verne i Vesper: 2D per jugar, diorama 3D per mirar. L'Iri i la Vet entren per
-separat en una resclosa de la Kessel ([guio/argument.md](guio/argument.md)). Els capítols de l'1 al 5 (cinquanta sales) són sencers, amb
-obertura i final. Hi ha 2 sales més, de prova, dels capítols que vindran. N'hi haurà 90, en nou capítols.
+separat en una resclosa de la Kessel ([guio/argument.md](guio/argument.md)). Els capítols de l'1 al 6 (seixanta sales) són sencers, amb
+obertura i final. Hi ha una sala més, de prova, del capítol 7. N'hi haurà 90, en nou capítols.
 
 ```bash
 npm install
@@ -65,6 +65,7 @@ començar), M (so), Esc (portada).
   - `relat`: si serveix a la història (1: podria ser en qualsevol altre capítol)
 - `casa` (`x0`, `x1`, `y`): una casa on viu algú, de tres caselles d'alt. Només és dibuix: hi surten la taula, la pissarra i la Juana, i la façana
   la tapa fins que algú arriba al vidre. `trobada` (`y`, `frases`): el que es diuen quan qui juga baixa fins a aquesta alçada.
+  Sense `y`, quan ja són totes dues a la sortida: s'ho diuen cara a cara i després surten (`6-10-cara-a-cara`).
 - `pistes`: surten una a una amb el botó.
 - `sense_caigudes`: en aquesta sala ningú no es fa mal en caure (les de gravetat).
 - `sense_solucio_si_falta`: les peces imprescindibles. Si la sala es pot resoldre sense, `comprova` ho diu: hi ha una drecera.
@@ -94,6 +95,19 @@ la del costat, els `carro`s que el copien es mouen una casella. `copia` diu cap 
 - **Si el carro topa** (amb una paret, una caixa o una persona que no porti a sobre), aquell pas es perd. El carro no empeny ni aixafa ningú.
 - Un carro porta el que té a sobre (caixes, miralls, persones), fa pes a les plaques, talla la llum i va per sota l'aigua.
 - No poden anar en una sala amb `gravetat`. El carril i el color (un per a cada tauler) els posa sol `src/vista.ts`.
+
+## Gàbies
+
+Surten al capítol 6. Qualsevol cosa que es mou (`plataforma`, `carro` o `plat`) pot portar a sobre una gàbia d'una casella: `"gabia": true`. La `s`
+(o la `S`) es posa a la casella de sobre del bloc.
+
+- **Qui hi és no en pot sortir**, però arriba amb la mà als comandaments de les caselles del costat: fusibles, rodes, palanques i claus. Va on va la
+  gàbia, i surt de la sala quan la gàbia s'atura en una `X`.
+- **Per a l'altra és massissa**: no s'hi pot enfilar des de terra, però si hi arriba des de dalt, s'hi pot caminar per sobre.
+- La gàbia també topa: necessita dues caselles d'alt. En un `plat` no es comprova, i s'ha de deixar lloc al mapa.
+- El passadís de la gàbia, millor de tres caselles d'alt: si no, el sostre tapa mitja porta.
+
+Als contrapesos, **una caixa que sura pesa menys**: si l'aigua l'aguanta, el plat s'atura on queden igualats, a l'alçada que digui l'aigua (`6-05-contrapes`).
 
 ## Què sap fer cadascuna
 

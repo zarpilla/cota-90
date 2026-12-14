@@ -500,6 +500,7 @@ export class Vista {
     const g = new THREE.Group(), M = this.mats; let coure: Std | undefined;
     if (b.material === 'plat') {
       const pl = m.plataformes.find((p) => p.i === i), mur = { w: 0.998 }, kc = m.carros.findIndex((c) => c.parts.some((q) => q.i === i));
+      if (m.gabies.includes(i)) this.feGabia(g);
       if (kc >= 0) { this.feCarro(m, kc, i, g); this.sala.add(g); this.blocs.push({ o: g, sura: { y: 0, vy: 0, a: 0, va: 0 } }); return; }
       this.caixa(mur.w, 0.14, 1.7, M.ferro, 0, 0.43, 0, g); this.caixa(mur.w, 0.1, 0.04, M.groc, 0, 0.44, 0.87, g);
       for (let k = 0; k < 4; k++) { const f = this.caixa(0.1, 0.1, 0.045, M.negre, -0.375 + k * 0.25, 0.44, 0.871, g); f.rotation.z = 0.5; f.scale.y = 0.96; }
@@ -695,6 +696,16 @@ export class Vista {
       this.caixa(0.03, 0.17, 0.07, M.fosc, x, y + 0.9, DAVANT + 0.03); if (!es(x + 1, y)) this.caixa(0.03, 0.17, 0.07, M.fosc, x + 1, y + 0.9, DAVANT + 0.03);
       this.taulers.push({ mat, x, y, k: 0 });
     }
+  }
+  /** La gàbia d'una casella que porta a sobre un bloc que es mou: barrots prims (s'ha de veure qui hi ha) i oberta per darrere, per on en surt. */
+  private feGabia(g: THREE.Group): void {
+    const M = this.mats, z = 0.62, barrot = (x: number, w: number) => this.cilindre(0.019, 0.9, M.cantell, x, 0.97, w, 'y', g);
+    for (const x of [-0.3, -0.1, 0.1, 0.3]) barrot(x, z);
+    for (const x of [-0.465, 0.465]) { for (const w of [-0.22, 0.2]) barrot(x, w); for (const w of [-z, z]) this.caixa(0.065, 0.96, 0.065, M.ferro, x, 0.97, w, g); }
+    for (const y of [0.53, 1.445]) { this.caixa(0.995, 0.07, 0.075, M.ferro, 0, y, z, g); for (const x of [-0.465, 0.465]) this.caixa(0.065, 0.07, 2 * z, M.ferro, x, y, 0, g); }
+    this.caixa(0.995, 0.05, 2 * z + 0.12, M.ferro, 0, 1.475, 0, g); this.caixa(0.995, 0.075, 0.03, M.groc, 0, 1.455, z + 0.065, g);
+    const pany = this.caixa(0.15, 0.19, 0.06, M.groc, 0.2, 0.95, z + 0.03, g); pany.rotation.z = 0.06;                  // (un cadenat, per si algú ho dubtava)
+    const nansa = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.015, 6, 14, Math.PI), M.cantell); nansa.position.set(0.2, 1.045, z + 0.03); g.add(nansa);
   }
   /** El carro d'un pantògraf: la taula, el llum del color del tauler que copia i el braç que el porta, amb el carril a la paret. */
   private feCarro(m: Mon, k: number, i: number, g: THREE.Group): void {

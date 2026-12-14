@@ -91,7 +91,27 @@
       { "on": "presa", "qui": "vet", "diu": "Aquí no hi ha ningú més." }
     ]
   },
-  { "nom": "Tancada" },
+  {
+    "nom": "Tancada", "fet": true,
+    "obertura": [
+      { "on": "presa", "qui": "vet", "diu": "Ja no sona." },
+      { "on": "fons", "qui": "iri", "diu": "T'han trobat?" },
+      { "on": "presa", "qui": "vet", "diu": "No ha vingut ningú. Han baixat les reixes, soles." },
+      { "on": "fons", "qui": "iri", "diu": "Les de davant?" },
+      { "on": "presa", "qui": "vet", "diu": "I les de darrere." },
+      { "on": "fons", "qui": "iri", "diu": "Pujo." }
+    ],
+    "final": [
+      { "on": "presa", "qui": "iri", "diu": "La sortida és per allà." },
+      { "on": "presa", "qui": "vet", "diu": "Sí." },
+      { "on": "fons", "qui": "vet", "diu": "Encara té el llum encès." },
+      { "on": "fons", "qui": "iri", "diu": "I la taula parada." },
+      { "on": "presa", "qui": "vet", "diu": "Al plànol hi ha quatre comportes." },
+      { "on": "presa", "qui": "iri", "diu": "Són a baix de tot?" },
+      { "on": "presa", "qui": "vet", "diu": "Sí." },
+      { "on": "presa", "qui": "iri", "diu": "És clar." }
+    ]
+  },
   { "nom": "Juntes" },
   { "nom": "Les quatre comportes" },
   { "nom": "L'alba" }

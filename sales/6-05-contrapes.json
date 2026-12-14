@@ -1,0 +1,45 @@
+{
+  "nom": "Contrapès",
+  "qui": "iri+vet",
+  "ambient": "maquines",
+  "valoracio": { "dificultat": 4, "originalitat": 4, "sorpresa": 5, "claredat": 3, "imatge": 4, "relat": 4 },
+  "vida": ["llum_falla", "rata"],
+  "mapa": [
+    "####################",
+    "#####-----------M###",
+    "#####-##........G..#",
+    "###..=##........G..#",
+    "###PX=##.SF..W..G.X#",
+    "###..=#####B.#######",
+    "###..QN####.########",
+    "###.s.#####.########",
+    "###.A.#####.########",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "A": { "tipus": "plat", "parella": "B", "puja": 3, "gabia": true },
+    "B": { "tipus": "plat", "parella": "A", "puja": -3 },
+    "P": { "tipus": "fusible", "ple": true },
+    "Q": { "tipus": "fusible", "ple": false },
+    "N": { "tipus": "font" },
+    "M": { "tipus": "motor", "obre": ["G"] },
+    "G": { "tipus": "reixa" },
+    "F": { "tipus": "bloc", "material": "fusta" },
+    "W": { "tipus": "roda", "mou": ["pou"] }
+  },
+  "basses": [
+    { "id": "pou", "x0": 11, "x1": 13, "nivells": [2, 5.3], "fons": 2 }
+  ],
+  "frases": [
+    { "qui": "vet", "diu": "Ara pujo." },
+    { "qui": "iri", "diu": "Peso més que tu." },
+    { "qui": "vet", "diu": "Portes una caixa." }
+  ],
+  "pistes": [
+    "La caixa i l'Iri, juntes, pesen més que la Vet.",
+    "L'aigua aguanta la caixa. Una caixa que sura pesa menys.",
+    "Amb el fusible a la mà, atura la gàbia a mitja alçada, al costat de la caixa buida."
+  ],
+  "sense_solucio_si_falta": ["F", "P", "Q", "W"]
+}

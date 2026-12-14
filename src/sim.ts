@@ -33,13 +33,15 @@ const EPS = 1e-4;
 export type Material = keyof typeof materials;
 export const MATERIALS: Record<Material, { sura: boolean; pes: number; calat?: number; condueix?: boolean; reflecteix?: string; color: string }> = materials;
 type Cap = 'dreta' | 'esquerra' | 'amunt' | 'avall';
+// (gabia, a qualsevol dels que es mouen: a sobre hi ha una gàbia d'una casella. Qui hi és no en pot sortir, però arriba als
+// comandaments del costat; per als altres és massissa, i s'hi pot caminar per sobre)
 export type Peca =
   | { tipus: 'roda'; mou: string[] }                          // cada cop que gira, aquestes basses passen al nivell següent
   | { tipus: 'clau'; uneix: [string, string] }                // clau de pas entre dues basses: oberta, l'aigua s'hi reparteix fins que queda igualada; tancada, cadascuna es queda la que té
   | { tipus: 'palanca'; gravetat?: boolean; commuta?: string[]; mou?: string[] }   // gira la gravetat, engega i apaga raigs, o mou plataformes
-  | { tipus: 'plataforma'; recorregut: [number, number]; sola?: number }   // va (caselles a la dreta, caselles amunt) amb el que porti a sobre; sola: va i torna sense palanca, i a cada punta s'atura aquests segons
+  | { tipus: 'plataforma'; recorregut: [number, number]; sola?: number; gabia?: boolean }   // va (caselles a la dreta, caselles amunt) amb el que porti a sobre; sola: va i torna sense palanca, i a cada punta s'atura aquests segons
   | { tipus: 'tauler' }                                       // el tauler d'un pantògraf (massís): copia els passos que s'hi fan, i els salts no
-  | { tipus: 'carro'; copia: Record<string, [number, number]> }   // el que copia: de cada tauler, cap on va (dreta, amunt) quan algú hi fa un pas a la dreta; si topa, aquell pas es perd
+  | { tipus: 'carro'; copia: Record<string, [number, number]>; gabia?: boolean }   // el que copia: de cada tauler, cap on va (dreta, amunt) quan algú hi fa un pas a la dreta; si topa, aquell pas es perd
   | { tipus: 'barra' }                                        // l'Iri s'hi penja (la Vet, no)
   | { tipus: 'fusible'; ple: boolean }                        // caixa de fusible: hi passa el corrent si n'hi ha un; la Vet el treu i el posa
   | { tipus: 'placa'; obre: string[] }                        // mentre hi ha pes a sobre
@@ -47,7 +49,7 @@ export type Peca =
   | { tipus: 'motor'; obre: string[]; mou?: string[] }        // mentre li arriba el corrent (massís); mou: plataformes soles, que sense corrent no surten
   | { tipus: 'font' }                                         // d'on surt el corrent (massís)
   | { tipus: 'raig'; mena: 'llum' | 'camera'; cap: Cap; corrent?: boolean; finestra?: boolean }   // massís; la càmera atrapa qui hi passa
-  | { tipus: 'plat'; parella: string; puja: number }          // contrapès: quan la parella pesa més, aquest puja (o baixa, si és negatiu)
+  | { tipus: 'plat'; parella: string; puja: number; gabia?: boolean }          // contrapès: quan la parella pesa més, aquest puja (o baixa, si és negatiu)
   | { tipus: 'reixa'; cal?: 'una' | 'tot' }                   // s'obre amb una de les coses que l'obren, o les demana totes
   | { tipus: 'bloc'; material: Material };
 export type Qui = 'iri' | 'vet';
@@ -66,7 +68,7 @@ export interface Sala {
   pistes: string[];
   frases?: { qui: Qui; diu: string }[];   // el que es diuen en entrar-hi
   casa?: { x0: number; x1: number; y: number };   // una casa on viu algú: de x0 a x1 (sense incloure-la), amb el terra a y. Només és dibuix
-  trobada?: { y: number; frases: { qui: Qui | 'juana'; diu: string }[] };   // el que es diuen quan qui juga baixa fins aquí
+  trobada?: { y?: number; frases: { qui: Qui | 'juana'; diu: string }[] };   // el que es diuen quan qui juga baixa fins aquí; sense y, quan ja són totes dues a la sortida
   sense_caigudes?: boolean;      // aquí es cau a poc a poc i ningú no es fa mal (sales amb gravetat)
   valoracio?: Valoracio;
   sense_solucio_si_falta: string[];   // peces imprescindibles: ho comprova eines/comprova.ts
@@ -110,6 +112,7 @@ export class Mon {
   parelles: { a: number; b: number; y: number; yb: number; puja: number }[] = [];
   plataformes: { i: number; lletra: string; x: number; y: number; dx: number; dy: number; llarg: number; sola?: number; motors: Fixa[] }[] = [];
   carros: { lletra: string; copia: Record<string, [number, number]>; parts: { i: number; x: number; y: number }[] }[] = [];
+  gabies: number[] = [];           // els blocs que porten una gàbia a sobre
   sortides: [number, number][] = [];
   e: Estat;
   sala: Sala;
@@ -138,6 +141,7 @@ export class Mon {
         else if (!'#%-|=.'.includes(c)) {
           const p = sala.peces[c] ?? falla(`la lletra «${c}» del mapa no és a «peces»`);
           const f = { x, y, lletra: c };
+          if ('gabia' in p && p.gabia) this.gabies.push(blocs.length);
           if (p.tipus === 'bloc') blocs.push({ material: p.material, x, y, vx: 0, vy: 0, desti: null });
           else if (p.tipus === 'plataforma') {
             const [dx, dy] = p.recorregut, llarg = Math.abs(dx) + Math.abs(dy);
@@ -185,7 +189,7 @@ export class Mon {
     this.lletres = [...new Set(this.reixes.map((r) => r.lletra))];
     const noms = sala.qui.split('+') as Qui[];
     if ((noms.length > 1) !== (s2 !== null)) falla('si hi juguen totes dues, al mapa hi ha d\'haver una S i una s');
-    const cos = (qui: Qui, [x, y]: [number, number]): Cos => ({ qui, x: x + 0.5, y, vx: 0, vy: 0, cara: 1, terra: true, sobre: -1, coiot: 0, cim: y, empeny: 0, alerta: 0, prepara: 0, pausa: 0, puja: null, duu: -1, penja: false, solta: 0, fusible: false, tauler: -1, ferma: FERMA });
+    const cos = (qui: Qui, [x, y]: [number, number]): Cos => ({ qui, x: x + 0.5, y, vx: 0, vy: 0, cara: 1, terra: true, sobre: blocs.findIndex((b) => b.x === x && b.y === y - 1), coiot: 0, cim: y, empeny: 0, alerta: 0, prepara: 0, pausa: 0, puja: null, duu: -1, penja: false, solta: 0, fusible: false, tauler: -1, ferma: FERMA });
     this.e = {
       ...cos(noms[0], s), altra: s2 ? cos(noms[1], s2) : null, blocs,
       nivells: sala.basses.map((b) => b.nivells[0]), fases: sala.basses.map(() => 0), obertes: [], girat: false, apagats: [], claus: [], fites: sala.basses.map((b) => b.nivells[0]),
@@ -256,7 +260,8 @@ export class Mon {
   aMa(): Fixa | null {
     const e = this.e;
     if (!e.terra) return null;
-    return this.comandaments.find(({ x, y }) => Math.abs(x + 0.5 - e.x) < 1 && Math.abs(this.mon(y, 1) - e.y) < 0.5 && this.pot(x, y)) ?? null;
+    const abast = this.gabies.length && this.engabiada(e) ? 1.1 : 1;      // (des de dins d'una gàbia, estira el braç entre els barrots)
+    return this.comandaments.find(({ x, y }) => Math.abs(x + 0.5 - e.x) < abast && Math.abs(this.mon(y, 1) - e.y) < 0.5 && this.pot(x, y)) ?? null;
   }
 
   /** Les caixes de fusible són cosa de la Vet, i si hi ha res a fer: treure'n el que hi ha o posar-hi el que porta. */
@@ -330,12 +335,21 @@ export class Mon {
   private xoca(x: number, y: number): number | 'mur' | null {
     const x0 = x - AMPLE / 2 + EPS, x1 = x + AMPLE / 2 - EPS, y0 = y + EPS, y1 = y + ALT - EPS;
     for (let cx = Math.floor(x0); cx <= Math.floor(x1); cx++) for (let cy = Math.floor(y0); cy <= Math.floor(y1); cy++) if (this.massis(cx, cy)) return 'mur';
+    for (const g of this.gabies) {
+      const b = this.e.blocs[g], dins = x > b.x && x < b.x + 1 && y > b.y + 0.7 && y < b.y + 2;
+      if (dins ? x0 < b.x || x1 > b.x + 1 || y1 > b.y + 2 : x1 > b.x && x0 < b.x + 1 && y1 > b.y + 1 && y0 < b.y + 2) return 'mur';
+    }
     const i = this.e.blocs.findIndex((b) => x1 > b.x && x0 < b.x + 1 && y1 > b.y && y0 < b.y + 1);
     return i < 0 ? null : i;
   }
 
+  /** És dins d'una gàbia? */
+  engabiada(o: Cos): boolean { return this.gabies.some((g) => { const b = this.e.blocs[g]; return o.x > b.x && o.x < b.x + 1 && o.y > b.y + 0.7 && o.y < b.y + 2; }); }
+  /** Aquest bloc, posat aquí, toparia amb una gàbia? */
+  private aGabia(x: number, y: number, menys = new Set<number>()): boolean { return this.gabies.some((g) => { const b = this.e.blocs[g]; return !menys.has(g) && Math.abs(b.x - x) < 0.98 && Math.abs(b.y + 1 - y) < 0.98; }); }
+
   private terraSota(x: number, y: number): boolean {
-    return this.massis(Math.floor(x), Math.floor(y - 0.5)) || this.e.blocs.some((b) => b.desti === null && x >= b.x && x <= b.x + 1 && Math.abs(b.y + 1 - y) < 0.2);
+    return this.massis(Math.floor(x), Math.floor(y - 0.5)) || this.gabies.some((g) => { const b = this.e.blocs[g]; return x >= b.x && x <= b.x + 1 && Math.abs(b.y + 2 - y) < 0.2; }) || this.e.blocs.some((b) => b.desti === null && x >= b.x && x <= b.x + 1 && Math.abs(b.y + 1 - y) < 0.2);
   }
 
   private potAnar(i: number, dir: number): boolean {
@@ -349,6 +363,7 @@ export class Mon {
     if (this.massis(tx, cy)) { if (amunt - b.y > GRAO || amunt === cy || this.massis(tx, amunt)) return false; y = amunt; }
     else if (this.massis(tx, Math.floor(y + 1 - EPS))) return false;
     if (this.e.blocs.some((c, j) => j !== i && Math.abs(c.x - tx) < 1 - EPS && c.y < y + 1 - EPS && c.y + 1 > y + EPS)) return false;
+    if (this.gabies.length && this.aGabia(tx, y)) return false;
     if (this.cossos().some((o) => o !== this.e && o.sobre !== i && Math.abs(o.x - tx - 0.5) < 0.5 + AMPLE / 2 && o.y < y + 0.95 && o.y + ALT > y + 0.05)) return false;   // l'altra hi és al mig
     b.y = y; b.desti = tx;
     return true;
@@ -395,6 +410,10 @@ export class Mon {
     const mur = (x: number, y: number, w: number, h: number) => [x + 0.02, x + w - 0.02].some((cx) => [y + 0.02, y + h - 0.02].some((cy) => this.massis(Math.floor(cx), Math.floor(cy))));
     const cossos = this.cossos(), porta = (o: Cos) => grup.has(o.sobre);
     if ([...grup].some((j) => { const c = e.blocs[j]; return toca(c.x + mx, c.y + my) || ((parets || !bases.has(j)) && mur(c.x + mx, c.y + my, 1, 1)); })) return false;
+    const gabies = this.gabies.filter((i) => grup.has(i)).map((i) => e.blocs[i]);      // (la gàbia també ocupa lloc)
+    if (gabies.some((c) => toca(c.x + mx, c.y + 1 + my) || mur(c.x + mx, c.y + 1 + my, 1, 1))) return false;
+    if (gabies.some((c) => cossos.some((o) => !porta(o) && Math.abs(o.x - c.x - mx - 0.5) < 0.48 + AMPLE / 2 && o.y < c.y + my + 1.98 && o.y + ALT > c.y + my + 1.02))) return false;
+    if (this.gabies.length && [...grup].some((j) => this.aGabia(e.blocs[j].x + mx, e.blocs[j].y + my, grup))) return false;
     if (cossos.some((o) => o.puja && grup.has(o.puja.bloc))) return false;      // (algú s'hi està enfilant)
     const xafa = (x: number, y: number, q = 0.02) => [...grup].some((j) => { const c = e.blocs[j]; return x - AMPLE / 2 < c.x + mx + 1 - q && x + AMPLE / 2 > c.x + mx + q && y < c.y + my + 1 - q && y + ALT > c.y + my + q; });
     // (qui hi va a sobre també pot topar amb una caixa de fora; si ja s'hi tocaven, només compta quan s'hi acosta)
@@ -419,6 +438,14 @@ export class Mon {
     const e = this.e, g = this.carros[k], [ax, ay] = this.on(g), mx = e.carros[2 * k] + dx - ax, my = e.carros[2 * k + 1] + dy - ay;
     const bases = new Set(g.parts.map((q) => q.i)), grup = new Set([...bases, ...g.parts.flatMap((q) => [...this.carrega(q.i)])]);
     const xoquen = (x: number, y: number, c: Bloc, cx: number) => cx < x + 0.98 && cx + 1 > x + 0.02 && c.y < y + 0.98 && c.y + 1 > y + 0.02;
+    for (const i of this.gabies) {
+      if (!grup.has(i)) continue;
+      const x = e.blocs[i].x + mx, y = e.blocs[i].y + 1 + my;
+      for (const cx of [x + 0.02, x + 0.98]) for (const cy of [y + 0.02, y + 0.98]) if (this.massis(Math.floor(cx), Math.floor(cy))) return false;
+      if (e.blocs.some((c, j) => !grup.has(j) && (xoquen(x, y, c, c.x) || (c.desti !== null && xoquen(x, y, c, c.desti))))) return false;
+      if (this.cossos().some((o) => !grup.has(o.sobre) && Math.abs(o.x - x - 0.5) < 0.48 + AMPLE / 2 && o.y < y + 0.98 && o.y + ALT > y + 0.02)) return false;
+    }
+    if (this.gabies.length && [...grup].some((j) => this.aGabia(e.blocs[j].x + mx, e.blocs[j].y + my, grup))) return false;
     for (const j of grup) {
       const b = e.blocs[j], x = b.x + mx, y = b.y + my;
       for (const cx of [x + 0.02, x + 0.98]) for (const cy of [y + 0.02, y + 0.98]) if (this.massis(Math.floor(cx), Math.floor(cy))) return false;
@@ -464,9 +491,16 @@ export class Mon {
     this.mouPlataformes();
     if (this.carros.length) this.mouCarros();
     // Els contrapesos: baixa el que pesa més. Una caixa compta fins que n'ha sortit del tot
-    const pes = (i: number): number => e.blocs.reduce((s, c, j) => (j !== i && Math.abs(c.x - e.blocs[i].x) < 1 - EPS && Math.abs(c.y - e.blocs[i].y - 1) < 0.1 ? s + MATERIALS[c.material].pes + pes(j) : s), this.cossos().filter((o) => o.sobre === i || (!o.terra && !o.puja && Math.abs(o.x - e.blocs[i].x - 0.5) < 0.5 && o.y > e.blocs[i].y + 1 && o.y < e.blocs[i].y + 1.9)).length * PES_JO);   // (saltant-hi a sobre, pesa igual)
+    // Una caixa que l'aigua aguanta pesa entre res i tot: si entremig hi ha el pes de l'altre plat, s'equilibren
+    const sura = (c: Bloc) => { const n = MATERIALS[c.material].sura ? this.aigua(c.x + 0.5, c.y) : null; return n !== null && c.y <= n - (MATERIALS[c.material].calat ?? 0.3) + 0.06 && c.y + 1 > n - 1; };
+    const pes = (i: number): [number, number] => {
+      let a = 0, b = 0;
+      e.blocs.forEach((c, j) => { if (j === i || Math.abs(c.x - e.blocs[i].x) >= 1 - EPS || Math.abs(c.y - e.blocs[i].y - 1) >= 0.1) return; const [x, y] = pes(j), m = MATERIALS[c.material].pes; a += sura(c) ? 0 : m + x; b += m + y; });
+      const n = this.cossos().filter((o) => o.sobre === i || (!o.terra && !o.puja && Math.abs(o.x - e.blocs[i].x - 0.5) < 0.5 && o.y > e.blocs[i].y + 1 && o.y < e.blocs[i].y + 1.9)).length * PES_JO;   // (saltant-hi a sobre, pesa igual)
+      return [a + n, b + n];
+    };
     this.parelles.forEach((p, k) => {
-      const dif = pes(p.b) - pes(p.a), d = Math.min(p.puja, Math.max(0, e.plats[k] + Math.sign(dif) * VEL_PLAT * DT)), v = (d - e.plats[k]) / DT;
+      const [a0, a1] = pes(p.a), [b0, b1] = pes(p.b), dif = b0 > a1 ? 1 : b1 < a0 ? -1 : 0, d = Math.min(p.puja, Math.max(0, e.plats[k] + Math.sign(dif) * VEL_PLAT * DT)), v = (d - e.plats[k]) / DT;
       e.plats[k] = d;
       const a = e.blocs[p.a], b = e.blocs[p.b];
       a.y = p.y + d; b.y = p.yb - d; a.vy = v; b.vy = -v;
@@ -492,7 +526,7 @@ export class Mon {
       for (let y = Math.floor(b.y + EPS) - 1; y >= 0; y--) if (this.massis(b.x, y)) { terra = y + 1; break; }
       e.blocs.forEach((c, j) => {
         if (j === i || Math.abs(c.x - b.x) >= 1 - EPS) return;
-        if (c.y < b.y) terra = Math.max(terra, c.y + 1); else if (c.y < b.y + 1.05) carregat = true;
+        if (c.y < b.y) terra = Math.max(terra, c.y + (this.gabies.includes(j) ? 2 : 1)); else if (c.y < b.y + 1.05) carregat = true;
       });
       const n = this.aigua(b.x + 0.5, b.y), m = MATERIALS[b.material], sura = m.sura && !carregat && n !== null ? n - (m.calat ?? 0.3) : -Infinity;
       const repos = Math.max(terra, sura);
@@ -585,14 +619,14 @@ export class Mon {
     const y0 = this.mon(o.y, ALT) + 0.05, y1 = y0 + ALT - 0.1, x0 = o.x - AMPLE / 2 + 0.05, x1 = o.x + AMPLE / 2 - 0.05;
     return raigs.some((r) => r.mena === 'camera' && r.trams.some((s) => Math.min(s.x0, s.x1) < x1 && Math.max(s.x0, s.x1) > x0 && Math.min(s.y0, s.y1) < y1 && Math.max(s.y0, s.y1) > y0));
   }
-  aLaSortida(o: Cos): boolean { return o.terra && this.sortides.some(([x, y]) => Math.abs(o.x - x - 0.5) < 0.3 && Math.abs(o.y - this.mon(y, 1)) < 0.1); }
+  aLaSortida(o: Cos): boolean { return o.terra && (!this.gabies.includes(o.sobre) || this.carrosQuiets()) && this.sortides.some(([x, y]) => Math.abs(o.x - x - 0.5) < 0.3 && Math.abs(o.y - this.mon(y, 1)) < 0.1); }
 
   /** La vora on es pot agafar, cap aquí i no més amunt que això: on posarà els peus, i de quin bloc és (o -1). */
   private vora(dir: number, abast: number): { x: number; y: number; bloc: number } | null {
     const e = this.e, px = e.x + dir * (AMPLE / 2 + 0.12), cx = Math.floor(px);
-    const tries: { x: number; y: number; bloc: number }[] = [];
+    const tries: { x: number; y: number; bloc: number }[] = []; if (this.engabiada(e)) return null;
     for (let k = Math.floor(e.y + EPS) + 1; k <= Math.floor(e.y + EPS) + 2; k++) if (this.massis(cx, k - 1) && !this.tancada(cx, this.mon(k - 1, 1)) && !this.massis(cx, k)) tries.push({ x: dir > 0 ? cx : cx + 1, y: k, bloc: -1 });
-    e.blocs.forEach((b, i) => { if (b.desti === null && px > b.x && px < b.x + 1) tries.push({ x: dir > 0 ? b.x : b.x + 1, y: b.y + 1, bloc: i }); });
+    e.blocs.forEach((b, i) => { if (b.desti === null && px > b.x && px < b.x + 1 && !this.gabies.includes(i)) tries.push({ x: dir > 0 ? b.x : b.x + 1, y: b.y + 1, bloc: i }); });
     for (const v of tries.sort((a, b) => a.y - b.y)) {
       if (v.y - e.y < 0.12 || v.y - e.y > abast) continue;
       const x = v.x + dir * (AMPLE / 2 + 0.04);

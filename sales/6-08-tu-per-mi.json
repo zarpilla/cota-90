@@ -1,0 +1,46 @@
+{
+  "nom": "Tu per mi",
+  "qui": "iri+vet",
+  "ambient": "nucli",
+  "valoracio": { "dificultat": 4, "originalitat": 5, "sorpresa": 3, "claredat": 4, "imatge": 4, "relat": 4 },
+  "vida": ["regalim", "giratori"],
+  "mapa": [
+    "####################",
+    "#..####............#",
+    "#.S...............X#",
+    "###TTTT#E....#TTT###",
+    "########.....#######",
+    "####################",
+    "#..####............#",
+    "#.s...............X#",
+    "###UUUU#D....#UUU###",
+    "########.....#######",
+    "####################"
+  ],
+  "peces": {
+    "T": { "tipus": "tauler" },
+    "U": { "tipus": "tauler" },
+    "E": {
+      "tipus": "carro",
+      "copia": { "U": [1, 0] }
+    },
+    "D": {
+      "tipus": "carro",
+      "copia": { "T": [1, 0] }
+    }
+  },
+  "basses": [
+    { "id": "a", "x0": 8, "x1": 13, "nivells": [7], "fons": 6 },
+    { "id": "b", "x0": 8, "x1": 13, "nivells": [2], "fons": 1 }
+  ],
+  "frases": [
+    { "qui": "iri", "diu": "El meu pont es mou sol." },
+    { "qui": "vet", "diu": "Sol no. Camino." }
+  ],
+  "pistes": [
+    "El tauler de cadascuna mou el pont de l'altra.",
+    "Mentre una passa, ha d'aturar el seu pont allà on li va bé a l'altra.",
+    "A l'altra banda hi ha un altre tros de tauler. Serveix per corregir."
+  ],
+  "sense_solucio_si_falta": ["E", "D"]
+}

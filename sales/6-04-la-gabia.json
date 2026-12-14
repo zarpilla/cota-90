@@ -1,0 +1,45 @@
+{
+  "nom": "La gàbia",
+  "qui": "iri+vet",
+  "ambient": "nucli",
+  "valoracio": { "dificultat": 2, "originalitat": 4, "sorpresa": 5, "claredat": 4, "imatge": 4, "relat": 5 },
+  "vida": ["giratori", "llum_falla"],
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#............G.....#",
+    "#.S..........G..X..#",
+    "####TTTTTTT#########",
+    "####################",
+    "#########N#--M######",
+    "#........=.=.......#",
+    "#.sP.....Q==..X....#",
+    "#.C................#",
+    "####################"
+  ],
+  "peces": {
+    "T": { "tipus": "tauler" },
+    "C": {
+      "tipus": "carro",
+      "copia": { "T": [1, 0] },
+      "gabia": true
+    },
+    "P": { "tipus": "fusible", "ple": true },
+    "Q": { "tipus": "fusible", "ple": false },
+    "N": { "tipus": "font" },
+    "M": { "tipus": "motor", "obre": ["G"] },
+    "G": { "tipus": "reixa" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "vet", "diu": "La cel·la es mou." },
+    { "qui": "iri", "diu": "Soc jo. Camino." },
+    { "qui": "vet", "diu": "Doncs camina més fluix." }
+  ],
+  "pistes": [
+    "La gàbia fa els passos que fa l'Iri a la llum.",
+    "La Vet no en pot sortir, però hi arriba amb la mà.",
+    "Si l'Iri salta enrere, la gàbia no torna."
+  ],
+  "sense_solucio_si_falta": ["C", "P", "Q"]
+}

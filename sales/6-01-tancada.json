@@ -3,10 +3,7 @@
   "qui": "vet+iri",
   "ambient": "nucli",
   "valoracio": { "dificultat": 2, "originalitat": 3, "sorpresa": 3, "claredat": 4, "imatge": 3, "relat": 4 },
-  "vida": [
-    "giratori",
-    "llum_falla"
-  ],
+  "vida": ["giratori", "llum_falla"],
   "mapa": [
     "####################",
     "#..................#",
@@ -21,37 +18,21 @@
     "####################"
   ],
   "peces": {
-    "A": {
-      "tipus": "plataforma",
-      "recorregut": [
-        -4,
-        0
-      ]
-    },
-    "K": {
-      "tipus": "palanca",
-      "mou": [
-        "A"
-      ]
-    },
-    "B": {
-      "tipus": "placa",
-      "obre": [
-        "G"
-      ]
-    },
-    "G": {
-      "tipus": "reixa"
-    }
+    "A": { "tipus": "plataforma", "recorregut": [-4, 0] },
+    "K": { "tipus": "palanca", "mou": ["A"] },
+    "B": { "tipus": "placa", "obre": ["G"] },
+    "G": { "tipus": "reixa" }
   },
   "basses": [],
+  "frases": [
+    { "qui": "vet", "diu": "Estic tancada." },
+    { "qui": "iri", "diu": "Amb què?" },
+    { "qui": "vet", "diu": "Amb una palanca." }
+  ],
   "pistes": [
     "L'Iri no pot sortir, però té una palanca.",
     "La reixa només és oberta mentre algú trepitja la placa.",
     "Una reixa no es tanca mai a sobre de ningú."
   ],
-  "sense_solucio_si_falta": [
-    "K",
-    "B"
-  ]
+  "sense_solucio_si_falta": ["K", "B"]
 }

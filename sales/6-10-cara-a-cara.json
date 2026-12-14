@@ -1,0 +1,39 @@
+{
+  "nom": "Cara a cara",
+  "qui": "iri+vet",
+  "ambient": "nucli",
+  "valoracio": { "dificultat": 1, "originalitat": 4, "sorpresa": 4, "claredat": 5, "imatge": 5, "relat": 5 },
+  "vida": ["ombra", "giratori"],
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#S........XX.....s.#",
+    "##TTTTTTT##......C##",
+    "####################",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "T": { "tipus": "tauler" },
+    "C": {
+      "tipus": "carro",
+      "copia": { "T": [-1, 0] },
+      "gabia": true
+    }
+  },
+  "basses": [],
+  "trobada": {
+    "frases": [
+      { "qui": "vet", "diu": "Hola." },
+      { "qui": "iri", "diu": "Hola." },
+      { "qui": "vet", "diu": "Has trigat." },
+      { "qui": "iri", "diu": "Pesaves." }
+    ]
+  },
+  "pistes": ["Camina."],
+  "sense_solucio_si_falta": []
+}

@@ -1,0 +1,50 @@
+{
+  "nom": "Paraigua de ferro",
+  "qui": "iri+vet",
+  "ambient": "maquines",
+  "valoracio": { "dificultat": 4, "originalitat": 4, "sorpresa": 4, "claredat": 3, "imatge": 5, "relat": 4 },
+  "vida": ["pantalla", "rata"],
+  "mapa": [
+    "#######Y#Y#Y########",
+    "#..................#",
+    "#AA................#",
+    "#...............G..#",
+    "#.S.............G.X#",
+    "####TTTTTTTTTTTTM###",
+    "############N###-###",
+    "#...........=...=..#",
+    "#sP.........Q====X.#",
+    "#C.................#",
+    "####################"
+  ],
+  "peces": {
+    "T": { "tipus": "tauler" },
+    "A": {
+      "tipus": "carro",
+      "copia": { "T": [1, 0] }
+    },
+    "C": {
+      "tipus": "carro",
+      "copia": { "T": [1, 0] },
+      "gabia": true
+    },
+    "Y": { "tipus": "raig", "mena": "camera", "cap": "avall" },
+    "P": { "tipus": "fusible", "ple": true },
+    "Q": { "tipus": "fusible", "ple": false },
+    "N": { "tipus": "font" },
+    "M": { "tipus": "motor", "obre": ["G"] },
+    "G": { "tipus": "reixa" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "iri", "diu": "Porto paraigua." },
+    { "qui": "vet", "diu": "Plou?" },
+    { "qui": "iri", "diu": "Càmeres." }
+  ],
+  "pistes": [
+    "Cada pas mou alhora el paraigua i la gàbia.",
+    "Saltant, l'Iri es mou i el paraigua no. Així el pot atrapar.",
+    "La Vet ha d'agafar el fusible abans que la gàbia marxi, i posar-lo quan passi per davant de l'altra caixa."
+  ],
+  "sense_solucio_si_falta": ["A", "C", "P", "Q"]
+}
