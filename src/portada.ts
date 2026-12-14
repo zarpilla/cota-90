@@ -1,5 +1,5 @@
 /**
- * La portada: la Resclosa 4 tallada pel mig, de vespre. A l'esquerra, l'embassament amb el poble a sota; al mig, la presa,
+ * La portada: la Resclosa 90 tallada pel mig, de vespre. A l'esquerra, l'embassament amb el poble a sota; al mig, la presa,
  * amb el moll de servei a dalt (la Vet) i la claveguera a baix (l'Iri). També és on passen l'obertura i el final del capítol.
  * Les mides són les del joc: una casella = 1, i en pantalla n'hi caben 11 d'alçada.
  */
@@ -88,7 +88,7 @@ export class Portada {
     for (let k = 0; k < 4; k++) caixa(0.3, 0.06, 1.2, ferro, 12.1 + k * 0.12, 7.36 + k * 0.19, -0.1);
     caixa(0.05, 1.5, 0.05, fosc, 10.15, 7.95, -0.75); caixa(0.16, 0.2, 0.16, llum('#ffc070', 5), 10.15, 8.75, -0.75).castShadow = false; brilla('#ffb668', 1.5, 0.55, 10.15, 8.75, -0.6); const fanal = new THREE.PointLight('#ffb768', 13, 6, 1.7); fanal.position.set(10.2, 8.7, -0.2); E.add(fanal);
     // (el rètol, pintat al tall)
-    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 512; const q = cv.getContext('2d')!; q.fillStyle = '#e4dcc8'; q.textAlign = 'center'; q.font = '300px "Saira Stencil One"'; q.fillText('4', 256, 290); q.font = '700 70px "Saira Condensed"'; q.fillText('KESSEL S.A.', 256, 400);
+    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 512; const q = cv.getContext('2d')!; q.fillStyle = '#e4dcc8'; q.textAlign = 'center'; q.font = '300px "Saira Stencil One"'; q.fillText('90', 256, 290); q.font = '700 70px "Saira Condensed"'; q.fillText('KESSEL S.A.', 256, 400);
     q.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 1500; i++) { q.globalAlpha = r() * 0.5; q.beginPath(); q.arc(r() * 512, r() * 512, r() * 5, 0, 7); q.fill(); }
     const ret = new THREE.CanvasTexture(cv); ret.colorSpace = THREE.SRGBColorSpace; const rt = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.7), new THREE.MeshStandardMaterial({ map: ret, transparent: true, opacity: 0.75, roughness: 1, depthWrite: false })); rt.position.set(13.5, 6.55, DAVANT + 0.01); E.add(rt);
 
@@ -138,7 +138,7 @@ export class Portada {
 
     // --- El títol: el nom a sobre de l'aigua i el subtítol a sota ---
     // (text, lletra, dins de l'aigua, amplada, x, i quant baixa des de la superfície)
-    for (const [text, lletra, dins, AM, X, baixa] of [['RESCLOSA 4', '"Saira Stencil One"', 0, 7.15, 0.75, 0], ['Una història de Vesper', '"Saira Condensed"', 1, 4.4, 0.75, 0.22]] as const) {
+    for (const [text, lletra, dins, AM, X, baixa] of [['RESCLOSA 90', '"Saira Stencil One"', 0, 7.15, 0.75, 0], ['Una història de Vesper', '"Saira Condensed"', 1, 4.4, 0.75, 0.22]] as const) {
       const c = document.createElement('canvas'); c.width = 2048; const x = c.getContext('2d')!; const estil = lletra.includes('Stencil') ? '' : '700 '; x.font = `${estil}400px ${lletra}`; const m0 = x.measureText(text), mida = (400 * 2030) / m0.width; x.font = `${estil}${mida}px ${lletra}`; const m = x.measureText(text), a = m.actualBoundingBoxAscent, b = m.actualBoundingBoxDescent; c.height = Math.ceil(a + b + 24);
       x.font = `${estil}${mida}px ${lletra}`; x.fillStyle = '#fff'; x.fillText(text, 9, a + 12); const tex = new THREE.CanvasTexture(c); tex.anisotropy = 8; const alt = (AM * c.height) / 2048;
       const o = new THREE.Mesh(new THREE.PlaneGeometry(AM, alt), new THREE.ShaderMaterial({ uniforms: { ...this.u, m: { value: tex } }, transparent: true, depthWrite: false, vertexShader: V, fragmentShader: `uniform sampler2D m; uniform float t, vist; varying vec3 p; varying vec2 u;

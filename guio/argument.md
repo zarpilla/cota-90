@@ -1,6 +1,6 @@
-# Resclosa 4: argument
+# Resclosa 90: argument
 
-El títol és «Resclosa 4», amb «Una història de Vesper» a sota (decidit per en Jordi el 2026-12-14; abans, «Resclosa Kessel»).
+El títol és «Resclosa 90», amb «Una història de Vesper» a sota (decidit per en Jordi el 2026-12-14; abans, «Resclosa Kessel» i «Resclosa 4»). El 90 és pel nombre de sales.
 
 Decidit per en Jordi el 2026-12-13: el títol, l'argument del primer paràgraf, els dos ambients que van canviant i la mida
 (al principi, unes 100 sales; des del 2026-12-14, 90). La resta és una proposta meva per omplir-ho, i porta **(proposta)**.
@@ -11,7 +11,7 @@ li obre la sortida. S'acaben trobant, i fugen juntes amb la Cantimplora.
 
 ## On són i què hi van a fer (proposta)
 
-La Resclosa 4 és un embassament de la Kessel fet a sobre d'un poble. El poble es veu per les finestres tota l'estona, sota
+La Resclosa 90 és un embassament de la Kessel fet a sobre d'un poble. El poble es veu per les finestres tota l'estona, sota
 l'aigua. La Kessel hi guarda aigua que diu que no té, per vendre-la més cara. Passa entre Aigua Verne i Vesper.
 
 Hi entren a **endur-se els plànols de la Draga**. Pel camí entenen per a què és: no és per netejar el fons, és per
