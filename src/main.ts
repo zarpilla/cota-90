@@ -5,10 +5,11 @@ import { So } from './so.ts';
 import { MATERIALS, type Cos } from './sim.ts';
 import { CAPITOLS, Escena, calla, cartell, diu } from './historia.ts';
 import { statsFeta, statsJuga, statsSala } from './estadistiques.ts';
+import { preparaMobil } from './pantalla.ts';
 import { ALTRE, T, canviaIdioma, compta, omple, posaText, posaTextos, salaEn } from './text.ts';
 
 const llegides = Object.entries(import.meta.glob<Sala>('../sales/*.json', { eager: true, import: 'default' })).sort(([a], [b]) => a.localeCompare(b));
-posaTextos();
+posaTextos(); preparaMobil();
 const sales = llegides.map(([f, s]) => salaEn(f.split('/').pop()!.slice(0, 4), s)), fitxers = llegides.map(([f]) => f.split('/').pop()!);
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const vista = new Vista($<HTMLCanvasElement>('c'));
