@@ -118,6 +118,8 @@ export class Vista {
   private portes: Porta[] = []; private fulles: { o: THREE.Object3D; s: number; p: Porta }[] = []; private passa: Passa | null = null;
   gest = 0;                              // segons que fa que ha tocat una palanca (el braç hi va)
   private toca: [number, number] | null = null;
+  /** On va la Juana quan la criden: un cercle a terra, del color de les seves frases. */
+  private crit = (() => { const o = new THREE.Mesh(new THREE.RingGeometry(0.26, 0.34, 32), new THREE.MeshBasicMaterial({ color: '#a6e08a', transparent: true, opacity: 0, depthWrite: false })); o.rotation.x = -Math.PI / 2; return o; })();
   private clauJuana: { o: THREE.Group; mat: Std } | null = null;
   private contrapesos: { o: THREE.Group; y: number; lletra: string }[] = [];
   private comportes: { o: THREE.Group; y: number; puja: number; led: Std; buida: string[] }[] = [];
@@ -580,7 +582,7 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
       const p = m.sala.peces[f.lletra], x = f.x + 0.5, y = f.y + 0.5;
       if (p.tipus === 'roda' && p.vidre) this.feTruca(m, f);
       else if (p.tipus === 'roda') {
-        const g = new THREE.Group(), v = new THREE.MeshStandardMaterial({ color: '#a8301f', roughness: 0.45, metalness: 0.3 });
+        const g = new THREE.Group(), v = new THREE.MeshStandardMaterial({ color: p.tap ? '#2f86a0' : '#a8301f', roughness: 0.45, metalness: 0.3 });
         g.add(new THREE.Mesh(new THREE.TorusGeometry(0.29, 0.042, 10, 30), v)); for (let i = 0; i < 3; i++) this.caixa(0.56, 0.05, 0.04, v, 0, 0, 0, g).rotation.z = (i * Math.PI) / 3; this.cilindre(0.07, 0.1, M.cantell, 0, 0, 0.02, 'z', g);
         g.traverse((o) => { o.castShadow = true; }); g.position.set(x, y + 0.1, -0.62); this.sala.add(g);
         this.cilindre(0.05, 1.9, M.cantell, x, y + 0.1, -1.6, 'z'); this.cilindre(0.2, 0.2, M.ferro, x, y + 0.1, -FONS + 0.15, 'z');
@@ -860,7 +862,7 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
     const fixos = new Set<THREE.Material>([...Object.values(this.mats), ...Object.values(this.encesos), ...[...this.pells.values()].flatMap((p) => Object.values(p))]);
     this.sala.traverse((o) => { if (o instanceof THREE.Mesh || o instanceof THREE.Points) { o.geometry.dispose(); for (const x of [o.material].flat() as THREE.Material[]) if (!fixos.has(x)) { (x as Std).map?.image instanceof HTMLCanvasElement && (x as Std).map!.dispose(); x.dispose(); } } });
     this.sala.clear();
-    this.blocs = []; this.aigues = []; this.rodes = []; this.plaques = []; this.llums = []; this.reixes = []; this.cables = []; this.caps = []; this.raigs = []; this.cadenes = []; this.penjats = []; this.gotes = []; this.bombetes = []; this.agulles = []; this.herbes = []; this.fulles = []; this.fusibles = []; this.topalls = []; this.taulers = []; this.carros = []; this.fil = null; this.canonades = []; this.passa = null; this.on = null; this.portes = this.onSonLesPortes(m);
+    this.escena.add(this.crit); this.blocs = []; this.aigues = []; this.rodes = []; this.plaques = []; this.llums = []; this.reixes = []; this.cables = []; this.caps = []; this.raigs = []; this.cadenes = []; this.penjats = []; this.gotes = []; this.bombetes = []; this.agulles = []; this.herbes = []; this.fulles = []; this.fusibles = []; this.topalls = []; this.taulers = []; this.carros = []; this.fil = null; this.canonades = []; this.passa = null; this.on = null; this.portes = this.onSonLesPortes(m);
     this.murs(m); this.vidres(m); this.fons(m, num); this.clauJuana = null; this.contrapesos = []; this.comportes = []; if (m.sala.casa) this.feCasa(m.sala.casa); this.peces(m); this.feCanonades(m); this.cablejat(m); m.e.blocs.forEach((b, i) => this.feBloc(b, i, m));
     this.ajunta(); this.davant.munta(m, this.sala, this.amb.boira);
     if (this.juana) this.escena.remove(this.juana.p.grup); this.juana = null;
@@ -1043,7 +1045,8 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
     const ma = m.aMa(), quiet = !!ma && m.llesta(ma), suau = 1 - Math.exp(-dt * 10);
     for (const r of this.rodes) {
       const p = m.sala.peces[r.lletra], prop = ma && quiet && ma.x + 0.5 === r.x && ma.y + 0.5 === r.y;
-      if (r.tipus === 'roda') { r.o.rotation.z = -this.gir; r.mat.emissive.set('#ff4a20'); r.mat.emissiveIntensity = prop ? 0.5 + Math.sin(this.t * 5) * 0.25 : 0; }
+      if (r.tipus === 'roda') { const tap = p.tipus === 'roda' && p.tap, buit = tap && p.mou.every((id) => { const i = m.sala.basses.findIndex((b) => b.id === id); return e.fases[i] === m.sala.basses[i].nivells.length - 1; }); if (buit) r.mat.color.set('#4b5053'); else if (tap) r.mat.color.set('#2f86a0');      // (un tap que ja no té res a buidar es veu gris)
+        r.o.rotation.z = -this.gir; r.mat.emissive.set(tap ? '#20b4ff' : '#ff4a20'); r.mat.emissiveIntensity = prop ? 0.5 + Math.sin(this.t * 5) * 0.25 : 0; }
       else if (r.tipus === 'truca') r.mat.emissiveIntensity = prop ? 1.4 + Math.sin(this.t * 5) * 0.8 : 0;
       else if (r.tipus === 'volant') { const on = m.aguantat(r.lletra); r.o.rotation.z += ((on ? -2.6 : 0) - r.o.rotation.z) * (1 - Math.exp(-dt * (on ? 3 : 6))); r.mat.emissiveIntensity = on ? 0.55 : prop ? 0.4 + Math.sin(this.t * 5) * 0.25 : 0; }
       else if (p.tipus === 'comporta') { const on = p.buida.every((id) => e.buidades.includes(id)); r.o.rotation.z += ((on ? -7 : 0) - r.o.rotation.z) * (1 - Math.exp(-dt * 2)); r.mat.emissiveIntensity = prop ? 0.5 + Math.sin(this.t * 5) * 0.25 : 0; }
@@ -1054,6 +1057,7 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
     for (const c of this.contrapesos) c.o.position.y += (c.y + (m.aguantat(c.lletra) ? 0.75 : 0) - c.o.position.y) * (1 - Math.exp(-dt * 3.5));
     for (const c of this.comportes) { const on = c.buida.every((id) => e.buidades.includes(id)); c.o.position.y += (c.y + (on ? c.puja : 0) - c.o.position.y) * (1 - Math.exp(-dt * 1.8)); c.led.emissive.set(on ? '#8dff9a' : '#ff3a26'); }
     this.mouJuana(m, dt); this.mouPantografs(m, dt);
+    { const j = e.juana, f = this.crit, v = j && j.meta !== null ? 1 : 0; if (j && v) f.position.set(j.meta!, m.mon(j.y, 0) + 0.03, 0); f.material.opacity += (v * 0.8 - f.material.opacity) * (1 - Math.exp(-dt * 8)); f.visible = !!j && f.material.opacity > 0.02; f.scale.setScalar(1 + Math.sin(this.t * 6) * 0.08); }
     for (const q of this.fusibles) {
       const ple = e.fusibles[q.i], viu = corrent.has(q.f.y * W + q.f.x), prop = !!ma && quiet && ma.x === q.f.x && ma.y === q.f.y; q.o.visible = ple;
       q.cos.emissiveIntensity = (viu ? 2.1 + Math.sin(this.t * 23) * 0.15 : 0.5) + (prop ? 0.8 + Math.sin(this.t * 5) * 0.7 : 0); q.led.emissiveIntensity = prop ? 3 + Math.sin(this.t * 5) * 2 : viu ? 2.4 : 0.08;

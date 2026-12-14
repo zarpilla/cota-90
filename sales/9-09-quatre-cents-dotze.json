@@ -1,0 +1,45 @@
+{
+  "nom": "Quatre-cents dotze",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "alba",
+  "valoracio": { "dificultat": 5, "originalitat": 5, "sorpresa": 4, "claredat": 2, "imatge": 5, "relat": 4 },
+  "vida": ["ocells"],
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#..................#",
+    "#.........p......X.#",
+    "#........####.######",
+    "#S.sN..FF.G.U.######",
+    "#######..####B######",
+    "#######A############",
+    "#######.############",
+    "#######.############",
+    "####################"
+  ],
+  "peces": {
+    "N": { "tipus": "juana" },
+    "U": { "tipus": "roda", "mou": ["a"], "tap": true },
+    "F": { "tipus": "bloc", "material": "fusta" },
+    "G": { "tipus": "reixa" },
+    "p": { "tipus": "placa", "obre": ["G"] },
+    "A": { "tipus": "plat", "parella": "B", "puja": -2 },
+    "B": { "tipus": "plat", "parella": "A", "puja": 2 }
+  },
+  "basses": [
+    { "id": "a", "x0": 1, "x1": 14, "fons": 1, "nivells": [4.3, 1] }
+  ],
+  "frases": [
+    { "qui": "iri", "diu": "Quants en falten?" },
+    { "qui": "juana", "diu": "D'esglaons, vuit. De problemes, un." },
+    { "qui": "vet", "diu": "Quin?" },
+    { "qui": "juana", "diu": "Els esglaons." }
+  ],
+  "pistes": [
+    "Amb aigua, les caixes fan de pont. Sense aigua, una fa de pes. I només hi ha un tap.",
+    "La que és a la lleixa aguanta la reixa per a les altres dues.",
+    "No traieu el tap fins que la Juana sigui al plat."
+  ],
+  "sense_solucio_si_falta": ["U", "F", "p"]
+}

@@ -8,6 +8,7 @@
     "iri": "Iri",
     "vet": "Vet",
     "juana": "Juana",
+    "totes": "Iri, Vet i Juana",
     "iri+vet": "Iri i Vet",
     "vet+iri": "Vet i Iri"
   },
@@ -31,6 +32,7 @@
   "ajuda": {
     "mou": "← → caminar i empènyer · Espai saltar · ",
     "usa": "E rodes i palanques",
+    "usa_juana": "E agafar, girar o cridar la Juana",
     "usa_fusible": "E agafar i posar",
     "deixa": " · ↓ deixar-se anar",
     "ajup": " · ↓ agenollar-se",
@@ -60,6 +62,7 @@
   "capitol": "Capítol {n}",
   "fi": {
     "capitol": "Fi del capítol {n}",
+    "final": "Fi",
     "minuts": [
       "{n} minut",
       "{n} minuts"

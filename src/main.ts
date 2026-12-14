@@ -23,7 +23,7 @@ const CLAU = 'resclosa.partida';
 const partida: { sala: string; fetes: string[]; segons: number; enreres: number } = { sala: '', fetes: [], segons: 0, enreres: 0, ...(JSON.parse(localStorage.getItem(CLAU) ?? '{}') as object) };
 const desa = () => { if (!demo) localStorage.setItem(CLAU, JSON.stringify(partida)); };
 
-const QUI = T.qui;
+const QUI = T.qui, quines = (n: number) => (Object.values(sales[n].peces).some((p) => p.tipus === 'juana') ? QUI.totes : QUI[sales[n].qui]);
 let num = Math.max(0, provada ? fitxers.findIndex((f) => f.startsWith(provada)) : 0);
 let mode: 'portada' | 'escena' | 'joc' = 'joc', escena: Escena | null = null;
 let mon = new Mon(sales[num]);
@@ -55,6 +55,7 @@ function passa(s: string, quant = 0, bloc = -1): void {
   else if (s === 'copia') { so.toca('palanca', 0.14, e.blocs[mon.carros[quant].parts[0].i].x, 1.9); vista.haCopiat(quant, true); }
   else if (s === 'topa') { so.toca('cop_metall', 0.16, e.blocs[mon.carros[quant].parts[0].i].x, 1.35); vista.haCopiat(quant, false); }
   else if (s === 'comporta') { so.toca('reixa', 0.7, x, 0.6, 0.5); so.toca('roda', 0.6, x, 0.7); vista.cop(0.8); const f = mon.aMa(); if (f && mon.sala.peces[f.lletra].tipus === 'comporta') vista.haTocat(f.x, f.y); }
+  else if (s === 'crida') { so.toca('canvi', 0.35, x, 1.7); so.anima(); }
   else if (s === 'volant') { so.toca('roda', 0.45, x, e.aguanta ? 1.15 : 0.8); so.anima(); }
   else if (s === 'canvi') { so.toca('canvi', 0.3, x); so.anima(); vista.haCanviat(); }
   else {
@@ -80,8 +81,8 @@ async function obre(n: number, torna = false): Promise<void> {
   const amb = params.get('ambient') ?? sales[n].ambient;
   canviant = true; await vista.vesteix(amb); canviant = false;
   num = n; mon = new Mon(sales[n]); passat = []; passos = 0; mal = 0; tornant = false; pista = -1; quieta = 0; trobades = false;
-  $('avis').hidden = true; mostraPista(); $('nom').textContent = `${numero(n)} · ${sales[n].nom} · ${QUI[sales[n].qui]}`;
-  vista.munta(mon, numero(n) - 1); document.body.classList.toggle('dues', !!mon.e.altra); document.body.classList.toggle('barres', mon.barres.length > 0); document.body.classList.toggle('juntes', !!mon.sala.juntes); $('a-usa').textContent = mon.caixes.length ? T.ajuda.usa_fusible : T.ajuda.usa;
+  $('avis').hidden = true; mostraPista(); $('nom').textContent = `${numero(n)} · ${sales[n].nom} · ${quines(n)}`;
+  vista.munta(mon, numero(n) - 1); document.body.classList.toggle('dues', !!mon.e.altra); document.body.classList.toggle('barres', mon.barres.length > 0); document.body.classList.toggle('juntes', !!mon.sala.juntes); $('a-usa').textContent = mon.e.juana ? T.ajuda.usa_juana : mon.caixes.length ? T.ajuda.usa_fusible : T.ajuda.usa;
   mon.succeeix = passa; so.posaMusica(amb); mode = 'joc'; document.body.classList.add('joc');
   if (!torna) { if (CAPITOLS[capDe(n) - 1].fet) partida.sala = ID[n]; desa(); if (sales[n].frases && !demo) void diu(sales[n].frases!); else calla(); }
   for (const c of mon.cossos()) {
@@ -153,7 +154,7 @@ async function seguent(): Promise<void> {
 // --- La portada, l'obertura i el final de capítol ---
 function acaba(titol: string, text: string, mes: boolean): void { $('fi-titol').textContent = titol; $('fi-text').textContent = text; $('b-mes').hidden = !mes; $('fi').hidden = false; $('b-fi').focus({ preventScroll: true }); }
 function aPortada(iri = true, vet = true, oberta = false): void {
-  mode = 'portada'; canviant = true; premut.clear(); calla(); document.body.classList.remove('joc'); vista.portada.entra(oberta, iri, vet); so.posaMusica('poble');
+  vista.portada.comesta(); mode = 'portada'; canviant = true; premut.clear(); calla(); document.body.classList.remove('joc'); vista.portada.entra(oberta, iri, vet); so.posaMusica('poble');
 }
 function portada(): void {
   aPortada(); vista.portada.mira('portada', true); $('fi').hidden = $('salta').hidden = true; $('portada').classList.add('hi');
@@ -175,7 +176,7 @@ async function comenca(cap = 1): Promise<void> {
   const n = ID.findIndex((_, i) => capDe(i) === cap);
   so.desperta(); partida.segons = partida.enreres = 0; partida.sala = ID[n]; if (cap === 1) partida.fetes = partida.fetes.filter((f) => !CAPITOLS[Number(f[0]) - 1].fet); desa();
   const ob = CAPITOLS[cap - 1].obertura ?? [];
-  if (cap > 1) { await fosc(true); aPortada(false, false); $('fi').hidden = $('sales').hidden = true; if (ob[0]) vista.portada.mira(ob[0].on, true); }
+  if (cap > 1) { await fosc(true); aPortada(false, false); if (cap === 9) vista.portada.comesta(4.6); $('fi').hidden = $('sales').hidden = true; if (ob[0]) vista.portada.mira(ob[0].on, true); }
   $('portada').classList.remove('hi'); if (cap > 1) void fosc(false);
   await representa(ob); await fosc(true);
   const c = cartell(cap); await obre(n, true); vista.aLaPorta(mon); canviant = true; await c; await entra(); void diu(sales[n].frases ?? []);
@@ -183,9 +184,9 @@ async function comenca(cap = 1): Promise<void> {
 /** Segueix on era; si li toca començar un capítol, des de l'obertura. */
 function continua(): void { const n = ID.indexOf(partida.sala), c = capDe(n); if (c > 1 && (n === 0 || capDe(n - 1) !== c) && !partida.fetes.includes(ID[n])) void comenca(c); else void juga(n); }
 async function tancaCapitol(cap: number): Promise<void> {
-  const fi = CAPITOLS[cap - 1].final ?? []; aPortada(false, false, cap === 1); vista.portada.mira(fi[0]?.on ?? 'fons', true); await fosc(false); await representa(fi);
+  const fi = CAPITOLS[cap - 1].final ?? []; aPortada(false, false, cap === 1); if (cap === 9) vista.portada.comesta(3.4, true); vista.portada.mira(fi[0]?.on ?? 'fons', true); await fosc(false); await representa(fi);
   const m = Math.max(1, Math.round(partida.segons / 60)), e = partida.enreres; mode = 'portada';
-  acaba(omple(T.fi.capitol, cap), `${compta(T.fi.minuts, m)} · ${compta(T.fi.enreres, e)}`, ID.some((_, i) => capDe(i) > cap));
+  acaba(cap === CAPITOLS.length ? T.fi.final : omple(T.fi.capitol, cap), `${compta(T.fi.minuts, m)} · ${compta(T.fi.enreres, e)}`, ID.some((_, i) => capDe(i) > cap));
   $('b-mes').textContent = CAPITOLS[cap]?.fet ? omple(T.capitol, cap + 1) : T.fi.proves; if (CAPITOLS[cap]?.fet) $('b-mes').focus({ preventScroll: true });      // (si encara no hi ha cap sala del següent, no hi surt)
 }
 /** Les notes de cada sala (`valoracio`), per comparar-les mentre es fa el joc: només en desenvolupament, o amb ?notes. */
@@ -195,7 +196,7 @@ let ordre: Nota | null = null;      // null: per capítols
 const lletres = (k: Nota) => T.notes.noms[k];
 function fitxa(n: number): HTMLLIElement {
   const li = document.createElement('li'), b = document.createElement('button'), q = document.createElement('b'), nom = document.createElement('span'), s = document.createElement('small'), feta = partida.fetes.includes(ID[n]);
-  q.textContent = String(numero(n)); nom.textContent = sales[n].nom; s.textContent = QUI[sales[n].qui] + (feta ? T.sales.feta : ''); li.classList.toggle('feta', feta); b.append(q, nom, s); b.onclick = () => void juga(n); li.append(b);
+  q.textContent = String(numero(n)); nom.textContent = sales[n].nom; s.textContent = quines(n) + (feta ? T.sales.feta : ''); li.classList.toggle('feta', feta); b.append(q, nom, s); b.onclick = () => void juga(n); li.append(b);
   const v = sales[n].valoracio;
   if (ambNotes && v) {
     const t = document.createElement('span'); t.className = 'notes';

@@ -1,0 +1,41 @@
+{
+  "nom": "L'alba",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "alba",
+  "valoracio": { "dificultat": 1, "originalitat": 2, "sorpresa": 3, "claredat": 5, "imatge": 5, "relat": 5 },
+  "davant": [
+    { "que": "arrel", "de": [8.1, 11.7], "llarg": 5.5, "z": 3.4 },
+    { "que": "arrel", "de": [4.9, 11.7], "llarg": 5.5, "z": 4.9 }
+  ],
+  "vida": ["ocells"],
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#S.sN............X.#",
+    "####################",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "N": { "tipus": "juana" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "iri", "diu": "És de dia." },
+    { "qui": "juana", "diu": "Espereu-me. Vull anar a poc a poc." }
+  ],
+  "trobada": { "frases": [
+    { "qui": "vet", "diu": "Què mires?" },
+    { "qui": "juana", "diu": "El terra. És sec." }
+  ] },
+  "pistes": [
+    "Només cal caminar. Totes tres."
+  ],
+  "sense_solucio_si_falta": []
+}

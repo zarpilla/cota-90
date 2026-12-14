@@ -14,7 +14,7 @@ const C = (c: string) => new THREE.Color(c);
 const CLAUS = hores.map((k) => ({ h: k.h, colors: [...k.cel, k.nuvol, ...k.turons, k.boira, k.focus[0], k.hemi[0], k.contra[0], ...k.aigua].map((c) => C(c as string)), nums: [k.focus[1], k.hemi[1], k.contra[1], k.nit, k.llums, k.dia] as number[] }));
 
 export class Cel {
-  hora = VESPRE;
+  hora = VESPRE; historia = VESPRE;      // (historia: l'hora que és mentre passen les escenes)
   /** Els colors i les forces d'ara. */
   readonly dalt = C('#000'); readonly mig = C('#000'); readonly baix = C('#000'); readonly nuvol = C('#000'); readonly lluny = C('#000'); readonly prop = C('#000'); readonly boira = C('#000');
   readonly focus = C('#000'); readonly hemi = C('#000'); readonly contra = C('#000'); readonly aigua = C('#000'); readonly fonda = C('#000');
@@ -70,7 +70,7 @@ export class Cel {
   /** `corre`: el temps passa. Si no, torna al vespre pel camí més curt, que és quan passa la història. */
   passa(t: number, dt: number, corre: boolean): void {
     if (corre) { this.quieta += dt; this.hora += (dt * 24 / DIA) * (1 + this.nums.nit * 0.6) * THREE.MathUtils.smoothstep(this.quieta, ESPERA, ESPERA + 8); }
-    else { const d = ((VESPRE - this.hora + 36) % 24) - 12; this.hora += d * (1 - Math.exp(-dt * 2.6)); this.quieta = 0; }
+    else { const d = ((this.historia - this.hora + 36) % 24) - 12, v = d * (1 - Math.exp(-dt * 2.6)); this.hora += this.historia === VESPRE ? v : Math.sign(v) * Math.min(Math.abs(v), dt * 1.6); this.quieta = 0; }
     this.hora = (this.hora + 24) % 24; const h = this.hora;
     let i = CLAUS.length - 1; while (CLAUS[i].h > h) i--;
     const a = CLAUS[i], b = CLAUS[(i + 1) % CLAUS.length], k = (h - a.h) / ((b.h - a.h + 24) % 24);

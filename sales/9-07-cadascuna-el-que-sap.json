@@ -1,0 +1,49 @@
+{
+  "nom": "Cadascuna, el que sap",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "torre",
+  "valoracio": { "dificultat": 4, "originalitat": 4, "sorpresa": 3, "claredat": 3, "imatge": 4, "relat": 4 },
+  "davant": [
+    { "que": "cadena", "de": [2.2, 11.7], "llarg": 4.5, "z": 4.7 }
+  ],
+  "vida": ["espurnes"],
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#...bbbbbbbbbT...X.#",
+    "#............#######",
+    "#..#.........#######",
+    "#Ss#....NQ==.#######",
+    "#####..F#O#ME#######",
+    "#####P..############",
+    "####################",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "N": { "tipus": "juana" },
+    "b": { "tipus": "barra" },
+    "T": { "tipus": "roda", "mou": ["a"], "tap": true },
+    "F": { "tipus": "bloc", "material": "fusta" },
+    "P": { "tipus": "fusible", "ple": true },
+    "Q": { "tipus": "fusible", "ple": false },
+    "O": { "tipus": "font" },
+    "M": { "tipus": "motor", "obre": [], "mou": ["E"] },
+    "E": { "tipus": "plataforma", "recorregut": [0, 3], "sola": 3 }
+  },
+  "basses": [
+    { "id": "a", "x0": 5, "x1": 8, "fons": 3, "nivells": [4.3, 3] }
+  ],
+  "frases": [
+    { "qui": "iri", "diu": "Jo, les barres." },
+    { "qui": "vet", "diu": "Jo, el fusible." },
+    { "qui": "juana", "diu": "Jo, l'ascensor. Assegudeta." }
+  ],
+  "pistes": [
+    "El tap és a l'altra banda de les barres.",
+    "Sense aigua, la Vet pot agafar el fusible del pou. La caixa l'ajuda a sortir-ne.",
+    "La plataforma va sola. Crideu la Juana quan sigui a baix, i des de dalt quan hagi pujat."
+  ],
+  "sense_solucio_si_falta": ["b", "T", "F", "P", "Q"]
+}

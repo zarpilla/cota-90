@@ -1,0 +1,43 @@
+{
+  "nom": "El tap",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "torre",
+  "valoracio": { "dificultat": 2, "originalitat": 4, "sorpresa": 3, "claredat": 4, "imatge": 4, "relat": 4 },
+  "davant": [
+    { "que": "alga", "de": [1.1, 11.7], "llarg": 5.9, "z": 3.8 }
+  ],
+  "vida": ["regalim"],
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#S.sN.F.F...T.....X#",
+    "########..##########",
+    "########..##########",
+    "########..##########",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "N": { "tipus": "juana" },
+    "F": { "tipus": "bloc", "material": "fusta" },
+    "T": { "tipus": "roda", "mou": ["a"], "tap": true }
+  },
+  "basses": [
+    { "id": "a", "x0": 1, "x1": 19, "fons": 2, "nivells": [5.3, 4.3] }
+  ],
+  "frases": [
+    { "qui": "juana", "diu": "Cada tap que traieu, l'aigua baixa un tros. I no torna." },
+    { "qui": "vet", "diu": "Els has comptat?" },
+    { "qui": "juana", "diu": "Els vaig dibuixar." }
+  ],
+  "pistes": [
+    "Les rodes blaves són taps: només es poden obrir, i l'aigua no torna a pujar.",
+    "La Juana passa per sobre de les caixes si queden arran de terra.",
+    "Posa les dues caixes al forat, l'una al costat de l'altra, i treu el tap."
+  ],
+  "sense_solucio_si_falta": ["F", "T"]
+}

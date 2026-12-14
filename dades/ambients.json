@@ -41,6 +41,12 @@
     "finestres": ["tira", 2], "fora": { "que": "turbines", "cel": ["#5a2030", "#3a1830", "#1e1230", "#0b0918"], "cases": ["#4a2038", "#2a1630", "#150d20"] },
     "llum": "fluorescent", "decor": ["servidors", "cables", "socol"], "retol": true
   },
+  "torre": {
+    "nom": "La torre del respirador", "paret": ["stone_brick_wall_001", "#b59a86", 0.18], "mur": ["old_stone_wall", "#a2917f", 0.2],
+    "focus": ["#ffd2a0", 1450], "cel": "#8f93a8", "boira": "#232330", "contra": ["#8fb4e0", 0.7],
+    "finestres": ["arc", 3], "fora": { "que": "poble", "cel": ["#2c3f66", "#5a5f84", "#a8798a", "#4a3a48"], "cases": ["#4a4a66", "#33334a", "#20202e"] },
+    "tall": 0.4, "llum": "fanal", "decor": ["voltes", "marca", "seques"], "retol": false
+  },
   "alba": {
     "nom": "Fora, a l'alba", "paret": ["concrete_wall_004", "#b59f8c", 0.2], "mur": ["castle_wall_slates", "#b8a794", 0.2],
     "focus": ["#ffc48a", 1900], "cel": "#d8b5a8", "boira": "#5a4650", "contra": ["#ffb070", 1.3],

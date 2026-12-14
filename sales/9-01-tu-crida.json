@@ -1,0 +1,38 @@
+{
+  "nom": "Tu crida",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "poble_sec",
+  "valoracio": { "dificultat": 2, "originalitat": 5, "sorpresa": 4, "claredat": 4, "imatge": 3, "relat": 5 },
+  "vida": ["rata", "llum_falla"],
+  "mapa": [
+    "####################",
+    "#........#.........#",
+    "#........#.........#",
+    "#........#.........#",
+    "#........#.........#",
+    "#........#.........#",
+    "#........#.........#",
+    "#........#.........#",
+    "#S.sNP...G...Q...X.#",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "N": { "tipus": "juana" },
+    "G": { "tipus": "reixa" },
+    "P": { "tipus": "placa", "obre": ["G"] },
+    "Q": { "tipus": "placa", "obre": ["G"] }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "juana", "diu": "Jo camino, però graons, cap." },
+    { "qui": "iri", "diu": "Tu tranquil·la. Ja et cridarem." }
+  ],
+  "pistes": [
+    "Amb E, si no tens res a mà, crides la Juana: ve fins on ets tu.",
+    "La Juana també pesa. I s'espera on l'has cridada.",
+    "Una reixa no es tanca mai a sobre de ningú: qui és al llindar l'aguanta."
+  ],
+  "sense_solucio_si_falta": ["P"]
+}

@@ -1,0 +1,44 @@
+{
+  "nom": "Sent la veu",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "galeries",
+  "valoracio": { "dificultat": 3, "originalitat": 5, "sorpresa": 4, "claredat": 3, "imatge": 4, "relat": 4 },
+  "davant": [
+    { "que": "arrel", "de": [1.2, 11.7], "llarg": 5.4, "z": 4.2 }
+  ],
+  "vida": ["regalim", "rata"],
+  "mapa": [
+    "####################",
+    "#........#.........#",
+    "#........#.........#",
+    "#........#.........#",
+    "#N.a.....C...b....X#",
+    "####%%%%####%%%%####",
+    "#..........#...#...#",
+    "#..........#...#...#",
+    "#S.s..q....A...B..X#",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "N": { "tipus": "juana" },
+    "A": { "tipus": "reixa" },
+    "B": { "tipus": "reixa" },
+    "C": { "tipus": "reixa" },
+    "a": { "tipus": "placa", "obre": ["A"] },
+    "b": { "tipus": "placa", "obre": ["B"] },
+    "q": { "tipus": "placa", "obre": ["C"] }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "vet", "diu": "Juana! Som a sota!" },
+    { "qui": "juana", "diu": "Ja us sento. No crideu tant." }
+  ],
+  "pistes": [
+    "La Juana és al pis de dalt, i ve fins a sobre d'on la crides.",
+    "Les plaques de dalt obren les reixes de baix, i la de baix, la de dalt.",
+    "Una pot aguantar la reixa quedant-se al llindar mentre la Juana se'n va a una altra banda."
+  ],
+  "sense_solucio_si_falta": ["a", "b", "q"]
+}

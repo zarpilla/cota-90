@@ -686,5 +686,90 @@
     "Al costat de la porta hi ha la bústia. La Juana espera el fusible de la teulada.": "There's a mailbox by the door. Juana is waiting for the fuse from the roof.",
     "Només la Vet pot dur fusibles. L'Iri li ha d'aguantar l'aigua.": "Only Vet can carry fuses. Iri has to hold the water for her.",
     "Amb el fusible a la bústia, la Juana farà la resta.": "With the fuse in the mailbox, Juana will do the rest."
+  },
+  "9-01": {
+    "Tu crida": "Just call",
+    "Jo camino, però graons, cap.": "I can walk, but no steps.",
+    "Tu tranquil·la. Ja et cridarem.": "Don't you worry. We'll call you.",
+    "Amb E, si no tens res a mà, crides la Juana: ve fins on ets tu.": "With E, if there's nothing at hand, you call Juana: she walks to where you are.",
+    "La Juana també pesa. I s'espera on l'has cridada.": "Juana weighs something too. And she waits wherever you called her to.",
+    "Una reixa no es tanca mai a sobre de ningú: qui és al llindar l'aguanta.": "A gate never closes on anyone: whoever stands in the doorway keeps it open."
+  },
+  "9-02": {
+    "Sent la veu": "She hears the voice",
+    "Juana! Som a sota!": "Juana! We are down below!",
+    "Ja us sento. No crideu tant.": "I can hear you. No need to shout.",
+    "La Juana és al pis de dalt, i ve fins a sobre d'on la crides.": "Juana is upstairs, and she walks to the spot right above whoever calls.",
+    "Les plaques de dalt obren les reixes de baix, i la de baix, la de dalt.": "The plates upstairs open the gates below, and the one below opens the gate upstairs.",
+    "Una pot aguantar la reixa quedant-se al llindar mentre la Juana se'n va a una altra banda.": "One of you can hold the gate by standing in the doorway while Juana goes elsewhere."
+  },
+  "9-03": {
+    "Tres pesos": "Three weights",
+    "Dues contra una. Pujo jo.": "Two against one. I go up.",
+    "I nosaltres?": "And us?",
+    "Vosaltres teniu genolls.": "You two have knees.",
+    "Els dos plats van lligats: puja el que pesa menys.": "The two pans are linked: the lighter one goes up.",
+    "La Juana, en un plat. Vosaltres, totes dues a l'altre.": "Juana on one pan. Both of you on the other.",
+    "Per baixar-la a l'altra banda, una ha de fer de contrapès i una altra, acompanyar-la.": "To bring her down on the far side, one of you must be the counterweight and the other go with her."
+  },
+  "9-04": {
+    "El tap": "The plug",
+    "Cada tap que traieu, l'aigua baixa un tros. I no torna.": "Every plug you pull, the water drops a bit. And it won't come back.",
+    "Els has comptat?": "Did you count them?",
+    "Els vaig dibuixar.": "I drew them.",
+    "Les rodes blaves són taps: només es poden obrir, i l'aigua no torna a pujar.": "The blue wheels are plugs: they only open, and the water never rises again.",
+    "La Juana passa per sobre de les caixes si queden arran de terra.": "Juana can walk across the crates if they sit level with the floor.",
+    "Posa les dues caixes al forat, l'una al costat de l'altra, i treu el tap.": "Put both crates in the gap, side by side, and pull the plug."
+  },
+  "9-05": {
+    "L'ascensor de fusta": "The wooden lift",
+    "Això és una caixa.": "That's a crate.",
+    "Avui és un ascensor.": "Today it's a lift.",
+    "Amb la Juana a la caixa, cada tap la baixa un pis.": "With Juana on the crate, each plug takes her down one floor.",
+    "No tragueu dos taps seguits: al pis del mig hi ha feina.": "Don't pull two plugs in a row: there's work to do on the middle floor.",
+    "La caixa ha d'acabar sola a la placa de baix.": "The crate has to end up alone on the plate at the bottom."
+  },
+  "9-06": {
+    "Abans que se'n vagi": "Before it goes",
+    "L'aigua se'n va.": "The water's leaving.",
+    "Doncs primer fem-la servir.": "Then let us use it first.",
+    "Amb l'aigua alta, les caixes fan d'esglaó. Amb l'aigua baixa, de pont.": "With the water high, the crates are a step. With the water low, a bridge.",
+    "La lleixa de dalt és massa alta des de terra. Pugeu-hi abans de treure el tap.": "The ledge is too high from the floor. Get up there before you pull the plug.",
+    "Qui és a la placa de dalt pot baixar per l'altra banda.": "Whoever is on the upper plate can come down the other side."
+  },
+  "9-07": {
+    "Cadascuna, el que sap": "Each does what she knows",
+    "Jo, les barres.": "I take the bars.",
+    "Jo, el fusible.": "I take the fuse.",
+    "Jo, l'ascensor. Assegudeta.": "I take the lift. Sitting down.",
+    "El tap és a l'altra banda de les barres.": "The plug is on the far side of the bars.",
+    "Sense aigua, la Vet pot agafar el fusible del pou. La caixa l'ajuda a sortir-ne.": "Without water, Vet can fetch the fuse from the pit. The crate helps her climb out.",
+    "La plataforma va sola. Crideu la Juana quan sigui a baix, i des de dalt quan hagi pujat.": "The platform runs by itself. Call Juana when it's down, and from the top once it's up."
+  },
+  "9-08": {
+    "El pes de l'aigua": "The weight of water",
+    "Una caixa que sura no pesa. Ho sabíeu?": "A floating crate weighs nothing. Did you know?",
+    "Ara sí.": "We do now.",
+    "Mentre hi ha aigua, la caixa no pesa. Sense aigua, enfonsa el plat.": "While there's water, the crate weighs nothing. Without it, it sinks the pan.",
+    "Abans de treure el tap, que hi hagi algú a l'altre plat. I quan passi la Juana, totes dues.": "Before you pull the plug, have someone on the other pan. And when Juana crosses, both of you.",
+    "Amb la Juana al seu plat, una de vosaltres damunt de la caixa la farà pujar.": "With Juana on her pan, one of you on top of the crate will lift her."
+  },
+  "9-09": {
+    "Quatre-cents dotze": "Four hundred and twelve",
+    "Quants en falten?": "How many to go?",
+    "D'esglaons, vuit. De problemes, un.": "Steps, eight. Problems, one.",
+    "Quin?": "Which one?",
+    "Els esglaons.": "The steps.",
+    "Amb aigua, les caixes fan de pont. Sense aigua, una fa de pes. I només hi ha un tap.": "With water, the crates are a bridge. Without it, one of them is a weight. And there's only one plug.",
+    "La que és a la lleixa aguanta la reixa per a les altres dues.": "Whoever is on the ledge holds the gate for the other two.",
+    "No traieu el tap fins que la Juana sigui al plat.": "Don't pull the plug until Juana is on the pan."
+  },
+  "9-10": {
+    "L'alba": "Dawn",
+    "És de dia.": "It's daytime.",
+    "Espereu-me. Vull anar a poc a poc.": "Wait for me. I want to take it slow.",
+    "Què mires?": "What are you looking at?",
+    "El terra. És sec.": "The ground. It's dry.",
+    "Només cal caminar. Totes tres.": "Just walk. All three of you."
   }
 }

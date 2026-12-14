@@ -153,5 +153,23 @@
       { "on": "prop", "qui": "juana", "diu": "Quatre-cents dotze. He tingut temps de comptar-los." }
     ]
   },
-  { "nom": "L'alba" }
+  {
+    "nom": "L'alba", "fet": true,
+    "obertura": [
+      { "on": "fons", "qui": "juana", "diu": "La torre del respirador arriba fins a dalt." },
+      { "on": "fons", "qui": "juana", "diu": "Però els graons no són per a mi. Fa massa anys que no en pujo cap." },
+      { "on": "presa", "juntes": true, "qui": "vet", "diu": "Ja trobarem la manera." },
+      { "on": "presa", "juntes": true, "qui": "iri", "diu": "Tu vine quan et cridem. La resta la posem nosaltres." }
+    ],
+    "final": [
+      { "on": "fons", "fa": "buida", "qui": "juana", "diu": "Mireu. La plaça." },
+      { "on": "fons", "qui": "iri", "diu": "Era més petita del que em pensava." },
+      { "on": "moll", "juntes": true, "qui": "vet", "diu": "La Cantimplora és aquí." },
+      { "on": "moll", "juntes": true, "qui": "juana", "diu": "Això vola?" },
+      { "on": "moll", "juntes": true, "qui": "iri", "diu": "Quan en té ganes." },
+      { "on": "moll", "juntes": true, "qui": "vet", "diu": "Juana. El quart número, quin era?" },
+      { "on": "moll", "juntes": true, "qui": "juana", "diu": "El pes del poble. Hi havien posat zero." },
+      { "on": "moll", "juntes": true, "qui": "iri", "diu": "Anem." }
+    ]
+  }
 ]

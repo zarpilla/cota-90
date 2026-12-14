@@ -92,7 +92,7 @@ deu sales de repàs, amb la història ja resolta.
 
 ## Les sales fetes
 
-El número del fitxer ja diu el capítol. De l'1 al 8 són sencers.
+El número del fitxer ja diu el capítol. Tots nou són sencers.
 
 | Capítol | Sales fetes |
 |---|---|
@@ -104,6 +104,7 @@ El número del fitxer ja diu el capítol. De l'1 al 8 són sencers.
 | 6, sencer | Tancada, El passeig, Una sola palanca, La gàbia, Contrapès, Les mans i les cames, Em trepitges, Tu per mi, Paraigua de ferro, Cara a cara |
 | 7, sencer | Fes-me d'esglaó, Aguanta la porta, Compte a sota, Treu-lo quan t'ho digui, Ningú no mira a terra, Juntes, Canvi de pis, Avall el cap, La paret alta, A baix de tot |
 | 8, sencer | El volant, Tres pams d'aigua, La primera, Els cellers secs, La segona, Pica al vidre, L'última que baixa, La tercera, Quatre mans, La quarta |
+| 9, sencer | Tu crida, Sent la veu, Tres pesos, El tap, L'ascensor de fusta, Abans que se'n vagi, Cadascuna el que sap, El pes de l'aigua, Quatre-cents dotze, L'alba |
 
 ## El capítol 1, sala a sala (proposta)
 
@@ -264,6 +265,25 @@ s'ha obert la primera comporta, passa a `poble_sec`: algues seques i les ratlles
   «Ja ho sé. L'he calculada jo.» «Tres números eren mal fets.» «Quatre.»
 - **Final.** «Ja puc apagar el llum.» «Deixa'l. Fa companyia.» El pantà se'n va, i han de pujar pel respirador: quatre-cents dotze esglaons. Porta al capítol 9.
 
+## El capítol 9, sala a sala (proposta)
+
+Són tres, i la tercera no puja graons. Primer aprenen a fer-la venir (81 a 83); després l'aigua se'n va a trossos i ja no torna (84 a 86), i al
+final totes dues coses alhora (87 a 89). L'última només és caminar.
+
+- **Obertura.** «Els graons no són per a mi.» «Tu vine quan et cridem. La resta la posem nosaltres.»
+- **81. Tu crida.** Ve fins on ets, i pesa a les plaques.
+- **82. Sent la veu.** Ella és al pis de dalt. Des de baix, la porten d'una placa a l'altra.
+- **83. Tres pesos.** Dues contra una, i la Juana puja. Per baixar-la, una fa de contrapès i l'altra l'acompanya.
+- **84. El tap.** L'aigua baixa i les caixes queden arran de terra: fan de pont.
+- **85. L'ascensor de fusta.** La Juana baixa damunt de la caixa, un pis per cada tap.
+- **86. Abans que se'n vagi.** Amb l'aigua alta, esglaó; amb l'aigua baixa, pont. Importa l'ordre.
+- **87. Cadascuna, el que sap.** Les barres de l'Iri, el fusible de la Vet i la plataforma de la Juana.
+- **88. El pes de l'aigua.** Una caixa que sura no pesa. Quan es treu el tap, sí, i aixeca la Juana.
+- **89. Quatre-cents dotze.** El pont, la lleixa i el pes, amb un sol tap. La darrera de difícil.
+- **90. L'alba.** «Què mires?» «El terra. És sec.»
+- **Final.** L'aigua se'n va, es fa de dia i surt la plaça. La Cantimplora les espera al moll. «El quart número, quin era?» «El pes del poble. Hi havien
+  posat zero.» «Anem.»
+
 ## Ambients
 
 Un per a l'Iri i un per a la Vet, i canvien a mesura que avancen: entren, aprofundeixen i surten per un altre lloc. Cada
@@ -275,7 +295,7 @@ sala diu el seu (`ambient`), i com és cadascun és a `dades/ambients.json`. Per
 | Iri, per sota | `galeries` | `bombes` | `poble` | `alba` |
 | Vet, per dalt | `servei` | `maquines` | `nucli` | `alba` |
 
-Encara no hi ha cap sala amb l'`alba`.
+L'`alba` només surt a les dues últimes sales. Del 83 al 88 són a la `torre`, on de mica en mica es fa clar.
 
 ## La música
 

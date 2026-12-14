@@ -1,0 +1,47 @@
+{
+  "nom": "L'ascensor de fusta",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "torre",
+  "valoracio": { "dificultat": 3, "originalitat": 4, "sorpresa": 4, "claredat": 3, "imatge": 4, "relat": 4 },
+  "davant": [
+    { "que": "arrel", "de": [1.3, 11.7], "llarg": 5.5, "z": 3.2 }
+  ],
+  "vida": ["ombra"],
+  "mapa": [
+    "####################",
+    "#........###########",
+    "#........###########",
+    "#........###########",
+    "#S.sNTp..###########",
+    "########F..#...#...#",
+    "########...G..UH.X.#",
+    "########.###########",
+    "########.###########",
+    "########r###########",
+    "####################"
+  ],
+  "peces": {
+    "N": { "tipus": "juana" },
+    "T": { "tipus": "roda", "mou": ["a"], "tap": true },
+    "U": { "tipus": "roda", "mou": ["a"], "tap": true },
+    "G": { "tipus": "reixa" },
+    "H": { "tipus": "reixa" },
+    "p": { "tipus": "placa", "obre": ["G"] },
+    "r": { "tipus": "placa", "obre": ["H"] },
+    "F": { "tipus": "bloc", "material": "fusta" }
+  },
+  "basses": [
+    { "id": "a", "x0": 8, "x1": 19, "fons": 1, "nivells": [5.3, 3.3, 1] }
+  ],
+  "frases": [
+    { "qui": "vet", "diu": "Això és una caixa." },
+    { "qui": "juana", "diu": "Avui és un ascensor." }
+  ],
+  "pistes": [
+    "Amb la Juana a la caixa, cada tap la baixa un pis.",
+    "No tragueu dos taps seguits: al pis del mig hi ha feina.",
+    "La caixa ha d'acabar sola a la placa de baix."
+  ],
+  "sense_solucio_si_falta": ["T", "U", "p", "r", "F"]
+}

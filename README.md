@@ -3,8 +3,8 @@
 *Una història de Vesper.*
 
 Joc de puzles de pantalla fixa al món d'Aigua Verne i Vesper: 2D per jugar, diorama 3D per mirar. L'Iri i la Vet entren per
-separat en una resclosa de la Kessel ([guio/argument.md](guio/argument.md)). Els capítols de l'1 al 8 (vuitanta sales) són sencers, amb
-obertura i final. N'hi haurà 90, en nou capítols.
+separat en una resclosa de la Kessel ([guio/argument.md](guio/argument.md)). Són 90 sales en nou capítols, cadascun amb
+obertura i final.
 
 ```bash
 npm install
@@ -53,6 +53,7 @@ En català i en anglès. S'obre en l'idioma triat al menú o, si no, en el del n
   - `bloc` (`material`)
   - `roda` (`mou`: basses) i `palanca` (`gravetat`, `mou`: plataformes, `commuta`: raigs)
   - `volant` (`mou`: basses), `comporta` (`buida`: basses) i `roda` amb `vidre`: vegeu «Volants, comportes i la Juana»
+  - `juana` i `roda` amb `tap`: vegeu «La Juana i els taps»
   - `clau` (`uneix`: dues basses): una clau de pas (vegeu «Vasos comunicants»)
   - `barra`: l'Iri s'hi penja (vegeu «Què sap fer cadascuna»)
   - `fusible` (`ple`: si n'hi ha un a dins): el corrent només hi passa si és plena
@@ -157,6 +158,18 @@ Surten al capítol 8. Totes tres mouen basses, i cada una ho fa d'una manera:
 - **`roda` amb `vidre: true`**: no es veu cap roda. S'hi pica al vidre de la casa de la Juana (`casa`), i ella gira la clau que té a dins.
 
 Una caixa de fusible coberta d'aigua condueix encara que sigui buida (sala 79): quan la sala s'asseca, el corrent es talla.
+
+## La Juana i els taps
+
+Surten al capítol 9.
+
+- **La Juana** (peça `juana`: d'on surt) no la porta ningú. Amb E, si no hi ha res a mà, la que es porta la crida i ella camina fins a la seva
+  columna, encara que sigui en un altre pis. Sempre va per pla: no salta, no puja ni baixa cap graó, no empeny caixes i no entra a l'aigua
+  de més de 0,35. On no pot més, s'hi queda. Pesa 1, com les altres, i també ha d'arribar a una `X`.
+- **`roda` amb `tap: true`**: passa la bassa al nivell següent, i a l'últim s'acaba. Es veu blava, i grisa quan ja no en queda.
+
+Per fer-la passar: caixes que suren arran de terra (nivell = terra − 0,7), plats i plataformes. Una caixa que sura no pesa; si l'aigua se'n va,
+sí (`9-08`). El cercador té el gest `crida`. Amb la Juana hi ha molts més estats: si una sala passa de 150.000, cal simplificar-la.
 
 ## Agenollar-se
 

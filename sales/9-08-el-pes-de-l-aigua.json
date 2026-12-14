@@ -1,0 +1,41 @@
+{
+  "nom": "El pes de l'aigua",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "torre",
+  "valoracio": { "dificultat": 5, "originalitat": 5, "sorpresa": 5, "claredat": 2, "imatge": 4, "relat": 4 },
+  "vida": ["regalim", "vapor"],
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#..................#",
+    "#................X.#",
+    "#...........########",
+    "#S.sN.T.C...########",
+    "########.##B########",
+    "########A###########",
+    "########.###########",
+    "########.###########",
+    "####################"
+  ],
+  "peces": {
+    "N": { "tipus": "juana" },
+    "T": { "tipus": "roda", "mou": ["a"], "tap": true },
+    "C": { "tipus": "bloc", "material": "fusta" },
+    "A": { "tipus": "plat", "parella": "B", "puja": -2 },
+    "B": { "tipus": "plat", "parella": "A", "puja": 2 }
+  },
+  "basses": [
+    { "id": "a", "x0": 1, "x1": 12, "fons": 1, "nivells": [5.3, 1] }
+  ],
+  "frases": [
+    { "qui": "juana", "diu": "Una caixa que sura no pesa. Ho sabíeu?" },
+    { "qui": "vet", "diu": "Ara sí." }
+  ],
+  "pistes": [
+    "Mentre hi ha aigua, la caixa no pesa. Sense aigua, enfonsa el plat.",
+    "Abans de treure el tap, que hi hagi algú a l'altre plat. I quan passi la Juana, totes dues.",
+    "Amb la Juana al seu plat, una de vosaltres damunt de la caixa la farà pujar."
+  ],
+  "sense_solucio_si_falta": ["T", "C"]
+}

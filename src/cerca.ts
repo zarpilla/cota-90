@@ -2,7 +2,7 @@
 import { Mon, type Cos, type Entrada, type Estat, type Sala } from './sim.ts';
 
 export type Pas = [dir: -1 | 0 | 1, salta: 0 | 1, usa: 0 | 1, canvia?: 0 | 1, ajup?: 0 | 1];
-const MACROS = ['←', '→', 'salt←', 'salt→', 'saltllarg←', 'saltllarg→', 'roda', 'canvia', 'deixa', 'espera', 'ajup'] as const;
+const MACROS = ['←', '→', 'salt←', 'salt→', 'saltllarg←', 'saltllarg→', 'roda', 'canvia', 'deixa', 'espera', 'ajup', 'crida'] as const;
 const FRE = 26;                         // com de pressa s'atura (FRENA, a sim.ts)
 
 export function fes(m: Mon, nom: string): Pas[] | null {
@@ -28,6 +28,9 @@ export function fes(m: Mon, nom: string): Pas[] | null {
   } else if (nom === 'espera') {                    // fins que les plataformes que van soles són a l'altra punta
     const k = m.plataformes.findIndex((q) => q.sola); if (k < 0) return null;
     const a = m.e.mogudes.includes(m.plataformes[k].lletra); let n = 0; while (be() && m.e.mogudes.includes(m.plataformes[k].lletra) === a && n++ < 600) p(0); if (n >= 600) return null;
+  } else if (nom === 'crida') {                     // (només si la Juana se'n mou)
+    if (!m.e.juana || !m.e.terra || m.e.aguanta || m.aMa()) return null;
+    const x = m.e.juana.x; p(0, false, true); let n = 0; while (be() && m.e.juana.meta !== null && n++ < 900) p(0); if (Math.abs(m.e.juana.x - x) < 0.3 || n >= 900) return null;
   } else if (nom === 'roda') {
     if (!m.aMa()) return null;
     p(0, false, true);
@@ -52,7 +55,7 @@ export function fes(m: Mon, nom: string): Pas[] | null {
 }
 /** Agenollar-se aquí pot servir de res? Només al peu d'una paret de dues caselles o a dalt, a la vora, o si hi ha càmeres. */
 function serveix(m: Mon): boolean {
-  const { x, y } = m.e, c = Math.floor(x), t = Math.floor(y + 0.01), paret = (q: number) => m.massis(q, t) && m.massis(q, t + 1) && !m.massis(q, t + 2);
+  const { x, y } = m.e, c = Math.floor(x), t = Math.floor(y + 0.01), paret = (q: number) => m.massis(q, t + 1) && !m.massis(q, t + 2);
   return m.focus.some((f) => { const p = m.sala.peces[f.lletra]; return p.tipus === 'raig' && p.mena === 'camera'; })
     || [-1, 1].some((d) => paret(c + d) || paret(c + 2 * d) || (!m.massis(c + d, t) && !m.massis(c + d, t - 1) && !m.massis(c + d, t - 2)))
     || m.e.blocs.some((b) => Math.abs(b.x + 0.5 - x) < 2.6 && b.y + 1 - y > 1.3 && b.y + 1 - y < 2.3);
@@ -67,13 +70,14 @@ const nou = (m: Mon, e: Estat) => (e.penja ? 'p' : '') + (e.fusible ? 'f' : '') 
 /** Amb un pantògraf, importa a quina casella del tauler és: caminar-hi mou el carro. */
 const alTauler = (o: Cos) => (o.tauler >= 0 ? `t${Math.floor(o.x)}` : '');
 const abansDe = (m: Mon, o: Cos) => (m.carros.length ? m.tiles[Math.max(0, Math.round(o.y) - 1)].filter((t, x) => x < o.x && m.sala.peces[t]?.tipus === 'tauler').length : 0);
-const clau = (m: Mon, e: Estat) => [nou(m, e), e.altra ? e.qui : '', Math.round(e.x * 4), Math.round(e.y * 4), e.altra ? [Math.round(e.altra.x * 4), Math.round(e.altra.y * 4)] : '', e.fases, e.obertes, e.girat, e.apagats, e.mogudes, e.plats.map((d) => Math.round(d * 4)), ...e.blocs.map((b) => `${Math.round(b.x)},${Math.round(b.y * 4)}`)].join('|');
+const laJuana = (e: Estat) => (e.juana ? `J${Math.round(e.juana.x * 2)},${Math.round(e.juana.y * 4)}` : '');
+const clau = (m: Mon, e: Estat) => [nou(m, e) + laJuana(e), e.altra ? e.qui : '', Math.round(e.x * 4), Math.round(e.y * 4), e.altra ? [Math.round(e.altra.x * 4), Math.round(e.altra.y * 4)] : '', e.fases, e.obertes, e.girat, e.apagats, e.mogudes, e.plats.map((d) => Math.round(d * 4)), ...e.blocs.map((b) => `${Math.round(b.x)},${Math.round(b.y * 4)}`)].join('|');
 
 /** Amb dues jugadores, caminar l'una i després l'altra dona el mateix en qualsevol ordre: només val la pena canviar si, des
  *  que porta aquesta, ha canviat alguna cosa de la sala, ha passat a un altre tros, o és a la sortida o damunt d'alguna cosa. */
 function signe(m: Mon): string {
   const e = m.e, on = (xs: number[]) => xs.filter((x) => x < e.x).length;
-  return [e.fusibles.map(Number).join(''), e.fusible, e.ajupida ? 'j' : '', e.aguanta ? 'v' : '', e.buidades.join(''), aigua(e), e.fases, e.obertes, e.girat, e.apagats, e.mogudes, e.plats.map((d) => Math.round(d * 4)), ...e.blocs.map((b) => `${Math.round(b.x)},${Math.round(b.y * 4)}`)].join('|')
+  return [laJuana(e) + e.fusibles.map(Number).join(''), e.fusible, e.ajupida ? 'j' : '', e.aguanta ? 'v' : '', e.buidades.join(''), aigua(e), e.fases, e.obertes, e.girat, e.apagats, e.mogudes, e.plats.map((d) => Math.round(d * 4)), ...e.blocs.map((b) => `${Math.round(b.x)},${Math.round(b.y * 4)}`)].join('|')
     + `#${on(m.reixes.map((r) => r.x))},${on(m.sala.basses.map((b) => b.x0))},${on(m.plataformes.map((p) => p.x))},${Math.round(e.y)},${m.aLaSortida(e)},${e.sobre}${alTauler(e)}`;
 }
 

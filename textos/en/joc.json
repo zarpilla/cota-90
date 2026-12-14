@@ -8,6 +8,7 @@
     "iri": "Iri",
     "vet": "Vet",
     "juana": "Juana",
+    "totes": "Iri, Vet and Juana",
     "iri+vet": "Iri and Vet",
     "vet+iri": "Vet and Iri"
   },
@@ -31,6 +32,7 @@
   "ajuda": {
     "mou": "← → walk and push · Space jump · ",
     "usa": "E wheels and levers",
+    "usa_juana": "E grab, turn or call Juana",
     "usa_fusible": "E take and place",
     "deixa": " · ↓ let go",
     "ajup": " · ↓ kneel",
@@ -60,6 +62,7 @@
   "capitol": "Chapter {n}",
   "fi": {
     "capitol": "End of chapter {n}",
+    "final": "The end",
     "minuts": [
       "{n} minute",
       "{n} minutes"

@@ -1,0 +1,41 @@
+{
+  "nom": "Abans que se'n vagi",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "torre",
+  "valoracio": { "dificultat": 3, "originalitat": 4, "sorpresa": 4, "claredat": 3, "imatge": 4, "relat": 3 },
+  "vida": ["ombra", "llum_falla"],
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#...........p......#",
+    "#.........####.....#",
+    "#............#.#...#",
+    "#S.sNT..FF...G...X.#",
+    "########..##########",
+    "########..##########",
+    "########..##########",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "N": { "tipus": "juana" },
+    "T": { "tipus": "roda", "mou": ["a"], "tap": true },
+    "G": { "tipus": "reixa" },
+    "p": { "tipus": "placa", "obre": ["G"] },
+    "F": { "tipus": "bloc", "material": "fusta" }
+  },
+  "basses": [
+    { "id": "a", "x0": 1, "x1": 19, "fons": 2, "nivells": [5.3, 4.3] }
+  ],
+  "frases": [
+    { "qui": "iri", "diu": "L'aigua se'n va." },
+    { "qui": "vet", "diu": "Doncs primer fem-la servir." }
+  ],
+  "pistes": [
+    "Amb l'aigua alta, les caixes fan d'esglaó. Amb l'aigua baixa, de pont.",
+    "La lleixa de dalt és massa alta des de terra. Pugeu-hi abans de treure el tap.",
+    "Qui és a la placa de dalt pot baixar per l'altra banda."
+  ],
+  "sense_solucio_si_falta": ["T", "p", "F"]
+}

@@ -4,7 +4,7 @@ import type { Pla, Portada } from './portada.ts';
 import { T, capitolEn, omple } from './text.ts';
 
 export interface Frase { qui: string; diu: string }
-interface Moment extends Frase { on: Pla; fa?: 'obre' | 'tanca' | 'tremola' | 'falla'; juntes?: boolean }      // (juntes: a la galeria hi són totes dues, i no només la que parla)
+interface Moment extends Frase { on: Pla; fa?: 'obre' | 'tanca' | 'tremola' | 'falla' | 'buida'; juntes?: boolean }      // (juntes: a la galeria hi són totes dues, i no només la que parla)
 export interface Capitol { nom: string; fet?: boolean; obertura?: Moment[]; final?: Moment[] }
 export const CAPITOLS = (capitols as Capitol[]).map(capitolEn);
 const NOMS: Record<string, string> = T.qui;
@@ -37,10 +37,12 @@ export class Escena {
       // A la galeria hi ha la que parla. Si ja s'hi mirava i ara parla l'altra, que és en una altra galeria, es talla amb un fos a negre
       const ara = m.juntes ? 'iri+vet' : m.qui;
       if (m.on === 'presa' && ara && ara !== hiHa) { const talla = on === 'presa'; if (talla) await this.fosc(true); this.p.galeria(ara.split('+') as ('iri' | 'vet')[]); hiHa = ara; if (talla) { void this.fosc(false); await espera(350); } if (this.prou) break; }
+      if (m.on === 'moll' && m.juntes && hiHa !== 'moll') { this.p.moll(); hiHa = 'moll'; }
       if (m.on !== on) { this.p.mira(m.on); await espera(on ? 750 : 1300); on = m.on; }
       if (this.prou) break;
       if (m.fa === 'tanca') { this.p.obre(false); setTimeout(() => this.so('reixa', 1), 330); await espera(1300); }
       if (m.fa === 'tremola') { this.p.sacseja(3.2); this.so('gravetat', 0.7); await espera(3000); }
+      if (m.fa === 'buida') { this.p.buida(); this.so('gravetat', 0.5); await espera(5200); }
       if (m.fa === 'falla') { this.p.falla(); await espera(5200); }
       mostra(m); if (m.diu) { await espera(dura(m)); mostra(null); await espera(220); }
       if (m.fa === 'obre') { this.p.obre(true); this.so('motor', 0.4); await espera(1500); }
