@@ -22,6 +22,10 @@
     "P": { "tipus": "bloc", "material": "pedra" }
   },
   "basses": [],
+  "frases": [
+    { "qui": "iri", "diu": "Una càmera. Què hi vigilen, en una claveguera?" },
+    { "qui": "vet", "diu": "Que no en surti res." }
+  ],
   "pistes": [
     "La càmera no veu a través de les caixes.",
     "Si la caixa cau al forat, et quedes sense ombra.",

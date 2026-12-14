@@ -1,0 +1,27 @@
+[
+  {
+    "nom": "La reixa", "fet": true,
+    "obertura": [
+      { "on": "moll", "qui": "vet", "diu": "Soc al moll. No hi ha ningú." },
+      { "on": "claveguera", "qui": "iri", "diu": "A la claveguera tampoc. M'estranya, amb la pudor que fa." },
+      { "on": "moll", "qui": "vet", "diu": "Entrem, agafem els plànols de la Draga i sortim." },
+      { "on": "claveguera", "qui": "iri", "diu": "Dit així sembla fàcil.", "fa": "obre" }
+    ],
+    "final": [
+      { "on": "claveguera", "qui": "", "diu": "", "fa": "tanca" },
+      { "on": "claveguera", "qui": "iri", "diu": "Vet. Ha caigut la reixa de la claveguera." },
+      { "on": "moll", "qui": "vet", "diu": "I la del moll." },
+      { "on": "moll", "qui": "iri", "diu": "I ara per on sortim?" },
+      { "on": "fons", "qui": "vet", "diu": "De moment, cap avall." }
+    ]
+  },
+  { "nom": "Les bombes" },
+  { "nom": "Les parets senten" },
+  { "nom": "El poble" },
+  { "nom": "El nucli" },
+  { "nom": "Tancada" },
+  { "nom": "La porta" },
+  { "nom": "Juntes" },
+  { "nom": "Les quatre comportes" },
+  { "nom": "L'alba" }
+]

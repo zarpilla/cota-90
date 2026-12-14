@@ -23,6 +23,11 @@
   "basses": [
     { "id": "fossat", "x0": 10, "x1": 13, "nivells": [1, 3.95] }
   ],
+  "frases": [
+    { "qui": "iri", "diu": "La Kessel jura que aquest embassament és buit." },
+    { "qui": "vet", "diu": "I tu què hi veus?" },
+    { "qui": "iri", "diu": "Aigua. I un poble a sota." }
+  ],
   "pistes": [
     "La roda és massa amunt per arribar-hi d'un salt.",
     "La fusta sura."

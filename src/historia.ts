@@ -1,0 +1,52 @@
+/** El que es diu i com s'encadena: les frases, el cartell del capítol, i l'obertura i el final, que passen a la portada. */
+import capitols from '../dades/capitols.json' with { type: 'json' };
+import type { Pla, Portada } from './portada.ts';
+
+export interface Frase { qui: string; diu: string }
+interface Moment extends Frase { on: Pla; fa?: 'obre' | 'tanca' }
+export interface Capitol { nom: string; fet?: boolean; obertura?: Moment[]; final?: Moment[] }
+export const CAPITOLS = capitols as Capitol[];
+const NOMS: Record<string, string> = { iri: 'Iri', vet: 'Vet' };
+const el = (id: string) => document.getElementById(id)!;
+const dura = (f: Frase) => 1500 + f.diu.length * 58;
+
+let torn = 0;                                     // cada cop que es diu una cosa nova, la d'abans es deixa córrer
+function mostra(f: Frase | null): void {
+  const p = el('frase'); p.classList.toggle('hi', !!f?.diu); document.body.classList.toggle('parlen', !!f?.diu);
+  if (f?.diu) { const b = document.createElement('b'); b.textContent = NOMS[f.qui]; b.className = f.qui; p.replaceChildren(b, ' ' + f.diu); }
+}
+export function calla(): void { torn++; mostra(null); }
+const espera = (ms: number) => new Promise<void>((ok) => { salta = ok; setTimeout(ok, ms); });
+let salta: () => void = () => {};
+
+/** Les frases d'una sala, una darrere l'altra i sense aturar el joc. */
+export async function diu(fs: Frase[]): Promise<void> {
+  const jo = ++torn; mostra(null); await espera(900);
+  for (const f of fs) { if (jo !== torn) return; mostra(f); await espera(dura(f)); if (jo !== torn) return; mostra(null); await espera(260); }
+}
+
+/** Una escena a la portada. Amb `seguent()` es passa a la frase següent, i amb `fora()`, al final. */
+export class Escena {
+  private prou = false;
+  constructor(private p: Portada, private so: (nom: string, vol: number) => void) {}
+  async fes(ms: Moment[]): Promise<void> {
+    const jo = ++torn; let on: Pla | '' = '';
+    for (const m of ms) {
+      if (this.prou) break;
+      if (m.on !== on) { this.p.mira(m.on); await espera(on ? 750 : 1300); on = m.on; }
+      if (this.prou) break;
+      if (m.fa === 'tanca') { this.p.obre(false); setTimeout(() => this.so('reixa', 1), 330); await espera(1300); }
+      mostra(m); if (m.diu) { await espera(dura(m)); mostra(null); await espera(220); }
+      if (m.fa === 'obre') { this.p.obre(true); this.so('motor', 0.4); await espera(1500); }
+    }
+    if (jo === torn) calla();
+  }
+  seguent(): void { salta(); }
+  fora(): void { this.prou = true; salta(); }
+}
+
+/** El cartell amb el nom del capítol. */
+export async function cartell(n: number): Promise<void> {
+  const c = el('capitol'); el('cap-num').textContent = `Capítol ${n}`; el('cap-nom').textContent = CAPITOLS[n - 1].nom;
+  c.classList.add('hi'); await espera(2600); c.classList.remove('hi');
+}

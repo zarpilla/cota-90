@@ -1,0 +1,33 @@
+{
+  "nom": "La claveguera",
+  "qui": "iri",
+  "ambient": "galeries",
+  "vida": ["rata", "regalim"],
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#................X.#",
+    "#..............#####",
+    "#.S..#...##..F.#####",
+    "######..############",
+    "####################",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "F": { "tipus": "bloc", "material": "fusta" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "iri", "diu": "Per què el moll l'has agafat tu?" },
+    { "qui": "vet", "diu": "Ho va dir la moneda." },
+    { "qui": "iri", "diu": "La moneda era teva." }
+  ],
+  "pistes": [
+    "Contra una vora, saltar és enfilar-s'hi.",
+    "La caixa fa d'esglaó."
+  ],
+  "sense_solucio_si_falta": ["F"]
+}

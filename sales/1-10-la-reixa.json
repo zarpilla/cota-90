@@ -1,0 +1,41 @@
+{
+  "nom": "La reixa",
+  "qui": "vet",
+  "ambient": "servei",
+  "vida": ["pantalla", "ombra"],
+  "mapa": [
+    "##########C---------",
+    "#.............G...#-",
+    "#.............G...#-",
+    "#.......P.....G...#-",
+    "#.....%%%%%%..G...#-",
+    "#....%........G...#-",
+    "#VSF..........G.X.#-",
+    "E--------...-T------",
+    "#########...########",
+    "#########...########",
+    "####################"
+  ],
+  "peces": {
+    "V": { "tipus": "roda", "mou": ["fossat"] },
+    "E": { "tipus": "font" },
+    "T": { "tipus": "motor", "obre": ["G"] },
+    "G": { "tipus": "reixa" },
+    "C": { "tipus": "raig", "mena": "camera", "cap": "avall", "corrent": true },
+    "F": { "tipus": "bloc", "material": "fusta" },
+    "P": { "tipus": "bloc", "material": "pedra" }
+  },
+  "basses": [
+    { "id": "fossat", "x0": 9, "x1": 12, "nivells": [1, 3.95] }
+  ],
+  "frases": [
+    { "qui": "vet", "diu": "Veig una porta que baixa. Els plànols han de ser allà." },
+    { "qui": "iri", "diu": "Jo també en veig una. Ens trobem a baix." }
+  ],
+  "pistes": [
+    "L'aigua també porta el corrent. A la reixa i a la càmera.",
+    "Pots fer-te ombra abans d'encendre-ho tot.",
+    "La caixa de fusta et serveix dues vegades: per pujar i per passar."
+  ],
+  "sense_solucio_si_falta": ["V", "F", "P"]
+}

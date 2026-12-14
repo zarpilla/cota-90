@@ -27,6 +27,10 @@
     { "id": "rasa", "x0": 6, "x1": 7, "nivells": [3, 3.95] },
     { "id": "fossat", "x0": 10, "x1": 13, "nivells": [1, 3.95] }
   ],
+  "frases": [
+    { "qui": "vet", "diu": "La Draga surt a tots els quadres de torns." },
+    { "qui": "iri", "diu": "Doncs els plànols no deuen ser gaire lluny." }
+  ],
   "pistes": [
     "La reixa s'obre mentre hi hagi pes a la placa.",
     "Què fa la caixa de la rasa quan puja l'aigua?",

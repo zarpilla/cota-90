@@ -41,18 +41,32 @@ i al 10 ja no n'hi ha.
 Les tres sales que s'han de recordar: la **70** (es troben), la **90** (l'última comporta: l'aigua baixa a totes les
 finestres) i la **100** (el poble a la llum del dia, i la nau).
 
-## On van les 21 que hi ha ara
+## Les sales fetes
 
-L'ordre del joc encara és el del número del fitxer. Quan n'hi hagi més, se'n repartiran així:
+El número del fitxer ja diu el capítol. El 1 és sencer; la resta són proves a l'espera de les seves companyes.
 
 | Capítol | Sales fetes |
 |---|---|
-| 1 | La caixa, Fusta i pedra, L'ull, El pont, La balança, Tall de llum |
+| 1, sencer | La claveguera, El moll, La caixa, El pont, L'ull, Fusta i pedra, La balança, Tall de llum, La cisterna, La reixa |
 | 2 | De cap per avall, La vagoneta, Paraigües, El reflex, El muntacàrregues, Terra i sostre |
 | 3 | Una i l'altra, Aigua per a tu, Passa'm la llum, Puja tu, baixo jo |
 | 4 i 5 | El teu pes, Dues vegades (poble); La resclosa (nucli) |
 | 6 | Tancada |
 | 8 | Juntes |
+
+## El capítol 1, sala a sala (proposta)
+
+Parlen pels comunicadors de canell, com a Aigua Verne. Les frases són a cada sala (`frases`), i l'obertura i el final, a
+`dades/capitols.json`.
+
+- **Obertura.** La Vet al moll i l'Iri a la claveguera. Entraran, agafaran els plànols i sortiran. «Dit així sembla fàcil.»
+- **1 i 2.** Enfilar-se i empènyer; una placa i una reixa. Es discuteixen per qui ha triat porta.
+- **3 a 5.** L'aigua, el corrent i la càmera, d'una en una. L'Iri veu el poble sota l'aigua: la Kessel jura que l'embassament és buit.
+- **6 a 8.** Dues coses alhora. La Draga surt a tots els quadres, i al final la Vet en veu passar el llum.
+- **9. La cisterna.** Tot es prepara en sec, i després s'omple.
+- **10. La reixa.** L'aigua porta el corrent a la reixa i a la càmera alhora.
+- **Final.** Cauen les reixes per on han entrat. «I ara per on sortim?» «De moment, cap avall.» Al fons, una finestra del poble
+  té el llum encès. Encara no diem per què.
 
 ## Ambients
 

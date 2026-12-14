@@ -1,0 +1,36 @@
+{
+  "nom": "El moll",
+  "qui": "vet",
+  "ambient": "servei",
+  "vida": ["llum_falla", "peixos"],
+  "mapa": [
+    "####################",
+    "#.............G....#",
+    "#.............G....#",
+    "#.............G....#",
+    "#.............G....#",
+    "#.S..F..F.....G....#",
+    "##########.B..G..X.#",
+    "####################",
+    "####################",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "F": { "tipus": "bloc", "material": "fusta" },
+    "B": { "tipus": "placa", "obre": ["G"] },
+    "G": { "tipus": "reixa" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "vet", "diu": "Aquí hi diu «Només personal autoritzat»." },
+    { "qui": "iri", "diu": "I què faràs?" },
+    { "qui": "vet", "diu": "Collar-lo bé. Li falta un cargol." }
+  ],
+  "pistes": [
+    "La reixa només s'aguanta oberta si hi ha pes a la placa.",
+    "La primera caixa cau just al peu del graó, i d'allà no la mouràs.",
+    "I si la segona hi passa per sobre?"
+  ],
+  "sense_solucio_si_falta": ["F", "B"]
+}

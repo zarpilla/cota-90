@@ -25,6 +25,11 @@
     "P": { "tipus": "bloc", "material": "pedra" }
   },
   "basses": [],
+  "frases": [
+    { "qui": "vet", "diu": "Ha passat un llum per sota l'aigua." },
+    { "qui": "iri", "diu": "Un peix?" },
+    { "qui": "vet", "diu": "Més gros que la Cantimplora." }
+  ],
   "pistes": [
     "La càmera també viu del corrent.",
     "La caixa de metall és el que la té encesa.",

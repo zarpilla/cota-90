@@ -53,6 +53,7 @@ export interface Sala {
   basses: { id: string; x0: number; x1: number; fons?: number; nivells: number[] }[];   // comença al primer nivell; fons: cal si n'hi ha una a sobre de l'altra
   vida: string[];                // el que s'hi mou sol: els noms són a src/vida.ts
   pistes: string[];
+  frases?: { qui: Qui; diu: string }[];   // el que es diuen en entrar-hi
   sense_caigudes?: boolean;      // aquí es cau a poc a poc i ningú no es fa mal (sales amb gravetat)
   sense_solucio_si_falta: string[];   // peces imprescindibles: ho comprova eines/comprova.ts
 }

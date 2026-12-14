@@ -1,7 +1,7 @@
 {
   "galeries": {
     "nom": "Les galeries", "paret": ["old_stone_wall", "#a89a86", 0.16], "mur": ["stone_brick_wall_001", "#b3a894", 0.2],
-    "focus": ["#ffc98a", 1250], "cel": "#7d8f86", "boira": "#1a1c17", "contra": ["#ffb36b", 0.35],
+    "focus": ["#ffc98a", 1550], "cel": "#7d8f86", "boira": "#1a1c17", "contra": ["#ffb36b", 0.35],
     "finestres": ["arc", 2], "fora": { "que": "poble", "cel": ["#6fa79a", "#3a716c", "#1b4241", "#0c1d1d"], "cases": ["#2b5750", "#193b38", "#0c2120"] },
     "tall": 0.6, "llum": "fanal", "decor": ["voltes", "arrels", "degoteig"], "retol": false
   },

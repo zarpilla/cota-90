@@ -1,0 +1,40 @@
+{
+  "nom": "La cisterna",
+  "qui": "iri",
+  "ambient": "galeries",
+  "vida": ["bombolles", "rata"],
+  "mapa": [
+    "####################",
+    "#...........G......#",
+    "#...........G......#",
+    "#...........G......#",
+    "#...........G..X...#",
+    "#..........#########",
+    "#..........#########",
+    "#V.........#########",
+    "#.F.BP.FSF.#########",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "V": { "tipus": "roda", "mou": ["cisterna"] },
+    "F": { "tipus": "bloc", "material": "fusta" },
+    "P": { "tipus": "bloc", "material": "pedra" },
+    "B": { "tipus": "placa", "obre": ["G"] },
+    "G": { "tipus": "reixa" }
+  },
+  "basses": [
+    { "id": "cisterna", "x0": 1, "x1": 11, "nivells": [2, 5.7] }
+  ],
+  "frases": [
+    { "qui": "iri", "diu": "Aquí no hi ha escala." },
+    { "qui": "vet", "diu": "Hi ha aigua?" },
+    { "qui": "iri", "diu": "De moment, no." }
+  ],
+  "pistes": [
+    "Quan facis girar la roda, millor que no siguis a terra.",
+    "La fusta puja amb l'aigua; la pedra es queda on és.",
+    "Prepara el camí abans d'omplir: on serà cada caixa quan suri?"
+  ],
+  "sense_solucio_si_falta": ["V", "F", "P"]
+}

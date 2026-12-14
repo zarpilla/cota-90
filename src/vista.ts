@@ -14,6 +14,7 @@ import ambients from '../dades/ambients.json' with { type: 'json' };
 import { H, MATERIALS, W, type Bloc, type Cos, type Mon } from './sim.ts';
 import { Persona } from './persona.ts';
 import { Vida, type Sona } from './vida.ts';
+import { Portada } from './portada.ts';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const FONS = 2.6, DAVANT = 1.0;          // la sala va de z = -FONS a z = DAVANT; es juga a z = 0
@@ -62,12 +63,13 @@ const AIGUA_F = `uniform float t, nivell, fons, mou; varying vec3 p; varying vec
   }`;
 
 export class Vista {
-  private r: THREE.WebGLRenderer; private comp: EffectComposer; private grau: ShaderPass; private bloom: UnrealBloomPass;
+  private r: THREE.WebGLRenderer; private comp: EffectComposer; private grau: ShaderPass; private bloom: UnrealBloomPass; private pase: RenderPass;
+  portada!: Portada;
   private escena = new THREE.Scene();
   private cam = new THREE.PerspectiveCamera(22, 1, 1, 120);
   private sala = new THREE.Group();
   private mats!: Record<'mur' | 'tall' | 'paret' | 'pedra' | 'ferro' | 'fusta' | 'coure' | 'fosc' | 'cantell' | 'groc' | 'negre', Std>;
-  private amb!: Ambient; private pbr!: (f: string, color: string, n?: number, extra?: THREE.MeshStandardMaterialParameters) => Promise<Std>;
+  private amb!: Ambient; pbr!: (f: string, color: string, n?: number, extra?: THREE.MeshStandardMaterialParameters) => Promise<Std>;
   private pells = new Map<string, Record<'paret' | 'mur' | 'tall', Std>>();
   private encesos!: { cableOn: Std; cableOff: Std };
   private blocs: { o: THREE.Group; coure?: Std }[] = [];
@@ -111,7 +113,7 @@ export class Vista {
     this.comp = new EffectComposer(this.r, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }));
     this.bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), 0.42, 0.55, 0.9);
     this.grau = new ShaderPass(GRAU);
-    this.comp.addPass(new RenderPass(this.escena, this.cam)); this.comp.addPass(this.bloom); this.comp.addPass(new OutputPass()); this.comp.addPass(this.grau);
+    this.pase = new RenderPass(this.escena, this.cam); this.comp.addPass(this.pase); this.comp.addPass(this.bloom); this.comp.addPass(new OutputPass()); this.comp.addPass(this.grau);
     addEventListener('resize', () => this.mida()); this.mida();
   }
 
@@ -131,6 +133,7 @@ export class Vista {
     this.mats = { mur, tall, paret, pedra, ferro, fusta, coure, fosc: llis('#1d2223', 0.7, 0.6), cantell: llis('#6d6a60', 0.55, 0.8), groc: llis('#c8962e', 0.6, 0.2), negre: llis('#0b0d0e', 0.9) };
     this.encesos = { cableOn: new THREE.MeshStandardMaterial({ color: '#4a3510', emissive: '#ffb13d', emissiveIntensity: 2.6 }), cableOff: llis('#3b3128', 0.6, 0.4) };
     this.persones = { iri, vet };
+    this.portada = new Portada(this.persones, this.escena.environment);
     const g = new THREE.BufferGeometry(), n = 170, p = new Float32Array(n * 3), r = atzar(7);
     for (let i = 0; i < n; i++) p.set([r() * W, r() * H, r() * 3.4 - 2.2], i * 3);
     g.setAttribute('position', new THREE.BufferAttribute(p, 3));
@@ -142,6 +145,12 @@ export class Vista {
     const fum = new THREE.CanvasTexture(cv);
     for (let i = 0; i < 22; i++) { const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: fum, color: '#b8a88c', transparent: true, opacity: 0, depthWrite: false })); o.visible = false; this.escena.add(o); this.bufs.push({ o, vx: 0, vy: 0, k: 1, dura: 1, mida: 0.3, op: 0.2 }); }
     this.marca = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.13, 4), new THREE.MeshBasicMaterial({ color: '#ffe2a8', transparent: true, fog: false })); this.marca.rotation.x = Math.PI; this.marca.visible = false; this.escena.add(this.marca);
+  }
+
+  /** La portada, en lloc de la sala. */
+  pintaPortada(dt: number): void {
+    const p = this.portada; this.t += dt; p.pinta(dt, innerWidth / innerHeight); this.pase.scene = p.escena; this.pase.camera = p.cam;
+    this.grau.uniforms.t.value = this.t % 10; this.grau.uniforms.mal.value = this.mal = 0; this.comp.render(dt);
   }
 
   /** Les textures d'un ambient: es baixen el primer cop que surt. */
@@ -274,7 +283,7 @@ export class Vista {
     const lluny = new THREE.Mesh(new THREE.PlaneGeometry(60, 26), new THREE.MeshBasicMaterial({ map: ct, fog: false })); lluny.position.set(W / 2, 7, -21); this.sala.add(lluny);
     const poli = (p: number[][]) => new THREE.Shape(p.map(([x, y]) => new THREE.Vector2(x, y)));
     ([[-17, 0.85, 4.6], [-12, 0.75, 3.1], [-7.5, 0.7, 1.4]] as const).forEach(([z, e, base], capa) => {
-      const s: THREE.Shape[] = []; let x = -8 + r() * 2, fet = false; const campanar = 4 + r() * 12;
+      const s: THREE.Shape[] = []; let x = -8 + r() * 2; r();
       while (x < W + 8) {
         if (A.fora.que === 'turbines') {
           const w = (1.5 + r() * 1.4) * e, h = base + 1.5 + r() * 3.2 * e;
@@ -282,10 +291,12 @@ export class Vista {
           x += w + 0.3 + r() * 1.1; continue;
         }
         const w = (1.6 + r() * 1.5) * e, h = (1 + r() * 2.6) * e + base + 0.8, t = (0.5 + r() * 0.8) * e;
-        if (!fet && capa === 1 && x > campanar) { fet = true; const a = 0.95, hh = h + 3.2; s.push(poli([[x, -4], [x + a, -4], [x + a, hh], [x + a / 2, hh + 1.5], [x, hh]])); x += a; continue; }
         if (r() < 0.4) { const c = x + w * 0.7; s.push(poli([[c, h], [c + 0.25, h], [c + 0.25, h + t + 0.5], [c, h + t + 0.5]])); }
         s.push(poli(r() < 0.7 ? [[x, -4], [x + w, -4], [x + w, h], [x + w + 0.12, h], [x + w / 2, h + t], [x - 0.12, h], [x, h]] : [[x, -4], [x + w, -4], [x + w, h + t], [x, h]])); x += w + (r() < 0.3 ? 0.5 + r() : 0);
       }
+      // (el campanar: sempre darrere d'una finestra, i prou alt perquè s'hi vegi la punta)
+      const f = capa === 1 && A.fora.que === 'poble' ? [...forats].sort((a, b) => b.h - a.h)[0] : undefined;
+      if (f) { const k = (this.d - z) / (this.d + FONS), X = W / 2 + (f.x - f.w * 0.42 - W / 2) * k, Y = 6.45 + (f.y + f.h * 0.62 - 6.45) * k, a = Math.min(0.5, f.w * 0.42); s.push(poli([[X - a, -4], [X + a, -4], [X + a, Y - a * 2.6], [X + a * 1.2, Y - a * 2.6], [X, Y], [X - a * 1.2, Y - a * 2.6], [X - a, Y - a * 2.6]])); }
       const o = new THREE.Mesh(new THREE.ShapeGeometry(s), new THREE.MeshBasicMaterial({ color: A.fora.cases[capa], fog: false })); o.position.z = z; this.sala.add(o);
     });
     // --- Decoració ---
@@ -532,6 +543,7 @@ export class Vista {
   cop(q: number): void { this.sacseja = Math.max(this.sacseja, q); }
 
   pinta(m: Mon, dt: number): void {
+    this.pase.scene = this.escena; this.pase.camera = this.cam;
     const e = m.e; this.t += dt; this.gest = Math.max(0, this.gest - dt);
     const corrent = m.corrent(), raigs = m.raigs(corrent), actives = m.actives(corrent, raigs);
     e.blocs.forEach((b, i) => {

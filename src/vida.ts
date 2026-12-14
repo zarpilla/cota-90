@@ -62,7 +62,7 @@ const COSES: Record<string, (l: Lloc, sona: Sona) => Viu | null> = {
     if (!l.finestres.length) return null;
     const g = new THREE.Group(), mat = pla('#061517', 0.8); g.add(new THREE.Mesh(poli([[-4, 0], [-3.4, 0.9], [-1, 1.1], [-0.7, 2], [0.8, 2], [1.1, 1.1], [3, 0.8], [4, 0.1], [3.2, -0.8], [1, -1.1], [0.4, -2.6], [-0.1, -2.6], [-0.4, -1.1], [-3.2, -0.8]]), mat));
     const far = feix(10, 2, '#bfffe6', 0.3); far.position.set(3.8, 0.1, 0.1); g.add(far); l.pare.add(g); const f = l.finestres[0];
-    return (t) => { const k = ((t + 6) % 34) / 16; g.visible = k < 1; g.position.set(-9 + k * 40, f.y - 0.3 + Math.sin(t * 0.5) * 0.3, -11); far.rotation.z = Math.sin(t * 0.8) * 0.12; };
+    let t0 = -1; return (t) => { if (t0 < 0) t0 = t; const k = ((t - t0 + 5) % 34) / 16; g.visible = k < 1; g.position.set(-9 + k * 40, f.y - 0.3 + Math.sin(t * 0.5) * 0.3, -11); far.rotation.z = Math.sin(t * 0.8) * 0.12; };
   },
   far(l) {                                  // el reflector d'una patrulla, per fora
     if (!l.finestres.length) return null;

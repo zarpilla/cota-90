@@ -6,27 +6,59 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%232f7f93'/><rect x='2' y='1' width='4' height='4' fill='%238a6038'/></svg>">
 <title>Resclosa Kessel</title>
 <style>
-  html,body{margin:0;height:100%;overflow:hidden;background:#0b0c0e;color:#d9d6cf;font:16px/1.4 system-ui,sans-serif;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  @font-face{font-family:"Saira Condensed";font-weight:500;src:url(/src/fonts/saira-condensed-latin-500-normal.woff2) format("woff2")}
+  @font-face{font-family:"Saira Condensed";font-weight:700;src:url(/src/fonts/saira-condensed-latin-700-normal.woff2) format("woff2")}
+  @font-face{font-family:"Saira Stencil One";src:url(/src/fonts/saira-stencil-one-latin-400-normal.woff2) format("woff2")}
+  html,body{margin:0;height:100%;overflow:hidden;background:#0b0c0e;color:#e6e0d2;font:500 18px/1.35 "Saira Condensed",system-ui,sans-serif;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
   canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
   #dalt{position:fixed;top:max(10px,env(safe-area-inset-top));left:16px;right:16px;display:flex;gap:8px;align-items:center}
   #nom{flex:1;opacity:.8}
   button{background:#15171bcc;color:inherit;border:1px solid #ffffff2e;border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
   button:focus-visible{outline:2px solid #e8934a}
-  #ajuda{position:fixed;bottom:12px;left:0;right:0;text-align:center;opacity:.65;font-size:14px;pointer-events:none}
+  #ajuda{position:fixed;bottom:12px;left:0;right:0;text-align:center;opacity:.65;font-size:16px;pointer-events:none;transition:opacity .25s}
+  body.parlen #ajuda{opacity:0}
+  #frase{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);max-width:min(640px,88vw);width:max-content;box-sizing:border-box;background:#0b0f11d9;border-radius:6px;padding:8px 18px;font-size:clamp(18px,2.7vh,25px);line-height:1.3;text-align:center;text-wrap:balance;opacity:0;transition:opacity .22s;pointer-events:none;z-index:4}
+  #frase.hi{opacity:1}
+  #frase b{margin-right:.3em}#frase .iri{color:#f0a45c}#frase .vet{color:#7fbfe6}
+  body:not(.joc) :is(#dalt,#ajuda,#tactil,#pista,#avis){display:none!important}
+  #portada{position:fixed;inset:0;z-index:2;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+  #portada.hi{opacity:1;visibility:visible;transition:opacity .5s,visibility 0s}
+  #portada h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #menu{position:absolute;left:max(4.2vw,env(safe-area-inset-left));bottom:max(5vh,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-start;gap:.15em}
+  #menu button{background:none;border:0;border-radius:3px;padding:.16em .5em;margin-left:-.5em;font-size:clamp(20px,4.1vh,40px);font-weight:700;line-height:1.15;color:#eefaf5;text-shadow:0 1px 10px #04181b}
+  #menu button small{font-size:.62em;font-weight:500;opacity:.85;margin-left:.45em}
+  #menu button:hover,#menu button:focus-visible{background:#f2e6cc;color:#0c2326;text-shadow:none;outline:0}
+  @media (max-height:500px){#menu{display:grid;grid-template-columns:auto auto;column-gap:1.2em;justify-items:start}}
+  #segell{position:absolute;right:max(2.5vw,env(safe-area-inset-right));bottom:max(3vh,env(safe-area-inset-bottom));margin:0;font-size:clamp(13px,1.9vh,18px);opacity:.75;text-shadow:0 1px 6px #000}
+  #sales{position:fixed;inset:0;z-index:3;background:#071416f5;overflow-y:auto;touch-action:pan-y;padding:max(5vh,20px) max(6vw,env(safe-area-inset-left));box-sizing:border-box}
+  #sales header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1em}
+  #sales h2{margin:0;font:400 clamp(26px,5vh,46px)/1.1 "Saira Stencil One",sans-serif}
+  #sales h3{margin:1.5em 0 .5em;font-size:22px;font-weight:700}#sales h3 small{font-weight:500;opacity:.7;font-size:17px;margin-left:.4em}
+  #sales ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+  #sales li button{width:100%;text-align:left;display:grid;grid-template-columns:2.1em 1fr;column-gap:.3em;align-items:baseline;background:#10282b;border:1px solid #ffffff14;border-radius:5px;padding:8px 12px}
+  #sales li button:hover{background:#1a3f43}#sales li b{font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums;grid-row:span 2}#sales li small{opacity:.72;grid-column:2}
+  #sales li.feta b{color:#8fe0a8}
+  #capitol{position:fixed;inset:0;z-index:4;background:#050a0b;display:grid;place-content:center;text-align:center;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+  #capitol.hi{opacity:1;visibility:visible}
+  #capitol p{margin:0;font-size:clamp(20px,3.4vh,30px);color:#9fc4c0}
+  #capitol h2{margin:.1em 0 0;font:400 clamp(48px,13vh,120px)/1 "Saira Stencil One",sans-serif}
+  #salta{position:fixed;right:max(16px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));z-index:4;opacity:.8}
   #pista{position:fixed;top:60px;left:50%;transform:translateX(-50%);max-width:min(560px,86vw);background:#15171bee;border-radius:8px;padding:10px 16px;text-align:center}
   #avis{position:fixed;top:38%;left:50%;transform:translate(-50%,-50%);background:#15171bee;border:1px solid #5aa7c9;border-radius:10px;padding:12px 20px;text-align:center;pointer-events:none}
   #avis .dit{display:none}
   @media (pointer:coarse){#avis .tecla{display:none}#avis .dit{display:inline}}
-  #carrega{position:fixed;inset:0;display:grid;place-content:center;background:#0b0c0e;z-index:5;opacity:.8}
-  #vel{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .3s}
-  #fi{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#0b0c0eee;text-align:center;padding:20px}
-  #fi h1{margin:0;font-weight:500}
+  #carrega{position:fixed;inset:0;display:grid;place-content:center;background:#0b0c0e;z-index:6}
+  #vel{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .3s;z-index:1}
+  #fi{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#0b0c0eee;text-align:center;padding:20px;z-index:3}
+  #fi h1{margin:0;font:400 clamp(34px,7vh,64px)/1.1 "Saira Stencil One",sans-serif}#fi p{margin:0;white-space:pre-line}#fi div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
   #enrere{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 140px #5aa7c9aa;opacity:0;transition:opacity .15s}
   body:not(.dues) #a-canvia{display:none}
   [hidden]{display:none!important}
   #tactil{display:none}
   @media (pointer:coarse){
     #ajuda{display:none}
+    body.joc #frase{max-width:calc(100vw - 380px);font-size:17px;padding:6px 12px}
+    button{min-height:40px}
     #tactil{display:block}
     #tactil button{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));width:68px;height:68px;border-radius:50%;padding:0;font-size:15px;background:#15171b66}
     #tactil button.on{background:#e8934a99}
@@ -39,7 +71,7 @@
 <canvas id="c"></canvas>
 <div id="carrega">Carregant…</div>
 <div id="enrere"></div>
-<div id="dalt"><span id="nom"></span><button id="b-so" title="M">So</button><button id="b-pista">Pista</button><button id="b-torna">Torna a començar</button></div>
+<div id="dalt"><span id="nom"></span><button id="b-so" title="M">So</button><button id="b-pista">Pista</button><button id="b-torna">Torna a començar</button><button id="b-surt" title="Esc">Portada</button></div>
 <div id="pista" hidden></div>
 <div id="avis" role="status" hidden>D'aquí no se'n surt. Mantén premut <b class="tecla">Z</b><b class="dit">Enrere</b> per tornar enrere.</div>
 <div id="ajuda">← → caminar i empènyer · Espai saltar · E rodes i palanques<span id="a-canvia"> · Q canviar d'una a l'altra</span> · Z (mantén premut) anar enrere en el temps</div>
@@ -48,7 +80,15 @@
   <button id="t-usa">Usa</button><button id="t-salt">Salta</button><button id="t-enr">Enrere</button><button id="t-canvia">Canvia</button>
 </div>
 <div id="vel"></div>
-<div id="fi" hidden><h1>Fi del prototip</h1><p id="fi-text"></p><button id="b-fi">Torna a jugar</button></div>
+<main id="portada"><h1>Resclosa Kessel</h1>
+  <nav id="menu" aria-label="Menú"><button id="m-continua" hidden></button><button id="m-nova">Comença</button><button id="m-sales">Sales</button><button id="m-so">So</button></nav>
+  <p id="segell">Mala Herba Soft</p>
+</main>
+<section id="sales" aria-label="Sales" hidden><header><h2>Sales</h2><button id="s-tanca">Torna</button></header><div id="s-llista"></div></section>
+<button id="salta" hidden>Salta-ho</button>
+<div id="frase" aria-live="polite"></div>
+<div id="capitol"><p id="cap-num"></p><h2 id="cap-nom"></h2></div>
+<div id="fi" hidden><h1 id="fi-titol"></h1><p id="fi-text"></p><div><button id="b-fi">Torna a la portada</button><button id="b-mes" hidden>Prova les sales que vindran</button></div></div>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
