@@ -1,0 +1,79 @@
+{
+  "nom": "Baixa amb mi",
+  "qui": "iri",
+  "ambient": "poble",
+  "valoracio": { "dificultat": 2, "originalitat": 4, "sorpresa": 4, "claredat": 4, "imatge": 5, "relat": 3 },
+  "vida": [
+    "bombolles",
+    "plancton"
+  ],
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#..................#",
+    "#S.....V...........#",
+    "######..############",
+    "#....#.......#######",
+    "#....#......X#######",
+    "#....#..############",
+    "#....#F.############",
+    "#....###############",
+    "####################"
+  ],
+  "peces": {
+    "V": {
+      "tipus": "clau",
+      "uneix": [
+        "pou",
+        "celler"
+      ]
+    },
+    "F": {
+      "tipus": "bloc",
+      "material": "fusta"
+    }
+  },
+  "basses": [
+    {
+      "id": "pou",
+      "x0": 6,
+      "x1": 13,
+      "nivells": [
+        6.7
+      ],
+      "fons": 2
+    },
+    {
+      "id": "celler",
+      "x0": 1,
+      "x1": 5,
+      "nivells": [
+        1
+      ],
+      "fons": 1
+    }
+  ],
+  "frases": [
+    {
+      "qui": "iri",
+      "diu": "La sortida és sota l'aigua."
+    },
+    {
+      "qui": "vet",
+      "diu": "I tu?"
+    },
+    {
+      "qui": "iri",
+      "diu": "De moment, a sobre."
+    }
+  ],
+  "pistes": [
+    "Des de la vora no arribes a la clau.",
+    "La caixa sempre és a dalt de tot de l'aigua, pugi o baixi.",
+    "Si l'aigua baixa mentre ets a la caixa, baixes amb ella."
+  ],
+  "sense_solucio_si_falta": [
+    "V",
+    "F"
+  ]
+}

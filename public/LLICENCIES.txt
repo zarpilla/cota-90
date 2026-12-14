@@ -1,4 +1,4 @@
 Textures (public/tex): Poly Haven, https://polyhaven.com — CC0.
-Models de l'Iri i la Vet (public/models): Mala Herba Soft, fets amb models/persones.py.
+Models de l'Iri, la Vet i la Juana (public/models): Mala Herba Soft, fets amb models/persones.py.
 three.js: MIT.
 Lletres: Saira Stencil One i Saira Condensed (The Saira Project Authors, Omnibus-Type) — SIL Open Font License 1.1, http://scripts.sil.org/OFL

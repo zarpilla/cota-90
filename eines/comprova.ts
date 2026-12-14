@@ -11,7 +11,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { buildSync } from 'esbuild';
-import type { Sala } from '../src/sim.ts';
+import { NOTES, type Sala } from '../src/sim.ts';
 
 const arrel = new URL('../', import.meta.url).pathname, dir = arrel + 'sales/', desat = arrel + 'eines/solucions.json', cau = arrel + 'node_modules/.cache/comprova/';
 interface Fet { clau: string; be: boolean; text: string; entrades: number[][] }
@@ -36,11 +36,20 @@ await Promise.all([...Array(Math.max(1, Math.min(cpus().length - 2, 8)))].map(as
     Object.assign(ara[g], JSON.parse(r)); console.log(`${ara[g].text}   [${((Date.now() - t) / 1000).toFixed(0)} s]`); desa();
   }
 }));
-// Les dificultats, una al costat de l'altra: es veu si un capítol puja a poc a poc. (* encara només és una estimació)
-console.log('\nDificultat (d\'1 a 5; amb *, estimada i no jugada encara per ningú més)');
+// Les notes de totes les sales, una al costat de l'altra: es veu si un capítol puja a poc a poc i quines sales són més fluixes.
+// (* encara només és una estimació). Els passos i els segons són els de la solució més curta.
+const notes = fitxers.map((f) => ({ f, s: JSON.parse(readFileSync(dir + f, 'utf8')) as Sala })), colla = (n: number[]) => (n.reduce((a, b) => a + b, 0) / n.length).toFixed(1);
+console.log(`\nNotes d'1 a 5 (*: estimada)\n${'sala'.padEnd(34)}${NOTES.map((n) => n.slice(0, 8).padStart(10)).join('')}    passos  segons`);
 for (const c of new Set(fitxers.map((f) => f[0]))) {
-  console.log(`  capítol ${c}: ` + fitxers.filter((f) => f[0] === c).map((f) => { const s = JSON.parse(readFileSync(dir + f, 'utf8')) as Sala; if (!s.dificultat) { process.exitCode = 1; return `${f.slice(0, 4)} SENSE DIFICULTAT`; } return `${f.slice(2, 4)}:${s.dificultat}${s.dificultat_confirmada ? '' : '*'}`; }).join('  '));
+  const seves = notes.filter((q) => q.f[0] === c);
+  for (const { f, s } of seves) {
+    const v = s.valoracio; if (!v || NOTES.some((n) => !(v[n] >= 1 && v[n] <= 5))) { process.exitCode = 1; console.log(`✗ ${f}: li falten notes (camp «valoracio»)`); continue; }
+    console.log(`${f.slice(0, 4)} ${s.nom}`.padEnd(34) + NOTES.map((n) => `${v[n]}${v.confirmades?.includes(n) ? ' ' : '*'}`.padStart(10)).join('') + String(ara[f].text.match(/: (\d+) passos/)?.[1] ?? '?').padStart(10) + String(Math.round(ara[f].entrades.length / 60)).padStart(8));
+  }
+  const ok = seves.filter((q) => q.s.valoracio); if (ok.length > 1) console.log(`  mitjana del capítol ${c}`.padEnd(34) + NOTES.map((n) => `${colla(ok.map((q) => q.s.valoracio![n]))} `.padStart(10)).join('') + '\n');
 }
+const fluixes = notes.filter(({ s }) => s.valoracio && s.valoracio.originalitat + s.valoracio.sorpresa <= 4 && s.valoracio.relat <= 2).map(({ f, s }) => `${f.slice(0, 4)} ${s.nom}`);
+if (fluixes.length) console.log(`Per repassar (poc originals, poca sorpresa i poc relat): ${fluixes.join(', ')}`);
 const malament = fitxers.filter((f) => !ara[f].be);
 console.log(malament.length ? `\n✗ MALAMENT: ${malament.join(', ')}` : `\n✓ totes ${fitxers.length} tenen solució i cap drecera`);
 if (malament.length) process.exitCode = 1;

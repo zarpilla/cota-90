@@ -47,7 +47,26 @@
       { "on": "fons", "qui": "iri", "diu": "Hi passo per davant. M'ho miraré." }
     ]
   },
-  { "nom": "El poble" },
+  {
+    "nom": "El poble", "fet": true,
+    "obertura": [
+      { "on": "fons", "qui": "iri", "diu": "Soc al poble." },
+      { "on": "fons", "qui": "vet", "diu": "Com és?" },
+      { "on": "fons", "qui": "iri", "diu": "Tranquil. No hi ha ningú." },
+      { "on": "fons", "qui": "vet", "diu": "I la bombeta?" },
+      { "on": "fons", "qui": "iri", "diu": "Encesa. Algú no paga la llum." }
+    ],
+    "final": [
+      { "on": "fons", "qui": "iri", "diu": "Vet. No fallava la bombeta." },
+      { "on": "fons", "qui": "vet", "diu": "I doncs?" },
+      { "on": "fons", "qui": "iri", "diu": "És la Juana. Feia senyals." },
+      { "on": "fons", "qui": "vet", "diu": "La Juana d'Aqua?" },
+      { "on": "fons", "qui": "iri", "diu": "La tenen tancada, fent números. I no la puc treure." },
+      { "on": "fons", "qui": "vet", "diu": "Què cal?" },
+      { "on": "fons", "qui": "iri", "diu": "Buidar el pantà." },
+      { "on": "fons", "qui": "vet", "diu": "Ah. Només això." }
+    ]
+  },
   { "nom": "El nucli" },
   { "nom": "Tancada" },
   { "nom": "La porta" },

@@ -2,7 +2,7 @@
   "nom": "Aigua per a tu",
   "qui": "vet+iri",
   "ambient": "bombes",
-  "dificultat": 3,
+  "valoracio": { "dificultat": 3, "originalitat": 3, "sorpresa": 3, "claredat": 3, "imatge": 4, "relat": 3 },
   "vida": [
     "peixos",
     "regalim"

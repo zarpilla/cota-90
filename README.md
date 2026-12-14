@@ -1,8 +1,8 @@
 # Resclosa Kessel
 
 Joc de puzles de pantalla fixa al món d'Aigua Verne i Vesper: 2D per jugar, diorama 3D per mirar. L'Iri i la Vet entren per
-separat en una resclosa de la Kessel ([guio/argument.md](guio/argument.md)). Els capítols 1, 2 i 3 (trenta sales) són sencers, amb
-obertura i final. Hi ha 6 sales més, de prova, dels capítols que vindran. N'hi haurà unes 100.
+separat en una resclosa de la Kessel ([guio/argument.md](guio/argument.md)). Els capítols de l'1 al 4 (quaranta sales) són sencers, amb
+obertura i final. Hi ha 5 sales més, de prova, dels capítols que vindran. N'hi haurà unes 100.
 
 ```bash
 npm install
@@ -26,7 +26,7 @@ començar), M (so), Esc (portada).
 - `src/sim.ts`: les regles, sense dibuix. `src/main.ts`: tecles, dits, anar enrere.
 - `src/vista.ts`: el diorama. Es construeix sol a partir del mapa: parets, finestres, canonades, llums i peces.
 - `src/portada.ts`: la portada, que també és l'escenari de l'obertura i del final. `src/historia.ts`: les frases i el cartell.
-- `src/persona.ts`: els moviments de l'Iri i la Vet, calculats en directe. Els models els fa `models/persones.py` (Blender).
+- `src/persona.ts`: els moviments de l'Iri, la Vet i la Juana, calculats en directe. Els models els fa `models/persones.py` (Blender).
 - `src/vida.ts`: el que es mou sol a cada sala (peixos, vapor, una rata...). Cada sala diu què hi ha, a `vida`.
 - `src/so.ts`: el so. Els fitxers són a `public/so`, tots sintetitzats amb `eines/sons.py` i `eines/musica.py`.
 - `src/cerca.ts`: prova tot el que es pot fer. El fan servir el comprovador i l'avís de quan et quedes atrapat.
@@ -34,11 +34,12 @@ començar), M (so), Esc (portada).
 ## Una sala
 
 - `qui`: `iri`, `vet`, o totes dues (`iri+vet`: la primera surt a la `S` i l'altra a la `s`, i totes dues han d'arribar a una `X`). `ambient`: un dels de `dades/ambients.json`.
-- `mapa`: 20×11 caselles. `#` massís, `%` reixeta (s'hi camina, però hi passa la llum), `-` cable dins de la paret, `=` cable
+- `mapa`: 20×11 caselles. `#` massís, `%` reixeta (s'hi camina, però hi passa la llum), `|` vidre (paret, però hi passa la llum), `-` cable dins de la paret, `=` cable
   a l'aire, `.` buit, `S` entrada, `X` sortida. Qualsevol altra lletra s'explica a `peces`.
 - `peces` (els tipus, comentats a `src/sim.ts`):
   - `bloc` (`material`)
   - `roda` (`mou`: basses) i `palanca` (`gravetat`, `mou`: plataformes, `commuta`: raigs)
+  - `clau` (`uneix`: dues basses): una clau de pas (vegeu «Vasos comunicants»)
   - `barra`: l'Iri s'hi penja (vegeu «Què sap fer cadascuna»)
   - `fusible` (`ple`: si n'hi ha un a dins): el corrent només hi passa si és plena
   - `plataforma` (`recorregut`; `sola`: va i ve sense palanca, i s'atura aquests segons a cada punta) i `plat` (contrapès: `parella`, `puja`)
@@ -49,8 +50,17 @@ començar), M (so), Esc (portada).
   l'altra, cadascuna ha de dir el seu `fons` (la y de baix de tot).
 - `vida`: com a mínim una cosa de `src/vida.ts` que es mogui. `comprova` es queixa si no n'hi ha cap.
 - `frases`: el que es diuen en entrar-hi (`qui`, `diu`). Una o dues, tres com a molt, i sense explicar el puzle.
-- `dificultat`: d'1 a 5 (1, ensenya una cosa; 2, fàcil; 3, normal; 4, difícil; 5, la més difícil). És una estimació fins que algú la juga i ho
-  confirma amb `dificultat_confirmada: true`. `comprova` les ensenya totes juntes, per capítols, per revisar si pugen a poc a poc.
+- `valoracio`: notes d'1 a 5, per comparar sales i revisar-les al final. Són estimacions fins que algú la juga i ho diu: llavors la nota
+  s'apunta a `confirmades` (per exemple, `"confirmades": ["dificultat"]`). `comprova` les ensenya totes en una taula, amb la mitjana de cada
+  capítol, els passos i els segons de la solució més curta, i una llista de les més fluixes.
+  - `dificultat`: 1, ensenya una cosa; 2, fàcil; 3, normal; 4, difícil; 5, la més difícil
+  - `originalitat`: si la idea surt en alguna altra sala d'aquí, o en molts altres jocs (1), o no l'hem vista enlloc (5)
+  - `sorpresa`: si hi ha un moment de «ah, és això!» (1: es fa sense pensar; 5: es recorda l'endemà)
+  - `claredat`: si s'entén què cal aconseguir i què fa cada cosa sense demanar pistes (no és el contrari de difícil)
+  - `imatge`: si fa goig i si es mou alguna cosa que valgui la pena mirar
+  - `relat`: si serveix a la història (1: podria ser en qualsevol altre capítol)
+- `casa` (`x0`, `x1`, `y`): una casa on viu algú, de tres caselles d'alt. Només és dibuix: hi surten la taula, la pissarra i la Juana, i la façana
+  la tapa fins que algú arriba al vidre. `trobada` (`y`, `frases`): el que es diuen quan qui juga baixa fins a aquesta alçada.
 - `pistes`: surten una a una amb el botó.
 - `sense_caigudes`: en aquesta sala ningú no es fa mal en caure (les de gravetat).
 - `sense_solucio_si_falta`: les peces imprescindibles. Si la sala es pot resoldre sense, `comprova` ho diu: hi ha una drecera.
@@ -58,6 +68,16 @@ començar), M (so), Esc (portada).
 Mides útils: salta 0,8 caselles amunt i s'enfila a una vora d'una casella; amb embranzida passa un forat de 2, i parada, un
 d'1. Amb més d'una casella d'aigua s'ofega. Una caiguda de 3 li fa mal. Empeny una caixa, no dues ni estira. No hi ha vides:
 si cau, el joc torna sol a l'últim lloc segur, i amb Z es pot anar enrere tant com es vulgui.
+
+## Vasos comunicants
+
+Surten al capítol 4. Una `clau` uneix dues basses: quan és oberta, l'aigua passa de l'una a l'altra fins que són al mateix nivell; si es torna
+a tancar, cadascuna es queda la que té. No se'n perd ni una gota i no n'entra de nova, o sigui que el que falta a un lloc és en un altre. Si hi
+ha més d'una clau oberta, s'igualen totes les basses que queden unides. Una bassa amb el terra més amunt que el nivell comú es queda seca.
+
+El joc calcula els nivells a partir de la forma del mapa (compta les caselles buides, graons inclosos; els blocs no desplacen aigua). Les basses
+amb clau només poden tenir un nivell, el del principi, i no s'hi pot posar cap `roda`. Una bassa amb sostre pot ser «plena» per sobre del sostre:
+com a celler tapat, val. El tub el dibuixa sol `src/vista.ts`, pel camí més curt; cada clau té el seu color.
 
 ## Què sap fer cadascuna
 

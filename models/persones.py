@@ -1,8 +1,8 @@
 """
-L'Iri i la Vet de Resclosa: models propis, fets per veure's petits i de perfil (silueta clara, cara amb poc detall).
+L'Iri, la Vet i la Juana de Resclosa: models propis, fets per veure's petits i de perfil (silueta clara, cara amb poc detall).
 Només el cos i l'esquelet; els moviments són a src/persona.ts.
 
-    ~/.local/opt/blender-5.2.5-linux-x64/blender -b -P models/persones.py [-- --render carpeta]
+    ~/.local/opt/blender-5.2.5-linux-x64/blender -b -P models/persones.py [-- --render carpeta] [--nomes juana]
 
 Alçada 1, dreta, mirant cap a -Y; l'esquerra és +X. Cada peça de roba és un grapat d'el·lipsoides i tubs fosos en una
 sola malla (remesh) i allisats.
@@ -73,18 +73,19 @@ def dist(p, a, b):
 
 def fes(qui):
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    iri = qui == 'iri'
-    pell, cabell, bota = ('#c98f6b', '#2d1b12', '#2c211a') if iri else ('#9a6644', '#141114', '#23242a')
-    dalt, baix = ('#6b4226', '#4a4f2c') if iri else ('#37527a', '#37527a')
+    iri, vet, juana = (qui == q for q in ('iri', 'vet', 'juana'))
+    pell, cabell, bota = ('#c98f6b', '#2d1b12', '#2c211a') if iri else ('#9a6644', '#141114', '#23242a') if vet else ('#c69778', '#a3a29c', '#4d5c38')
+    dalt, baix = ('#6b4226', '#4a4f2c') if iri else ('#37527a', '#37527a') if vet else ('#3f6468', '#4b4339')
     P = []   # (objecte, ossos que el mouen)
     cames = ['maluc', 'tronc', 'cuixaE', 'cuixaD', 'camaE', 'camaD']
     pant = [esfera((0, .004, .505), (.092, .070, .062))]
     for s in (1, -1):
         pant += tub((s*.046, .002, .49, .060), (s*.052, -.004, .28, .042), (s*.052, .010, .125, .034))
-        if not iri: pant += [esfera((s*.094, 0, .385), (.018, .030, .036))]     # butxaques
+        if vet: pant += [esfera((s*.094, 0, .385), (.018, .030, .036))]     # butxaques
     P.append((peca('baix', pant, baix, arruga=.006, cares=2200), cames))
     for s, n in ((1, 'E'), (-1, 'D')):
         P.append((peca('bota.'+n, tub((s*.052, .010, .135, .041), (s*.052, .012, .05, .037)) + [esfera((s*.052, .012, .030), (.034, .040, .030)), esfera((s*.052, -.040, .026), (.034, .058, .026)), esfera((s*.052, -.015, .008), (.036, .075, .010))], bota, cares=700, rug=.6), ['cama'+n, 'peu'+n]))
+        if juana: P.append((peca('canya.'+n, tub((s*.052, .010, .215, .047), (s*.052, .011, .10, .043)), bota, cares=500, rug=.45), ['cama'+n]))      # botes d'aigua, altes
     tors = [esfera((0, .006, .715), (.100, .068, .085)), esfera((0, .004, .60), (.086, .064, .075)), esfera((0, .006, .77), (.088, .055, .040))]
     tors += [esfera((s*.088, .006, .770), (.034, .040, .034)) for s in (1, -1)]
     if iri:   # la jaqueta, curta i amb la cintura elàstica
@@ -94,6 +95,14 @@ def fes(qui):
         P.append((peca('collaret', coll, '#cbb894', cares=500, rug=1), ['pit']))
         P.append((peca('samarreta', [esfera((0, -.030, .775), (.030, .036, .045))], '#d9d4c6', cares=200), ['pit']))
         for x, z, c in ((.052, .735, '#c9a23a'), (.050, .700, '#3f7f8c')): P.append((peca('pegat.%d' % int(z*1000), [esfera((x, -.054, z), (.017, .010, .014))], c, vox=.005, cares=90), ['pit']))
+    elif juana:   # jersei de llana i, a sobre, l'armilla de pescador amb butxaques
+        P.append((peca('jersei', tors + [esfera((0, .004, .545), (.092, .072, .036))], dalt, arruga=.005, cares=1500, rug=1), ['maluc', 'tronc', 'pit']))
+        arm = [esfera((0, .004, .705), (.107, .077, .098)), esfera((0, .003, .60), (.100, .078, .062)), esfera((0, .003, .65), (.099, .076, .05))]
+        P.append((peca('armilla', arm, '#a08c58', arruga=.003, cares=1200), ['tronc', 'pit', 'maluc']))
+        for s in (1, -1):
+            for z, g in ((.70, .020), (.605, .026)): P.append((peca('butxaca.%d%d' % (s, z*100), [esfera((s*(.044+dx), -.066, z+dz), (.013, .011, .013)) for dx in (-g*.6, 0, g*.6) for dz in (-g*.5, 0, g*.5)], '#8a7746', vox=.005, cares=120), ['tronc', 'pit']))
+        P.append((peca('obert', tub((0, -.052, .775, .008), (0, -.072, .72, .008), (0, -.0725, .60, .008), (0, -.064, .555, .008)), dalt, vox=.004, cares=120, rug=1), ['tronc', 'pit']))
+        P.append((peca('collaret', [esfera((math.cos(a)*.044, .006+math.sin(a)*.040, .818), (.019, .019, .020)) for a in [k*math.pi/8 for k in range(16)]], dalt, cares=400, rug=1), ['pit']))
     else:
         P.append((peca('granota', tors + [esfera((0, .004, .54), (.088, .068, .04))], dalt, arruga=.005, cares=1600), ['maluc', 'tronc', 'pit']))
         P.append((peca('cinturo', [esfera((math.cos(a)*.088, .004+math.sin(a)*.068, .548), (.016, .016, .014)) for a in [k*math.pi/14 for k in range(28)]], '#5a3d22', cares=500, rug=.6), ['maluc', 'tronc']))
@@ -101,7 +110,7 @@ def fes(qui):
         P.append((peca('collaret', [esfera((math.cos(a)*.046, .006+math.sin(a)*.042, .812), (.016, .016, .015)) for a in [k*math.pi/8 for k in range(16)]], '#2c4468', cares=400), ['pit']))
     for s, n in ((1, 'E'), (-1, 'D')):
         os_ = ['pit', 'brac'+n, 'avant'+n]
-        if iri: P.append((peca('maniga.'+n, tub((s*.096, .005, .772, .040), (s*.122, .012, .635, .033), (s*.130, -.002, .515, .030), (s*.130, -.003, .505, .034)), dalt, arruga=.005, cares=800, rug=.62), os_))
+        if iri or juana: P.append((peca('maniga.'+n, tub((s*.096, .005, .772, .040), (s*.122, .012, .635, .033), (s*.130, -.002, .515, .030), (s*.130, -.003, .505, .034)), dalt, arruga=.005, cares=800, rug=.62), os_))
         else:
             P.append((peca('maniga.'+n, tub((s*.096, .005, .772, .038), (s*.119, .010, .655, .034), (s*.121, .011, .64, .038)), dalt, arruga=.004, cares=600), os_))
             P.append((peca('avantbrac.'+n, tub((s*.121, .012, .645, .027), (s*.126, .004, .57, .027), (s*.130, -.004, .495, .020)), pell, cares=400, rug=.6), os_))
@@ -124,6 +133,14 @@ def fes(qui):
         t += tub((0, .06, .91, .026), (0, .085, .90, .024)) + [esfera((0, .093, .628), (.015, .013, .026))]
         P.append((peca('trena', t, cabell, vox=.005, suau=2, cares=900, rug=.5), ['cap', 'trena1', 'trena2', 'trena3', 'trena4']))
         P.append((peca('goma', [esfera((0, .094, .652), (.0155, .0155, .007))], '#c9563a', vox=.004, cares=80), ['trena4']))
+    elif juana:   # el monyo, aguantat amb un llapis, i les ulleres rodones
+        P.append((peca('monyo', [esfera((0, .078, .968), (.040, .036, .038)), esfera((.012, .090, .975), (.026, .024, .026))], cabell, vox=.005, suau=3, cares=450, rug=.7), ['cap']))
+        P.append((peca('llapis', tub((-.062, .070, .992, .0055), (.060, .092, .955, .0055)), '#d8a12c', vox=.0035, suau=1, cares=120), ['cap']))
+        P.append((peca('mina', tub((.060, .092, .955, .0050), (.069, .0937, .9523, .0028)), '#2a2320', vox=.002, suau=1, cares=50), ['cap']))
+        for s in (1, -1):
+            P.append((peca('ulleres.%d' % s, [esfera((s*.026+math.cos(a)*.0185, -.071-.002*math.sin(a), .917+math.sin(a)*.0185), .0032) for a in [k*math.pi/16 for k in range(32)]], '#3a2c1c', vox=.0022, suau=1, cares=300, rug=.4), ['cap']))
+            P.append((peca('barnilla.%d' % s, tub((s*.045, -.068, .919, .0028), (s*.062, -.020, .918, .0028), (s*.063, .012, .914, .0028)), '#3a2c1c', vox=.0022, suau=1, cares=90, rug=.4), ['cap']))
+        P.append((peca('pont', tub((-.008, -.074, .919, .0028), (.008, -.074, .919, .0028)), '#3a2c1c', vox=.002, suau=1, cares=40, rug=.4), ['cap']))
     else:
         for s in (1, -1): P.append((peca('monyo.%d' % s, [esfera((s*.054, .040, .990), (.034, .034, .033)), esfera((s*.050, .032, .975), (.020, .020, .018))], cabell, vox=.005, suau=3, cares=350, rug=.5), ['cap']))
         P.append((peca('tira', [esfera((math.cos(a)*.068, .012+math.sin(a)*.074, .958+.006*math.sin(a)), (.006, .006, .009)) for a in [k*math.pi/24 for k in range(48)]], '#3a2c22', vox=.004, suau=1, cares=500), ['cap']))
@@ -175,4 +192,5 @@ def render(qui, on):
         r = math.radians(a); co.location = (-math.sin(r)*3.1, -math.cos(r)*3.1, .55); co.rotation_euler = (math.radians(90), 0, -r)
         s.render.filepath = f'{on}/{qui}-{i}.png'; bpy.ops.render.render(write_still=True)
 
-for q in ('iri', 'vet'): fes(q)
+for q in ('iri', 'vet', 'juana'):
+    if '--nomes' not in sys.argv or q in sys.argv[sys.argv.index('--nomes')+1:]: fes(q)

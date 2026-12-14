@@ -1,0 +1,99 @@
+{
+  "nom": "La llum d'algú",
+  "qui": "iri",
+  "ambient": "poble",
+  "valoracio": { "dificultat": 3, "originalitat": 4, "sorpresa": 4, "claredat": 3, "imatge": 5, "relat": 5 },
+  "vida": [
+    "peixos",
+    "plancton"
+  ],
+  "mapa": [
+    "#####R##############",
+    "#...............J..#",
+    "#...............J..#",
+    "#...............J..#",
+    "#...............J.X#",
+    "#S.M........V..L####",
+    "#######.F.##########",
+    "#######...##########",
+    "#.....##############",
+    "#.....##############",
+    "####################"
+  ],
+  "peces": {
+    "L": {
+      "tipus": "raig",
+      "mena": "llum",
+      "cap": "esquerra",
+      "finestra": true
+    },
+    "R": {
+      "tipus": "receptor",
+      "obre": [
+        "J"
+      ]
+    },
+    "J": {
+      "tipus": "reixa"
+    },
+    "V": {
+      "tipus": "clau",
+      "uneix": [
+        "pou",
+        "celler"
+      ]
+    },
+    "F": {
+      "tipus": "bloc",
+      "material": "fusta"
+    },
+    "M": {
+      "tipus": "bloc",
+      "material": "mirall2"
+    }
+  },
+  "basses": [
+    {
+      "id": "pou",
+      "x0": 7,
+      "x1": 10,
+      "nivells": [
+        4.95
+      ],
+      "fons": 3
+    },
+    {
+      "id": "celler",
+      "x0": 1,
+      "x1": 6,
+      "nivells": [
+        1
+      ],
+      "fons": 1
+    }
+  ],
+  "frases": [
+    {
+      "qui": "iri",
+      "diu": "Surt llum d'una casa."
+    },
+    {
+      "qui": "vet",
+      "diu": "La que fallava?"
+    },
+    {
+      "qui": "iri",
+      "diu": "Ara no falla."
+    }
+  ],
+  "pistes": [
+    "La llum passa per sobre de l'aigua, però no a través de la caixa.",
+    "El mirall ha de ser just a sota del que vol llum.",
+    "Deixa el mirall a punt abans de passar: després, a l'altra banda, baixa l'aigua."
+  ],
+  "sense_solucio_si_falta": [
+    "V",
+    "F",
+    "M"
+  ]
+}

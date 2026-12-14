@@ -1,0 +1,89 @@
+{
+  "nom": "Puja'm",
+  "qui": "iri+vet",
+  "ambient": "poble",
+  "valoracio": { "dificultat": 2, "originalitat": 3, "sorpresa": 3, "claredat": 4, "imatge": 3, "relat": 4 },
+  "vida": [
+    "peixos",
+    "bombolles"
+  ],
+  "mapa": [
+    "####################",
+    "#.........#......J.#",
+    "#.........#......J.#",
+    "#.........#sV....JX#",
+    "#......B.X###....###",
+    "#S....#######...####",
+    "###...##############",
+    "####..##############",
+    "####.F##############",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "B": {
+      "tipus": "placa",
+      "obre": [
+        "J"
+      ]
+    },
+    "J": {
+      "tipus": "reixa"
+    },
+    "V": {
+      "tipus": "clau",
+      "uneix": [
+        "dalt",
+        "baix"
+      ]
+    },
+    "F": {
+      "tipus": "bloc",
+      "material": "fusta"
+    }
+  },
+  "basses": [
+    {
+      "id": "baix",
+      "x0": 3,
+      "x1": 6,
+      "nivells": [
+        2
+      ],
+      "fons": 2
+    },
+    {
+      "id": "dalt",
+      "x0": 13,
+      "x1": 17,
+      "nivells": [
+        6.95
+      ],
+      "fons": 5
+    }
+  ],
+  "frases": [
+    {
+      "qui": "iri",
+      "diu": "Vet? Et veig els peus."
+    },
+    {
+      "qui": "vet",
+      "diu": "És que aquesta galeria passa per sobre del poble."
+    },
+    {
+      "qui": "iri",
+      "diu": "Tens aigua. Passa-me'n."
+    }
+  ],
+  "pistes": [
+    "El que et sobra a dalt fa falta a baix.",
+    "La porta de la Vet vol pes a la placa de l'Iri.",
+    "Obre la clau des de dalt quan l'Iri no sigui al fons del pou."
+  ],
+  "sense_solucio_si_falta": [
+    "B",
+    "V",
+    "F"
+  ]
+}

@@ -40,7 +40,7 @@ Decidit per en Jordi el 2026-12-14: la llum del poble és de **la Juana**, la ci
 | 9 | Amb la quarta comporta, l'aigua baixa i la Juana obre la porta ella mateixa |
 | 10 | Pugen totes tres cap a la Cantimplora |
 
-**Què fa ella, cap al final (proposta, per decidir).** Que no sigui només algú per rescatar, i sense que calgui portar-la:
+**Què fa ella, cap al final** (decidit per en Jordi el 2026-12-14). Que no sigui només algú per rescatar, i sense que calgui portar-la:
 
 - **Capítol 9, des de la finestra.** A dins de la casa hi té la clau de pas de l'aire i de l'aigua. Quan l'Iri o la Vet piquen al vidre
   (tecla E, com una roda), ella la gira i el nivell canvia. Ella és qui sap fins on baixa cada comporta: fa anys que ho mesura.
@@ -63,7 +63,7 @@ i al 10 ja no n'hi ha.
 | 1 | 1–10 | **La reixa** | Iri i Vet, alternes | `galeries` / `servei` | Entren, l'Iri per la claveguera i la Vet pel moll de servei | Caixes, rodes, aigua, plaques, càmeres, corrent |
 | 2 | 11–20 | **Les bombes** | alternes | `bombes` / `maquines` | Aprofundeixen. Per la finestra passa una cosa molt grossa | El que sap fer cadascuna (barres i fusibles), gravetat girada, vagonetes, miralls, ascensors, plataformes que van soles |
 | 3 | 21–30 | **Les parets senten** | separades, totes dues a la pantalla | `bombes` / `servei` | Es troben l'una a cada banda d'una paret, i descobreixen que el que fa una ho nota l'altra. La finestra del poble fa pampallugues | Canviar d'una a l'altra; plaques i aigua compartides |
-| 4 | 31–40 | **El poble** | Iri sola; la Vet, de tant en tant | `poble` / `maquines` | L'Iri baixa a les cases inundades. Darrere la finestra encesa hi ha la Juana, i no la pot treure | Cases de debò: portes, llum de ciri, corda |
+| 4 | 31–40 | **El poble** | Iri sola; la Vet, de tant en tant | `poble` / `maquines` | L'Iri baixa a les cases inundades. Darrere la finestra encesa hi ha la Juana, i no la pot treure | Vasos comunicants: claus de pas que igualen l'aigua de dos cellers |
 | 5 | 41–50 | **El nucli** | Vet sola; l'Iri, de tant en tant | `nucli` / `poble` | La Vet troba els plànols, fets amb la lletra de la Juana. La Draga és per enterrar el poble | Màquines que repeteixen el que fas (proposta de regla) |
 | 6 | 51–60 | **Tancada** | una de tancada, l'altra lliure | `nucli` / `servei` | Salta l'alarma, cau una reixa i la Vet queda a dins | La tancada només té una palanca, una placa, un botó |
 | 7 | 61–70 | **La porta** | separades, cada cop més a prop | `maquines` / `galeries` | L'Iri l'hi va obrint. Al final del capítol es troben (sala 70, sense cap puzle) | Contrapesos entre totes dues, llum compartida |
@@ -76,14 +76,15 @@ finestres i s'obre la porta de la Juana) i la **100** (el poble a la llum del di
 
 ## Les sales fetes
 
-El número del fitxer ja diu el capítol. L'1, el 2 i el 3 són sencers; la resta són proves a l'espera de les seves companyes.
+El número del fitxer ja diu el capítol. De l'1 al 4 són sencers; la resta són proves a l'espera de les seves companyes.
 
 | Capítol | Sales fetes |
 |---|---|
 | 1, sencer | La claveguera, El moll, La caixa, El pont, L'ull, Fusta i pedra, La balança, Tall de llum, La cisterna, La reixa |
 | 2, sencer | La canonada, El fusible, De cap per avall, La vagoneta, Paraigües, El vaivé, El muntacàrregues, El reflex, De mà en mà, El quadre elèctric |
 | 3, sencer | Una i l'altra, Fes-me ombra, Cops a la paret, Aigua per a tu, Puja tu, baixo jo, A mig camí, Passa'm la llum, L'aigua fa de cable, El correu, Les parets senten |
-| 4 i 5 | El teu pes, Dues vegades (poble); La resclosa, Terra i sostre (nucli) |
+| 4, sencer | El celler, Baixa amb mi, Tanca la porta, Fer el pont, El teu pes, La corda d'estendre, Puja'm, Tres cellers, La llum d'algú, La finestra encesa |
+| 5 | La resclosa, Terra i sostre, Dues vegades |
 | 6 | Tancada |
 | 8 | Juntes |
 
@@ -142,6 +143,27 @@ barres i els fusibles, calen totes dues coses.
 - **30. Les parets senten.** Un sol fusible que cal a dues bandes: l'Iri fa de pont amb una caixa de metall.
 - **Final.** Se separen: la galeria de la Vet gira i la de l'Iri baixa cap al poble. La finestra encesa fa pampallugues (són tres curtes,
   tres llargues i tres curtes, però **ningú no ho diu**). «Aquella bombeta falla.» «Falla molt bé.»
+
+## El capítol 4, sala a sala (proposta)
+
+L'Iri baixa pel poble, de celler en celler. La regla nova és d'aigua: una clau de pas uneix dos cellers i els iguala; si la tanques, cadascun es
+queda la seva. Tot surt d'aquí: l'aigua que fa nosa en un lloc és la que fa falta en un altre.
+
+- **Obertura.** «Tranquil. No hi ha ningú.» «I la bombeta?» «Encesa. Algú no paga la llum.»
+- **31. El celler.** Una clau i prou: el pou es buida al celler de sota.
+- **32. Baixa amb mi.** La sortida és sota l'aigua. Es fa baixar l'aigua dreta a sobre d'una caixa, i es baixa amb ella.
+- **33. Tanca la porta.** Dues claus. El pou s'ha d'omplir i tancar abans de buidar el pati.
+- **34. Fer el pont.** La Vet. S'emporta el fusible que obre la porta, i l'aigua del fossat fa de cable en lloc seu.
+- **35. El teu pes.** Un contrapès que pesa com l'Iri.
+- **36. La corda d'estendre.** L'aigua puja la caixa, la caixa puja l'Iri, i l'Iri s'agafa a la corda.
+- **37. Puja'm.** Les dues galeries es toquen un moment: l'aigua que li sobra a la Vet és la que li falta a l'Iri.
+- **38. Tres cellers.** La difícil. La clau que sembla la bona no fa res: primer s'ha de fer lloc al celler del mig.
+- **39. La llum d'algú.** La llum que surt d'una finestra obre la porta. És la primera ajuda de la Juana, i ningú no ho sap.
+- **40. La finestra encesa.** Baixant sobre la caixa, l'Iri passa per davant del vidre. La façana es fon i hi ha la Juana, amb la taula parada
+  per a dos, la pissarra plena de números i una clau vermella a la paret (la que farà servir al capítol 9). «Fa setmanes que demano un electricista.»
+- **Final.** «És la Juana. Feia senyals.» «Què cal?» «Buidar el pantà.» «Ah. Només això.»
+
+«Dues vegades» (la gravetat girada) era una prova d'aquest capítol i ha passat al 5: en un poble, no hi feia res.
 
 ## Ambients
 

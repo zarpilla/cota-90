@@ -1,0 +1,70 @@
+{
+  "nom": "El celler",
+  "qui": "iri",
+  "ambient": "poble",
+  "valoracio": { "dificultat": 1, "originalitat": 3, "sorpresa": 2, "claredat": 5, "imatge": 4, "relat": 3 },
+  "vida": [
+    "peixos",
+    "plancton"
+  ],
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#S.V..............X#",
+    "#######....#########",
+    "#######...##########",
+    "#.....##############",
+    "#.....##############",
+    "####################"
+  ],
+  "peces": {
+    "V": {
+      "tipus": "clau",
+      "uneix": [
+        "pou",
+        "celler"
+      ]
+    }
+  },
+  "basses": [
+    {
+      "id": "pou",
+      "x0": 7,
+      "x1": 11,
+      "nivells": [
+        4.9
+      ],
+      "fons": 3
+    },
+    {
+      "id": "celler",
+      "x0": 1,
+      "x1": 6,
+      "nivells": [
+        1
+      ],
+      "fons": 1
+    }
+  ],
+  "frases": [
+    {
+      "qui": "vet",
+      "diu": "Què hi ha, al poble?"
+    },
+    {
+      "qui": "iri",
+      "diu": "Cases. Aigua. Cases amb aigua."
+    }
+  ],
+  "pistes": [
+    "El tub uneix el pou i el celler de sota.",
+    "Amb la clau oberta, l'aigua va cap on és més baixa.",
+    "Al celler hi cap tota: el pou es queda sec."
+  ],
+  "sense_solucio_si_falta": [
+    "V"
+  ]
+}

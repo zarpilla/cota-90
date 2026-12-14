@@ -2,7 +2,7 @@
   "nom": "La balança",
   "qui": "iri",
   "ambient": "galeries",
-  "dificultat": 3,
+  "valoracio": { "dificultat": 3, "originalitat": 3, "sorpresa": 3, "claredat": 3, "imatge": 3, "relat": 2 },
   "vida": ["far", "rata"],
   "mapa": [
     "####################",

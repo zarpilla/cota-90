@@ -59,6 +59,7 @@ const GESTOS: Record<string, Record<string, Gestet>> = {
     creua: { dura: 9.5, fa: (s) => ({ E: CREUA_D, D: CREUA_E, cap: [-0.08 + sin(s * 0.7) * 0.12, 0.15 + sin(s * 0.5) * 0.5, -0.08], tronc: [0.06, 0] }) },
   },
 };
+GESTOS.juana = { ulleres: GESTOS.vet.ulleres, clatell: GESTOS.vet.clatell, coll: GESTOS.iri.coll, creua: GESTOS.iri.creua, guaita: GESTOS.iri.guaita };
 function cos2(s: number): number { return Math.cos(s * 2.4) * 0.35; }
 type Os = { os: THREE.Bone; repos: THREE.Quaternion; pare: THREE.Quaternion; inv: THREE.Quaternion };
 const X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1);

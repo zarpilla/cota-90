@@ -2,7 +2,7 @@
   "nom": "La resclosa",
   "qui": "vet",
   "ambient": "nucli",
-  "dificultat": 4,
+  "valoracio": { "dificultat": 4, "originalitat": 3, "sorpresa": 4, "claredat": 3, "imatge": 4, "relat": 2 },
   "vida": ["giratori", "espurnes"],
   "mapa": [
     "####################",

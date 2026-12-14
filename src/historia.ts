@@ -6,7 +6,7 @@ export interface Frase { qui: string; diu: string }
 interface Moment extends Frase { on: Pla; fa?: 'obre' | 'tanca' | 'tremola' | 'falla' }
 export interface Capitol { nom: string; fet?: boolean; obertura?: Moment[]; final?: Moment[] }
 export const CAPITOLS = capitols as Capitol[];
-const NOMS: Record<string, string> = { iri: 'Iri', vet: 'Vet' };
+const NOMS: Record<string, string> = { iri: 'Iri', vet: 'Vet', juana: 'Juana' };
 const el = (id: string) => document.getElementById(id)!;
 const dura = (f: Frase) => 1500 + f.diu.length * 58;
 

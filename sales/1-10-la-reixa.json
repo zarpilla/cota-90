@@ -2,7 +2,7 @@
   "nom": "La reixa",
   "qui": "vet",
   "ambient": "servei",
-  "dificultat": 3,
+  "valoracio": { "dificultat": 3, "originalitat": 3, "sorpresa": 4, "claredat": 3, "imatge": 4, "relat": 4 },
   "vida": ["pantalla", "ombra"],
   "mapa": [
     "##########C---------",

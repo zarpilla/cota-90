@@ -50,15 +50,17 @@ export function fes(m: Mon, nom: string): Pas[] | null {
 /** Quanta estona fa que la plataforma sola és a la punta: només importa si la jugadora hi és a prop, i només si acaba
  *  d'arribar o no (si li convé l'altra cosa, sempre es pot esperar una volta). */
 const rellotges = (m: Mon, e: Estat) => m.plataformes.map((p, k) => (p.sola && e.x > Math.min(p.x, p.x + p.dx * p.llarg) - 2 && e.x < Math.max(p.x, p.x + p.dx * p.llarg) + 3 ? (e.rellotge[k] < p.sola / 2 ? 'a' : 'z') : '')).join('');
+/** Amb claus de pas: quines són obertes i quanta aigua hi ha a cada banda. */
+const aigua = (e: Estat) => (e.claus.length || e.fites.some((f, i) => f !== e.nivells[i]) ? 'c' + [...e.claus].sort().join('') : '') + e.fites.map((f) => Math.round(f * 10)).join('.');
 /** El que és nou del capítol 2 (a les altres sales no hi surt, i no canvia res). */
-const nou = (m: Mon, e: Estat) => (e.penja ? 'p' : '') + (e.fusible ? 'f' : '') + (e.altra?.penja ? 'P' : '') + (e.altra?.fusible ? 'F' : '') + e.fusibles.map(Number).join('') + rellotges(m, e);
+const nou = (m: Mon, e: Estat) => (e.penja ? 'p' : '') + (e.fusible ? 'f' : '') + (e.altra?.penja ? 'P' : '') + (e.altra?.fusible ? 'F' : '') + e.fusibles.map(Number).join('') + rellotges(m, e) + aigua(e);
 const clau = (m: Mon, e: Estat) => [nou(m, e), e.altra ? e.qui : '', Math.round(e.x * 4), Math.round(e.y * 4), e.altra ? [Math.round(e.altra.x * 4), Math.round(e.altra.y * 4)] : '', e.fases, e.obertes, e.girat, e.apagats, e.mogudes, e.plats.map((d) => Math.round(d * 4)), ...e.blocs.map((b) => `${Math.round(b.x)},${Math.round(b.y * 4)}`)].join('|');
 
 /** Amb dues jugadores, caminar l'una i després l'altra dona el mateix en qualsevol ordre: només val la pena canviar si, des
  *  que porta aquesta, ha canviat alguna cosa de la sala, ha passat a un altre tros, o és a la sortida o damunt d'alguna cosa. */
 function signe(m: Mon): string {
   const e = m.e, on = (xs: number[]) => xs.filter((x) => x < e.x).length;
-  return [e.fusibles.map(Number).join(''), e.fusible, e.fases, e.obertes, e.girat, e.apagats, e.mogudes, e.plats.map((d) => Math.round(d * 4)), ...e.blocs.map((b) => `${Math.round(b.x)},${Math.round(b.y * 4)}`)].join('|')
+  return [e.fusibles.map(Number).join(''), e.fusible, aigua(e), e.fases, e.obertes, e.girat, e.apagats, e.mogudes, e.plats.map((d) => Math.round(d * 4)), ...e.blocs.map((b) => `${Math.round(b.x)},${Math.round(b.y * 4)}`)].join('|')
     + `#${on(m.reixes.map((r) => r.x))},${on(m.sala.basses.map((b) => b.x0))},${on(m.plataformes.map((p) => p.x))},${Math.round(e.y)},${m.aLaSortida(e)},${e.sobre}`;
 }
 

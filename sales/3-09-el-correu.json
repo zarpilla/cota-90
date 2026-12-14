@@ -2,7 +2,7 @@
   "nom": "El correu",
   "qui": "vet+iri",
   "ambient": "servei",
-  "dificultat": 4,
+  "valoracio": { "dificultat": 4, "originalitat": 4, "sorpresa": 4, "claredat": 3, "imatge": 3, "relat": 4 },
   "vida": ["rata"],
   "mapa": [
     "##----------------##",

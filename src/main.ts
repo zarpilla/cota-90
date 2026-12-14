@@ -28,6 +28,7 @@ let mon = new Mon(sales[num]);
 let passat: { e: Estat; segur: boolean }[] = [];      // una foto cada dècima de segon, per anar enrere
 let passos = 0, canviant = false, mal = 0, tornant = false, espera = false, pista = -1;
 vista.sona = (nom, x) => so.toca(nom, nom === 'espurna' ? 0.16 : 0.12, x);
+let trobades = false;                                 // ja s'han dit el que s'havien de dir (camp `trobada`)
 let quieta = 0;                                       // passos que fa que no es mou res: al cap d'un segon, mira si està atrapada
 let guio: number[][] | null = null;                   // ?demo: el joc es juga sol amb la solució del comprovador
 
@@ -70,7 +71,7 @@ let mou: number[] = [];
 async function obre(n: number, torna = false): Promise<void> {
   const amb = params.get('ambient') ?? sales[n].ambient;
   canviant = true; await vista.vesteix(amb); canviant = false;
-  num = n; mon = new Mon(sales[n]); passat = []; passos = 0; mal = 0; tornant = false; pista = -1; quieta = 0;
+  num = n; mon = new Mon(sales[n]); passat = []; passos = 0; mal = 0; tornant = false; pista = -1; quieta = 0; trobades = false;
   $('avis').hidden = true; mostraPista(); $('nom').textContent = `${numero(n)} · ${sales[n].nom} · ${QUI[sales[n].qui]}`;
   vista.munta(mon, numero(n) - 1); document.body.classList.toggle('dues', !!mon.e.altra); document.body.classList.toggle('barres', mon.barres.length > 0); $('a-usa').textContent = mon.caixes.length ? 'E agafar i posar' : 'E rodes i palanques';
   mon.succeeix = passa; so.posaMusica(amb); mode = 'joc'; document.body.classList.add('joc');
@@ -236,6 +237,7 @@ function pas(): void {
   if ((mon.e.vy > 0 && vy <= 0) || mon.e.prepara > 0 || mon.e.puja) salta = 0;
   quieta = !t.dir && !t.salta && mon.e.terra && mon.quiet() ? quieta + 1 : 0;
   if (quieta === 60 && !guio) $('avis').hidden = !atrapada(sales[num], mon.copia());
+  const tr = sales[num].trobada; if (tr && !trobades && mon.e.y <= tr.y && mon.e.terra && mon.quiet()) { trobades = true; const c = sales[num].casa; if (c) mon.e.cara = c.x0 > mon.e.x ? 1 : -1; void diu(tr.frases); }
   if (mon.e.mal) { mal = 0.6; so.toca(mon.e.mal === 'vista' ? 'vista' : mon.e.mal === 'aigua' ? 'ofega' : 'terra_fort', 0.6, mon.e.x); }
   if (mon.e.fet) { so.toca('surt', 0.5, mon.e.x); void seguent(); }
 }

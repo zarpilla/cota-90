@@ -2,8 +2,7 @@
   "nom": "El quadre elèctric",
   "qui": "vet",
   "ambient": "maquines",
-  "dificultat": 3,
-  "dificultat_confirmada": true,
+  "valoracio": { "dificultat": 3, "originalitat": 3, "sorpresa": 4, "claredat": 3, "imatge": 4, "relat": 4, "confirmades": ["dificultat"] },
   "vida": ["turbina", "pantalla"],
   "mapa": [
     "####################",

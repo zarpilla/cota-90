@@ -2,7 +2,7 @@
   "nom": "La canonada",
   "qui": "iri",
   "ambient": "bombes",
-  "dificultat": 1,
+  "valoracio": { "dificultat": 1, "originalitat": 2, "sorpresa": 1, "claredat": 5, "imatge": 3, "relat": 2 },
   "vida": ["peixos", "vapor"],
   "mapa": [
     "####################",

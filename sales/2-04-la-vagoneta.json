@@ -2,7 +2,7 @@
   "nom": "La vagoneta",
   "qui": "vet",
   "ambient": "maquines",
-  "dificultat": 2,
+  "valoracio": { "dificultat": 2, "originalitat": 2, "sorpresa": 2, "claredat": 4, "imatge": 3, "relat": 2 },
   "vida": ["turbina", "giratori"],
   "mapa": [
     "####################",

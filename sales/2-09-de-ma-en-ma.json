@@ -2,8 +2,7 @@
   "nom": "De mà en mà",
   "qui": "iri",
   "ambient": "bombes",
-  "dificultat": 3,
-  "dificultat_confirmada": true,
+  "valoracio": { "dificultat": 3, "originalitat": 3, "sorpresa": 3, "claredat": 3, "imatge": 3, "relat": 2, "confirmades": ["dificultat"] },
   "vida": ["ombra", "regalim"],
   "mapa": [
     "####################",

@@ -2,7 +2,7 @@
   "nom": "El reflex",
   "qui": "vet",
   "ambient": "maquines",
-  "dificultat": 3,
+  "valoracio": { "dificultat": 3, "originalitat": 2, "sorpresa": 3, "claredat": 3, "imatge": 4, "relat": 2 },
   "vida": ["turbina", "rata"],
   "mapa": [
     "####################",

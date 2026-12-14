@@ -1,0 +1,88 @@
+{
+  "nom": "Tanca la porta",
+  "qui": "iri",
+  "ambient": "poble",
+  "valoracio": { "dificultat": 3, "originalitat": 4, "sorpresa": 4, "claredat": 3, "imatge": 4, "relat": 2 },
+  "vida": [
+    "peixos",
+    "regalim"
+  ],
+  "mapa": [
+    "####################",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#S.V.U...........X.#",
+    "######.....##...####",
+    "######....###...####",
+    "#.....#######.F.####",
+    "#.....##############",
+    "####################"
+  ],
+  "peces": {
+    "V": {
+      "tipus": "clau",
+      "uneix": [
+        "pati",
+        "pou"
+      ]
+    },
+    "U": {
+      "tipus": "clau",
+      "uneix": [
+        "pati",
+        "celler"
+      ]
+    },
+    "F": {
+      "tipus": "bloc",
+      "material": "fusta"
+    }
+  },
+  "basses": [
+    {
+      "id": "pati",
+      "x0": 6,
+      "x1": 11,
+      "nivells": [
+        4.95
+      ],
+      "fons": 3
+    },
+    {
+      "id": "pou",
+      "x0": 13,
+      "x1": 16,
+      "nivells": [
+        2
+      ],
+      "fons": 2
+    },
+    {
+      "id": "celler",
+      "x0": 1,
+      "x1": 6,
+      "nivells": [
+        1
+      ],
+      "fons": 1
+    }
+  ],
+  "frases": [
+    {
+      "qui": "iri",
+      "diu": "Dues claus. A casa en tenim una i ja goteja."
+    }
+  ],
+  "pistes": [
+    "Al pou hi vols aigua. Al pati, no.",
+    "Una clau oberta es pot tornar a tancar: l'aigua que ha passat s'hi queda.",
+    "Primer omple el pou, tanca'l, i després buida el pati al celler."
+  ],
+  "sense_solucio_si_falta": [
+    "V",
+    "U",
+    "F"
+  ]
+}

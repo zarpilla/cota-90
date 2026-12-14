@@ -2,7 +2,7 @@
   "nom": "El moll",
   "qui": "vet",
   "ambient": "servei",
-  "dificultat": 1,
+  "valoracio": { "dificultat": 1, "originalitat": 1, "sorpresa": 1, "claredat": 5, "imatge": 3, "relat": 3 },
   "vida": ["llum_falla", "peixos"],
   "mapa": [
     "####################",

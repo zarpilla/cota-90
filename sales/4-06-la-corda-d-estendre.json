@@ -1,0 +1,92 @@
+{
+  "nom": "La corda d'estendre",
+  "qui": "iri",
+  "ambient": "poble",
+  "valoracio": { "dificultat": 3, "originalitat": 3, "sorpresa": 3, "claredat": 4, "imatge": 5, "relat": 3 },
+  "vida": [
+    "peixos",
+    "bandera"
+  ],
+  "mapa": [
+    "####################",
+    "#.............#....#",
+    "#.............#....#",
+    "#.............######",
+    "#........bbbb......#",
+    "#S.................#",
+    "####....#........X.#",
+    "#####..V#....#######",
+    "#####.F.#....#######",
+    "#########....#######",
+    "####################"
+  ],
+  "peces": {
+    "b": {
+      "tipus": "barra"
+    },
+    "V": {
+      "tipus": "clau",
+      "uneix": [
+        "diposit",
+        "pou"
+      ]
+    },
+    "F": {
+      "tipus": "bloc",
+      "material": "fusta"
+    }
+  },
+  "basses": [
+    {
+      "id": "pou",
+      "x0": 4,
+      "x1": 8,
+      "nivells": [
+        2
+      ],
+      "fons": 2
+    },
+    {
+      "id": "carrer",
+      "x0": 9,
+      "x1": 13,
+      "nivells": [
+        3
+      ],
+      "fons": 1
+    },
+    {
+      "id": "diposit",
+      "x0": 15,
+      "x1": 19,
+      "nivells": [
+        9.85
+      ],
+      "fons": 8
+    }
+  ],
+  "frases": [
+    {
+      "qui": "iri",
+      "diu": "Hi ha corda d'estendre."
+    },
+    {
+      "qui": "vet",
+      "diu": "I roba?"
+    },
+    {
+      "qui": "iri",
+      "diu": "Moll tot. No s'asseca."
+    }
+  ],
+  "pistes": [
+    "La corda és massa amunt per arribar-hi saltant de terra.",
+    "La clau és massa amunt si no et poses a sobre d'alguna cosa.",
+    "Posa la caixa sota la clau, puja-hi i obre: pujareu totes dues."
+  ],
+  "sense_solucio_si_falta": [
+    "b",
+    "V",
+    "F"
+  ]
+}

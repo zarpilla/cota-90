@@ -1,0 +1,111 @@
+{
+  "nom": "Tres cellers",
+  "qui": "iri",
+  "ambient": "poble",
+  "valoracio": { "dificultat": 4, "originalitat": 5, "sorpresa": 5, "claredat": 2, "imatge": 4, "relat": 2 },
+  "vida": [
+    "plancton",
+    "ombra"
+  ],
+  "mapa": [
+    "####################",
+    "#..............J...#",
+    "#..............J...#",
+    "#..............J...#",
+    "#..............J.X.#",
+    "L.S..U.V......R#####",
+    "#########.F.########",
+    "#########...########",
+    "#....#..#...########",
+    "#....#..############",
+    "####################"
+  ],
+  "peces": {
+    "L": {
+      "tipus": "raig",
+      "mena": "llum",
+      "cap": "dreta"
+    },
+    "R": {
+      "tipus": "receptor",
+      "obre": [
+        "J"
+      ]
+    },
+    "J": {
+      "tipus": "reixa"
+    },
+    "U": {
+      "tipus": "clau",
+      "uneix": [
+        "mig",
+        "celler"
+      ]
+    },
+    "V": {
+      "tipus": "clau",
+      "uneix": [
+        "pou",
+        "mig"
+      ]
+    },
+    "F": {
+      "tipus": "bloc",
+      "material": "fusta"
+    }
+  },
+  "basses": [
+    {
+      "id": "pou",
+      "x0": 9,
+      "x1": 12,
+      "nivells": [
+        4.95
+      ],
+      "fons": 2
+    },
+    {
+      "id": "mig",
+      "x0": 6,
+      "x1": 8,
+      "nivells": [
+        4.95
+      ],
+      "fons": 1
+    },
+    {
+      "id": "celler",
+      "x0": 1,
+      "x1": 5,
+      "nivells": [
+        1
+      ],
+      "fons": 1
+    }
+  ],
+  "frases": [
+    {
+      "qui": "iri",
+      "diu": "La caixa fa ombra a la porta."
+    },
+    {
+      "qui": "vet",
+      "diu": "Doncs abaixa-la."
+    },
+    {
+      "qui": "iri",
+      "diu": "Abaixar-la, sí. Enfonsar-la, no."
+    }
+  ],
+  "pistes": [
+    "Obrir la clau del pou no fa res: el celler del mig ja és ple.",
+    "Si ho buides tot, la caixa queda massa avall per pujar a l'altra banda.",
+    "Buida primer el celler del mig a l'altre, tanca, i llavors deixa que el pou l'ompli."
+  ],
+  "sense_solucio_si_falta": [
+    "U",
+    "V",
+    "F",
+    "R"
+  ]
+}

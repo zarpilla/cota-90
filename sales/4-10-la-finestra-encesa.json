@@ -1,0 +1,130 @@
+{
+  "nom": "La finestra encesa",
+  "qui": "iri",
+  "ambient": "poble",
+  "valoracio": { "dificultat": 2, "originalitat": 3, "sorpresa": 4, "claredat": 5, "imatge": 5, "relat": 5 },
+  "vida": [
+    "plancton",
+    "bombolles"
+  ],
+  "mapa": [
+    "####################",
+    "#.......############",
+    "#S.....V############",
+    "######..#.........##",
+    "######..|.........##",
+    "######.W|.........##",
+    "######..############",
+    "###.....############",
+    "###X...F#...#......#",
+    "#########...#......#",
+    "####################"
+  ],
+  "peces": {
+    "V": {
+      "tipus": "clau",
+      "uneix": [
+        "carrer",
+        "celler"
+      ]
+    },
+    "W": {
+      "tipus": "clau",
+      "uneix": [
+        "carrer",
+        "cisterna"
+      ]
+    },
+    "F": {
+      "tipus": "bloc",
+      "material": "fusta"
+    }
+  },
+  "basses": [
+    {
+      "id": "carrer",
+      "x0": 3,
+      "x1": 8,
+      "nivells": [
+        7.7
+      ],
+      "fons": 2
+    },
+    {
+      "id": "celler",
+      "x0": 9,
+      "x1": 12,
+      "nivells": [
+        1
+      ],
+      "fons": 1
+    },
+    {
+      "id": "cisterna",
+      "x0": 13,
+      "x1": 19,
+      "nivells": [
+        1
+      ],
+      "fons": 1
+    }
+  ],
+  "casa": {
+    "x0": 9,
+    "x1": 18,
+    "y": 5
+  },
+  "frases": [
+    {
+      "qui": "iri",
+      "diu": "Hi soc a sobre. Ara baixo."
+    }
+  ],
+  "trobada": {
+    "y": 5.7,
+    "frases": [
+      {
+        "qui": "iri",
+        "diu": "Juana?"
+      },
+      {
+        "qui": "juana",
+        "diu": "Iri. Fa setmanes que demano un electricista."
+      },
+      {
+        "qui": "iri",
+        "diu": "Què hi fas, aquí?"
+      },
+      {
+        "qui": "juana",
+        "diu": "Càlculs. La Kessel en diu contracte de recerca."
+      },
+      {
+        "qui": "iri",
+        "diu": "I la porta?"
+      },
+      {
+        "qui": "juana",
+        "diu": "Amb tota l'aigua a fora, no s'obre. Primer s'hauria de buidar."
+      },
+      {
+        "qui": "iri",
+        "diu": "Quanta?"
+      },
+      {
+        "qui": "juana",
+        "diu": "Tota."
+      }
+    ]
+  },
+  "pistes": [
+    "Puja a la caixa: la clau és més enllà de la vora.",
+    "Més avall hi ha una altra clau.",
+    "Amb les dues obertes, l'aigua arriba fins a la galeria de baix."
+  ],
+  "sense_solucio_si_falta": [
+    "V",
+    "W",
+    "F"
+  ]
+}

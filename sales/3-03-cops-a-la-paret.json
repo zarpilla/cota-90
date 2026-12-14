@@ -2,7 +2,7 @@
   "nom": "Cops a la paret",
   "qui": "iri+vet",
   "ambient": "bombes",
-  "dificultat": 2,
+  "valoracio": { "dificultat": 2, "originalitat": 3, "sorpresa": 3, "claredat": 4, "imatge": 3, "relat": 3 },
   "vida": ["peixos"],
   "mapa": [
     "#####-----------####",

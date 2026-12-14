@@ -2,7 +2,7 @@
   "nom": "Una i l'altra",
   "qui": "iri+vet",
   "ambient": "servei",
-  "dificultat": 1,
+  "valoracio": { "dificultat": 1, "originalitat": 2, "sorpresa": 2, "claredat": 5, "imatge": 3, "relat": 4 },
   "vida": [
     "peixos",
     "llum_falla"

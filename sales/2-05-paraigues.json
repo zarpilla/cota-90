@@ -2,7 +2,7 @@
   "nom": "Paraigües",
   "qui": "iri",
   "ambient": "bombes",
-  "dificultat": 3,
+  "valoracio": { "dificultat": 3, "originalitat": 3, "sorpresa": 3, "claredat": 4, "imatge": 3, "relat": 2 },
   "vida": ["ombra", "bombolles"],
   "mapa": [
     "######C#####C#######",

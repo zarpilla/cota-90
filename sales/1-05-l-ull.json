@@ -2,7 +2,7 @@
   "nom": "L'ull",
   "qui": "iri",
   "ambient": "galeries",
-  "dificultat": 2,
+  "valoracio": { "dificultat": 2, "originalitat": 2, "sorpresa": 3, "claredat": 4, "imatge": 3, "relat": 3 },
   "vida": ["bombolles", "regalim"],
   "mapa": [
     "####################",

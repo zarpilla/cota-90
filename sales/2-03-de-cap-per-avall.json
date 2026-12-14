@@ -2,7 +2,7 @@
   "nom": "De cap per avall",
   "qui": "iri",
   "ambient": "bombes",
-  "dificultat": 2,
+  "valoracio": { "dificultat": 2, "originalitat": 3, "sorpresa": 4, "claredat": 3, "imatge": 4, "relat": 2 },
   "vida": ["vapor", "peixos"],
   "mapa": [
     "####################",

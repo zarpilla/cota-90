@@ -2,7 +2,7 @@
   "nom": "Fes-me ombra",
   "qui": "vet+iri",
   "ambient": "servei",
-  "dificultat": 2,
+  "valoracio": { "dificultat": 2, "originalitat": 4, "sorpresa": 3, "claredat": 4, "imatge": 4, "relat": 3 },
   "vida": ["rata", "llum_falla"],
   "mapa": [
     "#######C#####D######",

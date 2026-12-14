@@ -2,7 +2,7 @@
   "nom": "Puja tu, baixo jo",
   "qui": "iri+vet",
   "ambient": "poble",
-  "dificultat": 3,
+  "valoracio": { "dificultat": 3, "originalitat": 4, "sorpresa": 4, "claredat": 3, "imatge": 3, "relat": 3 },
   "vida": [
     "plancton",
     "rata"

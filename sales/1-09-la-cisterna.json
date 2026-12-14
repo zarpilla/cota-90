@@ -2,7 +2,7 @@
   "nom": "La cisterna",
   "qui": "iri",
   "ambient": "galeries",
-  "dificultat": 3,
+  "valoracio": { "dificultat": 3, "originalitat": 3, "sorpresa": 3, "claredat": 3, "imatge": 4, "relat": 3 },
   "vida": ["bombolles", "rata"],
   "mapa": [
     "####################",

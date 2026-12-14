@@ -1,9 +1,9 @@
 {
   "nom": "Dues vegades",
-  "qui": "iri",
-  "ambient": "poble",
-  "dificultat": 3,
-  "vida": ["plancton", "ombra"],
+  "qui": "vet",
+  "ambient": "nucli",
+  "valoracio": { "dificultat": 3, "originalitat": 3, "sorpresa": 3, "claredat": 3, "imatge": 3, "relat": 1 },
+  "vida": ["giratori", "pantalla"],
   "mapa": [
     "####################",
     "#..K.........#######",

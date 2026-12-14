@@ -1,0 +1,104 @@
+{
+  "nom": "Fer el pont",
+  "qui": "vet",
+  "ambient": "maquines",
+  "valoracio": { "dificultat": 3, "originalitat": 4, "sorpresa": 4, "claredat": 3, "imatge": 4, "relat": 3 },
+  "vida": [
+    "espurnes",
+    "pantalla"
+  ],
+  "mapa": [
+    "####################",
+    "################...#",
+    "###------U-#---W...#",
+    "#..=.....G=.=..J...#",
+    "#..=.....G=.=..J...#",
+    "#S.P....VG=.Q..J.X.#",
+    "###E#...##-#E#######",
+    "###--..----#########",
+    "####################",
+    "####################",
+    "####################"
+  ],
+  "peces": {
+    "P": {
+      "tipus": "fusible",
+      "ple": true
+    },
+    "Q": {
+      "tipus": "fusible",
+      "ple": false
+    },
+    "E": {
+      "tipus": "font"
+    },
+    "U": {
+      "tipus": "motor",
+      "obre": [
+        "G"
+      ]
+    },
+    "W": {
+      "tipus": "motor",
+      "obre": [
+        "J"
+      ]
+    },
+    "G": {
+      "tipus": "reixa"
+    },
+    "J": {
+      "tipus": "reixa"
+    },
+    "V": {
+      "tipus": "clau",
+      "uneix": [
+        "diposit",
+        "fossat"
+      ]
+    }
+  },
+  "basses": [
+    {
+      "id": "fossat",
+      "x0": 5,
+      "x1": 8,
+      "nivells": [
+        3
+      ],
+      "fons": 3
+    },
+    {
+      "id": "diposit",
+      "x0": 16,
+      "x1": 19,
+      "nivells": [
+        9.6
+      ],
+      "fons": 8
+    }
+  ],
+  "frases": [
+    {
+      "qui": "vet",
+      "diu": "M'emporto el fusible i es tanca la porta."
+    },
+    {
+      "qui": "iri",
+      "diu": "Doncs deixa'l."
+    },
+    {
+      "qui": "vet",
+      "diu": "El necessito a l'altra banda."
+    }
+  ],
+  "pistes": [
+    "La primera porta vol corrent, però tant li fa per on li arribi.",
+    "L'aigua també condueix, si arriba als dos borns del fossat.",
+    "Passa el fossat amb el fusible quan encara és sec, i omple'l des de l'altra banda."
+  ],
+  "sense_solucio_si_falta": [
+    "P",
+    "V"
+  ]
+}

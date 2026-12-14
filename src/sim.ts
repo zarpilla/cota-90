@@ -34,6 +34,7 @@ export const MATERIALS: Record<Material, { sura: boolean; pes: number; calat?: n
 type Cap = 'dreta' | 'esquerra' | 'amunt' | 'avall';
 export type Peca =
   | { tipus: 'roda'; mou: string[] }                          // cada cop que gira, aquestes basses passen al nivell següent
+  | { tipus: 'clau'; uneix: [string, string] }                // clau de pas entre dues basses: oberta, l'aigua s'hi reparteix fins que queda igualada; tancada, cadascuna es queda la que té
   | { tipus: 'palanca'; gravetat?: boolean; commuta?: string[]; mou?: string[] }   // gira la gravetat, engega i apaga raigs, o mou plataformes
   | { tipus: 'plataforma'; recorregut: [number, number]; sola?: number }   // va (caselles a la dreta, caselles amunt) amb el que porti a sobre; sola: va i torna sense palanca, i a cada punta s'atura aquests segons
   | { tipus: 'barra' }                                        // l'Iri s'hi penja (la Vet, no)
@@ -42,25 +43,29 @@ export type Peca =
   | { tipus: 'receptor'; obre: string[] }                     // mentre hi toca la llum (massís)
   | { tipus: 'motor'; obre: string[]; mou?: string[] }        // mentre li arriba el corrent (massís); mou: plataformes soles, que sense corrent no surten
   | { tipus: 'font' }                                         // d'on surt el corrent (massís)
-  | { tipus: 'raig'; mena: 'llum' | 'camera'; cap: Cap; corrent?: boolean }   // massís; la càmera atrapa qui hi passa
+  | { tipus: 'raig'; mena: 'llum' | 'camera'; cap: Cap; corrent?: boolean; finestra?: boolean }   // massís; la càmera atrapa qui hi passa
   | { tipus: 'plat'; parella: string; puja: number }          // contrapès: quan la parella pesa més, aquest puja (o baixa, si és negatiu)
   | { tipus: 'reixa'; cal?: 'una' | 'tot' }                   // s'obre amb una de les coses que l'obren, o les demana totes
   | { tipus: 'bloc'; material: Material };
 export type Qui = 'iri' | 'vet';
+/** Notes d'1 a 5, per comparar sales (què vol dir cada una, al README). `confirmades`: les que ha dit algú que l'ha jugada; la resta són estimacions. */
+export const NOTES = ['dificultat', 'originalitat', 'sorpresa', 'claredat', 'imatge', 'relat'] as const;
+export type Valoracio = Record<(typeof NOTES)[number], number> & { confirmades?: (typeof NOTES)[number][] };
 export interface Sala {
   nom: string;
   qui: Qui | 'iri+vet' | 'vet+iri';   // qui hi juga; si són dues, la primera surt a S i l'altra a s
   ambient: string;               // com és la sala: dades/ambients.json
-  mapa: string[];                // # massís, % reixeta (massís, però hi passa la llum), - cable dins del massís, = cable a
+  mapa: string[];                // # massís, % reixeta i | vidre (massissos, però hi passa la llum), - cable dins del massís, = cable a
                                  // l'aire, . buit, S entrada, X sortida (n'hi pot haver més d'una); la resta de lletres, a `peces`
   peces: Record<string, Peca>;
   basses: { id: string; x0: number; x1: number; fons?: number; nivells: number[] }[];   // comença al primer nivell; fons: cal si n'hi ha una a sobre de l'altra
   vida: string[];                // el que s'hi mou sol: els noms són a src/vida.ts
   pistes: string[];
   frases?: { qui: Qui; diu: string }[];   // el que es diuen en entrar-hi
+  casa?: { x0: number; x1: number; y: number };   // una casa on viu algú: de x0 a x1 (sense incloure-la), amb el terra a y. Només és dibuix
+  trobada?: { y: number; frases: { qui: Qui | 'juana'; diu: string }[] };   // el que es diuen quan qui juga baixa fins aquí
   sense_caigudes?: boolean;      // aquí es cau a poc a poc i ningú no es fa mal (sales amb gravetat)
-  dificultat?: number;           // d'1 (ensenya una cosa) a 5; confirmada: ho ha dit algú que l'ha jugada, i no és només una estimació
-  dificultat_confirmada?: boolean;
+  valoracio?: Valoracio;
   sense_solucio_si_falta: string[];   // peces imprescindibles: ho comprova eines/comprova.ts
 }
 export interface Entrada { dir: -1 | 0 | 1; salta: boolean; usa: boolean; canvia?: boolean }
@@ -79,6 +84,7 @@ export interface Estat extends Cos {
   mogudes: string[]; avanc: number[];   // plataformes: les lletres que són (o van) a l'altra punta, i quantes caselles ha fet cadascuna
   rellotge: number[]; fusibles: boolean[];   // quanta estona fa que cada plataforma sola és a la punta; quines caixes de fusible són plenes
   girat: boolean; apagats: string[]; plats: number[];          // plats: quant s'ha desplaçat cada parella de contrapesos
+  claus: string[]; fites: number[];   // claus de pas obertes, i fins on ha d'arribar l'aigua de cada bassa
   mal: '' | 'aigua' | 'caiguda' | 'vista'; fet: boolean;
 }
 export interface Tram { x0: number; y0: number; x1: number; y1: number }
@@ -119,12 +125,12 @@ export class Mon {
       this.tiles[y] = []; this.cables[y] = [];
       for (let x = 0; x < W; x++) {
         const c = sala.mapa[H - 1 - y][x];
-        this.tiles[y][x] = '#%-'.includes(c) ? c : '';
+        this.tiles[y][x] = '#%-|'.includes(c) ? c : '';
         this.cables[y][x] = c === '-' || c === '=';
         if (c === 'S') s = [x, y];
         else if (c === 's') s2 = [x, y];
         else if (c === 'X') this.sortides.push([x, y]);
-        else if (!'#%-=.'.includes(c)) {
+        else if (!'#%-|=.'.includes(c)) {
           const p = sala.peces[c] ?? falla(`la lletra «${c}» del mapa no és a «peces»`);
           const f = { x, y, lletra: c };
           if (p.tipus === 'bloc') blocs.push({ material: p.material, x, y, vx: 0, vy: 0, desti: null });
@@ -136,7 +142,7 @@ export class Mon {
           } else if (p.tipus === 'plat') { plats.set(c, blocs.length); blocs.push({ material: 'plat', x, y, vx: 0, vy: 0, desti: null }); }
           else {
             this.fixes.push(f);
-            if (p.tipus === 'roda' || p.tipus === 'palanca') this.comandaments.push(f);
+            if (p.tipus === 'roda' || p.tipus === 'palanca' || p.tipus === 'clau') this.comandaments.push(f);
             else if (p.tipus === 'fusible') { this.comandaments.push(f); this.caixes.push(f); }
             else if (p.tipus === 'barra') this.barres.push(f);
             else if (p.tipus === 'reixa') this.reixes.push(f);
@@ -148,6 +154,10 @@ export class Mon {
     }
     for (const [l, p] of Object.entries(sala.peces)) {
       if (p.tipus === 'roda') for (const id of p.mou) if (!sala.basses.some((b) => b.id === id)) falla(`cap bassa es diu «${id}»`);
+      if (p.tipus === 'clau') for (const id of p.uneix) {
+        const b = sala.basses.find((q) => q.id === id) ?? falla(`cap bassa es diu «${id}»`);
+        if (b.nivells.length > 1) falla(`la bassa «${id}» va amb clau de pas: només pot tenir el nivell del principi`);
+      }
       if ('obre' in p) for (const r of p.obre) {
         if (sala.peces[r]?.tipus !== 'reixa') falla(`«${r}» no és cap reixa`);
         this.obridors.set(r, [...(this.obridors.get(r) ?? []), ...this.fixes.filter((f) => f.lletra === l)]);
@@ -168,12 +178,12 @@ export class Mon {
     const cos = (qui: Qui, [x, y]: [number, number]): Cos => ({ qui, x: x + 0.5, y, vx: 0, vy: 0, cara: 1, terra: true, sobre: -1, coiot: 0, cim: y, empeny: 0, alerta: 0, prepara: 0, pausa: 0, puja: null, duu: -1, penja: false, solta: 0, fusible: false });
     this.e = {
       ...cos(noms[0], s), altra: s2 ? cos(noms[1], s2) : null, blocs,
-      nivells: sala.basses.map((b) => b.nivells[0]), fases: sala.basses.map(() => 0), obertes: [], girat: false, apagats: [],
+      nivells: sala.basses.map((b) => b.nivells[0]), fases: sala.basses.map(() => 0), obertes: [], girat: false, apagats: [], claus: [], fites: sala.basses.map((b) => b.nivells[0]),
       mogudes: [], avanc: this.plataformes.map(() => 0), rellotge: this.plataformes.map(() => 0), fusibles: this.caixes.map((c) => (sala.peces[c.lletra] as { ple: boolean }).ple), plats: this.parelles.map(() => 0), mal: '', fet: false,
     };
   }
 
-  copia(): Estat { const e = this.e; return { ...e, altra: e.altra && { ...e.altra }, nivells: [...e.nivells], fases: [...e.fases], obertes: [...e.obertes], apagats: [...e.apagats], plats: [...e.plats], mogudes: [...e.mogudes], avanc: [...e.avanc], rellotge: [...e.rellotge], fusibles: [...e.fusibles], blocs: e.blocs.map((b) => ({ ...b })) }; }
+  copia(): Estat { const e = this.e; return { ...e, altra: e.altra && { ...e.altra }, nivells: [...e.nivells], fases: [...e.fases], obertes: [...e.obertes], claus: [...e.claus], fites: [...e.fites], apagats: [...e.apagats], plats: [...e.plats], mogudes: [...e.mogudes], avanc: [...e.avanc], rellotge: [...e.rellotge], fusibles: [...e.fusibles], blocs: e.blocs.map((b) => ({ ...b })) }; }
 
   /** Totes les que hi ha a la sala: primer la que porta qui juga. */
   cossos(): Cos[] { return this.e.altra ? [this.e, this.e.altra] : [this.e]; }
@@ -195,7 +205,26 @@ export class Mon {
     let i = -1; this.sala.basses.forEach((b, k) => { if (x >= b.x0 && x < b.x1 && y > (b.fons ?? 0) - 0.5 && (i < 0 || (b.fons ?? 0) > (this.sala.basses[i].fons ?? 0))) i = k; });
     return i < 0 ? null : this.e.nivells[i];
   }
-  aiguaQuieta(): boolean { return this.sala.basses.every((b, i) => Math.abs(this.e.nivells[i] - b.nivells[this.e.fases[i]]) < EPS); }
+  aiguaQuieta(): boolean { return this.sala.basses.every((_, i) => Math.abs(this.e.nivells[i] - this.e.fites[i]) < EPS); }
+  /** Quanta aigua hi cap fins a aquest nivell, comptant el massís que hi hagi a dins (els blocs, no). */
+  private volum(i: number, nivell: number): number {
+    const b = this.sala.basses[i]; let v = 0;
+    for (let y = b.fons ?? 0; y < nivell && y < H; y++) for (let x = b.x0; x < b.x1; x++) if (this.tiles[y][x] === '') v += Math.min(1, nivell - y);
+    return v;
+  }
+  /** Les basses unides per claus obertes queden totes al mateix nivell, sense que se'n perdi ni una gota. */
+  private reparteix(): void {
+    const e = this.e, grup = this.sala.basses.map((_, i) => i), de = (id: string) => this.sala.basses.findIndex((b) => b.id === id);
+    for (const l of e.claus) { const [a, b] = (this.sala.peces[l] as { uneix: [string, string] }).uneix.map((id) => grup[de(id)]); grup.forEach((g, i) => { if (g === b) grup[i] = a; }); }
+    for (const g of new Set(grup)) {
+      const qui = grup.flatMap((q, i) => (q === g ? [i] : [])); if (qui.length < 2) continue;
+      const tota = qui.reduce((t, i) => t + this.volum(i, e.fites[i]), 0); let a = 0, b: number = H;
+      for (let k = 0; k < 40; k++) { const n = (a + b) / 2; if (qui.reduce((t, i) => t + this.volum(i, n), 0) < tota) a = n; else b = n; }
+      for (const i of qui) e.fites[i] = Math.max(Math.round(b * 1000) / 1000, this.terraDe(i));
+    }
+  }
+  /** El terra més baix d'una bassa: buida, l'aigua és aquí. */
+  terraDe(i: number): number { const b = this.sala.basses[i]; let y = b.fons ?? 0; while (y < H && !this.tiles[y].slice(b.x0, b.x1).includes('')) y++; return y; }
   quiet(): boolean { return this.aiguaQuieta() && this.plataformes.every((_, k) => this.e.avanc[k] === this.meta(k)) && this.e.blocs.every((b) => b.desti === null && Math.abs(b.vy) < EPS); }
 
   /** Es pot fer anar ara? Les rodes i palanques, quan tot és quiet (les plataformes que van soles no compten: no paren mai).
@@ -262,7 +291,7 @@ export class Mon {
       for (let volta = 0; volta < 12; volta++) {
         // el primer massís, casella a casella
         let cx = Math.floor(x + dx * 0.01), cy = Math.floor(y + dy * 0.01);
-        while (cx >= 0 && cx < W && cy >= 0 && cy < H && (this.tiles[cy][cx] === '' || this.tiles[cy][cx] === '%') && !this.tancada(cx, cy)) { cx += dx; cy += dy; }
+        while (cx >= 0 && cx < W && cy >= 0 && cy < H && (this.tiles[cy][cx] === '' || '%|'.includes(this.tiles[cy][cx])) && !this.tancada(cx, cy)) { cx += dx; cy += dy; }
         let d = dx ? (dx > 0 ? cx - x : x - cx - 1) : dy > 0 ? cy - y : y - cy - 1, qui = -1;
         blocs.forEach((b, i) => {
           if (i === ultim) return;
@@ -427,7 +456,8 @@ export class Mon {
     const ma = t.usa ? this.aMa() : null;
     if (ma && this.llesta(ma)) {
       const p = this.sala.peces[ma.lletra];
-      if (p.tipus === 'roda') this.sala.basses.forEach((b, i) => { if (p.mou.includes(b.id)) e.fases[i] = (e.fases[i] + 1) % b.nivells.length; });
+      if (p.tipus === 'roda') this.sala.basses.forEach((b, i) => { if (p.mou.includes(b.id)) { e.fases[i] = (e.fases[i] + 1) % b.nivells.length; e.fites[i] = b.nivells[e.fases[i]]; } });
+      if (p.tipus === 'clau') { e.claus = e.claus.includes(ma.lletra) ? e.claus.filter((l) => l !== ma.lletra) : [...e.claus, ma.lletra]; this.reparteix(); }
       if (p.tipus === 'fusible') { const i = this.caixes.indexOf(ma); e.fusibles[i] = !e.fusibles[i]; e.fusible = !e.fusible; }
       if (p.tipus === 'palanca') {
         for (const l of p.commuta ?? []) e.apagats = e.apagats.includes(l) ? e.apagats.filter((o) => o !== l) : [...e.apagats, l];
@@ -438,15 +468,17 @@ export class Mon {
           e.girat = !e.girat;
         }
       }
-      this.succeeix(p.tipus as 'roda' | 'palanca' | 'fusible');
+      this.succeeix(p.tipus === 'clau' ? 'roda' : p.tipus as 'roda' | 'palanca' | 'fusible');
     }
-    this.sala.basses.forEach((b, i) => {
-      const d = b.nivells[e.fases[i]] - e.nivells[i], pas = VEL_AIGUA * DT;
-      e.nivells[i] = Math.abs(d) <= pas ? b.nivells[e.fases[i]] : e.nivells[i] + Math.sign(d) * pas;
+    const puja = VEL_AIGUA * DT, falta = Math.max(0, ...e.fites.map((f, i) => Math.abs(f - e.nivells[i])));
+    e.fites.forEach((f, i) => {
+      const d = f - e.nivells[i];
+      if (e.claus.length) e.nivells[i] = falta <= puja ? f : e.nivells[i] + (d * puja) / falta;      // (el que baixa d'un costat puja de l'altre, i acaben alhora)
+      else e.nivells[i] = Math.abs(d) <= puja ? f : e.nivells[i] + Math.sign(d) * puja;
     });
     // 2 · Els blocs (i qui hi va a sobre)
     this.mouBlocs();
-    for (const o of this.cossos()) if (o.sobre >= 0) { const b = e.blocs[o.sobre]; if (Math.abs(b.x + 0.5 - o.x) < 0.5 + AMPLE / 2) o.y = b.y + 1; }
+    for (const o of this.cossos()) if (o.sobre >= 0) { const b = e.blocs[o.sobre]; if (Math.abs(b.x + 0.5 - o.x) < 0.5 + AMPLE / 2) { if (b.y + 1 < o.y && this.xoca(o.x, b.y + 1) === 'mur') o.sobre = -1; else o.y = b.y + 1; } }      // (si baixa i té un peu en una vora, s'hi queda)
     for (const o of this.cossos()) if (!o.puja) e.blocs.forEach((b, i) => {
       if (o.sobre === i || o.x + AMPLE / 2 <= b.x + 0.02 || o.x - AMPLE / 2 >= b.x + 0.98) return;
       const puja = b.y + 1 - o.y;

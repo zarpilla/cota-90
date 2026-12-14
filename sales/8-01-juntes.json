@@ -2,7 +2,7 @@
   "nom": "Juntes",
   "qui": "iri+vet",
   "ambient": "bombes",
-  "dificultat": 4,
+  "valoracio": { "dificultat": 4, "originalitat": 4, "sorpresa": 4, "claredat": 2, "imatge": 3, "relat": 3 },
   "vida": [
     "ombra",
     "vapor"
