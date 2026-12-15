@@ -46,7 +46,8 @@
   #segell{position:absolute;right:max(2.5vw,env(safe-area-inset-right));bottom:max(3vh,env(safe-area-inset-bottom));margin:0;display:flex;align-items:center;gap:.55em;font:700 18px/1 "Pixelify Sans","Courier New",monospace;letter-spacing:.02em;color:#ece7dc;text-shadow:0 1px 6px #000}
   #segell svg{width:24px;height:24px;flex:none;filter:drop-shadow(0 1px 3px #000)}#segell b{font-weight:inherit}#segell b span{color:#9cc46a}
   @media (min-height:800px){#segell{font-size:26px}#segell svg{width:36px;height:36px}}
-  #sales{position:fixed;inset:0;z-index:3;background:#071416f5;overflow-y:auto;touch-action:pan-y;padding:max(5vh,20px) max(6vw,env(safe-area-inset-left));box-sizing:border-box}
+  #sales{position:fixed;inset:0;z-index:3;background:#071416f5;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow-y:auto;touch-action:pan-y;padding:max(5vh,20px) max(6vw,env(safe-area-inset-left));box-sizing:border-box}
+  body:has(#sales:not([hidden])) #menu{visibility:hidden}      /* (si no, el menú de la portada es llegeix a través de la llista) */
   #sales header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1em}
   #sales h2{margin:0;font:400 clamp(26px,5vh,46px)/1.1 "Saira Stencil One",sans-serif}
   #sales h3{margin:1.5em 0 .5em;font-size:22px;font-weight:700}#sales h3 small{font-weight:500;opacity:.7;font-size:17px;margin-left:.4em}
