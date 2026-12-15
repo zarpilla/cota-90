@@ -56,5 +56,5 @@ export class Escena {
 /** El cartell amb el nom del capítol. */
 export async function cartell(n: number): Promise<void> {
   const c = el('capitol'); el('cap-num').textContent = omple(T.capitol, n); el('cap-nom').textContent = CAPITOLS[n - 1].nom;
-  c.classList.add('hi'); await espera(2600); c.classList.remove('hi');
+  c.classList.add('hi'); await espera(2600); c.classList.remove('hi'); await espera(500);      // (que s'hagi esvaït del tot abans que es vegi la sala)
 }
