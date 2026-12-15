@@ -115,7 +115,7 @@
   {
     "nom": "Juntes", "fet": true,
     "obertura": [
-      { "on": "presa", "juntes": true, "qui": "vet", "diu": "Les comportes són sota el nucli." },
+      { "on": "presa", "juntes": true, "qui": "vet", "diu": "Les comportes són al poble, sota l'aigua." },
       { "on": "presa", "juntes": true, "qui": "iri", "diu": "Doncs cap avall." },
       { "on": "presa", "juntes": true, "qui": "vet", "diu": "Acabem de pujar." },
       { "on": "fons", "qui": "iri", "diu": "I si les obrim, què passa amb la casa?" },
