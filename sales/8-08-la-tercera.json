@@ -5,7 +5,7 @@
   "ambient": "poble_sec",
   "valoracio": { "dificultat": 5, "originalitat": 4, "sorpresa": 4, "claredat": 3, "imatge": 5, "relat": 4 },
   "davant": [
-    { "que": "roba", "de": [1.2, 9.7], "a": [10.1, 10.1], "cau": 0.7, "z": 4 },
+    { "que": "cable", "de": [1.2, 9.7], "a": [10.1, 10.1], "cau": 0.7, "gruix": 0.07, "z": 4 },
     { "que": "fanal", "de": [20.3, 9.4], "llarg": 3.9, "cap": -1, "z": 3.6 }
   ],
   "vida": ["regalim"],

@@ -5,8 +5,7 @@
   "valoracio": { "dificultat": 2, "originalitat": 3, "sorpresa": 3, "claredat": 4, "imatge": 3, "relat": 4 },
   "davant": [
     { "que": "alga", "de": [5.1, 11.7], "llarg": 6, "z": 4.6 },
-    { "que": "fanal", "de": [-0.3, 9.8], "llarg": 4, "cap": 1, "z": 3.6 },
-    { "que": "joncs", "de": [15.6, -0.5], "alt": 5, "ample": 1.4, "z": 3.6 }
+    { "que": "fanal", "de": [-0.3, 9.8], "llarg": 4, "cap": 1, "z": 3.6 }
   ],
   "vida": [
     "peixos",
