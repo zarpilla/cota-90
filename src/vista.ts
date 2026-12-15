@@ -451,8 +451,8 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
     });
     // --- Decoració ---
     // El número de la sala, on es pugui llegir sencer: res no hi passa per davant. Si no hi cap, més petit.
-    let mida = 1; const onRetol = (d: () => number, k: number, n: number) => [...Array(n)].map(() => [2.6 + d() * 14, 5.2 + d() * 3.4]).find(([x, y]) => lliure(x - 1.2 * k, x + 1.2 * k, y - 0.7 * k, y + 0.7 * k) === 1 && !forats.some((f) => Math.abs(f.x - x) < f.w + 0.2 + 1.3 * k && Math.abs(f.y - y) < f.h + 0.2 + 0.6 * k) && !aPorta(x, y, 0.9 + 1.3 * k, 1 + 0.8 * k) && !rereReixa(x, y, 1.2 * k, 0.6 * k) && y + 0.6 * k < perSobre && amagat(m, x, y, 2.4 * k, 1.1 * k) === 0 && senseRes(m, x, y, 2.4 * k, 1.1 * k) && !m.comandaments.some((c) => Math.abs(c.x + 0.5 - x) < 0.7 + 1.3 * k && Math.abs(c.y + 0.5 - y) < 0.5 + 0.7 * k));
-    let lloc = A.retol ? onRetol(r, 1, 80) : undefined; for (const k of [1, 0.8, 0.62]) if (A.retol && !lloc) { lloc = onRetol(r2, k, 500); mida = k; }
+    let mida = 1; const onRetol = (d: () => number, k: number, n: number) => [...Array(n)].map(() => [2.6 + d() * 14, 5.2 + d() * 3.4]).find(([x, y]) => lliure(x - 1.2 * k, x + 1.2 * k, y - 0.7 * k, y + 0.7 * k) === 1 && !forats.some((f) => Math.abs(f.x - x) < f.w + 0.2 + 1.3 * k && Math.abs(f.y - y) < f.h + 0.2 + 0.6 * k) && !aPorta(x, y, 0.9 + 1.3 * k, 1 + 0.8 * k) && !rereReixa(x, y, 1.2 * k, 0.6 * k) && y + 0.6 * k < perSobre && amagat(m, x, y - 0.1 * k, 2.6 * k, 1.35 * k) === 0 && senseRes(m, x, y, 2.4 * k, 1.1 * k) && !m.comandaments.some((c) => Math.abs(c.x + 0.5 - x) < 0.7 + 1.3 * k && Math.abs(c.y + 0.5 - y) < 0.5 + 0.7 * k));
+    let lloc = A.retol ? onRetol(r, 1, 80) : undefined; for (const k of [1, 0.8, 0.62, 0.5]) if (A.retol && !lloc) { lloc = onRetol(r2, k, 500); mida = k; }
     const net = (x: number, marge: number) => !tapa(x, marge) && Math.abs((lloc?.[0] ?? -9) - x) > 1.5 && !aPorta(x, 0, Math.max(1, marge + 0.7), 99);
     const pilars: number[] = [];
     if (te('pilars')) for (let x = 0.2 + r() * 2; x < W; x += 4 + r() * 2.5) if (net(x, 0.4)) { pilars.push(x); this.caixa(0.5, H, 0.3, M.paret, x, H / 2, -FONS + 0.13); }
@@ -529,14 +529,14 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
     }
     // --- El rètol de la Kessel ---
     if (lloc) {
-      const cv = document.createElement('canvas'); cv.width = 512; cv.height = 256; const q = cv.getContext('2d')!; q.fillStyle = A.fora.que === 'poble' && A.llum === 'fluorescent' ? '#27424a' : '#d9d3c4';
+      const cv = document.createElement('canvas'); cv.width = 512; cv.height = 256; const q = cv.getContext('2d')!; q.fillStyle = A.fora.que === 'poble' && A.llum === 'fluorescent' ? '#1b2f35' : '#d9d3c4';
       q.font = '900 190px "Arial Narrow", "Helvetica Neue", Arial, sans-serif'; q.fillText(String(num + 1).padStart(2, '0'), 10, 168); q.font = '700 34px "Arial Narrow", Arial, sans-serif'; q.fillText(`${T.empresa} · ${T.titol}`.toUpperCase(), 14, 222, 490);
       q.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 900; i++) { q.globalAlpha = r() * 0.6; q.beginPath(); q.arc(r() * 512, r() * 256, r() * 5, 0, 7); q.fill(); }
-      const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; const o = new THREE.Mesh(new THREE.PlaneGeometry(2.5 * mida, 1.25 * mida), new THREE.MeshStandardMaterial({ map: t, transparent: true, opacity: A.fora.que === 'poble' && A.llum === 'fluorescent' ? 0.62 : 0.4, roughness: 1, depthWrite: false })); o.position.set(lloc[0], lloc[1], -FONS + 0.012); o.receiveShadow = true; this.sala.add(o);
+      const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; const o = new THREE.Mesh(new THREE.PlaneGeometry(2.5 * mida, 1.25 * mida), new THREE.MeshStandardMaterial({ map: t, transparent: true, opacity: A.fora.que === 'poble' && A.llum === 'fluorescent' ? 0.82 : 0.4, roughness: 1, depthWrite: false })); o.position.set(lloc[0], lloc[1], -FONS + 0.012); o.receiveShadow = true; this.sala.add(o);
     }
     // --- Els llums ---
     const on = [5, 9, 13, 7, 11, 3, 15].map((v) => v + r() * 2).filter((x) => lliure(x - 0.5, x + 0.5, sostre(x) - 2, sostre(x)) === 1);
-    if (A.llum === 'fluorescent') for (const x of on.filter((x) => !aCasa(x)).filter((x, i) => on.findIndex((y) => Math.abs(y - x) < 4.5) === i).slice(0, 3)) {
+    if (A.llum === 'fluorescent') for (const x of on.filter((x) => !aCasa(x)).filter((x, i) => on.findIndex((y) => Math.abs(y - x) < 4.5) === i).filter((x) => !lloc || Math.abs(lloc[0] - x) > 1.8 || sostre(x) - lloc[1] > 3).slice(0, 3)) {
       const y = sostre(x) - 0.22, v = new THREE.MeshStandardMaterial({ color: '#000', emissive: A.focus[0], emissiveIntensity: 4 }); this.caixa(1.7, 0.08, 0.2, M.cantell, x, y + 0.09, -1.5); const t = this.cilindre(0.035, 1.6, v, x, y, -1.5, 'x'); t.castShadow = false;
       const l = new THREE.PointLight(A.focus[0], 9, 7, 1.7); l.position.set(x, y - 0.35, -1.4); this.sala.add(l); this.bombetes.push({ mat: v, llum: l, e: 4, i: 9 });
     } else if (A.llum !== 'cap' && on.length) {
