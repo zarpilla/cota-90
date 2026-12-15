@@ -69,6 +69,8 @@
   #avis{position:fixed;top:38%;left:50%;transform:translate(-50%,-50%);background:#15171bee;border:1px solid #5aa7c9;border-radius:10px;padding:12px 20px;text-align:center;pointer-events:none}
   #avis .dit{display:none}
   @media (pointer:coarse){#avis .tecla{display:none}#avis .dit{display:inline}}
+  #avis:not(.perduda) .p,#avis.perduda .a{display:none!important}
+  #avis.perduda{border-color:#c9a35a}
   #carrega{position:fixed;inset:0;display:grid;place-content:center;background:#0b0c0e;z-index:6}
   #vel{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .3s;z-index:1}
   #fi{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:radial-gradient(ellipse at center,#0b0c0ed9 0,#0b0c0ed9 28%,#0b0c0e55 75%);text-align:center;padding:20px;z-index:3}
@@ -108,7 +110,7 @@
   <button id="b-surt" data-nom="botons.portada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11.5 8-7 8 7M6.5 9.8V19h11V9.8M12 19v-4.5"/></svg><span aria-hidden="true" data-t="botons.portada"><kbd>Esc</kbd></span></button>
 </div>
 <div id="pista" hidden></div>
-<div id="avis" role="status" hidden><span class="tecla" data-t="avis.tecla"></span><span class="dit" data-t="avis.dit"></span></div>
+<div id="avis" role="status" hidden><span class="tecla a" data-t="avis.tecla"></span><span class="dit a" data-t="avis.dit"></span><span class="tecla p" data-t="avis.perduda_tecla"></span><span class="dit p" data-t="avis.perduda_dit"></span></div>
 <div id="ajuda"><span data-t="ajuda.mou"></span><span id="a-usa"></span><span id="a-deixa" data-t="ajuda.deixa"></span><span id="a-ajup" data-t="ajuda.ajup"></span><span id="a-tots" data-t="ajuda.deixa_ajup"></span><span id="a-canvia" data-t="ajuda.canvia"></span><span data-t="ajuda.enrere"></span></div>
 <div id="tactil">
   <button id="t-esq" data-nom="tactil.esquerra">←</button><button id="t-dre" data-nom="tactil.dreta">→</button>

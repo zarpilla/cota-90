@@ -34,6 +34,19 @@ let passos = 0, canviant = false, mal = 0, tornant = false, espera = false, pist
 vista.sona = (nom, x) => so.toca(nom, nom === 'espurna' ? 0.16 : 0.12, x);
 let trobades = false;                                 // ja s'han dit el que s'havien de dir (camp `trobada`)
 let quieta = 0;                                       // passos que fa que no es mou res: al cap d'un segon, mira si està atrapada
+/** Des d'aquí, la sala encara té solució? Ho mira un altre fil (src/sortida.ts) quan fa una estona que no es mou res: si segur que no
+ *  en té, ho diu, sense presses. Si mentrestant es mou, la resposta ja no val (`demanada`). */
+let sortida: Worker | null = null, demanada = 0, enCurs = false;
+function miraSortida(): void {
+  if (enCurs) { sortida?.terminate(); sortida = null; }
+  if (!sortida) {
+    sortida = new Worker(new URL('./sortida.ts', import.meta.url), { type: 'module' });
+    sortida.onmessage = (ev: MessageEvent<{ id: number; perduda: boolean }>) => { enCurs = false; if (ev.data.id === demanada && ev.data.perduda && mode === 'joc') avisa('perduda'); };
+  }
+  enCurs = true; sortida.postMessage({ id: ++demanada, sala: sales[num], e: mon.copia() });
+}
+/** L'avís del mig: atrapada (no es pot moure d'on és) o perduda (es pot moure, però la sala ja no té solució). */
+const avisa = (com: 'atrapada' | 'perduda' | null) => { $('avis').hidden = !com; $('avis').classList.toggle('perduda', com === 'perduda'); };
 let guio: number[][] | null = null;                   // ?demo: el joc es juga sol amb la solució del comprovador
 
 /** De què és el terra que trepitja. */
@@ -83,7 +96,7 @@ async function obre(n: number, torna = false): Promise<void> {
   const amb = params.get('ambient') ?? sales[n].ambient;
   canviant = true; await vista.vesteix(amb, !!sales[n].casa); canviant = false;
   num = n; mon = new Mon(sales[n]); passat = []; passos = 0; mal = 0; tornant = false; pista = -1; quieta = 0; trobades = false;
-  $('avis').hidden = true; mostraPista(); $('nom').textContent = `${numero(n)} · ${sales[n].nom} · ${quines(n)}`;
+  avisa(null); demanada++; mostraPista(); $('nom').textContent = `${numero(n)} · ${sales[n].nom} · ${quines(n)}`;
   vista.munta(mon, numero(n) - 1); document.body.classList.toggle('dues', !!mon.e.altra); document.body.classList.toggle('barres', mon.barres.length > 0); document.body.classList.toggle('juntes', !!mon.sala.juntes); $('a-usa').textContent = mon.e.juana ? T.ajuda.usa_juana : mon.caixes.length ? T.ajuda.usa_fusible : T.ajuda.usa;
   mon.succeeix = passa; so.posaMusica(amb); mode = 'joc'; document.body.classList.add('joc'); vista.mida();
   if (!torna) { if (CAPITOLS[capDe(n) - 1].fet) partida.sala = ID[n]; desa(); if (sales[n].frases && !demo) void diu(sales[n].frases!); else calla(); }
@@ -262,7 +275,7 @@ function pas(): void {
     if (f.segur) { mon.e = f.e; mon.e = mon.copia(); tornant = false; espera = true; }
     return;
   }
-  if (premut.has('enr')) { quieta = 0; $('avis').hidden = true; if (++passos % 2 === 0) enrere(); espera = true; salta = ajup = 0; usa = canvia = false; return; }
+  if (premut.has('enr')) { quieta = 0; demanada++; $('avis').hidden = true; if (++passos % 2 === 0) enrere(); espera = true; salta = ajup = 0; usa = canvia = false; return; }
   let dir = (premut.has('dre') ? 1 : 0) - (premut.has('esq') ? 1 : 0);
   if (espera) { if (dir === 0) espera = false; else dir = 0; }   // (cal deixar anar la tecla abans de tornar a caminar)
   let t: Entrada = { dir: dir as Entrada['dir'], salta: salta > 0, usa, canvia, ajup: ajup > 0 };
@@ -275,7 +288,9 @@ function pas(): void {
   const dreta = !mon.e.ajupida; mon.pas(t); if (ajup > 0) ajup = mon.e.ajupida === dreta ? 0 : ajup - 1;
   if ((mon.e.vy > 0 && vy <= 0) || mon.e.prepara > 0 || mon.e.puja) salta = 0;
   quieta = !t.dir && !t.salta && mon.e.terra && mon.quiet() ? quieta + 1 : 0;
-  if (quieta === 60 && !guio) $('avis').hidden = !atrapada(sales[num], mon.copia());
+  if (!quieta) demanada++;
+  if (quieta === 60 && !guio) avisa(atrapada(sales[num], mon.copia()) ? 'atrapada' : null);
+  if (quieta === 180 && !guio && $('avis').hidden && !mon.e.fet) miraSortida();
   const tr = sales[num].trobada; if (tr?.y !== undefined && !trobades && mon.e.y <= tr.y && mon.e.terra && mon.quiet()) { trobades = true; const c = sales[num].casa; if (c) mon.e.cara = c.x0 > mon.e.x ? 1 : -1; void diu(tr.frases); }
   if (mon.e.mal) { mal = 0.6; so.toca(mon.e.mal === 'vista' ? 'vista' : mon.e.mal === 'aigua' ? 'ofega' : 'terra_fort', 0.6, mon.e.x); }
   if (mon.e.fet) { so.toca('surt', 0.5, mon.e.x); if (tr && tr.y === undefined && !guio) void esTroben(tr.frases); else void seguent(); }

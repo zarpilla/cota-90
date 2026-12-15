@@ -90,13 +90,16 @@ function tros(m: Mon, o: Cos): string {
   return `~${Math.round(o.y)},${forats + abansDe(m, o) * 100},${on(m.reixes.map((q) => q.x))},${on(m.plataformes.map((q) => q.x))},${on(m.sala.basses.map((b) => b.x0))},${on(m.e.blocs.filter((b) => Math.abs(b.y - o.y) < 0.6).map((b) => b.x))}`;
 }
 
-export function resol(sala: Sala): { passos: string[]; entrades: Pas[]; estats: number } | { estats: number } {
-  const m = new Mon(sala); for (let i = 0; i < 3; i++) m.pas({ dir: 0, salta: false, usa: false });
+/** La solució més curta des del principi o, amb `des`, des d'aquí. Sense solució: `tallat`, si s'ha aturat als `maxim` estats sense acabar de
+ *  provar-ho tot (llavors no se sap). */
+export function resol(sala: Sala, des?: Estat, maxim = 500000): { passos: string[]; entrades: Pas[]; estats: number } | { estats: number; tallat: boolean } {
+  const m = new Mon(sala); if (des) { m.e = des; m.e = m.copia(); } else for (let i = 0; i < 3; i++) m.pas({ dir: 0, salta: false, usa: false });
   const cua: { e: Estat; de: number; nom: string; ref: string; ent: Pas[] }[] = [{ e: m.copia(), de: -1, nom: '', ref: '', ent: [[0, 0, 0], [0, 0, 0], [0, 0, 0]] }];
   const vist = new Set([clau(m, m.e)]);
   const mig = m.plataformes.filter((p) => p.sola).flatMap((p) => [...Array(p.llarg - 1)].flatMap((_, k) => MACROS.filter((q) => q !== 'espera' && q !== 'canvia' && q !== 'ajup').map((q) => `${k + 1}@${q}`)));
   const noms: string[] = [...MACROS, ...new Set(mig)];
-  for (let i = 0; i < cua.length && i < 500000; i++) for (const nom of noms) {
+  let i = 0;
+  for (; i < cua.length && i < maxim; i++) for (const nom of noms) {
     m.e = cua[i].e; m.e = m.copia();
     if (nom === 'canvia' && (!m.e.altra || signe(m) === cua[i].ref)) continue;
     const ent = fes(m, nom);
@@ -111,21 +114,22 @@ export function resol(sala: Sala): { passos: string[]; entrades: Pas[]; estats: 
       return { passos, entrades: entrades.flat(), estats: cua.length };
     }
   }
-  return { estats: cua.length };
+  return { estats: cua.length, tallat: i < cua.length };
 }
 
 /** Des d'aquí, faci el que faci, només pot voltar per quatre o cinc columnes i no arriba a la sortida? (Si en pot sortir
  *  però la sala ja no té solució, no ho diu: això ho ha de descobrir qui juga.) */
 export function atrapada(sala: Sala, e: Estat): boolean {
   const m = new Mon(sala); m.e = e; const inici = m.copia();
-  const cua = [inici], vist = new Set([clau(m, inici)]), columnes = new Set([Math.floor(e.x)]);
+  // (la clau també ha de saber si l'altra s'ha agenollat: si no, «ajup» i després «canvia» semblaria un lloc ja vist, i no provaria de pujar-li a sobre)
+  const k = (o: Estat) => clau(m, o) + (o.altra?.ajupida ? 'J' : ''), cua = [inici], vist = new Set([k(inici)]), columnes = new Set([Math.floor(e.x)]);
   for (let i = 0; i < cua.length; i++) for (const nom of MACROS) {
     m.e = cua[i]; m.e = m.copia();
     if (!fes(m, nom)) continue;
     columnes.add(Math.floor(m.e.x));
     if (m.e.fet || columnes.size > 5 || cua.length > 400) return false;
-    const k = clau(m, m.e);
-    if (!vist.has(k)) { vist.add(k); cua.push(m.copia()); }
+    const q = k(m.e);
+    if (!vist.has(q)) { vist.add(q); cua.push(m.copia()); }
   }
   return true;
 }

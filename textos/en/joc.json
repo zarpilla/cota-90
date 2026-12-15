@@ -42,7 +42,9 @@
   },
   "avis": {
     "tecla": "There's no way out of this one. Hold *Z* to go back.",
-    "dit": "There's no way out of this one. Hold *Back* to go back."
+    "dit": "There's no way out of this one. Hold *Back* to go back.",
+    "perduda_tecla": "The room can't be solved like this any more. Hold *Z* to go back, or press *R* to start over.",
+    "perduda_dit": "The room can't be solved like this any more. Hold *Back* to go back."
   },
   "tactil": {
     "esquerra": "Left",
