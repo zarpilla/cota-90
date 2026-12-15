@@ -23,6 +23,7 @@ export interface Gest {
   penja?: number;                                                   // penjada d'una barra: a quina alçada la té, des dels peus
   ajupida?: 'escala' | 'ma';                                        // agenollada: fa d'esglaó, o allarga la mà cap avall
   fusible?: boolean;                                                // en porta un a la mà
+  agafa?: { x: number; y: number; k: number; estira: number; tira: boolean };   // enfilant-se amb ajuda: on s'agafen les mans; la de dalt tira enrere
 }
 type Bra = [endavant: number, plega: number, obre: number, endins?: number];
 interface Posat { E?: Bra; D?: Bra; cap?: [amunt: number, gir: number, tomba?: number]; tronc?: [number, number]; puntes?: number; taloneja?: number; seu?: number; peus?: [esquerre: number, dret: number]; boca?: number; clau?: number; trena?: number }
@@ -186,6 +187,7 @@ export class Persona {
     const peuE = cap > 0 ? min(0.1, cantell) : max(0.1, cantell + 0.19), peuD = cap > 0 ? min(-0.06, peuE - 0.15) : max(-0.06, cantell + 0.05);
     this.ajup = suau(this.ajup, g.mal === 'caiguda' ? 1.5 : 0, g.mal === 'caiguda' ? 20 : 7, dt);
     const prep = a('prep', g.prepara ? 1 : 0, g.prepara ? 24 : 12), puja = a('puja', g.puja ? 1 : 0, g.puja ? 30 : 16);
+    const ag = g.agafa, tira = ag?.tira ? ag.estira : 0, abocada = ag?.tira ? ag.k - ag.estira : 0;                         // (la de dalt s'aboca per agafar-la i, en estirar, es tira enrere)
     const esforc = a('esforc', g.empeny ? (v < 0.3 ? 1 : 0.45 + 0.25 * g.pes) : 0, 8);                     // (el primer cop, i si pesa, hi posa tot el cos)
     this.quieta = mou || !g.terra || g.empeny || g.prepara || g.ajupida || g.mal ? 0 : this.quieta + dt;
     this.triaGest(g, dt);
@@ -199,7 +201,7 @@ export class Persona {
     const baixa = corre * (0.032 + 0.022 * Math.cos(f * 2 + 0.6)) + push * 0.055 + this.ajup * 0.13 + aire * 0.01 + repos * (0.006 + 0.003 * respira) + vora * (0.008 + 0.022 * nervis) + alto * 0.02
       + prep * 0.10 + esforc * push * 0.035 + seu * 0.405 - puntes * 0.035 + puja * this.enPuja(0.62, 1) * 0.12 * (1 - seu) + this.cedeix * penja + agen * 0.235;
     const inclina = corre * 0.2 + push * 0.4 + tomba2 + this.ajup * 0.4 + aire * (0.12 - cau * 0.2) - alto * 0.08 + ma * 0.12
-      + THREE.MathUtils.clamp(this.acc * 0.013, -0.2, 0.2) * (1 - push) + prep * 0.5 + esforc * push * 0.2 + puja * (0.25 + 0.75 * this.enPuja(0.3, 0.8)) + seu * 0.1 - gg * (P.tronc?.[0] ?? 0) + agen * 1.12;
+      + THREE.MathUtils.clamp(this.acc * 0.013, -0.2, 0.2) * (1 - push) + prep * 0.5 + esforc * push * 0.2 + puja * (0.25 + 0.75 * this.enPuja(0.3, 0.8)) + seu * 0.1 - gg * (P.tronc?.[0] ?? 0) + agen * 1.12 - tira * 0.8 + abocada * 0.3;
     this.grup.position.set(g.x, g.y, 0);
     // (penjada, tot el cos fa de pèndol, agafat per les mans)
     const ang = this.pendol * penja, H = this.barra; this.cos.rotation.x = ang;
@@ -278,6 +280,9 @@ export class Persona {
       }
       if (g.fusible && n === 'D' && !g.empeny && !g.puja) mescla(1 - max(prep, ma, aire, vora) * 0.8, 0.12 + corre * osc * 0.25, 1.25, 0.12);     // (el porta davant, a la vista)
       if (agen > 0.01) mescla(agen, inclina + (n === 'D' ? 0.55 + 0.1 * allarga : 0.35), 0.35 - 0.25 * (n === 'D' ? allarga : 0), 0.08);      // (les mans, al genoll de davant; o la dreta, cap avall)
+      if (ag && ag.k > 0.01 && (ag.tira || n === 'D')) {              // agafades de la mà: la de baix, amb una; la de dalt, amb totes dues
+        const [B, C] = dosOssos(THREE.MathUtils.clamp(((ag.x - g.x) * g.cara) / ESCALA - alS, -0.05, 0.42), espatlla - (ag.y - g.y) / ESCALA, BRAC, AVANT, -1); mescla(ag.k, B + inclina, C, ag.tira ? 0.1 : 0.04);
+      }
       mescla(ofega, 2.5 + Math.sin(this.t * 10 + s) * 0.4, 0.5, 0.3);
       mescla(alto, 2.2, 1.3, 0.45);
       const q = P[n]; let endins = 0; if (q && gg > 0.001) { mescla(gg, q[0], q[1], q[2]); endins = (q[3] ?? 0) * gg; }

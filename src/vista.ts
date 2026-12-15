@@ -25,7 +25,7 @@ const PASSADIS = 1.25, MIG = 0.45;       // darrere de cada porta: quant fa de f
 /** El que una caixa que sura s'aparta d'on la posa la simulació: amunt i avall, i inclinada. Només es veu: no canvia el puzle. */
 interface Sura { y: number; vy: number; a: number; va: number }
 /** Qui hi ha: el bloc que té sota els peus, com queia, i quant la baixa la caixa on va (`resta`: el que falta per igualar-ho). */
-interface Ella { jo: Persona; suport: THREE.Group; fons: number; bloc: number; sota: number; vy: number; baixa: number; resta: number }
+interface Ella { jo: Persona; suport: THREE.Group; fons: number; bloc: number; sota: number; vy: number; baixa: number; resta: number; aparta: number }   // aparta: agenollada a la vora, recula perquè hi càpiga la que puja
 const CEDEIX = 0.1, TOMBA = 0.16, TOMBA_MAX = 0.065;   // quant s'enfonsa amb una a sobre, i quant s'inclina segons on trepitja
 const PAS = 3.5, TORN = 0.4;             // creuant una porta: a quina velocitat, i quant triga la segona a passar-hi si és la mateixa
 /** Una porta de la paret del fons: `x` és el mig i `alt`, l'alçada del pas (més baixa si té el sostre a tocar). */
@@ -933,7 +933,7 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
       this.raigs.push({ nucli: fa(0.95), halo: fa(0.2) });
     }
     for (const q of this.elles) this.escena.remove(q.suport);
-    this.elles = m.cossos().map((c) => { const suport = new THREE.Group(), jo = this.persones[c.qui]!; suport.add(jo.grup); this.escena.add(suport); return { jo, suport, fons: m.e.penja ? ZB : 0, bloc: -1, sota: -1, vy: 0, baixa: 0, resta: 0 }; });
+    this.elles = m.cossos().map((c) => { const suport = new THREE.Group(), jo = this.persones[c.qui]!; suport.add(jo.grup); this.escena.add(suport); return { jo, suport, fons: m.e.penja ? ZB : 0, bloc: -1, sota: -1, vy: 0, baixa: 0, resta: 0, aparta: 0 }; });
     this.capgirada = 0; this.gest = 0; this.toca = null; this.marcada = m.e.altra ? 2.5 : 0; for (const b of this.bufs) b.k = 1;
     this.posades(m);
     this.r.shadowMap.needsUpdate = true;
@@ -967,7 +967,7 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
   private ombres: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>[] = [];
   /** L'ombra de sota: de cadascuna i de cada caixa, al terra que té a sota. A l'aire, diu on caurà. */
   private ombreja(m: Mon): void {
-    const e = m.e, coses = [...this.elles.map((q) => { const c = m.cossos().find((o) => o.qui === q.jo.qui)!; return { x: c.x + q.jo.despl, y: c.y, w: 0.78, d: 0.62, z: q.suport.position.z, jo: -1, o: c.penja ? 0.45 : 0.8 }; }), ...e.blocs.map((b, i) => ({ x: b.x + 0.5, y: b.y, w: 1.3, d: 1.65, z: 0, jo: i, o: b.material === 'plat' ? 0 : 0.6 }))];
+    const e = m.e, coses = [...this.elles.map((q) => { const c = m.cossos().find((o) => o.qui === q.jo.qui)!; return { x: c.x + q.jo.despl + q.aparta, y: c.y, w: 0.78, d: 0.62, z: q.suport.position.z, jo: -1, o: c.penja ? 0.45 : 0.8 }; }), ...e.blocs.map((b, i) => ({ x: b.x + 0.5, y: b.y, w: 1.3, d: 1.65, z: 0, jo: i, o: b.material === 'plat' ? 0 : 0.6 }))];
     while (this.ombres.length < coses.length) { const o = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: this.taca, color: '#000', transparent: true, depthWrite: false, fog: false })); o.renderOrder = 2; this.escena.add(o); this.ombres.push(o); }
     this.ombres.forEach((o, n) => {
       const c = coses[n]; o.visible = !!c && c.o > 0 && !this.passa; if (!o.visible) return;
@@ -1004,6 +1004,17 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
   private blocsAbans: number[] = [];      // on era cada bloc (x) a la imatge d'abans: qui va sobre una plataforma no camina
   /** Té un buit al davant? (agenollada, li dona la mà a qui hi ha a baix) */
   private aLaVora(m: Mon, e: Cos): boolean { const c = Math.floor(e.x) + e.cara, y = Math.floor(e.y + 0.01); return !m.massis(c, y) && !m.massis(c, y - 1) && !m.e.blocs.some((b) => Math.abs(b.x - c) < 0.5 && Math.abs(b.y + 1 - e.y) < 0.3); }
+  /** Enfilant-se amb l'altra agenollada a dalt, a la vora: s'agafen de la mà i la de dalt l'estira. Per a totes dues, on són les mans
+   *  (k: quant s'hi agafen; estira: quant tira enrere la de dalt; tira: és la de dalt). */
+  private agafa(m: Mon, e: Cos): Gest['agafa'] {
+    const o = m.cossos().find((q) => q !== e && q.qui !== 'juana'), [puja, dalt] = e.puja ? [e, o] : [o, e];
+    const p = puja?.puja; if (!p || !dalt?.ajupida || p.xm !== undefined) return undefined;
+    const b = p.bloc >= 0 ? m.e.blocs[p.bloc] : null, x1 = p.x1 + (b?.x ?? 0), y1 = p.y1 + (b?.y ?? 0), dir = x1 > p.x0 ? 1 : -1;
+    if (y1 - p.y0 < 1.35 || Math.abs(dalt.y - y1) > 0.12 || Math.abs(dalt.x - x1) > 1.2) return undefined;
+    const ent = THREE.MathUtils.smoothstep, k = ent(p.k, 0, 0.1) * (1 - ent(p.k, 0.7, 0.9));
+    const ap = e === dalt ? 0 : this.elles.find((q) => q.jo.qui === dalt.qui)?.aparta ?? 0;      // (on són les mans de la de dalt, que recula)
+    return { x: x1 - dir * 0.36 + ap, y: THREE.MathUtils.clamp(puja!.y + 1.02, y1 + 0.02, y1 + 0.42), k, estira: ent(p.k, 0.3, 0.7) * k, tira: e === dalt };
+  }
   private estatDe(m: Mon, e: Cos) {
     const jo = e === m.e, ma = jo ? m.aMa() : null, p = e.puja, b = p && p.bloc >= 0 ? m.e.blocs[p.bloc] : null, dir = p ? (p.x1 + (b?.x ?? 0) > p.x0 ? 1 : -1) : 1;
     let mira: [number, number] | null = ma ? [ma.x + 0.5, ma.y + 0.6] : null;
@@ -1014,7 +1025,7 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
       z: 0, rumb: null, prepara: e.prepara > 0, espera: !jo, pes: e.duu >= 0 ? MATERIALS[m.e.blocs[e.duu].material].pes : 1,
       puja: p && { k: p.k, x: p.x1 + (b?.x ?? 0) - dir * 0.29, y: p.y1 + (b?.y ?? 0), alt: p.y1 + (b?.y ?? 0) - p.y0 },
       duta: e.sobre >= 0 ? m.e.blocs[e.sobre].x - (this.blocsAbans[e.sobre] ?? m.e.blocs[e.sobre].x) : 0,
-      x: e.x, y: e.y, cara: e.cara, terra: e.terra, vy: e.vy, ajupida: e.ajupida ? (this.aLaVora(m, e) ? 'ma' as const : 'escala' as const) : undefined, penja: e.penja ? MANS : 0, fusible: e.fusible, empeny: e.empeny > 0.04 && e.terra, vora: this.voraDe(m, e), girat: m.e.girat, mal: m.e.mal, mira, toca: e.aguanta ? this.mansVolant(m, e) : jo && this.gest > 0 ? this.toca : null, ambdues: e.aguanta };
+      x: e.x, y: e.y, cara: e.cara, terra: e.terra, vy: e.vy, ajupida: e.ajupida ? (this.aLaVora(m, e) ? 'ma' as const : 'escala' as const) : undefined, penja: e.penja ? MANS : 0, fusible: e.fusible, empeny: e.empeny > 0.04 && e.terra, vora: this.voraDe(m, e), girat: m.e.girat, mal: m.e.mal, mira, toca: e.aguanta ? this.mansVolant(m, e) : jo && this.gest > 0 ? this.toca : null, ambdues: e.aguanta, agafa: this.agafa(m, e) };
   }
   private mansVolant(m: Mon, e: Cos): [number, number] | null { const v = m.volant(e); return v && [v.x + 0.5 + e.cara * 0.1, v.y + 0.75 + Math.sin(this.t * 2.2) * 0.03]; }
   /** Quant pot baixar una caixa que sura abans de tocar el que té a sota; 0 si no sura. */
@@ -1160,9 +1171,13 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
     this.capgirada += ((e.girat ? 1 : 0) - this.capgirada) * (1 - Math.exp(-dt * 7));
     for (const q of this.elles) {
       const { jo, suport, baixa } = q;
-      const c = m.cossos().find((o) => o.qui === jo.qui)!, mig = 0.45, g = this.estatDe(m, c); jo.anima(g, dt);
+      const c = m.cossos().find((o) => o.qui === jo.qui)!, mig = 0.45, g = this.estatDe(m, c);
       q.fons += ((c.penja ? ZB : 0) - q.fons) * (1 - Math.exp(-dt * (c.penja ? 18 : 9)));     // (la barra és una mica endins: s'hi acosta en agafar-s'hi)
-      jo.grup.position.set(0, -mig, 0); suport.position.set(g.x + jo.despl, m.mon(c.y, 0.9) + mig + avall * baixa, m.e.girat ? -g.z : g.z + q.fons); suport.rotation.x = this.capgirada * Math.PI;
+      const o = m.cossos().find((q2) => q2 !== c && q2.qui !== 'juana'), dx = o ? Math.abs(o.x - c.x) : 9;
+      const aparta = c.ajupida && o && Math.abs(o.y - c.y) < 1.3 && dx < 0.9 && this.aLaVora(m, c) ? -c.cara * Math.min(m.massis(Math.floor(c.x - c.cara * 1.0), Math.floor(c.y + 0.3)) ? 0.25 : 0.6, 0.9 - dx) : 0;      // (si té paret al darrere, poc)
+      q.aparta += (aparta - q.aparta) * (1 - Math.exp(-dt * 6));
+      jo.anima(g, dt);
+      jo.grup.position.set(0, -mig, 0); suport.position.set(g.x + jo.despl + q.aparta, m.mon(c.y, 0.9) + mig + avall * baixa, m.e.girat ? -g.z : g.z + q.fons); suport.rotation.x = this.capgirada * Math.PI;
     }
     this.blocsAbans = m.e.blocs.map((b) => b.x);
     if (passa?.corre) {
