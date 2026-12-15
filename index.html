@@ -79,17 +79,22 @@
   body:not(.dues) #a-canvia,body:not(.barres) #a-deixa,body:not(.juntes) #a-ajup,body.barres.juntes :is(#a-deixa,#a-ajup),body:not(.barres.juntes) #a-tots{display:none}
   [hidden]{display:none!important}
   #tactil{display:none}
+  #segur{position:fixed;visibility:hidden;pointer-events:none;top:env(safe-area-inset-top);right:env(safe-area-inset-right);bottom:env(safe-area-inset-bottom);left:env(safe-area-inset-left)}
   @media (pointer:coarse){
     #ajuda{display:none}
     body.joc #frase{left:max(16px,env(safe-area-inset-left));right:212px;width:auto;max-width:none;transform:none;top:max(8px,env(safe-area-inset-top));bottom:auto;font-size:17px;padding:4px 12px}
     body.parlen #nom{opacity:0}
     button{min-height:40px}
-    #tactil{display:block;--b:clamp(40px,5.7vw,58px);--e:max(6px,env(safe-area-inset-left));--d:max(6px,env(safe-area-inset-right));--s:max(10px,env(safe-area-inset-bottom))}
-    #tactil button{position:fixed;width:var(--b);border-radius:12px;padding:0;font-size:clamp(13px,1.75vw,17px);background:#15171bcc;touch-action:none}
+    #tactil{display:block;--b:clamp(56px,7.6vw,72px);--e:max(6px,env(safe-area-inset-left));--d:max(6px,env(safe-area-inset-right));--s:max(10px,env(safe-area-inset-bottom));--t:max(10px,env(safe-area-inset-top))}
+    #tactil button{position:fixed;width:var(--b);height:var(--b);bottom:var(--s);border-radius:12px;padding:0;font-size:clamp(13px,1.75vw,17px);background:#15171b99;touch-action:none}
     #tactil button.on{background:#e8934a99}
-    #t-esq,#t-dre,#t-usa,#t-salt{bottom:var(--s);height:min(34vh,130px)}#t-enr,#t-canvia{bottom:calc(var(--s) + min(34vh,130px) + 6px);height:min(19vh,74px)}#t-ajup{bottom:calc(var(--s) + min(53vh,204px) + 12px);height:min(15vh,58px)}
-    #t-esq,#t-dre{font-size:26px!important}#t-esq{left:var(--e)}#t-dre{left:calc(var(--e) + var(--b) + 6px)}#t-salt,#t-enr{right:var(--d)}#t-usa,#t-canvia,#t-ajup{right:calc(var(--d) + var(--b) + 6px)}
-    @media (max-aspect-ratio:8/5){#tactil{--b:76px}#tactil button{height:68px;bottom:var(--s);font-size:17px}#tactil :is(#t-enr,#t-canvia){bottom:calc(var(--s) + 74px)}#tactil #t-ajup{right:calc(var(--d) + 2*var(--b) + 12px)}}
+    #t-esq,#t-dre{font-size:26px!important}#t-esq{left:var(--e)}#t-dre{left:calc(var(--e) + var(--b) + 6px)}#t-salt{right:var(--d)}#t-usa{right:calc(var(--d) + var(--b) + 6px)}#t-ajup{left:calc(var(--e) + 2*var(--b) + 12px)}
+    /* (enrere i canvia, a la barra de dalt: a les cantonades de baix només hi ha el que es prem sense parar) */
+    #tactil :is(#t-enr,#t-canvia){top:var(--t);bottom:auto;height:44px;width:84px;border-radius:3px;background:#15171b80}
+    #t-enr{right:calc(16px + 4*44px + 3*2px + 10px)}#t-canvia{right:calc(16px + 4*44px + 3*2px + 10px + 90px)}
+    #nom{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-right:100px;font-size:16px}body.dues #nom{margin-right:190px}
+    body.joc #frase{right:304px}body.joc.dues #frase{right:394px}
+    @media (max-aspect-ratio:8/5){#tactil{--b:76px}#tactil button{font-size:17px}}
     body:not(.dues) #t-canvia,body:not(.juntes) #t-ajup{display:none}
   }
   #gira{display:none;position:fixed;inset:0;z-index:7;background:#0b0c0e;place-content:center;justify-items:center;gap:6px;text-align:center;padding:24px}
@@ -102,6 +107,7 @@
 <body>
 <canvas id="c"></canvas>
 <div id="carrega"></div>
+<div id="segur"></div>
 <div id="enrere"></div>
 <div id="dalt"><span id="nom"></span>
   <button id="b-so" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/><path class="ones" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.3a8 8 0 0 1 0 11.4"/><path class="ratlla" d="m16 9.5 5 5m0-5-5 5"/></svg><span aria-hidden="true"><kbd>M</kbd></span></button>

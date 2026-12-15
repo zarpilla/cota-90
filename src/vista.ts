@@ -107,7 +107,8 @@ export class Vista {
   sona: Sona = () => {};                 // el so de les coses que es mouen soles
   private bufs: { o: THREE.Sprite; vx: number; vy: number; k: number; dura: number; mida: number; op: number }[] = []; private marca!: THREE.Mesh; private marcada = 0;
   private gotes: { o: THREE.Object3D; bassal: THREE.Object3D; ona: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>; x: number; y0: number; y1: number; f: number }[] = [];
-  private marc = { ...quadre(16 / 9), ox: 0, oy: 0 };      // el tros del pla de davant que es veu, i quant se n'aparta el mig de la sala
+  private marc = { ...quadre(16 / 9), ox: 0, oy: 0 };
+  private ara: Mon | null = null;                         // la sala que es veu      // el tros del pla de davant que es veu, i quant se n'aparta el mig de la sala
   private pols!: THREE.Points; private taca!: THREE.Texture;
   private focus: THREE.SpotLight; private hemi: THREE.HemisphereLight; private contra: THREE.DirectionalLight;
   persones: Partial<Record<'iri' | 'vet' | 'juana', Persona>> = {};
@@ -203,20 +204,15 @@ export class Vista {
     return a;
   }
 
-  /** La mida de tot plegat. Amb botons a la pantalla, la sala només ocupa el lloc que deixen lliure: així no hi tapen res. */
+  /** La mida de tot plegat. Amb botons a la pantalla, la sala s'hi acosta tant com pot, però sota els botons i la barra de dalt només
+   *  hi pot quedar paret massissa: res on es camini, es toqui o que s'hagi de veure. */
   mida(): void {
     const w = innerWidth, h = innerHeight, dit = matchMedia('(pointer:coarse)').matches;
     const pr = Math.min(devicePixelRatio, dit ? 1.5 : 2);
     this.r.setPixelRatio(pr); this.r.setSize(w, h, false); this.comp.setPixelRatio(pr); this.comp.setSize(w, h); this.bloom.setSize(w * pr * 0.5, h * pr * 0.5);
     this.cam.aspect = w / h;
     this.marc = { ...quadre(this.cam.aspect), ox: 0, oy: 0 };
-    const bs = dit ? [...document.querySelectorAll('#tactil button')].map((b) => b.getBoundingClientRect()).filter((b) => b.width) : [];
-    if (bs.length) {
-      const sota = matchMedia('(max-aspect-ratio:8/5)').matches, dalt = document.getElementById('dalt')!.getBoundingClientRect().bottom + 2;      // (a les tauletes, els botons van a sota)
-      const x0 = sota ? 0 : Math.max(...bs.filter((b) => b.left < w / 2).map((b) => b.right)) + 5, x1 = sota ? w : Math.min(...bs.filter((b) => b.left > w / 2).map((b) => b.left)) - 5, y1 = sota ? Math.min(...bs.map((b) => b.top)) - 5 : h;
-      const k = Math.min((x1 - x0) / (W + 0.35), (y1 - dalt) / (H - 0.35));
-      this.marc = { w: w / k, h: h / k, d: quadre(16 / 9).d, ox: (w - x0 - x1) / 2 / k, oy: ((dalt + y1) - h) / 2 / k };
-    }
+    if (dit && this.ara) { const q = enquadra(this.ara, w, h); if (q) this.marc = q; }
     this.d = this.marc.d + DAVANT;
     this.cam.updateProjectionMatrix();
     const f = this.escena.fog as THREE.Fog; f.near = this.d + 1.5; f.far = this.d + 24;
@@ -912,6 +908,7 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
   private posades(m: Mon): void { this.elles.forEach((q) => { const c = m.cossos().find((o) => o.qui === q.jo.qui)!; q.jo.teletransporta(this.estatDe(m, c)); }); }
 
   munta(m: Mon, num: number): void {
+    this.ara = m;
     this.blocsAbans = [];
     const fixos = new Set<THREE.Material>([...Object.values(this.mats), ...Object.values(this.encesos), ...[...this.pells.values()].flatMap((p) => Object.values(p))]);
     this.sala.traverse((o) => { if (o instanceof THREE.Mesh || o instanceof THREE.Points) { o.geometry.dispose(); for (const x of [o.material].flat() as THREE.Material[]) if (!fixos.has(x)) { (x as Std).map?.image instanceof HTMLCanvasElement && (x as Std).map!.dispose(); x.dispose(); } } });
@@ -1197,4 +1194,36 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
     this.mal += ((e.mal ? 1 : 0) - this.mal) * (1 - Math.exp(-dt * 9)); this.grau.uniforms.t.value = this.t % 10; this.grau.uniforms.mal.value = this.mal;
     this.comp.render(dt);
   }
+}
+
+/** Al mòbil: l'enquadrament de la sala m, tan a prop com es pugui (en píxels per casella), sense que els botons, el nom de la sala ni les
+ *  vores de la pantalla (la càmera del mòbil, les cantonades) tapin cap casella que no sigui paret massissa. Si la gravetat es pot girar,
+ *  també val per a la sala capgirada. Tan centrada com es pugui. */
+function enquadra(m: Mon, w: number, h: number): { w: number; h: number; d: number; ox: number; oy: number } | null {
+  const M = 4;                                       // (un marge, en píxels)
+  const tapen = [...document.querySelectorAll('#tactil button, #dalt button')].map((b) => b.getBoundingClientRect()).filter((b) => b.width);
+  const nom = document.createRange(); nom.selectNodeContents(document.getElementById('nom')!); const rn = nom.getBoundingClientRect(); if (rn.width) tapen.push(rn);
+  const sg = document.getElementById('segur')!.getBoundingClientRect(), x0 = sg.left + M, x1 = (sg.width ? sg.right : w) - M, y0 = sg.top + M, y1 = (sg.height ? sg.bottom : h) - M;
+  const gira = Object.values(m.sala.peces).some((p) => p.tipus === 'palanca' && p.gravetat);
+  const cs: [number, number][] = [];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (m.tiles[y][x] !== '#') { cs.push([x, y]); if (gira) cs.push([x, H - 1 - y]); }
+  if (!cs.length) return null;
+  const bx0 = Math.min(...cs.map((c) => c[0])), bx1 = Math.max(...cs.map((c) => c[0])) + 1, by0 = Math.min(...cs.map((c) => c[1])), by1 = Math.max(...cs.map((c) => c[1])) + 1;
+  /** On ha de començar el tros que es veu (L: l'esquerra, T: dalt, en caselles) perquè a k píxels per casella no es tapi res; o null. */
+  const prova = (k: number): [number, number] | null => {
+    const fw = w / k, fh = h / k;
+    const Lmin = bx1 - x1 / k, Lmax = bx0 - x0 / k, Tmin = by1 + y0 / k, Tmax = by0 + y1 / k;
+    if (Lmin > Lmax || Tmin > Tmax) return null;
+    const ordena = (a: number, b: number, mig: number) => { const c = Math.min(b, Math.max(a, mig)), v = [c]; for (let i = 1; i < 400; i++) { const p = c - i * 0.05, q = c + i * 0.05; if (p < a && q > b) break; if (p >= a) v.push(p); if (q <= b) v.push(q); } return v; };
+    const Ls = ordena(Lmin, Lmax, (W - fw) / 2), Ts = ordena(Tmin, Tmax, (H + fh) / 2);      // (primer, la sala centrada)
+    for (const T of Ts) for (const L of Ls) {
+      if (cs.every(([x, y]) => { const a = (x - L) * k, b = (T - y - 1) * k; return !tapen.some((r) => a < r.right + M && a + k > r.left - M && b < r.bottom + M && b + k > r.top - M); })) return [L, T];
+    }
+    return null;
+  };
+  let lo = 0, hi = Math.min((x1 - x0) / (bx1 - bx0), (y1 - y0) / (by1 - by0)), on: [number, number] | null = null;
+  for (let i = 0; i < 14; i++) { const k = (lo + hi) / 2, p = prova(k); if (p) { lo = k; on = p; } else hi = k; }
+  if (!on) return null;
+  const fw = w / lo, fh = h / lo;
+  return { w: fw, h: fh, d: quadre(16 / 9).d, ox: on[0] + fw / 2 - W / 2, oy: on[1] - fh / 2 - H / 2 };
 }
