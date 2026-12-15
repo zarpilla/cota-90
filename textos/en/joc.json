@@ -36,8 +36,9 @@
     "usa_fusible": "E take and place",
     "deixa": " · ↓ let go",
     "ajup": " · ↓ kneel",
+    "deixa_ajup": " · ↓ let go or kneel",
     "canvia": " · Q switch between them",
-    "enrere": " · Z (hold) go back in time"
+    "enrere": " · Z (hold) rewind"
   },
   "avis": {
     "tecla": "There's no way out of this one. Hold *Z* to go back.",
