@@ -40,7 +40,7 @@
   "pistes": [
     "Posa el mirall damunt del carro.",
     "Al túnel no s'hi pot saltar: el mirall es mourà amb tu.",
-    "Abans d'entrar al túnel, deixa la llum tres caselles abans d'on ha d'arribar."
+    "Al túnel no pots saltar i cada pas compta: deixa la llum preparada abans d'entrar-hi."
   ],
   "sense_solucio_si_falta": ["C", "M", "R"]
 }

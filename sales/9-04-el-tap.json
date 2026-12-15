@@ -37,7 +37,7 @@
   "pistes": [
     "Les rodes blaves són taps: només es poden obrir, i l'aigua no torna a pujar.",
     "La Juana passa per sobre de les caixes si queden arran de terra.",
-    "Posa les dues caixes al forat, l'una al costat de l'altra, i treu el tap."
+    "El forat és prou ample per a dues caixes."
   ],
   "sense_solucio_si_falta": ["F", "T"]
 }

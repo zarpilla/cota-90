@@ -47,7 +47,7 @@
   "pistes": [
     "El carro és sota l'aigua. La caixa hi ha de seure a sobre.",
     "Buida una mica el pou, mou la caixa, i torna'l a omplir.",
-    "Abans d'obrir la segona clau, tanca la primera: si no, no hi haurà prou aigua."
+    "Si la primera clau es queda oberta, l'aigua no arribarà on la vols."
   ],
   "sense_solucio_si_falta": ["C", "F", "U", "V", "b"]
 }

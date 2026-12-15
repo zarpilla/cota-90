@@ -43,7 +43,7 @@
   "pistes": [
     "El tap és a l'altra banda de les barres.",
     "Sense aigua, la Vet pot agafar el fusible del pou. La caixa l'ajuda a sortir-ne.",
-    "La plataforma va sola. Crideu la Juana quan sigui a baix, i des de dalt quan hagi pujat."
+    "La plataforma va sola: la Juana hi ha de ser quan passi."
   ],
   "sense_solucio_si_falta": ["b", "T", "F", "P", "Q"]
 }

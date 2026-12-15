@@ -71,7 +71,7 @@
     "nom": "El nucli", "fet": true,
     "obertura": [
       { "on": "presa", "qui": "vet", "diu": "Soc al nucli. Hi ha màquines que fan plànols soles." },
-      { "on": "fons", "qui": "iri", "diu": "I la gent?" },
+      { "on": "fons", "qui": "iri", "diu": "I ningú no les vigila?" },
       { "on": "presa", "qui": "vet", "diu": "Només un paper a la porta: «No trepitgeu el terra»." },
       { "on": "fons", "qui": "iri", "diu": "I què faràs?" },
       { "on": "presa", "qui": "vet", "diu": "Trepitjar-lo." }

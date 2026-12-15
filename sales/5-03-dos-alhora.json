@@ -42,7 +42,7 @@
   "pistes": [
     "Les dues plaques han de tenir un carro a sobre alhora.",
     "Quan un carro topa, l'altre continua.",
-    "Porta'ls tots dos cap a la dreta fins que el de dalt no pugui més, i continua."
+    "Quan un carro topa, l'altre continua: així es poden separar."
   ],
   "sense_solucio_si_falta": ["A", "C"]
 }
