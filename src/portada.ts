@@ -17,11 +17,12 @@ import type { Silueta } from './sim.ts';
 
 type Std = THREE.MeshStandardMaterial;
 type Pbr = (f: string, color: string, n?: number, extra?: THREE.MeshStandardMaterialParameters) => Promise<Std>;
-export type Pla = 'portada' | 'moll' | 'claveguera' | 'fons' | 'presa' | 'prop';
+export type Pla = 'portada' | 'moll' | 'claveguera' | 'fons' | 'presa' | 'prop' | 'maquines' | 'poble';
 const NIVELL = 6.55, DAVANT = 1, TERRA = 1.2;                    // la pell de l'aigua; el tall, de cara; el terra de baix, fora de la presa
 const PLANS: Record<Pla, [x: number, y: number, alt: number]> = {  // on mira la càmera i quantes caselles d'alçada hi caben
   portada: [9.8, 6.5, 13], moll: [11.2, 8.1, 6.6], claveguera: [16.2, 3.3, 6.6], fons: [5.6, 3.2, 6.8],
   presa: [13.8, 4.6, 5.2], prop: [6.4, 4.3, 6.6],              // (presa: la galeria de dins; prop: el fons, amb la Draga passant a tocar)
+  maquines: [14.3, -1.25, 4.6], poble: [5.9, 1.25, 3.6],      // (maquines: la sala de sota la claveguera, on la Vet és sola; poble: l'Iri al carrer, davant la finestra encesa)
 };
 const ALBA = 6.7, pos = (o: THREE.Object3D) => ({ o, y: o.position.y });
 const ULL = [-5, 2.7], AMPLE = 16 / 9;                            // quant se separa la càmera del mig, a la portada; a les escenes, en proporció
@@ -90,7 +91,8 @@ export class Portada {
 
     // --- La presa, tallada ---
     const galeria = [[12.85, 3.5], [14.8, 3.5], [14.8, 5.55], [12.85, 5.55]];
-    extrudeix([[12.4, -11], [12.4, 8], [14.5, 8], [14.5, 6.9], [16.12, 2.45], [14.1, 2.45], [14.1, TERRA], [16.6, TERRA], [21.05, -11]], [galeria], 34, [tall, formigo], DAVANT - 34);
+    const sala = [[12.9, -2.4], [15.8, -2.4], [15.8, -0.3], [12.9, -0.3]];
+    extrudeix([[12.4, -11], [12.4, 8], [14.5, 8], [14.5, 6.9], [16.12, 2.45], [14.1, 2.45], [14.1, TERRA], [16.6, TERRA], [21.05, -11]], [galeria, sala], 34, [tall, formigo], DAVANT - 34);
     for (const [x, y, w, h, c] of [[13.82, 4.52, 2.1, 2.2, '#f0b068'], [15.2, 1.8, 2.4, 1.4, '#3a4a44']] as const) { caixa(w, h, 0.1, formigo, x, y, c === '#3a4a44' ? -1.7 : -3); if (c !== '#3a4a44') { const l = new THREE.PointLight(c, 13, 6, 1.6); l.position.set(x - 0.15, y + 0.7, -0.7); E.add(l); this.llumGaleria = l; } }
     // (a la galeria: una escala, canonades i un llum)
     for (const x of [14.35, 14.6]) caixa(0.04, 2.1, 0.04, fosc, x, 4.53, -2.6); for (let k = 0; k < 13; k++) caixa(0.25, 0.025, 0.03, fosc, 14.475, 3.6 + k * 0.155, -2.6);
@@ -99,6 +101,14 @@ export class Portada {
     caixa(2.3, 0.14, 34.1, formigo, 13.45, 8.05, DAVANT - 17);
     for (const x of [12.45, 14.45]) { for (const y of [8.4, 8.75]) caixa(0.035, 0.035, 34, fosc, x, y, DAVANT - 17.1); for (let z = 0.8; z > -32; z -= 1.4) if (!(x < 13 && z > -0.9)) caixa(0.04, 0.7, 0.04, fosc, x, 8.45, z); }
     for (let k = 0; k < 6; k++) { const z = -4.4 - k * 5; caixa(0.06, 1.9, 0.06, fosc, 14.3, 9.05, z); caixa(0.5, 0.05, 0.14, fosc, 14.1, 10, z); const m = llum('#ffc98a', 5); caixa(0.34, 0.04, 0.1, m, 14, 9.96, z).castShadow = false; fanalet(m, brilla('#ffb668', 1.7, 0.5, 14, 9.9, z)); }
+    // (la sala de les màquines, sota la claveguera: armaris amb llumetes i una taula on una màquina dibuixa plànols sola. A la portada no es veu)
+    caixa(2.9, 2.1, 0.1, formigo, 14.35, -1.35, -3); const leds = ['#7dffb0', '#ffb347', '#9fd8ff'].map((c) => llum(c, 3));
+    for (const [k, x] of [13.3, 14.0].entries()) { caixa(0.6, 1.5, 0.5, fosc, x, -1.65, -2.65); caixa(0.5, 0.3, 0.02, buit, x, -1.25, -2.39).castShadow = false; for (let i = 0; i < 4; i++) caixa(0.05, 0.05, 0.02, leds[(i + k) % 3], x - 0.18 + i * 0.12, -1.55, -2.39).castShadow = false; }
+    this.mous.push((t) => leds.forEach((m, i) => { m.emissiveIntensity = Math.sin(t * (1.3 + i * 0.7) + i * 2) > 0.2 ? 3 : 0.3; }));
+    caixa(1.1, 0.06, 0.8, fosc, 15.15, -1.6, -1.7); for (const x of [14.65, 15.65]) for (const z of [-2.05, -1.35]) caixa(0.05, 0.77, 0.05, fosc, x, -2.0, z); caixa(0.9, 0.012, 0.6, llis('#d9d3c2', 0.9), 15.15, -1.565, -1.7);
+    const carro = caixa(0.05, 0.07, 0.72, llis('#3a4446', 0.5, 0.6), 15.15, -1.5, -1.7); this.mous.push((t) => { carro.position.x = 15.15 + Math.sin(t * 0.8) * 0.36; });
+    for (const y of [-0.5, -0.65]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.85, 10), ferro); c.rotation.z = Math.PI / 2; c.position.set(14.35, y, -2.8); E.add(c); }
+    caixa(0.5, 0.05, 0.12, llum('#cfe6dc', 4), 14.1, -0.36, -0.8).castShadow = false; const freda = new THREE.PointLight('#a9cfc4', 12, 6, 1.6); freda.position.set(14.2, -0.75, -0.6); E.add(freda);
     caixa(1.25, 1.75, 1.5, formigo, 13.65, 8.99, -1.1); caixa(1.5, 0.1, 1.8, fosc, 13.62, 9.9, -1.1);
     const obert = encesa.clone(); caixa(0.05, 1.25, 0.72, obert, 13.02, 8.76, -0.95).castShadow = false; caixa(0.1, 0.06, 0.86, fosc, 13.0, 9.42, -0.95); const porta = new THREE.PointLight('#ffb65c', 16, 6, 1.6); porta.position.set(12.5, 9, -0.4); E.add(porta); nocturn((k) => { obert.color.copy(encesa.color).multiplyScalar(0.16 + 0.84 * k); porta.intensity = 16 * k; });
     // (el moll: reixeta, potes i un fanal)
@@ -112,7 +122,7 @@ export class Portada {
     const ret = new THREE.CanvasTexture(cv); ret.colorSpace = THREE.SRGBColorSpace; const rt = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.7), new THREE.MeshStandardMaterial({ map: ret, transparent: true, opacity: 0.75, roughness: 1, depthWrite: false })); rt.position.set(13.5, 6.55, DAVANT + 0.01); E.add(rt); this.mous.push(() => { rt.material.color.setScalar(1 - this.cel.nums.dia * 0.5); });      // (de dia, a ple sol, enlluernaria)
 
     // --- La banda seca: el terra, la claveguera i la reixa ---
-    const roca = [[16.6, TERRA], [21, TERRA], [21.7, TERRA + 0.2], [23.2, TERRA + 0.9], [25, TERRA + 0.7], [28, TERRA + 2.2], [40, TERRA + 4], [40, -12], [14, -12], [14, -2]]; extrudeix(roca, [], 30, pedra, DAVANT - 30.02, 0.16);
+    const roca = [[16.6, TERRA], [21, TERRA], [21.7, TERRA + 0.2], [23.2, TERRA + 0.9], [25, TERRA + 0.7], [28, TERRA + 2.2], [40, TERRA + 4], [40, -12], [16.2, -12], [16.2, 0]]; extrudeix(roca, [], 30, pedra, DAVANT - 30.02, 0.16);      // (a l'esquerra, la presa la tapa; així no omple la sala de les màquines)
     const rierol = new Rierol(E, TERRA, new THREE.Vector3(18.95, TERRA + 1.46, -1.2), pedra, cel, this.u, atzar(31));
     for (let k = 0; k < 26; k++) { const s = 0.12 + r() * 0.4, x = 17.2 + r() * 8, z = -1.4 - r() * 9, o = new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), pedra); o.position.set(x, TERRA + s * 0.3 + (x > 21.7 ? 0.4 : 0), z); o.rotation.set(r() * 6, r() * 6, 0); o.castShadow = o.receiveShadow = true; if (!rierol.mulla(x, z, s)) E.add(o); }
     this.reixa.position.set(16.2, 0, 0); for (let z = -1.5; z < DAVANT; z += 0.28) caixa(0.07, 1.25, 0.07, ferro, 0, 0, z, this.reixa); for (const y of [-0.4, 0.1, 0.5]) caixa(0.12, 0.08, 2.6, ferro, 0, y, -0.3, this.reixa); E.add(this.reixa);
@@ -131,7 +141,7 @@ export class Portada {
       const l = Math.hypot(w / 2, t) + 0.16, a = Math.atan2(t, w / 2); for (const c of [-1, 1]) { const v = caixa(l, 0.07, d + 0.3, teula, 0, 0, 0, g); v.position.set((c * w) / 4 + c * 0.03, h + t / 2 + 0.03, 0); v.rotation.z = -c * a; for (let k = 0; k < Math.floor(d / 0.28); k++) { const b = caixa(l, 0.05, 0.1, teula, 0, 0, 0, g); b.position.set(v.position.x, v.position.y + 0.05, -d / 2 + 0.1 + k * 0.28); b.rotation.z = -c * a; b.castShadow = false; } }
       if (r() < 0.6) caixa(0.24, 0.7, 0.24, pedra, w * 0.25, h + t * 0.8, 0, g);
       const nx = Math.max(1, Math.floor(w / 0.85)), ny = Math.max(1, Math.floor(h / 1.15)); for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const X = -w / 2 + (w * (i + 0.5)) / nx, Y = 0.7 + j * 1.1, on = llumeta === i + j * nx; if (j === 0 && i === 0) { caixa(0.46, 0.95, 0.06, fusta, X, 0.48, d / 2, g); continue; }
-        caixa(0.34, 0.5, 0.05, on ? finestra : buit, X, Y, d / 2, g).castShadow = false; caixa(0.46, 0.05, 0.12, pedra, X, Y - 0.28, d / 2 + 0.02, g); for (const c of [-1, 1]) caixa(0.17, 0.52, 0.04, fusta, X + c * 0.26, Y, d / 2 + 0.04, g); if (on) { const b = brilla('#ffb45a', 1.7, 0.6, 0, 0, 0); g.add(b); b.position.set(X, Y, d / 2 + 0.2); this.mous.push((t) => { const k = this.morse < 0 ? 1 : senyal(t - this.morse); finestra.color.copy(encesa.color).multiplyScalar(0.06 + 0.94 * k); (b.material as THREE.SpriteMaterial).opacity = (0.45 + Math.sin(t * 2.3) * 0.05 + Math.sin(t * 7.1) * 0.03) * k; }); } }
+        caixa(0.34, 0.5, 0.05, on ? finestra : buit, X, Y, d / 2, g).castShadow = false; caixa(0.46, 0.05, 0.12, pedra, X, Y - 0.28, d / 2 + 0.02, g); for (const c of [-1, 1]) caixa(0.17, 0.52, 0.04, fusta, X + c * 0.26, Y, d / 2 + 0.04, g); if (on) { const b = brilla('#ffb45a', 1.7, 0.6, 0, 0, 0); g.add(b); b.position.set(X, Y, d / 2 + 0.2); const l = new THREE.PointLight('#ffb45a', 4, 4, 1.6); g.add(l); l.position.set(X, Y, d / 2 + 0.6); this.mous.push((t) => { const k = this.morse < 0 ? 1 : senyal(t - this.morse); finestra.color.copy(encesa.color).multiplyScalar(0.06 + 0.94 * k); (b.material as THREE.SpriteMaterial).opacity = (0.45 + Math.sin(t * 2.3) * 0.05 + Math.sin(t * 7.1) * 0.03) * k; l.intensity = 4 * k; }); } }
     };
     for (const [x, z, w, h, d, l] of [[-9.5, -4, 2.4, 2.2, 2, -1], [-6.4, -3, 2.2, 2.8, 2, -1], [-3.4, -4.6, 2.6, 2.3, 2.2, -1], [-0.6, -2.7, 2.1, 2.5, 1.9, -1], [2.1, -4.2, 2.5, 3.2, 2.2, -1], [4.9, -2.6, 2.3, 2.3, 1.9, 1], [10.6, -3.4, 2.2, 2.4, 2, -1], [-8, -9, 2.8, 3, 2.2, -1], [-2, -9.4, 3, 2.7, 2.2, -1], [1.4, -10.5, 2.6, 3.4, 2, -1], [4.6, -9, 2.9, 3, 2.2, -1], [10.9, -9.5, 2.8, 3.1, 2.2, -1], [-5, -14, 3, 3.6, 2, -1], [3.4, -15, 3, 3.5, 2, -1], [7, -14.5, 3, 3, 2, -1]] as const) casa(x, z, w, h, d, l);
     // (la torre del poble: la Kessel hi va posar un respirador a dalt, que és l'única cosa que surt de l'aigua)
@@ -192,7 +202,7 @@ export class Portada {
   comesta(nivell: number | null = null, alba = false): void { this.u.nivell.value = this.metaAigua = nivell ?? NIVELL; this.cel.historia = alba ? ALBA : VESPRE; if (alba) this.cel.hora = ALBA; this.nau.visible = false; }
   buida(): void { this.metaAigua = -0.3; }
   /** Totes tres, al moll, i la Cantimplora que les ha vingut a buscar. */
-  moll(): void { this.nau.visible = true; this.posa([['vet', 10.75, 7.27, -1], ['juana', 11.35, 7.27, -1], ['iri', 11.95, 7.27, -1]]); }
+  moll(): void { this.nau.visible = true; this.aGaleria = []; this.fora.clear(); this.posa([['vet', 10.75, 7.27, -1], ['juana', 11.35, 7.27, -1], ['iri', 11.95, 7.27, -1]]); }
 
   /** Tot el que no es mou i és del mateix material, en una sola malla. */
   private ajunta(): void {
@@ -208,7 +218,7 @@ export class Portada {
   /** Posa-ho tot com toca: la reixa amunt o avall, i qui es veu a fora. */
   entra(oberta: boolean, iri = true, vet = true): void {
     this.morse = -1;
-    this.oberta = this.meta = oberta ? 1 : 0; this.cau = 0; this.posa([...(vet ? [['vet', 11.35, 7.27, 1] as const] : []), ...(iri ? [['iri', 18, TERRA, -1] as const] : [])]);
+    this.oberta = this.meta = oberta ? 1 : 0; this.cau = 0; this.aGaleria = []; this.fora.clear(); this.posa([...(vet ? [['vet', 11.35, 7.27, 1] as const] : []), ...(iri ? [['iri', 18, TERRA, -1] as const] : [])]);
   }
   /** Qui es veu, i on. Les altres surten de l'escena. */
   private posa(qui: (readonly ['iri' | 'vet' | 'juana', x: number, y: number, cara: 1 | -1, z?: number])[]): void {
@@ -217,11 +227,21 @@ export class Portada {
   }
   /** Qui hi ha a la galeria de la presa. Mentre estan separades, la de la Vet no és la de l'Iri: té la llum més freda. */
   galeria(qui: ('iri' | 'vet')[]): void {
-    const Y = 3.5, Z = -1.1; this.posa(qui.length > 1 ? [['iri', 13.5, Y, 1, Z], ['vet', 14.15, Y, -1, Z]] : qui[0] === 'vet' ? [['vet', 14, Y, -1, Z]] : [['iri', 13.6, Y, 1, Z]]);
+    for (const q of qui) this.fora.delete(q); this.aGaleria = qui; this.recol();
     const freda = qui.length === 1 && qui[0] === 'vet'; this.tub.emissive.set(freda ? '#cfe6dc' : '#ffd9a0'); this.llumGaleria.color.set(freda ? '#a9cfc4' : '#f0b068');
+  }
+  /** Lluny de la galeria: l'Iri al poble i la Vet a la sala de les màquines. Hi són tota l'escena, i es veuen des dels plans que les agafen. */
+  lluny(q: 'iri' | 'vet'): void { if (this.fora.has(q)) return; this.fora.add(q); this.aGaleria = this.aGaleria.filter((x) => x !== q); this.recol(); }
+  private aGaleria: ('iri' | 'vet')[] = []; private fora = new Set<'iri' | 'vet'>();
+  private recol(): void {
+    const Y = 3.5, Z = -1.1, g = this.aGaleria, a = (q: 'iri' | 'vet', x: number, y: number, cara: 1 | -1, z: number) => [q, x, y, cara, z] as const;
+    this.posa([...(g.length > 1 ? [a('iri', 13.5, Y, 1, Z), a('vet', 14.15, Y, -1, Z)] : g[0] === 'vet' ? [a('vet', 14, Y, -1, Z)] : g[0] === 'iri' ? [a('iri', 13.6, Y, 1, Z)] : []),
+      ...[...this.fora].map((q) => (q === 'iri' ? a('iri', 6.5, 0.32, -1, -0.9) : a('vet', 14.2, -2.4, 1, -1)))]);
   }
   private gest(g: { x: number; y: number; cara: 1 | -1 }) { return { prepara: false, espera: false, pes: 1, puja: null, x: g.x, y: g.y, z: 0, rumb: null, cara: g.cara, terra: true, vy: 0, empeny: false, vora: null, girat: false, mal: '', mira: null, toca: null } as Parameters<Persona['anima']>[0]; }
   mira(p: Pla, alMoment = false): void { this.cap = p; if (p === 'fons' || p === 'prop') { this.passa = this.t - (p === 'prop' ? 9.8 : 20); this.aTocar = p === 'prop'; } if (alMoment) { this.ara = [...PLANS[p]]; this.cel.comenca(); } }
+  /** Canvia de pla de cop, sense lliscar (darrere d'un fos a negre). */
+  talla(p: Pla): void { this.mira(p); this.ara = [...PLANS[p]]; }
   /** Tot tremola una estona (la Draga, que passa). */
   sacseja(segons: number): void { this.tremola = segons; }
   /** La finestra encesa fa pampallugues: tres de curtes, tres de llargues, tres de curtes, i torna a començar. */

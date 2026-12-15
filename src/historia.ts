@@ -32,12 +32,17 @@ export class Escena {
   constructor(private p: Portada, private so: (nom: string, vol: number) => void, private fosc: (si: boolean) => Promise<void>) {}
   async fes(ms: Moment[]): Promise<void> {
     const jo = ++torn; let on: Pla | '' = '', hiHa = '';
+    // (si l'escena passa també al poble o a la sala de les màquines, l'Iri o la Vet hi són des del principi)
+    if (ms.some((m) => m.on === 'poble')) this.p.lluny('iri'); if (ms.some((m) => m.on === 'maquines')) this.p.lluny('vet');
     for (const m of ms) {
       if (this.prou) break;
       // A la galeria hi ha la que parla. Si ja s'hi mirava i ara parla l'altra, que és en una altra galeria, es talla amb un fos a negre
       const ara = m.juntes ? 'iri+vet' : m.qui;
       if (m.on === 'presa' && ara && ara !== hiHa) { const talla = on === 'presa'; if (talla) await this.fosc(true); this.p.galeria(ara.split('+') as ('iri' | 'vet')[]); hiHa = ara; if (talla) { void this.fosc(false); await espera(350); } if (this.prou) break; }
       if (m.on === 'moll' && m.juntes && hiHa !== 'moll') { this.p.moll(); hiHa = 'moll'; }
+      // (al poble i a la sala de les màquines s'hi entra i se'n surt amb un fos a negre: és un altre lloc, i no lliscant)
+      const lluny = (p: Pla | '') => p === 'poble' || p === 'maquines';
+      if (m.on !== on && on && (lluny(m.on) || lluny(on))) { await this.fosc(true); this.p.talla(m.on); on = m.on; void this.fosc(false); await espera(450); }
       if (m.on !== on) { this.p.mira(m.on); await espera(on ? 750 : 1300); on = m.on; }
       if (this.prou) break;
       if (m.fa === 'tanca') { this.p.obre(false); setTimeout(() => this.so('reixa', 1), 330); await espera(1300); }

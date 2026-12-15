@@ -19,9 +19,9 @@
     "nom": "Les bombes", "fet": true,
     "obertura": [
       { "on": "presa", "qui": "iri", "diu": "Quants pisos té, això?" },
-      { "on": "presa", "qui": "vet", "diu": "Segons el pla d'incendis, sis." },
+      { "on": "maquines", "qui": "vet", "diu": "Segons el pla d'incendis, sis." },
       { "on": "presa", "qui": "iri", "diu": "I nosaltres som al…?" },
-      { "on": "fons", "qui": "vet", "diu": "Al quart. Els plànols són al primer." }
+      { "on": "maquines", "qui": "vet", "diu": "Al quart. Els plànols són al primer." }
     ],
     "final": [
       { "on": "prop", "qui": "", "diu": "", "fa": "tremola" },
@@ -52,53 +52,53 @@
     "obertura": [
       { "on": "fons", "qui": "iri", "diu": "Soc al poble." },
       { "on": "fons", "qui": "vet", "diu": "Com és?" },
-      { "on": "fons", "qui": "iri", "diu": "Tranquil. No hi ha ningú." },
-      { "on": "fons", "qui": "vet", "diu": "I la bombeta?" },
-      { "on": "fons", "qui": "iri", "diu": "Encesa. Algú no paga la llum." }
+      { "on": "poble", "qui": "iri", "diu": "Tranquil. No hi ha ningú." },
+      { "on": "maquines", "qui": "vet", "diu": "I la bombeta?" },
+      { "on": "poble", "qui": "iri", "diu": "Encesa. Algú no paga la llum." }
     ],
     "final": [
-      { "on": "fons", "qui": "iri", "diu": "Vet. No fallava la bombeta." },
-      { "on": "fons", "qui": "vet", "diu": "I doncs?" },
-      { "on": "fons", "qui": "iri", "diu": "És la Juana. Feia senyals." },
-      { "on": "fons", "qui": "vet", "diu": "La Juana d'Aqua?" },
+      { "on": "poble", "qui": "iri", "diu": "Vet. No fallava la bombeta." },
+      { "on": "maquines", "qui": "vet", "diu": "I doncs?" },
+      { "on": "poble", "qui": "iri", "diu": "És la Juana. Feia senyals." },
+      { "on": "maquines", "qui": "vet", "diu": "La Juana d'Aqua?" },
       { "on": "fons", "qui": "iri", "diu": "La tenen tancada, fent números. I no la puc treure." },
       { "on": "fons", "qui": "vet", "diu": "Què cal?" },
       { "on": "fons", "qui": "iri", "diu": "Buidar el pantà." },
-      { "on": "fons", "qui": "vet", "diu": "Ah. Només això." }
+      { "on": "maquines", "qui": "vet", "diu": "Ah. Només això." }
     ]
   },
   {
     "nom": "El nucli", "fet": true,
     "obertura": [
-      { "on": "presa", "qui": "vet", "diu": "Soc al nucli. Hi ha màquines que fan plànols soles." },
-      { "on": "fons", "qui": "iri", "diu": "I ningú no les vigila?" },
-      { "on": "presa", "qui": "vet", "diu": "Només un paper a la porta: «No trepitgeu el terra»." },
-      { "on": "fons", "qui": "iri", "diu": "I què faràs?" },
-      { "on": "presa", "qui": "vet", "diu": "Trepitjar-lo." }
+      { "on": "maquines", "qui": "vet", "diu": "Soc al nucli. Hi ha màquines que fan plànols soles." },
+      { "on": "poble", "qui": "iri", "diu": "I ningú no les vigila?" },
+      { "on": "maquines", "qui": "vet", "diu": "Només un paper a la porta: «No trepitgeu el terra»." },
+      { "on": "poble", "qui": "iri", "diu": "I què faràs?" },
+      { "on": "maquines", "qui": "vet", "diu": "Trepitjar-lo." }
     ],
     "final": [
-      { "on": "presa", "qui": "vet", "diu": "Tinc els plànols de la Draga." },
-      { "on": "presa", "qui": "vet", "diu": "No neteja el fons. L'ha d'enfonsar vint metres." },
+      { "on": "maquines", "qui": "vet", "diu": "Tinc els plànols de la Draga." },
+      { "on": "maquines", "qui": "vet", "diu": "No neteja el fons. L'ha d'enfonsar vint metres." },
       { "on": "fons", "qui": "iri", "diu": "Amb el poble a sota." },
-      { "on": "presa", "qui": "vet", "diu": "Els números són amb la lletra de la Juana." },
-      { "on": "fons", "qui": "iri", "diu": "L'hi obliguen." },
-      { "on": "presa", "qui": "vet", "diu": "Tres són mal fets." },
-      { "on": "fons", "qui": "iri", "diu": "La Juana no s'equivoca." },
-      { "on": "presa", "qui": "vet", "diu": "No. Per això." },
-      { "on": "presa", "qui": "", "diu": "", "fa": "tremola" },
-      { "on": "presa", "qui": "vet", "diu": "Ara sona una alarma." },
-      { "on": "fons", "qui": "iri", "diu": "Per tu?" },
-      { "on": "presa", "qui": "vet", "diu": "Aquí no hi ha ningú més." }
+      { "on": "maquines", "qui": "vet", "diu": "Els números són amb la lletra de la Juana." },
+      { "on": "poble", "qui": "iri", "diu": "L'hi obliguen." },
+      { "on": "maquines", "qui": "vet", "diu": "Tres són mal fets." },
+      { "on": "poble", "qui": "iri", "diu": "La Juana no s'equivoca." },
+      { "on": "maquines", "qui": "vet", "diu": "No. Per això." },
+      { "on": "maquines", "qui": "", "diu": "", "fa": "tremola" },
+      { "on": "maquines", "qui": "vet", "diu": "Ara sona una alarma." },
+      { "on": "poble", "qui": "iri", "diu": "Per tu?" },
+      { "on": "maquines", "qui": "vet", "diu": "Aquí no hi ha ningú més." }
     ]
   },
   {
     "nom": "Tancada", "fet": true,
     "obertura": [
-      { "on": "presa", "qui": "vet", "diu": "Ja no sona." },
-      { "on": "fons", "qui": "iri", "diu": "T'han trobat?" },
-      { "on": "presa", "qui": "vet", "diu": "No ha vingut ningú. Han baixat les reixes, soles." },
-      { "on": "fons", "qui": "iri", "diu": "Les de davant?" },
-      { "on": "presa", "qui": "vet", "diu": "I les de darrere." },
+      { "on": "maquines", "qui": "vet", "diu": "Ja no sona." },
+      { "on": "poble", "qui": "iri", "diu": "T'han trobat?" },
+      { "on": "maquines", "qui": "vet", "diu": "No ha vingut ningú. Han baixat les reixes, soles." },
+      { "on": "poble", "qui": "iri", "diu": "Les de davant?" },
+      { "on": "maquines", "qui": "vet", "diu": "I les de darrere." },
       { "on": "fons", "qui": "iri", "diu": "Pujo." }
     ],
     "final": [
