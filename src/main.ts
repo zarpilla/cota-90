@@ -22,7 +22,7 @@ const provada = params.get('sala'), demo = params.has('demo');
 
 /** El que es recorda d'una visita a l'altra. */
 const CLAU = 'resclosa.partida';
-const partida: { sala: string; fetes: string[]; segons: number; enreres: number } = { sala: '', fetes: [], segons: 0, enreres: 0, ...(JSON.parse(localStorage.getItem(CLAU) ?? '{}') as object) };
+const partida: { sala: string; fetes: string[]; segons: number; enreres: number; total: number } = { sala: '', fetes: [], segons: 0, enreres: 0, total: 0, ...(JSON.parse(localStorage.getItem(CLAU) ?? '{}') as object) };      // (segons i enreres: del capítol; total: de tota la partida)
 const desa = () => { if (!demo) localStorage.setItem(CLAU, JSON.stringify(partida)); };
 
 const QUI = T.qui, quines = (n: number) => (Object.values(sales[n].peces).some((p) => p.tipus === 'juana') ? QUI.totes : QUI[sales[n].qui]);
@@ -177,7 +177,7 @@ async function representa(ms: NonNullable<(typeof CAPITOLS)[0]['obertura']>): Pr
 /** Un capítol des del principi: l'obertura, el cartell i la primera sala. */
 async function comenca(cap = 1): Promise<void> {
   const n = ID.findIndex((_, i) => capDe(i) === cap); statsJuga(cap === 1);
-  so.desperta(); partida.segons = partida.enreres = 0; partida.sala = ID[n]; if (cap === 1) partida.fetes = partida.fetes.filter((f) => !CAPITOLS[Number(f[0]) - 1].fet); desa();
+  so.desperta(); partida.segons = partida.enreres = 0; if (cap === 1) partida.total = 0; partida.sala = ID[n]; if (cap === 1) partida.fetes = partida.fetes.filter((f) => !CAPITOLS[Number(f[0]) - 1].fet); desa();
   const ob = CAPITOLS[cap - 1].obertura ?? [];
   if (cap > 1) { await fosc(true); aPortada(false, false); if (cap === 9) vista.portada.comesta(4.6); $('fi').hidden = $('sales').hidden = true; if (ob[0]) vista.portada.mira(ob[0].on, true); }
   $('portada').classList.remove('hi'); if (cap > 1) void fosc(false);
@@ -188,8 +188,9 @@ async function comenca(cap = 1): Promise<void> {
 function continua(): void { const n = ID.indexOf(partida.sala), c = capDe(n); if (c > 1 && (n === 0 || capDe(n - 1) !== c) && !partida.fetes.includes(ID[n])) void comenca(c); else void juga(n); }
 async function tancaCapitol(cap: number): Promise<void> {
   const fi = CAPITOLS[cap - 1].final ?? []; aPortada(false, false, cap === 1); if (cap === 9) vista.portada.comesta(3.4, true); vista.portada.mira(fi[0]?.on ?? 'fons', true); await fosc(false); await representa(fi);
-  const m = Math.max(1, Math.round(partida.segons / 60)), e = partida.enreres; mode = 'portada';
-  acaba(cap === CAPITOLS.length ? T.fi.final : omple(T.fi.capitol, cap), `${compta(T.fi.minuts, m)} · ${compta(T.fi.enreres, e)}`, ID.some((_, i) => capDe(i) > cap));
+  const min = (s: number) => compta(T.fi.minuts, Math.max(1, Math.round(s / 60))), e = partida.enreres, ultim = cap === CAPITOLS.length; mode = 'portada';
+  const text = ultim ? `${T.fi.total.replace('{n}', min(partida.total))}\n\n${T.fi.credits}` : min(partida.segons) + (e ? ` · ${compta(T.fi.enreres, e)}` : '');      // (sense «0 vegades»)
+  acaba(ultim ? T.fi.final : omple(T.fi.capitol, cap), text, ID.some((_, i) => capDe(i) > cap));
   $('b-mes').textContent = CAPITOLS[cap]?.fet ? omple(T.capitol, cap + 1) : T.fi.proves; if (CAPITOLS[cap]?.fet) $('b-mes').focus({ preventScroll: true });      // (si encara no hi ha cap sala del següent, no hi surt)
 }
 /** Les notes de cada sala (`valoracio`), per comparar-les mentre es fa el joc: només en desenvolupament, o amb ?notes. */
@@ -286,7 +287,7 @@ function volta(ara: number): void {
   if (aturat) return;
   const dt = Math.min(0.1, (ara - abans) / 1000); abans = ara;
   if (mode !== 'joc') { sonsLlargs(); so.dura('aigua_bucle', 0.1); so.anima(); so.passa(dt, false); vista.pintaPortada(dt); return; }
-  deute += dt; if (!canviant) partida.segons += dt;
+  deute += dt; if (!canviant) { partida.segons += dt; partida.total += dt; }
   while (deute >= DT) { pas(); deute -= DT; }
   $('enrere').style.opacity = tornant || (premut.has('enr') && !canviant) ? '1' : '0';
   sonsLlargs(); so.passa(dt, tornant || (premut.has('enr') && !canviant));
