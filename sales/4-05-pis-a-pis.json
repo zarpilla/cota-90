@@ -1,0 +1,44 @@
+{
+  "nom": "Pis a pis",
+  "qui": "vet",
+  "ambient": "maquines",
+  "valoracio": { "dificultat": 4, "originalitat": 4, "sorpresa": 4, "claredat": 3, "imatge": 3, "relat": 2 },
+  "davant": [
+    { "que": "engranatge", "de": [18.9, 8.7], "radi": 1.6, "z": 4 },
+    { "que": "llum", "de": [2.5, 11.7], "llarg": 2.5, "z": 3.9 }
+  ],
+  "vida": ["turbina", "espurnes"],
+  "mapa": [
+    "####################",
+    "#...######.B.##G...#",
+    "#...######.....G...#",
+    "#........K.....G...#",
+    "#..............G...#",
+    "#..............G...#",
+    "#..............G...#",
+    "#..............G...#",
+    "#........########..#",
+    "#S.Q..KP.########.X#",
+    "####################"
+  ],
+  "peces": {
+    "K": { "tipus": "palanca", "gravetat": true },
+    "P": { "tipus": "bloc", "material": "fusta" },
+    "Q": { "tipus": "bloc", "material": "pedra" },
+    "B": { "tipus": "placa", "obre": ["G"] },
+    "G": { "tipus": "reixa" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "vet", "diu": "Iri, aquí també hi ha una palanca lila." },
+    { "qui": "iri", "diu": "No la toquis." },
+    { "qui": "vet", "diu": "Massa tard." }
+  ],
+  "pistes": [
+    "Les caixes no pugen graons. Però poden caure cap amunt.",
+    "Una caixa que va al sostre i torna a baixar pot acabar un pis més amunt.",
+    "Una reixa no es tanca mentre hi ha una caixa al mig."
+  ],
+  "sense_caigudes": true,
+  "sense_solucio_si_falta": ["P", "Q", "B"]
+}

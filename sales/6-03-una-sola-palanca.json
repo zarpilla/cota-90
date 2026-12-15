@@ -2,41 +2,45 @@
   "nom": "Una sola palanca",
   "qui": "iri+vet",
   "ambient": "maquines",
-  "valoracio": { "dificultat": 2, "originalitat": 3, "sorpresa": 3, "claredat": 4, "imatge": 3, "relat": 3 },
+  "valoracio": { "dificultat": 3, "originalitat": 4, "sorpresa": 4, "claredat": 3, "imatge": 3, "relat": 4 },
   "davant": [
     { "que": "cadena", "de": [10.1, 11.7], "llarg": 5, "z": 4.9 }
   ],
   "vida": ["giratori", "espurnes"],
   "mapa": [
     "####################",
-    "########...........#",
-    "#....G..#..........#",
-    "#K.s.G.X#.......Z.X#",
-    "#########.....######",
-    "#.............######",
-    "#.S...........######",
-    "#####A......BC######",
-    "#####.........######",
-    "#####.........######",
+    "####################",
+    "####################",
+    "####################",
+    "###E#...........H..#",
+    "#..BU...........H..#",
+    "#...#...........H..#",
+    "#...#...........H..#",
+    "#...R...#####...H..#",
+    "#As.R.Q...K..S..HXX#",
     "####################"
   ],
   "peces": {
-    "K": { "tipus": "palanca", "mou": ["A", "B", "C"] },
-    "A": { "tipus": "plataforma", "recorregut": [3, 0] },
-    "B": { "tipus": "plataforma", "recorregut": [-3, 0] },
-    "C": { "tipus": "plataforma", "recorregut": [0, 3] },
-    "Z": { "tipus": "placa", "obre": ["G"] },
-    "G": { "tipus": "reixa" }
+    "K": { "tipus": "palanca", "gravetat": true },
+    "A": { "tipus": "fusible", "ple": true },
+    "B": { "tipus": "fusible", "ple": false },
+    "E": { "tipus": "font" },
+    "R": { "tipus": "reixa" },
+    "H": { "tipus": "reixa" },
+    "Q": { "tipus": "placa", "obre": ["H"] },
+    "U": { "tipus": "motor", "obre": ["R"] }
   },
   "basses": [],
   "frases": [
-    { "qui": "iri", "diu": "Què tens?" },
-    { "qui": "vet", "diu": "Una sola palanca, per a tot." }
+    { "qui": "vet", "diu": "El fusible va al sostre de la cel·la." },
+    { "qui": "iri", "diu": "I com hi arribes?" },
+    { "qui": "vet", "diu": "Tu tens la palanca." }
   ],
   "pistes": [
-    "La palanca mou tres coses alhora.",
-    "Quan els dos ponts són al mig, es toquen.",
-    "Quan els ponts s'ajunten, l'ascensor puja."
+    "En un passadís d'una casella d'alt, girar no et mou de lloc.",
+    "La Vet treu el fusible de terra i el posa al sostre.",
+    "Una reixa no es tanca mentre hi ha algú al mig."
   ],
-  "sense_solucio_si_falta": ["K", "A", "B", "C", "Z"]
+  "sense_caigudes": true,
+  "sense_solucio_si_falta": ["B", "Q", "A"]
 }

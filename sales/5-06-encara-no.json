@@ -1,0 +1,44 @@
+{
+  "nom": "Encara no",
+  "qui": "vet",
+  "ambient": "nucli",
+  "valoracio": { "dificultat": 4, "originalitat": 3, "sorpresa": 3, "claredat": 3, "imatge": 3, "relat": 2 },
+  "davant": [
+    { "que": "engranatge", "de": [1.2, 8.4], "radi": 1.6, "z": 4 },
+    { "que": "cable", "de": [8.5, 11.8], "a": [19.5, 11.8], "cau": 1.2, "gruix": 0.2, "z": 4.6 }
+  ],
+  "vida": ["giratori", "espurnes"],
+  "mapa": [
+    "####################",
+    "####################",
+    "#..K.B.......#######",
+    "#...............G..#",
+    "#...............G..#",
+    "#...............G..#",
+    "#...............G..#",
+    "#...............G..#",
+    "#....Q..P.......G..#",
+    "#S.#######....K.G.X#",
+    "####################"
+  ],
+  "peces": {
+    "K": { "tipus": "palanca", "gravetat": true },
+    "P": { "tipus": "bloc", "material": "fusta" },
+    "Q": { "tipus": "bloc", "material": "pedra" },
+    "B": { "tipus": "placa", "obre": ["G"] },
+    "G": { "tipus": "reixa" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "vet", "diu": "Un altre sostre amb petjades." },
+    { "qui": "iri", "diu": "Teves?" },
+    { "qui": "vet", "diu": "Encara no." }
+  ],
+  "pistes": [
+    "La placa és al sostre. Mira què hi ha a sota.",
+    "Quan la caixa surt de la placa, la reixa es tanca, tret que hi hagi alguna cosa al mig.",
+    "L'última vegada que gires, a la reixa ja hi ha d'haver una caixa."
+  ],
+  "sense_caigudes": true,
+  "sense_solucio_si_falta": ["P", "Q", "B"]
+}

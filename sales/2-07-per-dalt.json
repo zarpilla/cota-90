@@ -1,0 +1,43 @@
+{
+  "nom": "Per dalt",
+  "qui": "iri",
+  "ambient": "bombes",
+  "valoracio": { "dificultat": 4, "originalitat": 3, "sorpresa": 3, "claredat": 3, "imatge": 3, "relat": 2 },
+  "davant": [
+    { "que": "engranatge", "de": [2.9, 8.6], "radi": 1.5, "z": 4 }
+  ],
+  "vida": ["regalim", "peixos"],
+  "mapa": [
+    "####################",
+    "#######..####..#####",
+    "####.....####..#####",
+    "####........K..#####",
+    "#..............G...#",
+    "#..............G...#",
+    "#..............G...#",
+    "#..............G#..#",
+    "#............P.G#..#",
+    "#S.Q..##B..K#####.X#",
+    "####################"
+  ],
+  "peces": {
+    "K": { "tipus": "palanca", "gravetat": true },
+    "P": { "tipus": "bloc", "material": "fusta" },
+    "Q": { "tipus": "bloc", "material": "pedra" },
+    "B": { "tipus": "placa", "obre": ["G"] },
+    "G": { "tipus": "reixa" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "iri", "diu": "El sostre és més net que el terra." },
+    { "qui": "vet", "diu": "Ningú no hi camina." },
+    { "qui": "iri", "diu": "Fins ara." }
+  ],
+  "pistes": [
+    "La placa és a terra, però per terra la pedra no hi arriba.",
+    "Pel sostre, una caixa passa per on a terra no passa.",
+    "La fusta també ha de fer un tomb pel sostre abans de fer d'esglaó."
+  ],
+  "sense_caigudes": true,
+  "sense_solucio_si_falta": ["P", "Q", "B"]
+}

@@ -97,10 +97,10 @@ El número del fitxer ja diu el capítol. Tots nou són sencers.
 | Capítol | Sales fetes |
 |---|---|
 | 1, sencer | La claveguera, El moll, La caixa, El pont, L'ull, Fusta i pedra, La balança, Tall de llum, La cisterna, La reixa |
-| 2, sencer | La canonada, El fusible, De cap per avall, La vagoneta, Paraigües, El vaivé, El muntacàrregues, El reflex, De mà en mà, El quadre elèctric |
-| 3, sencer | Una i l'altra, Fes-me ombra, Cops a la paret, Aigua per a tu, Puja tu, baixo jo, A mig camí, Passa'm la llum, L'aigua fa de cable, El correu, Les parets senten |
-| 4, sencer | El celler, Baixa amb mi, Tanca la porta, Fer el pont, El teu pes, La corda d'estendre, Puja'm, Tres cellers, La llum d'algú, La finestra encesa |
-| 5, sencer | El pantògraf, A peu coix, Dos alhora, Dues vegades, El mirall, La resclosa, Terra i sostre, El fons, Fes de topall, L'original |
+| 2, sencer | La canonada, El fusible, De cap per avall, La vagoneta, Peus al sostre, El vaivé, Per dalt, El reflex, De mà en mà, El quadre elèctric |
+| 3, sencer | Una i l'altra, Fes-me ombra, Cops a la paret, Aigua per a tu, Jo també caic, Corrent pel sostre, Passa'm la llum, L'aigua fa de cable, El correu, Les parets senten |
+| 4, sencer | El celler, Baixa amb mi, Tanca la porta, Fer el pont, Pis a pis, La corda d'estendre, Puja'm, Tres cellers, La llum d'algú, La finestra encesa |
+| 5, sencer | El pantògraf, A peu coix, Dos alhora, Dues vegades, El mirall, Encara no, Terra i sostre, El fons, Fes de topall, L'original |
 | 6, sencer | Tancada, El passeig, Una sola palanca, La gàbia, Contrapès, Les mans i les cames, Em trepitges, Tu per mi, Paraigua de ferro, Cara a cara |
 | 7, sencer | Fes-me d'esglaó, Aguanta la porta, Compte a sota, Treu-lo quan t'ho digui, Ningú no mira a terra, Juntes, Canvi de pis, Avall el cap, La paret alta, A baix de tot |
 | 8, sencer | El volant, Tres pams d'aigua, La primera, Els cellers secs, La segona, Pica al vidre, L'última que baixa, La tercera, Quatre mans, La quarta |
@@ -133,9 +133,9 @@ Surten al capítol 2, cadascuna en una sala seva; a partir del capítol 6 es nec
 - **12. El fusible** (Vet). Un sol fusible per a dues reixes, i una caixa per aguantar la que es tancarà. Ensenya a portar-lo.
 - **13. De cap per avall** (Iri). La palanca lila. «No la toquis.» «D'acord.»
 - **14. La vagoneta** (Vet). D'un embassament buit en treuen tones de fang: primera pista del que fa la Draga.
-- **15. Paraigües** (Iri). Càmeres al sostre i caixes que fan ombra.
+- **15. Peus al sostre** (Iri). La palanca lila, ara sí. La pedra va a la placa del sostre, i la fusta encalla la reixa i fa d'esglaó.
 - **16. El vaivé** (Vet). Una plataforma que va i ve tota sola, sense ningú. Ensenya que es pot anar a buscar una cosa a l'altra banda.
-- **17. El muntacàrregues** (Iri). «Màxim, una persona i una caixa.» Cal fer més d'un viatge.
+- **17. Per dalt** (Iri). La pedra no arriba a la placa per terra: hi arriba fent un tomb pel sostre.
 - **18. El reflex** (Vet). La llum i dos miralls. La paret s'esquerda «una mica».
 - **19. De mà en mà** (Iri). L'Iri va per la barra, per sobre de la càmera, i la caixa creua sola per sota. Tot tremola: no és la Vet.
 - **20. El quadre elèctric** (Vet). La reixa vol corrent i pes. Si s'emporta el fusible, la plataforma s'atura; cal trobar què més
@@ -153,8 +153,8 @@ barres i els fusibles, calen totes dues coses.
 - **22. Fes-me ombra.** La Vet, a dalt, fa ombra amb una caixa; l'Iri, a baix, li apaga les càmeres.
 - **23. Cops a la paret.** La càmera de l'Iri va amb el corrent de la Vet. Primera sala on calen la barra i el fusible.
 - **24. Aigua per a tu.** L'aigua que surt d'una banda va a parar a l'altra.
-- **25. Puja tu, baixo jo.** Dos plats que pengen del mateix cable.
-- **26. A mig camí.** La plataforma i la càmera de l'Iri van amb el mateix fusible: cal treure'l quan ella ja ha sortit.
+- **25. Jo també caic.** La palanca de l'una gira l'altra. La Vet s'espera en un passadís baix, on girar no la mou, i aguanta la placa.
+- **26. Corrent pel sostre.** Una caixa de metall tanca el cable de la Vet a terra i el de l'Iri al sostre.
 - **27. Passa'm la llum.** Un raig i dos miralls, un cadascuna.
 - **28. L'aigua fa de cable.** La reixa de la Vet s'obre a través de la bassa de l'Iri. Importa qui passa abans de girar la roda.
 - **29. El correu.** La Vet envia una caixa a l'Iri per un forat on elles no poden passar.
@@ -172,7 +172,7 @@ queda la seva. Tot surt d'aquí: l'aigua que fa nosa en un lloc és la que fa fa
 - **32. Baixa amb mi.** La sortida és sota l'aigua. Es fa baixar l'aigua dreta a sobre d'una caixa, i es baixa amb ella.
 - **33. Tanca la porta.** Dues claus. El pou s'ha d'omplir i tancar abans de buidar el pati.
 - **34. Fer el pont.** La Vet. S'emporta el fusible que obre la porta, i l'aigua del fossat fa de cable en lloc seu.
-- **35. El teu pes.** Un contrapès que pesa com l'Iri.
+- **35. Pis a pis** (la Vet, a les màquines). Una caixa no puja graons, però si va al sostre i torna, pot acabar un pis més amunt.
 - **36. La corda d'estendre.** L'aigua puja la caixa, la caixa puja l'Iri, i l'Iri s'agafa a la corda.
 - **37. Puja'm.** Les dues galeries es toquen un moment: l'aigua que li sobra a la Vet és la que li falta a l'Iri.
 - **38. Tres cellers.** La difícil. La clau que sembla la bona no fa res: primer s'ha de fer lloc al celler del mig.
@@ -183,7 +183,7 @@ queda la seva. Tot surt d'aquí: l'aigua que fa nosa en un lloc és la que fa fa
   per a dos, la pissarra plena de números i una clau vermella a la paret (la que farà servir al capítol 8). «Fa setmanes que demano un electricista.»
 - **Final.** «És la Juana. Feia senyals.» «Què cal?» «Buidar el pantà.» «Ah. Només això.»
 
-«Dues vegades» (la gravetat girada) era una prova d'aquest capítol i ha passat al 5: en un poble, no hi feia res.
+«Dues vegades» (la gravetat girada) era una prova d'aquest capítol i ha passat al 5: en un poble, no hi feia res. La 35 sí que n'és, de gravetat, però la juga la Vet, a les màquines.
 
 ## El capítol 5, sala a sala (proposta)
 
@@ -196,7 +196,7 @@ els mateixos passos en un altre lloc. Els salts no els copia, i si el carro topa
 - **43. Dos alhora.** Un sol tauler i dos carros. Ensenya que el que topa s'atura i l'altre continua.
 - **44. Dues vegades.** Descans de pantògrafs: la palanca lila. La Vet i l'Iri repeteixen la conversa de la 13, al revés.
 - **45. El mirall.** El carro porta un mirall. Al túnel no s'hi pot saltar: cal deixar la llum just abans d'on ha d'arribar.
-- **46. La resclosa.** Una resclosa petita, «per provar la grossa».
+- **46. Encara no.** La palanca lila: la pedra al sostre, i una caixa encallada a la reixa. «Un altre sostre amb petjades.» «Teves?» «Encara no.» (La 47 hi respon: «Són meves.»)
 - **47. Terra i sostre.** La palanca lila, la difícil.
 - **48. El fons** (Iri, al poble). Un carro sota l'aigua. El pou s'ha de buidar només fins que la caixa segui al carro, i tornar-lo a omplir. Surt de
   la 38, que a l'usuari li va agradar.
@@ -214,7 +214,7 @@ l'altra (58 i 59). La regla nova és la gàbia: qui hi és no en pot sortir, per
 - **Obertura.** «Ja no sona.» «T'han trobat?» No ha vingut ningú: han baixat les reixes, soles. Les de davant i les de darrere. «Pujo.»
 - **51. Tancada.** Una palanca i prou.
 - **52. El passeig.** La Vet passeja per la cel·la, i els seus passos porten l'Iri i una caixa per davant d'una càmera.
-- **53. Una sola palanca.** Mou tres coses alhora, i cap no és on cal.
+- **53. Una sola palanca.** L'Iri té la palanca lila en un passadís baix, on girar no la mou, i fa anar la Vet del terra al sostre de la cel·la perquè hi posi el fusible.
 - **54. La gàbia.** La cel·la es mou. «Soc jo. Camino.» «Doncs camina més fluix.» És la conversa de la 49, al revés.
 - **55. Contrapès.** La caixa i l'Iri pesen més que la Vet. Si l'aigua aguanta la caixa, la gàbia s'atura a mig camí, on cal.
 - **56. Les mans i les cames.** L'Iri porta la Vet fins a la clau de pas. Un pou a mig omplir ja no serveix per pujar, però l'altre, sí: surt de la 38,
@@ -283,6 +283,14 @@ final totes dues coses alhora (87 a 89). L'última només és caminar.
 - **90. L'alba.** «Què mires?» «El terra. És sec.»
 - **Final.** L'aigua se'n va, es fa de dia i surt la plaça. La Cantimplora les espera al moll. «El quart número, quin era?» «El pes del poble. Hi havien
   posat zero.» «Anem.»
+
+## La gravetat girada
+
+Decidit per en Jordi el 2026-12-15: més sales de gravetat girada, perquè tenen gràcia. N'hi ha deu (abans, tres), i les set noves substitueixen sales fluixes,
+sempre amb una de **tant o més difícil** que la que treuen. Les de gravetat: 13, 15, 17 (capítol 2), 25, 26 (3), 35 (4), 44, 46, 47 (5) i 53 (6).
+No hi poden anar aigua, barres, plataformes ni pantògrafs. Les idees que s'hi fan servir: una caixa cau recta, i on la deixes a terra la trobes
+al sostre; una caixa que va al sostre i torna pot acabar un pis més amunt; una reixa no es tanca amb una caixa al mig, que després fa d'esglaó;
+en un passadís d'una casella d'alt, girar no et mou de lloc; i amb dues, la palanca de l'una també gira l'altra.
 
 ## Ambients
 

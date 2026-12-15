@@ -1,0 +1,43 @@
+{
+  "nom": "Jo també caic",
+  "qui": "iri+vet",
+  "ambient": "bombes",
+  "valoracio": { "dificultat": 3, "originalitat": 4, "sorpresa": 4, "claredat": 3, "imatge": 3, "relat": 3 },
+  "davant": [
+    { "que": "tub", "de": [8.6, 11.8], "a": [11.4, 11.8], "gruix": 0.5, "z": 4.4 },
+    { "que": "cadena", "de": [3.2, 11.7], "llarg": 1.6, "z": 4 }
+  ],
+  "vida": ["vapor", "rata"],
+  "mapa": [
+    "####################",
+    "#.....G.###.....K..#",
+    "#.....G.###........#",
+    "#.....G.###........#",
+    "#...##..###....##..#",
+    "#...##..###....##..#",
+    "#...##...##....##..#",
+    "#...##..X##....##..#",
+    "#...##..######.##..#",
+    "#SKP##..###.B.s##.X#",
+    "####################"
+  ],
+  "peces": {
+    "K": { "tipus": "palanca", "gravetat": true },
+    "B": { "tipus": "placa", "obre": ["G"] },
+    "G": { "tipus": "reixa" },
+    "P": { "tipus": "bloc", "material": "fusta" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "iri", "diu": "Si toco la palanca, què et passa a tu?" },
+    { "qui": "vet", "diu": "El mateix que a tu." },
+    { "qui": "iri", "diu": "Doncs agafa't." }
+  ],
+  "pistes": [
+    "La palanca de l'Iri també gira la Vet, i la de la Vet, l'Iri.",
+    "En un passadís d'una casella d'alt, girar no et mou de lloc.",
+    "La caixa ha de passar la reixa pel sostre i acabar al peu de la sortida."
+  ],
+  "sense_caigudes": true,
+  "sense_solucio_si_falta": ["B", "P"]
+}

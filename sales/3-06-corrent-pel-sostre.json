@@ -1,0 +1,48 @@
+{
+  "nom": "Corrent pel sostre",
+  "qui": "iri+vet",
+  "ambient": "maquines",
+  "valoracio": { "dificultat": 4, "originalitat": 4, "sorpresa": 4, "claredat": 3, "imatge": 3, "relat": 3 },
+  "davant": [
+    { "que": "engranatge", "de": [9.9, 9.2], "radi": 1.4, "z": 4 },
+    { "que": "llum", "de": [9.5, 11.7], "llarg": 2, "z": 3.9 }
+  ],
+  "vida": ["turbina", "espurnes"],
+  "mapa": [
+    "##U-----------#-----",
+    "#...G#.####.K==.H..-",
+    "#...G..####.....H..-",
+    "#...G..####.....H..-",
+    "#...G..####.....H..-",
+    "#...G..####.....H..-",
+    "#...G....##.....H..-",
+    "#...G...X##.....H.X-",
+    "#...G..####.....H##-",
+    "#SKPG..####sM==.H##-",
+    "#########V----#----E"
+  ],
+  "peces": {
+    "K": { "tipus": "palanca", "gravetat": true },
+    "U": { "tipus": "motor", "obre": ["G"] },
+    "V": { "tipus": "motor", "obre": ["H"] },
+    "E": { "tipus": "font" },
+    "G": { "tipus": "reixa" },
+    "H": { "tipus": "reixa" },
+    "M": { "tipus": "bloc", "material": "metall" },
+    "P": { "tipus": "bloc", "material": "fusta" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "iri", "diu": "La meva reixa no té corrent." },
+    { "qui": "vet", "diu": "La meva sí. Te'n passo." },
+    { "qui": "iri", "diu": "Per on?" },
+    { "qui": "vet", "diu": "Pel sostre." }
+  ],
+  "pistes": [
+    "La caixa de metall tanca el cable on toca: a terra, el de la Vet; al sostre, el de l'Iri.",
+    "Una reixa no es tanca mentre hi ha una caixa al mig.",
+    "Al final, cada caixa fa d'esglaó."
+  ],
+  "sense_caigudes": true,
+  "sense_solucio_si_falta": ["M", "P"]
+}
