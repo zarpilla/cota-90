@@ -131,6 +131,8 @@ export class Mon {
   fixes: Fixa[] = [];              // totes les peces que no es mouen
   comandaments: Fixa[] = [];       // rodes i palanques
   reixes: Fixa[] = [];
+  /** Les reixes que s'haurien de tancar i no poden, perquè hi ha algú o alguna cosa a sota (per dibuixar-les a mig baixar). */
+  encallades = new Set<string>();
   barres: Fixa[] = [];             // on es pot penjar l'Iri, casella a casella
   caixes: Fixa[] = [];             // les de fusible
   parelles: { a: number; b: number; y: number; yb: number; puja: number }[] = [];
@@ -648,6 +650,7 @@ export class Mon {
       const obre = qui.length > 0 && (p.tipus === 'reixa' && p.cal === 'tot' ? qui.every(si) : qui.some(si));
       const ocupada = this.reixes.some((r) => { const y = this.mon(r.y, 1); return r.lletra === l && (this.cossos().some((o) => Math.abs(o.x - r.x - 0.5) < 0.5 + AMPLE / 2 && o.y < y + 1 && o.y + ALT > y)
         || e.blocs.some((b) => Math.abs(b.x - r.x) < 1 && Math.abs(b.y - y) < 1)); });
+      if (!obre && oberta && ocupada) this.encallades.add(l); else this.encallades.delete(l);
       if (obre === oberta || (!obre && ocupada)) continue;
       e.obertes = obre ? [...e.obertes, l] : e.obertes.filter((o) => o !== l);
       raigs = this.raigs(corrent);

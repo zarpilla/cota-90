@@ -33,7 +33,7 @@ let mon = new Mon(sales[num]);
 let passat: { e: Estat; segur: boolean }[] = [], darrera = '';      // una foto cada dècima de segon, per anar enrere
 const COMPTADORS = new Set(['ferma', 'coiot', 'alerta', 'pausa', 'solta', 'empeny']);      // (comptadors que corren sense que es vegi res: per a anar enrere, no compten com a moure's)
 let passos = 0, canviant = false, mal = 0, tornant = false, espera = false, pista = -1;
-vista.sona = (nom, x) => so.toca(nom, nom === 'espurna' ? 0.16 : 0.12, x);
+vista.sona = (nom, x) => so.toca(nom, nom === 'espurna' ? 0.16 : nom === 'reixa' ? 0.4 : 0.12, x);
 let trobades = false;                                 // ja s'han dit el que s'havien de dir (camp `trobada`)
 let ensenyar = 0;                                     // segons de joc sense fer l'acció que ensenya la sala (`ensenya`); -1, ja feta
 let quieta = 0;                                       // passos que fa que no es mou res: al cap d'un segon, mira si està atrapada
