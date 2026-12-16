@@ -60,7 +60,8 @@
     "torna": "Back",
     "ordena": "Sort the rooms",
     "feta": " · done",
-    "obres": "in progress"
+    "obres": "in progress",
+    "tancada": "You haven't got this far yet"
   },
   "capitol": "Chapter {n}",
   "fi": {

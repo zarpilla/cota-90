@@ -211,12 +211,16 @@ async function tancaCapitol(cap: number): Promise<void> {
 }
 /** Les notes de cada sala (`valoracio`), per comparar-les mentre es fa el joc: només en desenvolupament, o amb ?notes. */
 const ambNotes = import.meta.env.DEV || params.has('notes');
+/** A la llista de sales només es pot triar la que ja has fet i la següent; amb `?totes` (o `?notes`, o en dev), qualsevol. */
+const totesObertes = ambNotes || params.has('totes');
+const oberta = (n: number) => totesObertes || n === 0 || partida.fetes.includes(ID[n]) || partida.fetes.includes(ID[n - 1]);
 type Nota = (typeof NOTES)[number];
 let ordre: Nota | null = null;      // null: per capítols
 const lletres = (k: Nota) => T.notes.noms[k];
 function fitxa(n: number): HTMLLIElement {
   const li = document.createElement('li'), b = document.createElement('button'), q = document.createElement('b'), nom = document.createElement('span'), s = document.createElement('small'), feta = partida.fetes.includes(ID[n]);
   q.textContent = String(numero(n)); nom.textContent = sales[n].nom; s.textContent = quines(n) + (feta ? T.sales.feta : ''); li.classList.toggle('feta', feta); b.append(q, nom, s); b.onclick = () => void juga(n); li.append(b);
+  if (!oberta(n)) { b.disabled = true; b.title = T.sales.tancada; li.classList.add('tancada'); }
   const v = sales[n].valoracio;
   if (ambNotes && v) {
     const t = document.createElement('span'); t.className = 'notes';
@@ -251,7 +255,7 @@ function tecles(ev: KeyboardEvent): void {
   if (mode === 'escena') { if (ev.code === 'Escape') escena?.fora(); else if (['Space', 'Enter', 'ArrowRight', 'KeyE'].includes(ev.code) && !(ev.target instanceof HTMLButtonElement && !ev.target.hidden)) escena?.seguent(); return; }
   if (ev.code === 'Escape' && !$('sales').hidden) { tancaSales(); return; }
   const d = { ArrowDown: 1, ArrowRight: 1, KeyS: 1, ArrowUp: -1, ArrowLeft: -1, KeyW: -1 }[ev.code]; if (!d) return;
-  const on = !$('sales').hidden ? 'sales' : !$('fi').hidden ? 'fi' : 'menu', bs = [...$(on).querySelectorAll<HTMLButtonElement>('button')].filter((b) => !b.hidden);
+  const on = !$('sales').hidden ? 'sales' : !$('fi').hidden ? 'fi' : 'menu', bs = [...$(on).querySelectorAll<HTMLButtonElement>('button')].filter((b) => !b.hidden && !b.disabled);
   ev.preventDefault(); bs[(bs.indexOf(document.activeElement as HTMLButtonElement) + d + bs.length) % bs.length].focus();
 }
 
