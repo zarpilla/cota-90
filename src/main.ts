@@ -30,7 +30,8 @@ const QUI = T.qui, quines = (n: number) => (Object.values(sales[n].peces).some((
 let num = Math.max(0, provada ? fitxers.findIndex((f) => f.startsWith(provada)) : 0);
 let mode: 'portada' | 'escena' | 'joc' = 'joc', escena: Escena | null = null;
 let mon = new Mon(sales[num]);
-let passat: { e: Estat; segur: boolean }[] = [];      // una foto cada dècima de segon, per anar enrere
+let passat: { e: Estat; segur: boolean }[] = [], darrera = '';      // una foto cada dècima de segon, per anar enrere
+const COMPTADORS = new Set(['ferma', 'coiot', 'alerta', 'pausa', 'solta', 'empeny']);      // (comptadors que corren sense que es vegi res: per a anar enrere, no compten com a moure's)
 let passos = 0, canviant = false, mal = 0, tornant = false, espera = false, pista = -1;
 vista.sona = (nom, x) => so.toca(nom, nom === 'espurna' ? 0.16 : 0.12, x);
 let trobades = false;                                 // ja s'han dit el que s'havien de dir (camp `trobada`)
@@ -98,7 +99,7 @@ let mou: number[] = [];
 async function obre(n: number, torna = false): Promise<void> {
   const amb = params.get('ambient') ?? sales[n].ambient;
   canviant = true; await vista.vesteix(amb, !!sales[n].casa); canviant = false;
-  num = n; mon = new Mon(sales[n]); passat = []; passos = 0; mal = 0; tornant = false; pista = -1; quieta = 0; trobades = false; ensenyar = sales[n].ensenya ? 0 : -1;
+  num = n; mon = new Mon(sales[n]); passat = []; darrera = ''; passos = 0; mal = 0; tornant = false; pista = -1; quieta = 0; trobades = false; ensenyar = sales[n].ensenya ? 0 : -1;
   avisa(null); demanada++; mostraPista(); $('nom').textContent = `${numero(n)} · ${sales[n].nom} · ${quines(n)}`;
   vista.munta(mon, numero(n) - 1); document.body.classList.toggle('dues', !!mon.e.altra); document.body.classList.toggle('barres', mon.barres.length > 0); document.body.classList.toggle('juntes', !!mon.sala.juntes); $('a-usa').textContent = mon.e.juana ? T.ajuda.usa_juana : mon.caixes.length ? T.ajuda.usa_fusible : T.ajuda.usa;
   mon.succeeix = passa; so.posaMusica(amb); mode = 'joc'; document.body.classList.add('joc'); vista.mida();
@@ -262,7 +263,7 @@ function tecles(ev: KeyboardEvent): void {
 }
 
 function enrere(): void {
-  const f = passat.pop(); if (f) mon.e = f.e;
+  const f = passat.pop(); if (f) mon.e = f.e; darrera = '';
   if (!passat.length) passat.push({ e: mon.copia(), segur: true });
 }
 
@@ -292,7 +293,10 @@ function pas(): void {
   if (guio) { const g = guio.shift(); t = g ? { dir: g[0] as Entrada['dir'], salta: !!g[1], usa: !!g[2], canvia: !!g[3], ajup: !!g[4] } : { dir: 0, salta: false, usa: false }; }
   if (salta > 0) salta--;
   usa = canvia = false;
-  if (passos++ % 6 === 0) { passat.push({ e: mon.copia(), segur: mon.segur() }); if (passat.length > 6000) passat.shift(); }
+  if (passos++ % 6 === 0) {                           // (si no s'ha mogut res des de l'última foto, no se'n fa cap altra: anar enrere no ha de desfer l'estona quieta)
+    const ara = JSON.stringify(mon.e, (k, v) => (COMPTADORS.has(k) ? undefined : v));
+    if (ara !== darrera) { passat.push({ e: mon.copia(), segur: mon.segur() }); darrera = ara; if (passat.length > 6000) passat.shift(); }
+  }
   const vy = mon.e.vy;
   const dreta = !mon.e.ajupida; mon.pas(t); if (ajup > 0) ajup = mon.e.ajupida === dreta ? 0 : ajup - 1;
   if ((mon.e.vy > 0 && vy <= 0) || mon.e.prepara > 0 || mon.e.puja) salta = 0;
