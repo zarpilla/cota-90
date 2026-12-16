@@ -6,6 +6,7 @@ import { MATERIALS, type Cos } from './sim.ts';
 import { CAPITOLS, Escena, calla, cartell, diu } from './historia.ts';
 import { statsFeta, statsJuga, statsSala } from './estadistiques.ts';
 import { preparaMobil } from './pantalla.ts';
+import { hiHaNova, recarrega, veDeRecarrega, vigila } from './versio.ts';
 import { ALTRE, T, canviaIdioma, compta, omple, posaText, posaTextos, salaEn } from './text.ts';
 
 const llegides = Object.entries(import.meta.glob<Sala>('../sales/*.json', { eager: true, import: 'default' })).sort(([a], [b]) => a.localeCompare(b));
@@ -162,6 +163,8 @@ const fosc = (si: boolean) => { $('vel').style.opacity = si ? '1' : '0'; return 
 async function seguent(): Promise<void> {
   canviant = true; calla(); if (!partida.fetes.includes(ID[num])) { partida.fetes.push(ID[num]); statsFeta(NOM[num]); } desa(); await vista.creua(mon); await fosc(true);
   const ultima = num + 1 >= sales.length, cap = capDe(num);
+  // (si s'ha publicat una versió nova, aquest és bon moment per carregar-la: la pantalla és fosca i la sala següent ja és desada)
+  if (hiHaNova() && !demo && !provada && !ultima && capDe(num + 1) === cap) { partida.sala = ID[num + 1]; desa(); recarrega(true); return; }
   if (!demo && (ultima || capDe(num + 1) !== cap) && CAPITOLS[cap - 1].fet) { await tancaCapitol(cap); return; }
   if (!ultima) { await obre(num + 1); await entra(); return; }
   acaba(T.fi.prou, T.fi.prou_text, false); void fosc(false);
@@ -311,8 +314,11 @@ function volta(ara: number): void {
 await vista.prepara();
 await Promise.all(['400 20px "Saira Stencil One"', '700 20px "Saira Condensed"', '500 20px "Saira Condensed"'].map((f) => document.fonts.load(f)));
 await vista.portada.prepara(vista.pbr);
-if (provada || demo) await obre(num); else portada();
+const segueix = !provada && !demo && veDeRecarrega() && ID.includes(partida.sala);       // (ve d'una recarrega per versió nova)
+if (segueix) num = ID.indexOf(partida.sala);
+if (provada || demo || segueix) await obre(num); else portada();
 $('carrega').hidden = true;
-requestAnimationFrame(volta); if (provada || demo) void entra();
+requestAnimationFrame(volta); if (provada || demo || segueix) void entra();
+vigila(() => { if (mode === 'portada' && !escena && $('sales').hidden && $('fi').hidden) recarrega(); });
 Object.assign(window, { joc: { get e() { return mon.e; }, get sala() { return ID[num]; }, get mode() { return mode; }, guia(g: number[][]) { guio = g; }, get mon() { return mon; }, vista,
   fes(n: number, t: Partial<Entrada> = {}) { aturat = true; if (!mon.e.fet && vista.creuant) { vista.jaHiSon(mon); canviant = false; } for (let i = 0; i < n; i++) { prova = { dir: 0, salta: false, usa: false, ...t }; pas(); vista.pinta(mon, DT); } prova = null; } } });   // per a les proves
