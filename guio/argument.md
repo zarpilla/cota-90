@@ -233,7 +233,7 @@ s'amaga per sota d'una càmera mentre es porta l'altra. És més difícil que el
 La situació canvia tres vegades: pujar-se l'una a l'altra (61 a 64), no ser vistes (65 i 68) i fer de pes (66, 67 i 70).
 
 - **Obertura.** «Les comportes són sota el nucli.» «Acabem de pujar.» Al plànol, amb la lletra de la Juana: «Quan l'aigua baixi, la porta s'obrirà sola.»
-- **61. Fes-me d'esglaó.** Ensenya les dues maneres: des de baix i des de dalt. «Aquí hi havia una escala.» «Ara hi soc jo.»
+- **61. Fes-me d'esglaó.** Ensenya les dues maneres: des de baix i des de dalt. «Aquí hi havia una escala.» «Doncs ajup-te. L'escala seràs tu.» Si en una estona no s'agenollen, surt sola la primera pista (`ensenya`).
 - **62. Aguanta la porta.** Qui fa d'esglaó pesa a la placa. L'altra s'agenolla al llindar: aguanta la reixa i dona la mà alhora.
 - **63. Tu a la placa.** Gravetat girada. Una placa a terra i una al sostre: una s'agenolla al pas de la reixa i l'aguanta oberta, i a la sortida, massa alta, s'hi arriba caient del sostre.
 - **64. El sostre alt.** Gravetat girada. La placa és al sostre, on també hi ha graons: s'hi fan d'esglaó l'una a l'altra, i agenollada al pas, la reixa no es tanca.

@@ -26,11 +26,12 @@
   "basses": [],
   "frases": [
     { "qui": "iri", "diu": "Aquí hi havia una escala." },
-    { "qui": "vet", "diu": "Ara hi soc jo." }
+    { "qui": "vet", "diu": "Doncs ajup-te. L'escala seràs tu." }
   ],
   "pistes": [
-    "Amb ↓, la que portes s'agenolla i s'hi queda. Canvia a l'altra i puja-hi.",
+    "Ajup-te (↓): la que portes s'agenolla i s'hi queda. Canvia a l'altra i salta cap a la paret: hi puja per sobre.",
     "Des de dalt també es pot ajudar: agenolla't a la vora."
   ],
+  "ensenya": "ajup",
   "sense_solucio_si_falta": []
 }

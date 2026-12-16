@@ -34,6 +34,7 @@ let passat: { e: Estat; segur: boolean }[] = [];      // una foto cada dècima d
 let passos = 0, canviant = false, mal = 0, tornant = false, espera = false, pista = -1;
 vista.sona = (nom, x) => so.toca(nom, nom === 'espurna' ? 0.16 : 0.12, x);
 let trobades = false;                                 // ja s'han dit el que s'havien de dir (camp `trobada`)
+let ensenyar = 0;                                     // segons de joc sense fer l'acció que ensenya la sala (`ensenya`); -1, ja feta
 let quieta = 0;                                       // passos que fa que no es mou res: al cap d'un segon, mira si està atrapada
 /** Des d'aquí, la sala encara té solució? Ho mira un altre fil (src/sortida.ts) quan fa una estona que no es mou res: si segur que no
  *  en té, ho diu, sense presses. Si mentrestant es mou, la resposta ja no val (`demanada`). */
@@ -57,6 +58,7 @@ function sola(c: Cos): 'pedra' | 'fusta' | 'ferro' {
 }
 /** El que ha passat a la simulació: com se sent i què es mou al dibuix. */
 function passa(s: string, quant = 0, bloc = -1): void {
+  if (s === sales[num].ensenya) ensenyar = -1;
   const e = mon.e, x = e.x;
   if (s === 'salt') so.toca('salt', 0.4, x);
   else if (s === 'ajup') so.toca('enfila', 0.25, x, 0.8);
@@ -96,7 +98,7 @@ let mou: number[] = [];
 async function obre(n: number, torna = false): Promise<void> {
   const amb = params.get('ambient') ?? sales[n].ambient;
   canviant = true; await vista.vesteix(amb, !!sales[n].casa); canviant = false;
-  num = n; mon = new Mon(sales[n]); passat = []; passos = 0; mal = 0; tornant = false; pista = -1; quieta = 0; trobades = false;
+  num = n; mon = new Mon(sales[n]); passat = []; passos = 0; mal = 0; tornant = false; pista = -1; quieta = 0; trobades = false; ensenyar = sales[n].ensenya ? 0 : -1;
   avisa(null); demanada++; mostraPista(); $('nom').textContent = `${numero(n)} · ${sales[n].nom} · ${quines(n)}`;
   vista.munta(mon, numero(n) - 1); document.body.classList.toggle('dues', !!mon.e.altra); document.body.classList.toggle('barres', mon.barres.length > 0); document.body.classList.toggle('juntes', !!mon.sala.juntes); $('a-usa').textContent = mon.e.juana ? T.ajuda.usa_juana : mon.caixes.length ? T.ajuda.usa_fusible : T.ajuda.usa;
   mon.succeeix = passa; so.posaMusica(amb); mode = 'joc'; document.body.classList.add('joc'); vista.mida();
@@ -310,6 +312,7 @@ function volta(ara: number): void {
   const dt = Math.min(0.1, (ara - abans) / 1000); abans = ara;
   if (mode !== 'joc') { sonsLlargs(); so.dura('aigua_bucle', 0.1); so.anima(); so.passa(dt, false); vista.pintaPortada(dt); return; }
   deute += dt; if (!canviant) { partida.segons += dt; partida.total += dt; }
+  if (ensenyar >= 0 && !canviant && !guio && !document.body.classList.contains('parlen') && (ensenyar += dt) > 12) { ensenyar = -1; if (pista < 0) { pista = 0; mostraPista(); } }      // (fa estona que no ho prova: la primera pista)
   while (deute >= DT) { pas(); deute -= DT; }
   $('enrere').style.opacity = tornant || (premut.has('enr') && !canviant) ? '1' : '0';
   sonsLlargs(); so.passa(dt, tornant || (premut.has('enr') && !canviant));

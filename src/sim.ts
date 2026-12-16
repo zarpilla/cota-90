@@ -84,6 +84,7 @@ export interface Sala {
   basses: { id: string; x0: number; x1: number; fons?: number; nivells: number[] }[];   // comença al primer nivell; fons: cal si n'hi ha una a sobre de l'altra
   vida: string[];                // el que s'hi mou sol: els noms són a src/vida.ts
   pistes: string[];
+  ensenya?: 'ajup';             // sala que ensenya una acció: si no la fas en una estona, surt sola la primera pista
   frases?: { qui: Qui; diu: string }[];   // el que es diuen en entrar-hi
   casa?: { x0: number; x1: number; y: number };   // una casa on viu algú: de x0 a x1 (sense incloure-la), amb el terra a y. Només és dibuix
   trobada?: { y?: number; frases: { qui: Qui | 'juana'; diu: string }[] };   // el que es diuen quan qui juga baixa fins aquí; sense y, quan ja són totes dues a la sortida
@@ -97,7 +98,7 @@ export interface Sala {
 export interface Entrada { dir: -1 | 0 | 1; salta: boolean; usa: boolean; canvia?: boolean; ajup?: boolean }
 export interface Bloc { material: Material; x: number; y: number; vx: number; vy: number; desti: number | null }
 /** Enfilar-se a una vora: d'on surt, on va (si és un bloc, respecte del bloc) i quina part n'ha fet. */
-export interface Puja { x0: number; y0: number; x1: number; y1: number; bloc: number; k: number; temps: number; xm?: number }   // xm: on és la que li fa d'escala; primer hi posa el peu
+export interface Puja { x0: number; y0: number; x1: number; y1: number; bloc: number; k: number; temps: number; xm?: number; ajuda?: boolean }   // xm: on és la que li fa d'escala; primer hi posa el peu; ajuda: l'altra l'ajuda (i en acabar s'aixeca)
 export interface Cos {
   qui: Qui; x: number; y: number; vx: number; vy: number; cara: -1 | 1; terra: boolean; sobre: number;   // sobre: el bloc que trepitja, o -1
   coiot: number; cim: number; empeny: number;
@@ -706,7 +707,7 @@ export class Mon {
     return null;
   }
   /** Amb l'altra agenollada, arriba a una vora de dues caselles: si és a baix, li fa d'escala; si és a dalt, a la vora, li dona la mà. (Damunt d'una mateixa caixa no hi ha lloc per a totes dues.) */
-  voraAmbAjuda(dir: number): { x: number; y: number; bloc: number; xm?: number } | null {
+  voraAmbAjuda(dir: number): { x: number; y: number; bloc: number; xm?: number; ajuda?: boolean } | null {
     const e = this.e, o = e.altra; if (!o?.ajupida || !o.terra || this.engabiada(e) || this.engabiada(o)) return null;
     const baix = (o.sobre < 0 || o.sobre !== e.sobre) && Math.abs(o.y - e.y) < 0.12 && Math.abs(o.x - e.x) < A_PROP && (o.x - e.x) * dir > -0.3;
     const des = baix ? Math.max(e.x * dir, o.x * dir) * dir : e.x, cx = Math.floor(des) + dir, px = cx + 0.5, tries: { x: number; y: number; bloc: number }[] = [];
@@ -714,13 +715,13 @@ export class Mon {
     e.blocs.forEach((b, i) => { if (b.desti === null && Math.abs(b.vy) < EPS && px > b.x && px < b.x + 1 && b.y + 1 > e.y + ABAST_TERRA && b.y + 1 < e.y + ABAST_AJUDA && !this.gabies.includes(i)) tries.push({ x: dir > 0 ? b.x : b.x + 1, y: b.y + 1, bloc: i }); });
     for (const v of tries) {                                       // (i que no hi hagi cap sostre entremig)
       const x = v.x + dir * (AMPLE / 2 + 0.04), dalt = Math.abs(o.y - v.y) < 0.12 && (o.x - v.x) * dir > 0 && (o.x - v.x) * dir < 1;
-      if ((baix || dalt) && [x, des, e.x].every((q) => this.xoca(q, v.y + EPS) === null) && [des, e.x].every((q) => [0.5, 1, 1.5].every((d) => this.xoca(q, e.y + d) === null))) return { ...v, x, xm: baix ? o.x : undefined };
+      if ((baix || dalt) && [x, des, e.x].every((q) => this.xoca(q, v.y + EPS) === null) && [des, e.x].every((q) => [0.5, 1, 1.5].every((d) => this.xoca(q, e.y + d) === null))) return { ...v, x, xm: baix ? o.x : undefined, ajuda: true };
     }
     return null;
   }
-  private enfila(v: { x: number; y: number; bloc: number; xm?: number }, dir: number): void {
+  private enfila(v: { x: number; y: number; bloc: number; xm?: number; ajuda?: boolean }, dir: number): void {
     const e = this.e, b = e.blocs[v.bloc];
-    e.puja = { x0: e.x, y0: e.y, x1: v.x - (b?.x ?? 0), y1: v.y - (b?.y ?? 0), bloc: v.bloc, k: 0, temps: 0.3 + 0.38 * (v.y - e.y) + (v.xm === undefined ? 0 : 0.25), xm: v.xm };
+    e.puja = { x0: e.x, y0: e.y, x1: v.x - (b?.x ?? 0), y1: v.y - (b?.y ?? 0), bloc: v.bloc, k: 0, temps: 0.3 + 0.38 * (v.y - e.y) + (v.xm === undefined ? 0 : 0.25), xm: v.xm, ajuda: v.ajuda };
     e.vx = e.vy = 0; e.terra = false; e.sobre = -1; e.prepara = 0; e.empeny = 0; e.coiot = 0; if (dir) e.cara = dir as 1 | -1;
     this.succeeix('enfila');
   }
@@ -819,6 +820,7 @@ export class Mon {
     e.puja = null; e.cim = e.y;
     if (this.xoca(e.x, e.y + EPS) !== null) { e.x = p.x0; if (this.xoca(e.x, e.y + EPS) !== null) e.y = e.cim = p.y0; e.terra = false; return; }   // (mentre pujava, s'hi ha posat alguna cosa)
     e.terra = true; e.sobre = p.bloc;
+    if (p.ajuda && e.altra?.ajupida) e.altra.ajupida = false;      // (la que l'ha ajudada, ja hi és: s'aixeca)
   }
 
   /** Empenyent: fins al final de la casella. Torna fals quan deixa anar la caixa. */
