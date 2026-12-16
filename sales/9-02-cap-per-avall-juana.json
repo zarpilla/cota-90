@@ -1,0 +1,43 @@
+{
+  "nom": "Cap per avall, Juana",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "galeries",
+  "valoracio": { "dificultat": 4, "originalitat": 5, "sorpresa": 5, "claredat": 3, "imatge": 4, "relat": 4 },
+  "davant": [
+    { "que": "arrel", "de": [1.2, 11.7], "llarg": 5.4, "z": 4.2 }
+  ],
+  "vida": ["regalim", "rata"],
+  "mapa": [
+    "####################",
+    "####..B.K..#########",
+    "####.......G....####",
+    "####.......G....####",
+    "#..........G.......#",
+    "#..........G.......#",
+    "#..........G....XXX#",
+    "#..........GK#######",
+    "#......#############",
+    "#SsNK..#############",
+    "####################"
+  ],
+  "peces": {
+    "K": { "tipus": "palanca", "gravetat": true },
+    "N": { "tipus": "juana" },
+    "B": { "tipus": "placa", "obre": ["G"] },
+    "G": { "tipus": "reixa" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "vet", "diu": "Juana, ara girarem la sala." },
+    { "qui": "juana", "diu": "Girareu què?" },
+    { "qui": "iri", "diu": "Tu posa't on et diguem." }
+  ],
+  "pistes": [
+    "La Juana no puja graons, però cau igual que vosaltres.",
+    "Crida-la just a sobre o a sota d'on ha d'anar a parar.",
+    "Abans de cada gir, la Juana ha de ser a la columna bona."
+  ],
+  "sense_caigudes": true,
+  "sense_solucio_si_falta": ["B"]
+}

@@ -1,0 +1,44 @@
+{
+  "nom": "Tu a la placa",
+  "qui": "iri+vet",
+  "ambient": "bombes",
+  "valoracio": { "dificultat": 4, "originalitat": 4, "sorpresa": 4, "claredat": 3, "imatge": 3, "relat": 3 },
+  "davant": [
+    { "que": "engranatge", "de": [3.1, 8.5], "radi": 2.5, "z": 4 }
+  ],
+  "vida": ["regalim", "llum_falla"],
+  "mapa": [
+    "####################",
+    "####...##HKB.##G.K.#",
+    "####...##H...##G...#",
+    "#........H.....G...#",
+    "#........H.....G.XX#",
+    "#........H.....G####",
+    "#........H.....G####",
+    "#...KD...H.....G####",
+    "#...###..H###..G####",
+    "#Ss.###..H###K.G####",
+    "####################"
+  ],
+  "peces": {
+    "K": { "tipus": "palanca", "gravetat": true },
+    "B": { "tipus": "placa", "obre": ["G"] },
+    "G": { "tipus": "reixa" },
+    "D": { "tipus": "placa", "obre": ["H"] },
+    "H": { "tipus": "reixa" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "vet", "diu": "Una placa a terra i una al sostre." },
+    { "qui": "iri", "diu": "I nosaltres som dues." },
+    { "qui": "vet", "diu": "Per això." }
+  ],
+  "juntes": true,
+  "pistes": [
+    "Agenollada al pas d'una reixa, l'aguantes oberta per a l'altra.",
+    "La placa del sostre obre la reixa de la dreta: una s'hi ha d'esperar mentre l'altra passa.",
+    "La sortida és massa alta per pujar-hi: s'hi arriba caient des del sostre."
+  ],
+  "sense_caigudes": true,
+  "sense_solucio_si_falta": ["B", "D"]
+}

@@ -541,20 +541,21 @@
     "Una reixa no es tanca a sobre de ningú, tampoc d'algú agenollat.": "A gate never closes on anyone, not even on someone kneeling."
   },
   "7-03": {
-    "Compte a sota": "Look out below",
-    "Compte a sota.": "Look out below.",
-    "Sempre soc a sota.": "I'm always below.",
-    "La placa necessita un pes que no sigui cap de vosaltres.": "The plate needs a weight that isn't either of you.",
-    "La caixa és a l'altra banda de la reixa. Empeny-la cap a fora.": "The crate is on the other side of the gate. Push it out.",
-    "Mentre la caixa és a sota de la reixa, la reixa no es pot tancar. La de baix té temps d'apartar-se.": "While the crate is under the gate, the gate can't close. The one below has time to move away."
+    "Tu a la placa": "You on the plate",
+    "Una placa a terra i una al sostre.": "One plate on the floor and one on the ceiling.",
+    "I nosaltres som dues.": "And there are two of us.",
+    "Per això.": "Exactly.",
+    "Agenollada al pas d'una reixa, l'aguantes oberta per a l'altra.": "Kneeling in a gate's way, you hold it open for the other one.",
+    "La placa del sostre obre la reixa de la dreta: una s'hi ha d'esperar mentre l'altra passa.": "The ceiling plate opens the right-hand gate: one has to wait on it while the other goes through.",
+    "La sortida és massa alta per pujar-hi: s'hi arriba caient des del sostre.": "The exit is too high to climb to: you get there by falling from the ceiling."
   },
   "7-04": {
-    "Treu-lo quan t'ho digui": "Pull it when I say",
-    "Treu-lo quan t'ho digui.": "Pull it when I say.",
-    "I si no et sento?": "And if I can't hear you?",
-    "El mateix fusible obre la reixa de l'Iri i encén la càmera de dalt.": "The same fuse opens Iri's gate and powers the camera above.",
-    "L'Iri ha de passar la reixa abans que la Vet tregui el fusible.": "Iri has to get through the gate before Vet takes the fuse.",
-    "Sense càmera, l'Iri pot arribar a la vora i donar la mà a la Vet.": "With the camera off, Iri can reach the edge and give Vet a hand."
+    "El sostre alt": "The high ceiling",
+    "Ara som de cap per avall totes dues.": "Now we're both upside down.",
+    "Així no em trepitges.": "That way you won't step on me.",
+    "La placa és al sostre.": "The plate is on the ceiling.",
+    "Al sostre també hi ha graons, i també us hi podeu fer d'esglaó.": "The ceiling has steps too, and you can be each other's step there too.",
+    "Agenollada al pas de la reixa, l'aguantes oberta per a l'altra.": "Kneeling in the gate's way, you hold it open for the other one."
   },
   "7-05": {
     "Ningú no mira a terra": "No one looks down",
@@ -701,21 +702,22 @@
     "Una reixa no es tanca mai a sobre de ningú: qui és al llindar l'aguanta.": "A gate never closes on anyone: whoever stands in the doorway keeps it open."
   },
   "9-02": {
-    "Sent la veu": "She hears the voice",
-    "Juana! Som a sota!": "Juana! We're down here!",
-    "Ja us sento. No crideu tant.": "I can hear you. No need to shout.",
-    "La Juana és al pis de dalt, i ve fins a sobre d'on la crides.": "Juana is upstairs, and she walks to the spot right above whoever calls.",
-    "Les plaques de dalt obren les reixes de baix, i la de baix, la de dalt.": "The plates upstairs open the gates below, and the one below opens the gate upstairs.",
-    "Una pot aguantar la reixa quedant-se al llindar mentre la Juana se'n va a una altra banda.": "One of you can hold the gate by standing in the doorway while Juana goes elsewhere."
+    "Cap per avall, Juana": "Upside down, Juana",
+    "Juana, ara girarem la sala.": "Juana, we're going to flip the room now.",
+    "Girareu què?": "You'll flip what?",
+    "Tu posa't on et diguem.": "Just stand where we tell you.",
+    "La Juana no puja graons, però cau igual que vosaltres.": "Juana can't climb steps, but she falls just like you.",
+    "Crida-la just a sobre o a sota d'on ha d'anar a parar.": "Call her right above or below where she needs to land.",
+    "Abans de cada gir, la Juana ha de ser a la columna bona.": "Before each flip, Juana has to be in the right column."
   },
   "9-03": {
-    "Tres pesos": "Three weights",
-    "Dues contra una. Pujo jo.": "Two against one. I go up.",
-    "I nosaltres?": "And us?",
-    "Vosaltres teniu genolls.": "You two have knees.",
-    "Els dos plats van lligats: puja el que pesa menys.": "The two pans are linked: the lighter one goes up.",
-    "La Juana, en un plat. Vosaltres, totes dues a l'altre.": "Juana on one pan. Both of you on the other.",
-    "Per baixar-la a l'altra banda, una ha de fer de contrapès i l'altra, acompanyar-la.": "To bring her down on the far side, one of you must be the counterweight and the other go with her."
+    "La Juana també cau": "Juana falls too",
+    "Una altra vegada el sostre?": "The ceiling again?",
+    "L'última, Juana.": "Last time, Juana.",
+    "Això ho vas dir a l'altra.": "You said that last time.",
+    "La placa del sostre obre la reixa: la Juana l'ha de passar mentre és oberta.": "The ceiling plate opens the gate: Juana has to get through while it's open.",
+    "Crida la Juana abans de girar: cau recta, a la columna on és.": "Call Juana before you flip: she falls straight down, in the column she's in.",
+    "La sortida és alta: la que s'ajup fa d'esglaó a l'altra.": "The exit is high: whoever kneels is a step for the other."
   },
   "9-04": {
     "El tap": "The plug",

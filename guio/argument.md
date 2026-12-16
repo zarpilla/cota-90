@@ -83,7 +83,7 @@ deu sales de repàs, amb la història ja resolta.
 «El capítol 6, sala a sala».
 
 **El 9, perquè no sigui un repàs** (proposta). Necessita coses pròpies: la Juana i l'aigua que se'n va.
-- 81–83: la Juana camina amb elles i s'espera on li diuen. Tres pesos en lloc de dos.
+- 81–83: la Juana camina amb elles i s'espera on li diuen. A la 82 i la 83, amb la gravetat girada, també cau.
 - 84–87: l'aigua baixa un tros cada cop que fan una cosa i ja no torna a pujar. El que sura serveix mentre hi és, i importa l'ordre.
 - 88–89: totes dues coses alhora. La 89 és la darrera de difícil de tot el joc.
 - 90: només caminar.
@@ -102,9 +102,9 @@ El número del fitxer ja diu el capítol. Tots nou són sencers.
 | 4, sencer | El celler, Baixa amb mi, Tanca la porta, Fer el pont, Pis a pis, La corda d'estendre, Puja'm, Tres cellers, La llum d'algú, La finestra encesa |
 | 5, sencer | El pantògraf, A peu coix, Dos alhora, Dues vegades, El mirall, Encara no, Terra i sostre, El fons, Fes de topall, L'original |
 | 6, sencer | Tancada, El passeig, Una sola palanca, La gàbia, Contrapès, Les mans i les cames, Em trepitges, Tu per mi, Paraigua de ferro, Cara a cara |
-| 7, sencer | Fes-me d'esglaó, Aguanta la porta, Compte a sota, Treu-lo quan t'ho digui, Ningú no mira a terra, Juntes, Canvi de pis, Avall el cap, La paret alta, A baix de tot |
+| 7, sencer | Fes-me d'esglaó, Aguanta la porta, Tu a la placa, El sostre alt, Ningú no mira a terra, Juntes, Canvi de pis, Avall el cap, La paret alta, A baix de tot |
 | 8, sencer | El volant, Tres pams d'aigua, La primera, Els cellers secs, La segona, Pica al vidre, L'última que baixa, La tercera, Quatre mans, La quarta |
-| 9, sencer | Tu crida, Sent la veu, Tres pesos, El tap, L'ascensor de fusta, Abans que se'n vagi, Cadascuna el que sap, El pes de l'aigua, Quatre-cents dotze, L'alba |
+| 9, sencer | Tu crida, Cap per avall, Juana, La Juana també cau, El tap, L'ascensor de fusta, Abans que se'n vagi, Cadascuna el que sap, El pes de l'aigua, Quatre-cents dotze, L'alba |
 
 ## El capítol 1, sala a sala (proposta)
 
@@ -235,8 +235,8 @@ La situació canvia tres vegades: pujar-se l'una a l'altra (61 a 64), no ser vis
 - **Obertura.** «Les comportes són sota el nucli.» «Acabem de pujar.» Al plànol, amb la lletra de la Juana: «Quan l'aigua baixi, la porta s'obrirà sola.»
 - **61. Fes-me d'esglaó.** Ensenya les dues maneres: des de baix i des de dalt. «Aquí hi havia una escala.» «Ara hi soc jo.»
 - **62. Aguanta la porta.** Qui fa d'esglaó pesa a la placa. L'altra s'agenolla al llindar: aguanta la reixa i dona la mà alhora.
-- **63. Compte a sota.** La caixa surt per la reixa i cau a la placa. Mentre és al pas, la de baix té temps d'apartar-se.
-- **64. Treu-lo quan t'ho digui.** Un fusible obre la reixa de l'Iri i encén la càmera que li barra el pas. Importa l'ordre.
+- **63. Tu a la placa.** Gravetat girada. Una placa a terra i una al sostre: una s'agenolla al pas de la reixa i l'aguanta oberta, i a la sortida, massa alta, s'hi arriba caient del sostre.
+- **64. El sostre alt.** Gravetat girada. La placa és al sostre, on també hi ha graons: s'hi fan d'esglaó l'una a l'altra, i agenollada al pas, la reixa no es tanca.
 - **65. Ningú no mira a terra.** La palanca canvia una càmera per l'altra. La Vet, de genolls a la placa, deixa que la mirin.
 - **66. Juntes.** L'ascensor d'una plaça. Era la sala de prova.
 - **67. Canvi de pis.** L'Iri baixa amb la caixa i puja la Vet. Ara és l'Iri qui necessita la mà.
@@ -272,8 +272,8 @@ final totes dues coses alhora (87 a 89). L'última només és caminar.
 
 - **Obertura.** «Els graons no són per a mi.» «Tu vine quan et cridem. La resta la posem nosaltres.»
 - **81. Tu crida.** Ve fins on ets, i pesa a les plaques.
-- **82. Sent la veu.** Ella és al pis de dalt. Des de baix, la porten d'una placa a l'altra.
-- **83. Tres pesos.** Dues contra una, i la Juana puja. Per baixar-la, una fa de contrapès i l'altra l'acompanya.
+- **82. Cap per avall, Juana.** Gravetat girada amb la Juana: no puja graons, però cau com elles. Abans de cada gir, l'han de cridar a la columna bona.
+- **83. La Juana també cau.** La Juana ha de passar la reixa mentre la placa del sostre la té oberta, i al final, una fa d'esglaó a l'altra fins a la sortida.
 - **84. El tap.** L'aigua baixa i les caixes queden arran de terra: fan de pont.
 - **85. L'ascensor de fusta.** La Juana baixa damunt de la caixa, un pis per cada tap.
 - **86. Abans que se'n vagi.** Amb l'aigua alta, esglaó; amb l'aigua baixa, pont. Importa l'ordre.
@@ -286,11 +286,11 @@ final totes dues coses alhora (87 a 89). L'última només és caminar.
 
 ## La gravetat girada
 
-Decidit per en Jordi el 2026-12-15: més sales de gravetat girada, perquè tenen gràcia. N'hi ha deu (abans, tres), i les set noves substitueixen sales fluixes,
-sempre amb una de **tant o més difícil** que la que treuen. Les de gravetat: 13, 15, 17 (capítol 2), 25, 26 (3), 35 (4), 44, 46, 47 (5) i 53 (6).
+Decidit per en Jordi el 2026-12-15: més sales de gravetat girada, perquè tenen gràcia. N'hi ha catorze (abans, tres), i les onze noves substitueixen sales fluixes,
+sempre amb una de **tant o més difícil** que la que treuen. Les de gravetat: 13, 15, 17 (capítol 2), 25, 26 (3), 35 (4), 44, 46, 47 (5), 53 (6), 63, 64 (7), 82 i 83 (9).
 No hi poden anar aigua, barres, plataformes ni pantògrafs. Les idees que s'hi fan servir: una caixa cau recta, i on la deixes a terra la trobes
 al sostre; una caixa que va al sostre i torna pot acabar un pis més amunt; una reixa no es tanca amb una caixa al mig, que després fa d'esglaó;
-en un passadís d'una casella d'alt, girar no et mou de lloc; i amb dues, la palanca de l'una també gira l'altra.
+en un passadís d'una casella d'alt, girar no et mou de lloc; amb dues, la palanca de l'una també gira l'altra; agenollada al pas d'una reixa, l'aguantes oberta; i la Juana, que només camina pla, canvia de pis caient.
 
 ## Ambients
 

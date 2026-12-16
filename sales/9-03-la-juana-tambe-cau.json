@@ -1,0 +1,44 @@
+{
+  "nom": "La Juana també cau",
+  "qui": "iri+vet",
+  "juntes": true,
+  "ambient": "torre",
+  "valoracio": { "dificultat": 5, "originalitat": 5, "sorpresa": 4, "claredat": 3, "imatge": 4, "relat": 4 },
+  "davant": [
+    { "que": "cadena", "de": [2.2, 11.7], "llarg": 5, "z": 5 },
+    { "que": "arrel", "de": [14.5, 11.7], "llarg": 3.0, "z": 4.5 }
+  ],
+  "vida": ["vapor"],
+  "mapa": [
+    "####################",
+    "####..B.K..#########",
+    "####.....#.G....####",
+    "####.....#.G.......#",
+    "#........#.G.......#",
+    "#........#.G....XXX#",
+    "#........#.G.#######",
+    "#........#.GK#######",
+    "#......#############",
+    "#SsNK..#############",
+    "####################"
+  ],
+  "peces": {
+    "K": { "tipus": "palanca", "gravetat": true },
+    "N": { "tipus": "juana" },
+    "B": { "tipus": "placa", "obre": ["G"] },
+    "G": { "tipus": "reixa" }
+  },
+  "basses": [],
+  "frases": [
+    { "qui": "juana", "diu": "Una altra vegada el sostre?" },
+    { "qui": "vet", "diu": "L'última, Juana." },
+    { "qui": "iri", "diu": "Això ho vas dir a l'altra." }
+  ],
+  "pistes": [
+    "La placa del sostre obre la reixa: la Juana l'ha de passar mentre és oberta.",
+    "Crida la Juana abans de girar: cau recta, a la columna on és.",
+    "La sortida és alta: la que s'ajup fa d'esglaó a l'altra."
+  ],
+  "sense_caigudes": true,
+  "sense_solucio_si_falta": ["B"]
+}
