@@ -23,7 +23,7 @@ const provada = params.get('sala'), demo = params.has('demo');
 
 /** El que es recorda d'una visita a l'altra. */
 const CLAU = 'resclosa.partida';
-const partida: { sala: string; fetes: string[]; segons: number; enreres: number; total: number } = { sala: '', fetes: [], segons: 0, enreres: 0, total: 0, ...(JSON.parse(localStorage.getItem(CLAU) ?? '{}') as object) };      // (segons i enreres: del capítol; total: de tota la partida)
+const partida: { sala: string; fetes: string[]; segons: number; enreres: number; total: number; mals: string[] } = { sala: '', fetes: [], segons: 0, enreres: 0, total: 0, mals: [], ...(JSON.parse(localStorage.getItem(CLAU) ?? '{}') as object) };      // (segons i enreres: del capítol; total: de tota la partida)
 const desa = () => { if (!demo) localStorage.setItem(CLAU, JSON.stringify(partida)); };
 
 const QUI = T.qui, quines = (n: number) => (Object.values(sales[n].peces).some((p) => p.tipus === 'juana') ? QUI.totes : QUI[sales[n].qui]);
@@ -50,6 +50,13 @@ function miraSortida(): void {
 }
 /** L'avís del mig: atrapada (no es pot moure d'on és) o perduda (es pot moure, però la sala ja no té solució). */
 const avisa = (com: 'atrapada' | 'perduda' | null) => { $('avis').hidden = !com; $('avis').classList.toggle('perduda', com === 'perduda'); };
+/** La primera vegada de la partida que es fa mal de cada manera, diu per què torna enrere. */
+let tancaMal = 0;
+function diuMal(com: 'aigua' | 'caiguda' | 'vista'): void {
+  if (guio || partida.mals.includes(com)) return;
+  partida.mals.push(com); desa(); $('mal').textContent = T.avis[com]; $('mal').hidden = false;
+  clearTimeout(tancaMal); tancaMal = window.setTimeout(() => { $('mal').hidden = true; }, 3500);
+}
 let guio: number[][] | null = null;                   // ?demo: el joc es juga sol amb la solució del comprovador
 
 /** De què és el terra que trepitja. */
@@ -101,7 +108,7 @@ async function obre(n: number, torna = false): Promise<void> {
   canviant = true; await vista.vesteix(amb, !!sales[n].casa); canviant = false;
   num = n; mon = new Mon(sales[n]); passat = []; darrera = ''; passos = 0; mal = 0; tornant = false; pista = -1; espera = true; salta = ajup = 0; usa = canvia = false;      // (una tecla que ja estava premuda no compta fins que es deixa anar)
   quieta = 0; trobades = false; ensenyar = sales[n].ensenya ? 0 : -1;
-  avisa(null); demanada++; mostraPista(); $('nom').textContent = `${numero(n)} · ${sales[n].nom} · ${quines(n)}`;
+  avisa(null); $('mal').hidden = true; demanada++; mostraPista(); $('nom').textContent = `${numero(n)} · ${sales[n].nom} · ${quines(n)}`;
   vista.munta(mon, numero(n) - 1); document.body.classList.toggle('dues', !!mon.e.altra); document.body.classList.toggle('barres', mon.barres.length > 0); document.body.classList.toggle('juntes', !!mon.sala.juntes); $('a-usa').textContent = mon.e.juana ? T.ajuda.usa_juana : mon.caixes.length ? T.ajuda.usa_fusible : T.ajuda.usa;
   mon.succeeix = passa; so.posaMusica(amb); mode = 'joc'; document.body.classList.add('joc'); vista.mida();
   if (!torna) { if (CAPITOLS[capDe(n) - 1].fet) partida.sala = ID[n]; desa(); if (sales[n].frases && !demo) void diu(sales[n].frases!); else calla(); }
@@ -306,7 +313,7 @@ function pas(): void {
   if (quieta === 60 && !guio) avisa(atrapada(sales[num], mon.copia()) ? 'atrapada' : null);
   if (quieta === 180 && !guio && $('avis').hidden && !mon.e.fet) miraSortida();
   const tr = sales[num].trobada; if (tr?.y !== undefined && !trobades && mon.e.y <= tr.y && mon.e.terra && mon.quiet()) { trobades = true; const c = sales[num].casa; if (c) mon.e.cara = c.x0 > mon.e.x ? 1 : -1; void diu(tr.frases); }
-  if (mon.e.mal) { mal = 0.6; so.toca(mon.e.mal === 'vista' ? 'vista' : mon.e.mal === 'aigua' ? 'ofega' : 'terra_fort', 0.6, mon.e.x); }
+  if (mon.e.mal) { mal = 0.6; diuMal(mon.e.mal); so.toca(mon.e.mal === 'vista' ? 'vista' : mon.e.mal === 'aigua' ? 'ofega' : 'terra_fort', 0.6, mon.e.x); }
   if (mon.e.fet) { so.toca('surt', 0.5, mon.e.x); if (tr && tr.y === undefined && !guio) void esTroben(tr.frases); else void seguent(); }
 }
 

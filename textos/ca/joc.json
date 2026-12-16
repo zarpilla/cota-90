@@ -44,7 +44,10 @@
     "tecla": "D'aquí no se'n surt. Mantén premut *Z* per tornar enrere.",
     "dit": "D'aquí no se'n surt. Mantén premut *Enrere* per tornar enrere.",
     "perduda_tecla": "Així, la sala ja no té solució. Mantén premut *Z* per tornar enrere, o *R* per començar de nou.",
-    "perduda_dit": "Així, la sala ja no té solució. Mantén premut *Enrere* per tornar enrere."
+    "perduda_dit": "Així, la sala ja no té solució. Mantén premut *Enrere* per tornar enrere.",
+    "caiguda": "Massa alt! Una caiguda així fa mal: torna a l'últim lloc segur.",
+    "aigua": "Massa fons! Aquí no fa peu: torna a l'últim lloc segur.",
+    "vista": "L'ha vista la càmera! Torna a l'últim lloc segur."
   },
   "tactil": {
     "esquerra": "Esquerra",
