@@ -111,9 +111,9 @@ export class Persona {
   private penja = 0; private pendol = 0; private pendolV = 0; private cedeix = 0; private cedeixV = 0; private mans = 0; private barra = 1; private fusible: THREE.Group | null = null;
   private trena = [0, 0, 0, 0]; private trenaV = [0, 0, 0, 0];
 
-  private pells = new Set<THREE.MeshStandardMaterial>(); private contorn = { value: new THREE.Color(0, 0, 0) };
-  /** A les sales fosques se li ressegueix el contorn i fa una mica més de claror, perquè es trobi de seguida (`k`, de 0 a 1). */
-  realca(k: number, color = '#ffe6c0'): void { this.contorn.value.set(color).multiplyScalar(k * 0.8); for (const m of this.pells) m.emissiveIntensity = 0.16 + 0.5 * k; }
+  private pells = new Set<THREE.MeshStandardMaterial>();
+  /** A les sales fosques fa una mica més de claror, perquè es trobi de seguida (`k`, de 0 a 1). Sense contorn: descartat (1290). */
+  realca(k: number): void { for (const m of this.pells) m.emissiveIntensity = 0.16 + 0.5 * k; }
 
   private constructor(gltf: THREE.Group, public qui: string) {
     this.cos.add(gltf); this.cos.scale.setScalar(ESCALA); this.grup.add(this.cos);
@@ -123,7 +123,6 @@ export class Persona {
         o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false;
         // (una mica de claror pròpia: no s'ha de perdre mai a l'ombra)
         const m = o.material as THREE.MeshStandardMaterial; m.emissive.copy(m.color); m.emissiveIntensity = 0.16; this.pells.add(m);
-        m.onBeforeCompile = (s) => { s.uniforms.vora = this.contorn; s.fragmentShader = 'uniform vec3 vora;\n' + s.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight += vora * pow(1. - saturate(dot(normal, normalize(vViewPosition))), 2.2);\n#include <opaque_fragment>'); };
       }
       if (!(o instanceof THREE.Bone)) return;
       const pare = o.parent!.getWorldQuaternion(new THREE.Quaternion());
