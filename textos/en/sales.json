@@ -106,9 +106,10 @@
     "Hi ha una palanca lila.": "There's a purple lever.",
     "No la toquis.": "Don't touch it.",
     "D'acord.": "All right.",
-    "Quan gires la palanca, tot cau cap a l'altra banda.": "When you pull the lever, everything falls the other way.",
-    "La placa és al sostre.": "The plate is on the ceiling.",
-    "Les caixes cauen rectes.": "Crates fall in a straight line."
+    "Quan gires la palanca, tot cau cap a l'altra banda: el sostre fa de terra.": "When you pull the lever, everything falls the other way: the ceiling becomes the floor.",
+    "La placa és al sostre, i les caixes cauen rectes. Gira la palanca i empeny la pedra pel sostre fins a la placa.": "The plate is on the ceiling, and crates fall straight. Pull the lever and push the stone along the ceiling onto the plate.",
+    "Mentre la pedra és a la placa, la reixa és oberta: passa-hi caminant pel sostre.": "While the stone is on the plate, the gate stays open: walk through it along the ceiling.",
+    "A l'altra banda hi ha una altra palanca. Gira-la: la reixa es tanca, però tu ja hi has passat.": "There's another lever on the other side. Pull it: the gate closes, but you're already through."
   },
   "2-04": {
     "La vagoneta": "The minecart",
@@ -142,9 +143,12 @@
     "El sostre és més net que el terra.": "The ceiling is cleaner than the floor.",
     "Ningú no hi camina.": "Nobody walks on it.",
     "Fins ara.": "Until now.",
-    "La placa és a terra, però per terra la pedra no hi arriba.": "The plate is on the floor, but the stone can't get there along the floor.",
-    "Pel sostre, una caixa passa per on a terra no passa.": "Along the ceiling, a crate can get where it can't along the floor.",
-    "La fusta també ha de fer un tomb pel sostre abans de fer d'esglaó.": "The wooden crate also has to take a trip along the ceiling before it can be a step."
+    "Per terra, la pedra no passa el graó. Gira la palanca i porta-la pel sostre.": "Along the floor, the stone can't get past the step. Pull the lever and take it along the ceiling.",
+    "Al sostre hi ha un forat just a sobre del graó. Deixa-hi caure la pedra: quan tornis a girar-ho tot, caurà damunt del graó, al costat de la placa.": "There's a hole in the ceiling right above the step. Drop the stone into it: when you flip everything back, it lands on top of the step, next to the plate.",
+    "Llavors la pedra, damunt del graó, és massa alta per saltar-la, i tu ets a la banda de la placa. Baixa la fusta del replà de la dreta: et farà d'esglaó.": "Then the stone, on top of the step, is too tall to jump over, and you're on the plate's side. Bring the wooden crate down off the ledge on the right: it'll be your step.",
+    "Des de dalt del graó, empeny la pedra a la placa. D'allà ja no marxa: cada cop que gires la gravetat, hi torna.": "From the top of the step, push the stone onto the plate. It stays there: every time you flip gravity, it comes back.",
+    "Per sortir, la fusta ha de tornar al replà, i per terra no hi puja. Gira la gravetat i empeny-la pel sostre fins al forat de sobre del replà.": "To get out, the crate has to go back up on the ledge, and it can't get there along the floor. Flip gravity and push it along the ceiling to the hole above the ledge.",
+    "Gira-ho tot un altre cop: la fusta cau al replà. Empeny-la fins a la reixa i enfila-t'hi per sortir.": "Flip everything again: the crate drops onto the ledge. Push it to the gate and climb up on it to get out."
   },
   "2-08": {
     "El reflex": "The reflection",

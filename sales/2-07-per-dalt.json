@@ -34,9 +34,12 @@
     { "qui": "iri", "diu": "Fins ara." }
   ],
   "pistes": [
-    "La placa és a terra, però per terra la pedra no hi arriba.",
-    "Pel sostre, una caixa passa per on a terra no passa.",
-    "La fusta també ha de fer un tomb pel sostre abans de fer d'esglaó."
+    "Per terra, la pedra no passa el graó. Gira la palanca i porta-la pel sostre.",
+    "Al sostre hi ha un forat just a sobre del graó. Deixa-hi caure la pedra: quan tornis a girar-ho tot, caurà damunt del graó, al costat de la placa.",
+    "Llavors la pedra, damunt del graó, és massa alta per saltar-la, i tu ets a la banda de la placa. Baixa la fusta del replà de la dreta: et farà d'esglaó.",
+    "Des de dalt del graó, empeny la pedra a la placa. D'allà ja no marxa: cada cop que gires la gravetat, hi torna.",
+    "Per sortir, la fusta ha de tornar al replà, i per terra no hi puja. Gira la gravetat i empeny-la pel sostre fins al forat de sobre del replà.",
+    "Gira-ho tot un altre cop: la fusta cau al replà. Empeny-la fins a la reixa i enfila-t'hi per sortir."
   ],
   "sense_caigudes": true,
   "sense_solucio_si_falta": ["P", "Q", "B"]

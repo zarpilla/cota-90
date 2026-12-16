@@ -34,9 +34,10 @@
     { "qui": "iri", "diu": "D'acord." }
   ],
   "pistes": [
-    "Quan gires la palanca, tot cau cap a l'altra banda.",
-    "La placa és al sostre.",
-    "Les caixes cauen rectes."
+    "Quan gires la palanca, tot cau cap a l'altra banda: el sostre fa de terra.",
+    "La placa és al sostre, i les caixes cauen rectes. Gira la palanca i empeny la pedra pel sostre fins a la placa.",
+    "Mentre la pedra és a la placa, la reixa és oberta: passa-hi caminant pel sostre.",
+    "A l'altra banda hi ha una altra palanca. Gira-la: la reixa es tanca, però tu ja hi has passat."
   ],
   "sense_caigudes": true,
   "sense_solucio_si_falta": ["P"]
