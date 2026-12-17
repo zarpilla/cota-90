@@ -1124,9 +1124,7 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
       else if (r.tipus === 'volant') { const on = m.aguantat(r.lletra); r.o.rotation.z += ((on ? -2.6 : 0) - r.o.rotation.z) * (1 - Math.exp(-dt * (on ? 3 : 6))); r.mat.emissiveIntensity = on ? 0.55 : prop ? 0.4 + Math.sin(this.t * 5) * 0.25 : 0; }
       else if (p.tipus === 'comporta') { const on = p.buida.every((id) => e.buidades.includes(id)); r.o.rotation.z += ((on ? -7 : 0) - r.o.rotation.z) * (1 - Math.exp(-dt * 2)); r.mat.emissiveIntensity = prop ? 0.5 + Math.sin(this.t * 5) * 0.25 : 0; }
       else if (p.tipus === 'clau') { r.o.rotation.z += ((e.claus.includes(r.lletra) ? Math.PI / 2 : 0) - r.o.rotation.z) * suau; r.mat.emissiveIntensity = prop ? 0.35 + Math.sin(this.t * 5) * 0.2 : 0; }
-      else if (p.tipus === 'palanca') { const on = p.gravetat ? e.girat : p.mou ? e.mogudes.includes(p.mou[0]) : e.apagats.includes(p.commuta![0]); r.o.rotation.z += ((on ? -0.65 : 0.65) - r.o.rotation.z) * suau; r.mat.emissiveIntensity = prop ? 3 + Math.sin(this.t * 5) * 1.6 : 1.1;
-        const tapada = e.blocs.some((b) => b.material !== 'plat' && Math.abs(b.x + 0.5 - r.x) < 0.8 && Math.abs(m.mon(b.y, 1) + 0.5 - r.y) < 0.8), g = r.o.parent!;      // (si una caixa la tapa, la palanca surt per davant: es veu que encara es pot fer anar)
-        g.position.z += ((tapada ? 0.85 : -0.78) - g.position.z) * suau; }
+      else if (p.tipus === 'palanca') { const on = p.gravetat ? e.girat : p.mou ? e.mogudes.includes(p.mou[0]) : e.apagats.includes(p.commuta![0]); r.o.rotation.z += ((on ? -0.65 : 0.65) - r.o.rotation.z) * suau; r.mat.emissiveIntensity = prop ? 3 + Math.sin(this.t * 5) * 1.6 : 1.1; }
     }
     this.canonades.forEach((c, i) => { const l = [...new Set(m.comandaments.filter((f) => m.sala.peces[f.lletra].tipus === 'clau').map((f) => f.lletra))][i], on = e.claus.includes(l); c.emissiveIntensity += ((on ? (m.aiguaQuieta() ? 0.16 : 0.6 + Math.sin(this.t * 9) * 0.2) : 0) - c.emissiveIntensity) * suau; });
     for (const c of this.contrapesos) c.o.position.y += (c.y + (m.aguantat(c.lletra) ? 0.75 : 0) - c.o.position.y) * (1 - Math.exp(-dt * 3.5));

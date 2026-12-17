@@ -300,7 +300,9 @@ export class Mon {
   }
 
   /** Les caixes de fusible són cosa de la Vet, i si hi ha res a fer: treure'n el que hi ha o posar-hi el que porta. */
-  private pot(x: number, y: number): boolean { const c = this.comandaments.find((q) => q.x === x && q.y === y), p = c && this.sala.peces[c.lletra]; if (p?.tipus === 'comporta') return p.buida.some((id) => !this.e.buidades.includes(id));
+  private pot(x: number, y: number): boolean { const c = this.comandaments.find((q) => q.x === x && q.y === y), p = c && this.sala.peces[c.lletra], cy = this.mon(y, 1);
+    if (this.e.blocs.some((b) => b.material !== 'plat' && Math.abs(b.x - x) < 0.5 && Math.abs(b.y - cy) < 0.5)) return false;      // (si una caixa la tapa, no s'hi arriba: primer s'ha d'apartar)
+    if (p?.tipus === 'comporta') return p.buida.some((id) => !this.e.buidades.includes(id));
     if (p?.tipus === 'roda' && p.mou.every((id) => this.e.buidades.includes(id) || (p.tap && this.sala.basses.some((b, i) => b.id === id && this.e.fases[i] === b.nivells.length - 1)))) return false;
     const i = this.caixes.findIndex((c) => c.x === x && c.y === y); return i < 0 || (this.e.qui === 'vet' && this.e.fusibles[i] !== this.e.fusible); }
 
