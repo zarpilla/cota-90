@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>L'òrbita · l'estació sencera</title>
+<style>
+  @font-face{font-family:"Saira Condensed";font-weight:500;src:url(/src/fonts/saira-condensed-latin-500-normal.woff2) format("woff2")}
+  @font-face{font-family:"Saira Condensed";font-weight:700;src:url(/src/fonts/saira-condensed-latin-700-normal.woff2) format("woff2")}
+  @font-face{font-family:"Saira Stencil One";src:url(/src/fonts/saira-stencil-one-latin-400-normal.woff2) format("woff2")}
+  html,body{margin:0;height:100%;overflow:hidden;background:#05070c;color:#e6e0d2;font:500 17px/1.35 "Saira Condensed",system-ui,sans-serif}
+  #pla svg{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;user-select:none;touch-action:none}
+  #tauler{position:fixed;top:14px;left:18px;width:230px;background:#05070cd0;padding:10px 12px;border-radius:6px;margin:-10px -12px}
+  h1{font:400 24px "Saira Stencil One",sans-serif;color:#f0a45c;margin:0}
+  #tauler p{margin:.2em 0 .8em;opacity:.85}
+  button{font:700 16px "Saira Condensed",sans-serif;color:#e6e0d2;background:#18202a;border:1px solid #42505e;border-radius:4px;padding:5px 11px;margin:0 4px 6px 0;cursor:pointer}
+  button:hover{background:#25313e}button:focus-visible{outline:2px solid #f0a45c}button[aria-pressed=true]{background:#f0a45c;color:#1a1206;border-color:#f0a45c}
+  #llegenda{margin:10px 0 0;padding:0;list-style:none}#llegenda li{display:flex;align-items:center;gap:9px;margin:3px 0}#llegenda svg{width:26px;height:26px;flex:none}
+  .nomes-silueta #llegenda{display:none}
+</style>
+</head>
+<body>
+<div id="pla"></div>
+<div id="tauler"><h1>L'òrbita</h1><p id="xifres"></p>
+<button id="b-pla" aria-pressed="true">Plànol</button><button id="b-sil" aria-pressed="false">Silueta</button><br><button id="b-rec" aria-pressed="false">Recorre-la</button><button id="b-tot">Veure-ho tot</button>
+<ul id="llegenda"></ul></div>
+<script type="module" src="/src/estacio/pagina.ts"></script>
+</body>
+</html>

@@ -20,6 +20,15 @@ amb el camí que s'hi ha fet, i el final és allunyar-se'n. No hi ha d'haver mai
 
 Entre trencaclosques hi van trams de pas (`"pas": true`), que no compten. Ara són pous de gravetat; escales i ascensors, per fer.
 
+## L'estació sencera
+
+http://localhost:5189/estacio.html — el plànol dels 91 trencaclosques, a escala, i la silueta (`#silueta`). És una dent de lleó:
+arrel, dues fulles, tija, flor amb el dipòsit al mig, i la 91 és la llavor que se'n va. Surt de `src/estacio/pla.ts`, i
+`npm run estacio` comprova que cada sala toqui la següent i que res no es trepitgi.
+
+Diu on va cada sala, quina mida té i com s'hi passa. El que hi ha dibuixat a dins de les sales només és orientatiu. El prototip
+encara no hi està encaixat, i el joc encara no té escales, ascensors, plataformes que es moguin ni comportes: només pous i portes.
+
 ## Un tram
 
 Un fitxer a `trams/`, en l'ordre del número. Es comprova amb `npm run comprova`, que també dibuixa el plànol.
