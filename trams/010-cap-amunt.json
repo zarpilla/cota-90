@@ -1,0 +1,43 @@
+{
+  "nom": "Cap amunt",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      2,
+      2,
+      5,
+      3
+    ],
+    [
+      11,
+      2,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "Les plaques fan la gravetat. I les plaques tenen palanca."
+  ],
+  "nota": "Aprendre la palanca: la paret no es pot saltar, però pel sostre s'hi passa.",
+  "mapa": [
+    "################",
+    "#..........g...#",
+    "#..............#",
+    "#.......##.....#",
+    "#.......##.....#",
+    "#.......##.....#",
+    "S..g....##.....X",
+    "################"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "nom": "Pou de la cúpula",
+  "pas": true,
+  "g": "amunt",
+  "musica": "alba",
+  "palanques": [],
+  "finestres": [
+    [
+      1,
+      3,
+      3,
+      5
+    ]
+  ],
+  "nota": "De la gravetat de costat a la cúpula, que no en té.",
+  "mapa": [
+    "#####",
+    "#...X",
+    "#...#",
+    "#...#",
+    "#...#",
+    "#...#",
+    "#...#",
+    "#...#",
+    "#...#",
+    "#...S",
+    "#####"
+  ]
+}

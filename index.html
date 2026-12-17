@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<link rel="icon" href="data:,">
+<title>L'òrbita · prototip</title>
+<style>
+  @font-face{font-family:"Saira Condensed";font-weight:500;src:url(/src/fonts/saira-condensed-latin-500-normal.woff2) format("woff2")}
+  @font-face{font-family:"Saira Condensed";font-weight:700;src:url(/src/fonts/saira-condensed-latin-700-normal.woff2) format("woff2")}
+  @font-face{font-family:"Saira Stencil One";src:url(/src/fonts/saira-stencil-one-latin-400-normal.woff2) format("woff2")}
+  html,body{margin:0;height:100%;overflow:hidden;background:#05070c;color:#e6e0d2;font:500 18px/1.35 "Saira Condensed",system-ui,sans-serif;user-select:none}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+  #dalt{position:fixed;top:12px;left:18px;right:18px;display:flex;gap:16px;align-items:baseline;text-shadow:0 1px 3px #000}
+  #titol{font:400 22px "Saira Stencil One",sans-serif;letter-spacing:.04em;color:#f0a45c}
+  #nom{flex:1;opacity:.85}
+  #so,#ambient{opacity:.6}
+  #ajuda{position:fixed;bottom:12px;left:0;right:0;text-align:center;opacity:.6;font-size:16px;pointer-events:none;text-shadow:0 1px 3px #000}
+  #ajuda b{color:#f0a45c;font-weight:700}
+  #frase,#avis{position:fixed;left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:4px;background:#0b0f11e0;opacity:0;transition:opacity .4s;pointer-events:none;max-width:80vw;text-align:center}
+  #frase{bottom:56px}#frase b{color:#f0a45c;margin-right:.4em}
+  #avis{top:56px;color:#ffd7a0}
+  #pista{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);padding:4px 12px;border-radius:4px;background:#0b0f11c0;color:#ffcf8a;opacity:0;transition:opacity .2s;pointer-events:none}
+  .si{opacity:1!important}
+</style>
+</head>
+<body>
+<div id="dalt"><span id="titol">L'òrbita</span><span id="nom"></span><span id="so"></span></div>
+<div id="frase"></div><div id="avis"></div><div id="pista"></div>
+<div id="ajuda"><b>Fletxes</b> caminar (a les parets, amunt i avall) · <b>Espai</b> saltar i enfilar-se · <b>E</b> girar la gravetat · <b>V</b> veure tota l'estació · <b>Z</b> enrere · <b>R</b> tornar a començar el tram · <b>M</b> so</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
