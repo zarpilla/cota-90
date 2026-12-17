@@ -129,7 +129,7 @@ async function entra(): Promise<void> {
 
 // --- Entrada: teclat i dits ---
 const premut = new Set<string>(); let salta = 0, usa = false, canvia = false, ajup = 0;
-const TECLES: Record<string, string> = { ArrowLeft: 'esq', KeyA: 'esq', ArrowRight: 'dre', KeyD: 'dre', Space: 'salt', ArrowUp: 'salt', KeyW: 'salt', KeyE: 'usa', Enter: 'usa', ArrowDown: 'baixa', KeyS: 'baixa', KeyQ: 'canvia', Tab: 'canvia', KeyZ: 'enr', Backspace: 'enr' };
+const TECLES: Record<string, string> = { ArrowLeft: 'esq', KeyA: 'esq', ArrowRight: 'dre', KeyD: 'dre', Space: 'salt', ArrowUp: 'salt', KeyW: 'salt', KeyE: 'usa', Enter: 'usa', NumpadEnter: 'usa', ArrowDown: 'baixa', KeyS: 'baixa', KeyQ: 'canvia', Tab: 'canvia', KeyZ: 'enr', Backspace: 'enr' };
 addEventListener('pointerdown', () => so.desperta());
 document.addEventListener('visibilitychange', () => so.dorm(document.hidden));
 const posaSo = () => { const nom = so.apagat ? T.menu.so_no : T.menu.so_si; $('m-so').textContent = nom; $('b-so').classList.toggle('no', so.apagat); $('b-so').ariaLabel = nom; posaText($('b-so').querySelector('span')!, nom); };
@@ -148,7 +148,7 @@ addEventListener('keydown', (ev) => {
   if (ev.code === 'KeyM' && !ev.ctrlKey && !ev.metaKey && !ev.repeat) silenci();
   if (mode !== 'joc') { if (!ev.repeat) tecles(ev); return; }
   if (ev.code === 'Escape' && !canviant) { surt(); return; }
-  if (ev.target instanceof HTMLButtonElement && (ev.code === 'Enter' || ev.code === 'Space')) return;
+  if (ev.target instanceof HTMLButtonElement && (ev.code === 'Enter' || ev.code === 'NumpadEnter' || ev.code === 'Space')) return;
   const a = TECLES[ev.code]; if (a && !ev.ctrlKey && !ev.metaKey) { ev.preventDefault(); if (!ev.repeat) prem(a); }
   if (ev.code === 'KeyR' && !ev.ctrlKey && !ev.metaKey && !canviant) void obre(num, true);
 });
@@ -263,7 +263,7 @@ $('b-fi').onclick = () => { void fosc(true).then(() => { portada(); void fosc(fa
 $('salta').onclick = () => escena?.fora(); $('c').addEventListener('pointerdown', () => escena?.seguent());
 /** Tecles fora del joc: a l'obertura, passar; als menús, moure's. */
 function tecles(ev: KeyboardEvent): void {
-  if (mode === 'escena') { if (ev.code === 'Escape') escena?.fora(); else if (['Space', 'Enter', 'ArrowRight', 'KeyE'].includes(ev.code) && !(ev.target instanceof HTMLButtonElement && !ev.target.hidden)) escena?.seguent(); return; }
+  if (mode === 'escena') { if (ev.code === 'Escape') escena?.fora(); else if (['Space', 'Enter', 'NumpadEnter', 'ArrowRight', 'KeyE'].includes(ev.code) && !(ev.target instanceof HTMLButtonElement && !ev.target.hidden)) escena?.seguent(); return; }
   if (ev.code === 'Escape' && !$('sales').hidden) { tancaSales(); return; }
   const d = { ArrowDown: 1, ArrowRight: 1, KeyS: 1, ArrowUp: -1, ArrowLeft: -1, KeyW: -1 }[ev.code]; if (!d) return;
   const on = !$('sales').hidden ? 'sales' : !$('fi').hidden ? 'fi' : 'menu', bs = [...$(on).querySelectorAll<HTMLButtonElement>('button')].filter((b) => !b.hidden && !b.disabled);
