@@ -15,7 +15,7 @@
   },
   "sales": { "titol": "Rooms", "torna": "Back", "tancada": "You haven't got this far yet" },
   "botons": { "so": "Sound", "enrere": "Undo", "torna": "Restart", "portada": "Title screen" },
-  "ajuda": "*Arrows* walk (up and down the walls too) · *Space* jump and climb · *E* or *Enter* turn gravity · *V* see the whole station · *Z* back · *R* restart the section · *M* sound · *Esc* title screen",
+  "ajuda": "*Arrows* walk (up and down the walls too) · *Space* jump and climb · *E* or *Enter* turn gravity · *V* see the whole room and the whole station · *Z* back · *R* restart the section · *M* sound · *Esc* title screen",
   "tram": "{n} of {m}",
   "pista": "E / Enter: turn gravity",
   "caixa": "A crate on the head.",

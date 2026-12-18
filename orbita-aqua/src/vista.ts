@@ -46,6 +46,7 @@ class Gotes {
 export class Vista {
   renderer = new THREE.WebGLRenderer({ antialias: true }); escena = new THREE.Scene(); cam = new THREE.PerspectiveCamera(ANGLE, 1, 1, 3000);
   /** Veure-ho tot: l'estació sencera, amb el camí fet. */ mapa = false;
+  /** Veure la sala sencera (tecla V), i quanta estona s'ensenya sencera en entrar-hi (si no hi cap). */ salaFixa = false; sala = 0;
   /** La portada: la càmera emmarca l'entrada i Aqua. */ portada = false;
   /** Al pròxim frame, la càmera hi va de cop, sense lliscar (en obrir el joc). */ deCop = false;
   private portK = 0; private ratoli = [0, 0]; private gir = [0, 0]; private port = { x: 0, y: 0 };
@@ -192,15 +193,19 @@ export class Vista {
       for (let k = 2; k < T.W - 2; k += 5) { let millor = -1; for (let f = 2; f < T.H - 2; f++) { const net = [-1, 0, 1].every((a) => [-1, 0, 1].every((b) => T.mapa[f + b][k + a] === '.')); if (net && (millor < 0 || abs(f - T.H / 2) < abs(millor - T.H / 2))) millor = f; } if (millor < 0) continue;
         const o = new THREE.Group(), x = T.ox + k + 0.5, y = fila(millor) - 0.5; caixaA(0.025, 0.8, 0.025, fosc, 0, -0.4, 0, o).castShadow = false; const p = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.16, 18, 1, true), llis('#2b343b')); p.position.y = -0.82; const b = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 8), llum('#ffc98a', 5)); b.position.y = -0.9; const h = brilla('#ffb668', 1.3, 0.45); h.position.y = -0.9; o.add(p, b, h); caixaA(0.09, 0.09, -FONS - 1.6, fosc, 0, 0, (FONS + 1.6) / 2, o).castShadow = false; o.position.set(x, y, -1.6); E.add(o); this.llums.push({ o, i, a: 0, v: 0, x, y }); }
       // (el número de la sala, pintat a la paret del fons com a Resclosa 90: on es llegeixi sencer, sense res al davant; si no hi cap, més petit)
-      if (T.num) { const penjats = this.llums.filter((l) => l.i === i), lliure = (x0: number, x1: number, y0: number, y1: number) => {
+      if (T.num) { const penjats = this.llums.filter((l) => l.i === i), lliure = (x0: number, x1: number, y0: number, y1: number, ml = 1.2) => {
           for (let y = Math.floor(y0 - 0.4); y < y1 + 0.4; y++) for (let x = Math.floor(x0 - 0.4); x < x1 + 0.4; x++) { if (x < T.ox + 1 || x > T.ox + T.W - 2 || y < T.oy + 1 || y > T.oy + T.H - 2 || m.lletra(x, y) !== '.') return false; }
           if (T.finestres.some(([a, b, w, h]) => x1 > T.ox + a - 0.3 && x0 < T.ox + a + w + 0.3 && y1 > fila(b + h) - 0.3 && y0 < fila(b) + 0.3)) return false;      // (ni sobre el marc d'una finestra)
           if (T.tanc && x1 > T.tanc.x0 - 0.3 && x0 < T.tanc.x1 + 0.3 && y1 > T.tanc.y0 - 0.3 && y0 < T.tanc.y1 + 0.3) return false;
-          return !penjats.some((l) => l.x > x0 - 1.2 && l.x < x1 + 1.2 && l.y > y0 - 1.2 && l.y < y1 + 1.2); };
+          return !penjats.some((l) => l.x > x0 - ml && l.x < x1 + ml && l.y > y0 - ml && l.y < y1 + ml); };
+        // (i, si pot ser, on es vegi sencer amb la càmera de començar la sala, lluny de la barra de dalt i de l'ajuda de baix)
+        const as = this.cam.aspect, hv = max(8.8, 13.5 / as), wv = hv * as, gT = T.g, U = gT < 0 ? [0, 0.4] : [-AVALL[gT][0], -AVALL[gT][1]], ix = -0.1 * abs(U[1]) + U[0] * 0.17, iy = 0.04 * abs(U[0]) + U[1] * 0.17;
+        const ex = T.entrada[0] + 0.5, ey = T.entrada[1] + 0.5, vx = ex + (cx - ex) * 0.35, vy = ey + (cy - ey) * 0.35, dv = hv / 2 / Math.tan((ANGLE * PI) / 360), ux = vx + ix * dv, uy = vy + iy * dv, f = dv / (dv - FONS);
+        const fora = (x0: number, x1: number, y0: number, y1: number) => max(0, vx - wv / 2 + 0.3 - ux - (x0 - ux) * f) + max(0, ux + (x1 - ux) * f - vx - wv / 2 + 0.3) + max(0, vy - hv / 2 + 0.8 - uy - (y0 - uy) * f) + max(0, uy + (y1 - uy) * f - vy - hv / 2 + 1);      // (quant en queda fora)
         let on: [number, number, number] | null = null;
-        for (const k of [1, 0.8, 0.62]) { if (on) break; const w = 2.5 * k, h = 1.25 * k; let millor = -Infinity;
+        for (const [nomesVist, ml] of [[true, 1.2], [true, 0.7], [false, 1.2]] as const) for (const k of [1, 0.8, 0.62]) { if (on) break; const w = 2.5 * k, h = 1.25 * k; let millor = -Infinity;
           for (let y = T.oy + T.H - 1.5 - h / 2; y > T.oy + 1 + h / 2; y -= 0.25) for (let x = T.ox + 1.5 + w / 2; x < T.ox + T.W - 1.5 - w / 2; x += 0.25) {
-            if (!lliure(x - w / 2, x + w / 2, y - h / 2, y + h / 2)) continue; const nota = (y - T.oy) / T.H - abs(x - cx) / T.W * 0.6;      // (amunt i cap al mig)
+            const fo = fora(x - w / 2, x + w / 2, y - h / 2, y + h / 2); if (!lliure(x - w / 2, x + w / 2, y - h / 2, y + h / 2, ml) || (nomesVist && fo > 0)) continue; const nota = (y - T.oy) / T.H - abs(x - cx) / T.W * 0.6 - fo * 10;      // (amunt i cap al mig; i si no hi cap, tan endins de la vista com pugui)
             if (nota > millor) { millor = nota; on = [x, y, k]; } } }
         if (on) { const r = atzar(90 + i), [x, y, k] = on, cv = document.createElement('canvas'); cv.width = 512; cv.height = 256; const q = cv.getContext('2d')!; q.fillStyle = '#d9d3c4';
           q.font = '900 190px "Arial Narrow", "Helvetica Neue", Arial, sans-serif'; q.fillText(String(T.num).padStart(2, '0'), 10, 168); q.font = '700 34px "Arial Narrow", Arial, sans-serif'; q.fillText(`${TX.empresa} · ${TX.titol}`.toUpperCase(), 14, 222, 490);
@@ -262,6 +267,9 @@ export class Vista {
     for (const os of grups.values()) { const j = new THREE.Mesh(mergeGeometries(os.map((o) => (o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone()).applyMatrix4(o.matrixWorld))), os[0].material); j.castShadow = j.receiveShadow = true; for (const o of os) o.removeFromParent(); this.escena.add(j); }
   }
 
+  /** La sala on és no hi cap sencera amb la càmera de jugar. */
+  salaGran(): boolean { const T = this.m.trams[this.m.e.t], as = this.cam.aspect, h = max(8.8, 13.5 / as); return T.H + 0.6 > h || T.W + 0.6 > h * as; }
+
   /** Ho posa tot de cop com diu l'estat (en començar i en anar enrere). */
   posa(): void {
     for (const p of this.portesT) p.k = 0;
@@ -313,10 +321,10 @@ export class Vista {
     const ph = innerHeight * this.renderer.getPixelRatio() * 2.15; this.gotes.pinta(dt, ph); this.pols.pinta(dt, ph); this.espurnes.pinta(dt, ph);
 
     // --- La càmera ---
-    const q = this.ull, as = this.cam.aspect, k = pas(this.mapa || this.mapaK > 0.02 ? 1.9 : 3), w0 = this.tot; this.mapaK += ((this.mapa ? 1 : 0) - this.mapaK) * pas(2.4); this.tremola = max(0, this.tremola - dt);
+    this.sala = max(0, this.sala - dt); const q = this.ull, as = this.cam.aspect, k = pas(this.mapa || this.mapaK > 0.02 ? 1.9 : 3), w0 = this.tot; this.mapaK += ((this.mapa ? 1 : 0) - this.mapaK) * pas(2.4); this.tremola = max(0, this.tremola - dt);
     // (a la portada: l'entrada, a la dreta del mig, i va i ve a poc a poc seguint una mica el ratolí)
     const cop = this.deCop; this.deCop = false; this.portK += ((this.portada ? 1 : 0) - this.portK) * (cop ? 1 : pas(2.2)); if (this.portK > 0.001) { const meta = [sin(t * 0.11) * 0.5 + this.ratoli[0] * 0.6, sin(t * 0.073) * 0.25 + this.ratoli[1] * 0.35]; this.gir.forEach((v, i) => { this.gir[i] = v + (meta[i] - v) * pas(1.8); }); }
-    const mx = T.ox + T.W / 2, my = T.oy + T.H / 2, pa = max(12.5, 22 / as), [tx, ty, ta] = this.portada ? [this.port.x - pa * as * 0.06 + this.gir[0], this.port.y - 1.8 + this.gir[1], pa] : this.mapa ? [(w0.x0 + w0.x1) / 2, (w0.y0 + w0.y1) / 2, max((w0.y1 - w0.y0) * 1.12, ((w0.x1 - w0.x0) * 1.06) / as)] : [j.x + (mx - j.x) * 0.35, j.y + (my - j.y) * 0.35, max(8.8, 13.5 / as)];
+    const mx = T.ox + T.W / 2, my = T.oy + T.H / 2, pa = max(12.5, 22 / as), [tx, ty, ta] = this.portada ? [this.port.x - pa * as * 0.06 + this.gir[0], this.port.y - 1.8 + this.gir[1], pa] : this.mapa ? [(w0.x0 + w0.x1) / 2, (w0.y0 + w0.y1) / 2, max((w0.y1 - w0.y0) * 1.12, ((w0.x1 - w0.x0) * 1.06) / as)] : this.salaGran() && (this.salaFixa || this.sala > 0) ? [mx, my, max(T.H * 1.18, (T.W * 1.08) / as)] : [j.x + (mx - j.x) * 0.35, j.y + (my - j.y) * 0.35, max(8.8, 13.5 / as)];
     const kk = cop ? 1 : k; q.x += (tx - q.x) * kk; q.y += (ty - q.y) * kk; q.alt += (ta - q.alt) * kk; const U = g < 0 ? [0, 0.4] : [-AVALL[g][0], -AVALL[g][1]]; q.ix += ((this.portada ? -0.13 - this.gir[0] * 0.06 : this.mapa ? -0.05 : -0.1 * abs(U[1]) + U[0] * 0.17) - q.ix) * (cop ? 1 : pas(2.2)); q.iy += ((this.portada ? 0.07 - this.gir[1] * 0.05 : this.mapa ? 0.05 : 0.04 * abs(U[0]) + U[1] * 0.17) - q.iy) * (cop ? 1 : pas(2.2));
     const h = q.alt, w = h * as, d = h / 2 / Math.tan((ANGLE * PI) / 360), s = min(0.4, this.tremola) * 0.12, cx = q.x + (a() - 0.5) * s, cy = q.y + (a() - 0.5) * s, ux = cx + q.ix * d, uy = cy + q.iy * d, n = this.cam.near / d;
     this.cam.position.set(ux, uy, d); this.cam.updateMatrixWorld(); this.cam.projectionMatrix.makePerspective((cx - w / 2 - ux) * n, (cx + w / 2 - ux) * n, (cy + h / 2 - uy) * n, (cy - h / 2 - uy) * n, this.cam.near, this.cam.far, this.cam.coordinateSystem); this.cam.projectionMatrixInverse.copy(this.cam.projectionMatrix).invert();

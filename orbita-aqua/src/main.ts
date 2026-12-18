@@ -20,7 +20,7 @@ function desa(d: Desat): void { if (enrere[enrere.length - 1] === d) return; enr
 function recupera(d: Desat): void { m.posa(d.e); cami.length = Math.min(cami.length, d.cami); estable = d; acabat = false; vista.mapa = false; avis(''); vista.posa(); ultim = { x: m.e.jo.x, y: m.e.jo.y, t: rellotge }; titol(); }
 function desfes(): void { const d = enrere.pop(); recupera(d && d.e.t === m.e.t ? d : inici); }
 function tornaTram(): void { if (acabat) obre(0); else { enrere = []; recupera(inici); } }
-function obre(i: number): void { m.comenca(i); guarda(); enrere = []; cami.length = 0; inici = estable = desat(); vist = -1; acabat = false; avis(''); vista.posa(); titol(); }
+function obre(i: number): void { m.comenca(i); guarda(); enrere = []; cami.length = 0; inici = estable = desat(); vist = -1; acabat = false; avis(''); vista.posa(); vista.sala = 3.5; titol(); }
 
 let fraseT = 0;
 function frase(t: string): void { const e = $('frase'); e.innerHTML = `<b>${NOM}</b> ${t}`; e.classList.add('si'); clearTimeout(fraseT); fraseT = window.setTimeout(() => e.classList.remove('si'), 4500); }
@@ -39,7 +39,7 @@ addEventListener('keydown', (ev) => {
   else if (k === 'e') usa = true;
   else if (k === 'z' || k === 'Backspace') desfes();
   else if (k === 'r') tornaTram();
-  else if (k === 'v') vista.mapa = !vista.mapa;
+  else if (k === 'v') { if (vista.mapa) vista.mapa = false; else if (vista.salaFixa || !vista.salaGran()) { vista.salaFixa = false; vista.mapa = true; } else vista.salaFixa = true; }      // (V: la sala sencera, si no hi cap; després, l'estació; i torna)
   else if (k === 'n') obre(Math.min(m.trams.length - 1, m.e.t + 1)); else if (k === 'p') obre(Math.max(0, m.e.t - 1));
   else if (k === 'm') { so.alterna(); posaSo(); }
 });
@@ -51,7 +51,7 @@ function passa(): void {
     vista.fet(f); if (['palanca', 'empeny', 'porta', 'despren', 'ascensor', 'aigua'].includes(f.que)) so.anima();      // (la sala es mou: el tema entra)
     if (f.que === 'palanca') { desa(estable); so.toca('palanca'); so.toca('gravetat', 0.8); } else if (f.que === 'salt') so.toca('salt', 0.6); else if (f.que === 'terra') so.toca('terra', Math.min(0.8, 0.2 + f.f * 0.06)); else if (f.que === 'terraFort') so.toca('terra_fort', 0.8); else if (f.que === 'enfila') so.toca('enfila', 0.6); else if (f.que === 'xap') so.toca('xap', 0.7);
     else if (f.que === 'aigua') { so.toca('xap'); so.toca('terra_fort', 0.7); } else if (f.que === 'cop') so.toca('cop_metall', Math.min(0.9, 0.2 + f.f * 0.05)); else if (f.que === 'despren') { desa(estable); so.toca('cop_metall', 0.5); } else if (f.que === 'porta') so.toca('reixa', 0.7); else if (f.que === 'ascensor') so.toca('reixa', 0.5);
-    else if (f.que === 'tram') { so.toca('reixa', 0.4); enrere = []; inici = estable = desat(); titol(); guarda(); }
+    else if (f.que === 'tram') { vista.sala = 3.5; so.toca('reixa', 0.4); enrere = []; inici = estable = desat(); titol(); guarda(); }
     else if (f.que === 'caixa') { avis(TX.caixa); setTimeout(() => { if (m.e.jo.manera === 'fora') recupera(estable); }, 2200); }      // (la caixa li acaba de caure al cap: que es vegi)
     else if (f.que === 'fora') { avis(TX.fora); setTimeout(() => { if (m.e.jo.manera === 'fora') recupera(estable); }, 1300); }
     else if (f.que === 'fi' && !acabat) { acabat = true; so.toca('surt'); vista.mapa = true; avis(omple(PROTO ? TX.fi_prototip : TX.fi, { n: PUZLES })); }
