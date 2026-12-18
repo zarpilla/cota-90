@@ -1,4 +1,7 @@
-# L'òrbita (nom provisional)
+# Orbital Aqua
+
+Una de les estacions de la Kessel en òrbita d'Aqua, el planeta de Vesper on el mar es va assecar: el «dipòsit vell que
+encara raja». A sota, Aqua és ocre i de sal, sense núvols; l'única aigua que es veu és la de dins.
 
 Un sol recorregut vist de costat en una estació en òrbita, amb la gravetat que es gira. Jugable ara: **l'arrel**, les sales 1–10
 de les 91, amb les mides i al lloc que diu el plànol, lligades amb una escala vertical, una escala i un ascensor. El primer

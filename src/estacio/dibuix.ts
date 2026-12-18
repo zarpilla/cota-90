@@ -60,7 +60,7 @@ function dinsPas(q: Pas): string {
 export function dibuixa(p: Pla, classe = ''): string {
   const [mx, my, mw, mh] = MARC, F = p.flor, o: string[] = [], S = (c: number) => p.sales.filter((s) => s.cap === c), C = cami(p);
   o.push(`<svg xmlns="http://www.w3.org/2000/svg" class="pla ${classe}" viewBox="${mx} ${-my - mh} ${mw} ${mh}"><style>${ESTIL}</style>`);
-  o.push('<defs><radialGradient id="planeta"><stop offset=".8" stop-color="#123f52"/><stop offset=".965" stop-color="#3a8fa5"/><stop offset=".985" stop-color="#c8eef5"/><stop offset="1" stop-color="#7fd6ea" stop-opacity="0"/></radialGradient></defs>');
+  o.push('<defs><radialGradient id="planeta"><stop offset=".55" stop-color="#5a4630"/><stop offset=".9" stop-color="#9c7c52"/><stop offset=".97" stop-color="#c9b48e"/><stop offset=".985" stop-color="#ece6da"/><stop offset="1" stop-color="#ece6da" stop-opacity="0"/></radialGradient></defs>');
   o.push(capsa(mx - 900, my - 900, mw + 1800, mh + 1800, 'fill="#05070c"')); for (let i = 0; i < 700; i++) o.push(cx(mx - 300 + rnd(i, 1) * (mw + 600), my - 100 + rnd(i, 2) * (mh + 300), 0.2 + rnd(i, 3) ** 4 * 0.7, `fill="#dfe9f0" opacity="${f(0.25 + rnd(i, 4) * 0.6)}"`));
   o.push(cx(0, -470, 640, 'class="planeta" fill="url(#planeta)"'), cx(0, 150, 262, 'class="fons" fill="url(#planeta)"'));
   // l'arrel: les mànegues que pugen l'aigua dels núvols
