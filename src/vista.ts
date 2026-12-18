@@ -183,6 +183,21 @@ export class Vista {
       // (els llums que pengen)
       for (let k = 2; k < T.W - 2; k += 5) { let millor = -1; for (let f = 2; f < T.H - 2; f++) { const net = [-1, 0, 1].every((a) => [-1, 0, 1].every((b) => T.mapa[f + b][k + a] === '.')); if (net && (millor < 0 || abs(f - T.H / 2) < abs(millor - T.H / 2))) millor = f; } if (millor < 0) continue;
         const o = new THREE.Group(), x = T.ox + k + 0.5, y = fila(millor) - 0.5; caixaA(0.025, 0.8, 0.025, fosc, 0, -0.4, 0, o).castShadow = false; const p = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.16, 18, 1, true), llis('#2b343b')); p.position.y = -0.82; const b = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 8), llum('#ffc98a', 5)); b.position.y = -0.9; const h = brilla('#ffb668', 1.3, 0.45); h.position.y = -0.9; o.add(p, b, h); caixaA(0.09, 0.09, -FONS - 1.6, fosc, 0, 0, (FONS + 1.6) / 2, o).castShadow = false; o.position.set(x, y, -1.6); E.add(o); this.llums.push({ o, i, a: 0, v: 0, x, y }); }
+      // (el número de la sala, pintat a la paret del fons com a Resclosa 90: on es llegeixi sencer, sense res al davant; si no hi cap, més petit)
+      if (T.num) { const penjats = this.llums.filter((l) => l.i === i), lliure = (x0: number, x1: number, y0: number, y1: number) => {
+          for (let y = Math.floor(y0 - 0.4); y < y1 + 0.4; y++) for (let x = Math.floor(x0 - 0.4); x < x1 + 0.4; x++) { if (x < T.ox + 1 || x > T.ox + T.W - 2 || y < T.oy + 1 || y > T.oy + T.H - 2 || m.lletra(x, y) !== '.') return false; }
+          if (T.finestres.some(([a, b, w, h]) => x1 > T.ox + a - 0.3 && x0 < T.ox + a + w + 0.3 && y1 > fila(b + h) - 0.3 && y0 < fila(b) + 0.3)) return false;      // (ni sobre el marc d'una finestra)
+          if (T.tanc && x1 > T.tanc.x0 - 0.3 && x0 < T.tanc.x1 + 0.3 && y1 > T.tanc.y0 - 0.3 && y0 < T.tanc.y1 + 0.3) return false;
+          return !penjats.some((l) => l.x > x0 - 1.2 && l.x < x1 + 1.2 && l.y > y0 - 1.2 && l.y < y1 + 1.2); };
+        let on: [number, number, number] | null = null;
+        for (const k of [1, 0.8, 0.62]) { if (on) break; const w = 2.5 * k, h = 1.25 * k; let millor = -Infinity;
+          for (let y = T.oy + T.H - 1.5 - h / 2; y > T.oy + 1 + h / 2; y -= 0.25) for (let x = T.ox + 1.5 + w / 2; x < T.ox + T.W - 1.5 - w / 2; x += 0.25) {
+            if (!lliure(x - w / 2, x + w / 2, y - h / 2, y + h / 2)) continue; const nota = (y - T.oy) / T.H - abs(x - cx) / T.W * 0.6;      // (amunt i cap al mig)
+            if (nota > millor) { millor = nota; on = [x, y, k]; } } }
+        if (on) { const r = atzar(90 + i), [x, y, k] = on, cv = document.createElement('canvas'); cv.width = 512; cv.height = 256; const q = cv.getContext('2d')!; q.fillStyle = '#d9d3c4';
+          q.font = '900 190px "Arial Narrow", "Helvetica Neue", Arial, sans-serif'; q.fillText(String(T.num).padStart(2, '0'), 10, 168); q.font = '700 34px "Arial Narrow", Arial, sans-serif'; q.fillText(`${TX.empresa} · ${TX.titol}`.toUpperCase(), 14, 222, 490);
+          q.globalCompositeOperation = 'destination-out'; for (let n = 0; n < 900; n++) { q.globalAlpha = r() * 0.6; q.beginPath(); q.arc(r() * 512, r() * 256, r() * 5, 0, 7); q.fill(); }
+          const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const o = new THREE.Mesh(new THREE.PlaneGeometry(2.5 * k, 1.25 * k), new THREE.MeshStandardMaterial({ map: t, transparent: true, opacity: 0.42, roughness: 1, depthWrite: false })); o.position.set(x, y, FONS + 0.012); o.receiveShadow = true; E.add(o); } }
       // (l'aigua)
       if (T.tanc) { const w = T.tanc.x1 - T.tanc.x0, mx = (T.tanc.x0 + T.tanc.x1) / 2, u = { t: this.u.t, a: { value: 0 }, b: { value: 0 }, mou: { value: 0 } }, ona = 'float ona(float x, float z, float s){ return (sin(x * 2.3 + t * 1.3 * s + z) * .03 + sin(x * 5.1 - t * 1.9 + z * 2.) * .016) * (1. + mou * 5.); }', peces: THREE.Mesh[] = [];
         const cap = `uniform float t, a, b, mou; varying vec3 p; varying float q; ${ona}`, ca = 'float ca(vec2 q){ float a = abs(sin(q.x * 1.6 + sin(q.y * 1.3 + t * .5) * 1.4)), b = abs(sin(q.y * 1.9 + sin(q.x * 1.4 - t * .4) * 1.5)); return pow(1. - min(a, b), 9.); }';
