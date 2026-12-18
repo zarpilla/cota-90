@@ -8,18 +8,22 @@
  * Not Track), només s'avisa que es comença o es continua una partida. Ho diu l'avís legal (malaherbasoft/app/pages/
  * avis-legal.vue): si canvia una cosa, ha de canviar l'altra.
  * Cada avís diu també d'on es juga (`o`): la web, itch.io o un altre lloc.
+ *
+ * Comú amb l'Orbital Aqua (src/comu.ts), que hi diu el seu nom amb `statsJoc` (al panell, el joc ha de ser a panell/src/games.ts).
  */
 
 /** Adreça completa: el joc pot ser a malaherbasoft.cat, a itch.io o a l'escriptori. */
 const ENDPOINT = 'https://malaherbasoft.cat/api/e';
-const JOC = 'resclosa-90';
+let joc = 'resclosa-90';
+/** Quin joc envia els avisos (per defecte, Resclosa 90). */
+export function statsJoc(id: string): void { joc = id; }
 /** Sense cap tecla, clic ni toc durant aquesta estona, el temps deixa de comptar. */
 const INACTIU_MS = 2 * 60_000;
 
 const navegador = navigator as Navigator & { globalPrivacyControl?: boolean };
 const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 const robot = navegador.webdriver === true || /bot\b|crawl|spider|slurp|headless|lighthouse/i.test(navegador.userAgent);
-const prova = ['demo', 'sala', 'escenes'].some((p) => new URLSearchParams(location.search).has(p));
+const prova = ['demo', 'sala', 'escenes', 'tram', 'prototip'].some((p) => new URLSearchParams(location.search).has(p));
 const desactivat = import.meta.env.DEV || local || robot || prova;
 /** Demana no ser seguit: només es compta la partida (nova o continuada). */
 const nomesPartida = navegador.globalPrivacyControl === true || navegador.doNotTrack === '1';
@@ -29,7 +33,7 @@ const origen = /(^|\.)itch\.(zone|io)$/.test(location.hostname) ? 'itch' : /(^|\
 
 function envia(ev: 'nova' | 'continua' | 'missio' | 'fase' | 'temps', v: string | number = ''): void {
   if (desactivat || (nomesPartida && ev !== 'nova' && ev !== 'continua')) return;
-  const cos = JSON.stringify({ joc: JOC, ev, v: String(v), o: origen });
+  const cos = JSON.stringify({ joc, ev, v: String(v), o: origen });
   // sendBeacon arriba encara que es tanqui la pestanya; si no hi és, fetch amb keepalive.
   if (navegador.sendBeacon?.(ENDPOINT, new Blob([cos], { type: 'text/plain' }))) return;
   fetch(ENDPOINT, { method: 'POST', body: cos, keepalive: true, mode: 'no-cors' }).catch(() => {});

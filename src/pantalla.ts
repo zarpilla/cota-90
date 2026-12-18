@@ -1,4 +1,6 @@
 /**
+ * Comú amb l'Orbital Aqua (src/comu.ts), amb el CSS de src/comu.css.
+ *
  * Al mòbil i a la tauleta es juga apaïsat i a pantalla completa: dret, o amb les barres del navegador, no hi ha lloc per a la
  * sala i els botons. Com a Vesper i Verba:
  *  - El navegador només hi deixa entrar just després d'un toc: s'hi entra amb el primer (el de «Comença» o «Continua», o
@@ -9,12 +11,15 @@
  *  - Dins d'un marc (itch.io) no es demana res: aquella pàgina ja té el seu botó.
  *  - Si no s'hi pot entrar, es juga igual: no s'espera res ni surt cap error.
  */
+import './comu.css';
 
 type DocFS = Document & { webkitFullscreenElement?: Element | null; webkitFullscreenEnabled?: boolean };
 type ElFS = HTMLElement & { webkitRequestFullscreen?: () => Promise<void> | void };
 
 const d = document as DocFS, el = document.documentElement as ElFS;
 const enMarc = (() => { try { return window.self !== window.top; } catch { return true; } })();   // (un marc d'un altre domini)
+/** Quant es pot moure la càmera pel seu compte (sacsejades): poc si el sistema demana menys moviment. Com a les escenes (acte.ts). */
+export const moviment = (): number => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.15 : 1);
 /** Es juga amb el dit. */
 export const tactil = matchMedia('(pointer: coarse)').matches;
 const dins = () => !!(d.fullscreenElement ?? d.webkitFullscreenElement);

@@ -20,6 +20,8 @@ import { Davant } from './davant.ts';
 import { T } from './text.ts';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { animaActivador, fesActivador, type Activador } from './activador.ts';
+import { animaMarca, encenMarca, fesMarca, type Marca } from './marca.ts';
+import { moviment } from './pantalla.ts';
 
 const ZB = -0.34;                       // les barres on es penja, una mica endins
 const PASSADIS = 1.25, MIG = 0.45;       // darrere de cada porta: quant fa de fondo, i mitja amplada del pas
@@ -107,7 +109,7 @@ export class Vista {
   private penjats: { o: THREE.Object3D; f: number }[] = [];
   private bombetes: { mat: Std; llum: THREE.PointLight; e: number; i: number }[] = []; private agulles: THREE.Object3D[] = []; private herbes: { o: THREE.Object3D; f: number }[] = []; private vida = new Vida();
   sona: Sona = () => {};                 // el so de les coses que es mouen soles
-  private bufs: { o: THREE.Sprite; vx: number; vy: number; k: number; dura: number; mida: number; op: number }[] = []; private marca!: THREE.Mesh; private marcada = 0;
+  private bufs: { o: THREE.Sprite; vx: number; vy: number; k: number; dura: number; mida: number; op: number }[] = []; private marca!: Marca;
   private gotes: { o: THREE.Object3D; bassal: THREE.Object3D; ona: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>; x: number; y0: number; y1: number; f: number }[] = [];
   private marc = { ...quadre(16 / 9), ox: 0, oy: 0 };
   private ara: Mon | null = null;                         // la sala que es veu      // el tros del pla de davant que es veu, i quant se n'aparta el mig de la sala
@@ -177,7 +179,7 @@ export class Vista {
     // La pols que aixequen les caixes i els peus, i la marca de qui es porta quan són dues
     const fum = new THREE.CanvasTexture(cv);
     for (let i = 0; i < 22; i++) { const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: fum, color: '#b8a88c', transparent: true, opacity: 0, depthWrite: false })); o.visible = false; this.escena.add(o); this.bufs.push({ o, vx: 0, vy: 0, k: 1, dura: 1, mida: 0.3, op: 0.2 }); }
-    this.marca = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.13, 4), new THREE.MeshBasicMaterial({ color: '#ffe2a8', transparent: true, fog: false })); this.marca.rotation.x = Math.PI; this.marca.visible = false; this.escena.add(this.marca);
+    this.marca = fesMarca(); this.escena.add(this.marca.o);      // (la del mòdul comú, igual a l'Orbital Aqua)
   }
 
   /** El halo de cada cosa encesa se suma al de les altres: amb molt cable encès (`k`, de 0 a 1) ha de ser més fluix i més estret, o ho tenyeix tot. */
@@ -943,7 +945,7 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
     }
     for (const q of this.elles) this.escena.remove(q.suport);
     this.elles = m.cossos().map((c) => { const suport = new THREE.Group(), jo = this.persones[c.qui]!; suport.add(jo.grup); this.escena.add(suport); return { jo, suport, fons: m.e.penja ? ZB : 0, bloc: -1, sota: -1, vy: 0, baixa: 0, resta: 0, aparta: 0 }; });
-    this.capgirada = 0; this.gest = 0; this.toca = null; this.marcada = m.e.altra ? 2.5 : 0; for (const b of this.bufs) b.k = 1;
+    this.capgirada = 0; this.gest = 0; this.toca = null; this.marca.k = m.e.altra ? 2.5 : 0; for (const b of this.bufs) b.k = 1;
     this.posades(m);
     this.r.shadowMap.needsUpdate = true;
   }
@@ -1085,7 +1087,7 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
   /** Ha fet anar una roda o una palanca: la mà hi va. */
   haTocat(x: number, y: number): void { this.gest = 0.45; this.toca = [x + 0.5, y + 0.55]; }
   /** Ara es porta l'altra. */
-  haCanviat(): void { this.marcada = 2.5; }
+  haCanviat(): void { encenMarca(this.marca); }
   /** Una mica de pols a terra: `quant`, de 0 a 1. */
   polseguera(x: number, y: number, quant: number, ample = 0.5): void {
     for (let i = 0; i < Math.ceil(2 + quant * 5); i++) {
@@ -1173,7 +1175,7 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
     }
     for (const p of this.penjats) p.o.rotation.z = Math.sin(this.t * 0.9 + p.f) * 0.05;
     for (const b of this.bufs) { if (b.k >= 1) { b.o.visible = false; continue; } b.k += dt / b.dura; b.vx *= 1 - dt * 3; b.o.position.x += b.vx * dt; b.o.position.y += b.vy * dt; b.o.scale.setScalar(b.mida * (0.5 + b.k * 1.6)); b.o.material.opacity = b.op * Math.sin(Math.min(1, b.k) ** 0.6 * Math.PI); }
-    this.marcada = Math.max(0, this.marcada - dt); this.marca.visible = !!e.altra && !this.passa; if (e.altra) { const s = e.girat ? -1 : 1; this.marca.position.set(e.x + this.persones[e.qui]!.despl, m.mon(e.y, 0.9) + 0.45 + s * (0.72 + Math.sin(this.t * 3.5) * 0.03), 0.1); this.marca.rotation.set(e.girat ? 0 : Math.PI, this.t * 1.5, 0); (this.marca.material as THREE.MeshBasicMaterial).opacity = 0.35 + Math.min(1, this.marcada) * 0.65; this.marca.scale.setScalar(1 + Math.max(0, this.marcada - 1.9) * 1.6); }
+    animaMarca(this.marca, !!e.altra && !this.passa, e.x + this.persones[e.qui]!.despl, m.mon(e.y, 0.9) + 0.45, 0, e.girat ? -1 : 1, 0.1, this.t, dt);
     for (const h of this.herbes) h.o.rotation.z = Math.sin(this.t * 0.7 + h.f) * 0.035 + Math.sin(this.t * 1.9 + h.f * 2) * 0.012;
     this.agulles.forEach((a, i) => { a.rotation.z = a.userData.z + Math.sin(this.t * 1.3 + i) * 0.12 + (m.quiet() ? 0 : Math.sin(this.t * 31 + i) * 0.16); });
     this.vida.pinta(this.t, dt);
@@ -1203,7 +1205,7 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
     // (girada sobre l'eix x, l'esquerra i la dreta no canvien; només s'ha de mirar del revés endavant i enrere)
     const p = this.pols.geometry.attributes.position; for (let i = 0; i < p.count; i++) { p.setX(i, (p.getX(i) + dt * 0.05 * Math.sin(i) + W) % W); p.setY(i, (p.getY(i) - dt * (0.04 + (i % 5) * 0.01) * (1 - 2 * this.capgirada) + H) % H); } p.needsUpdate = true;
     // La càmera respira una mica i segueix a poc a poc. No es gira mai: es mou l'ull, i el tall de davant es queda on és (vegeu src/camera.ts)
-    this.sacseja = Math.max(0, this.sacseja - dt * 1.6); const s = this.sacseja * this.sacseja * 0.12, meta = ull(onEs(m), e.x, m.mon(e.y, 0.9));
+    this.sacseja = Math.max(0, this.sacseja - dt * 1.6); const s = this.sacseja * this.sacseja * 0.12 * moviment(), meta = ull(onEs(m), e.x, m.mon(e.y, 0.9));
     this.on ??= meta; this.on.forEach((v, i) => { this.on![i] = v + (meta[i] - v) * (1 - Math.exp(-dt * 2.2)); });
     const { w, h, d, ox, oy } = this.marc, cx = W / 2 + ox + (Math.random() - 0.5) * s, cy = H / 2 + oy + (Math.random() - 0.5) * s, ux = this.on[0] + Math.sin(this.t * 0.23) * 0.12, uy = this.on[1] + Math.sin(this.t * 0.31) * 0.06, n = this.cam.near / d;
     this.cam.position.set(ux, uy, this.d); this.cam.rotation.set(0, 0, 0);

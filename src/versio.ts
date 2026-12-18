@@ -20,7 +20,9 @@ export function vigila(quan: () => void): void {
 }
 export const hiHaNova = (): boolean => nova;
 
-const SEGUEIX = 'resclosa-segueix';
+let SEGUEIX = 'resclosa-segueix';
+/** Comú amb l'Orbital Aqua (src/comu.ts): cada joc té la seva marca de «continua on era» després de recarregar. */
+export function versioJoc(id: string): void { SEGUEIX = `${id}-segueix`; }
 /** Recarrega la pàgina; si `segueix`, en tornar entra de dret a la sala desada. */
 export function recarrega(segueix = false): void { if (segueix) sessionStorage.setItem(SEGUEIX, '1'); location.reload(); }
 /** Si venim d'una recàrrega a mitja partida (i ho esborra). */

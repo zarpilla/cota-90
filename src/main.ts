@@ -3,10 +3,10 @@ import { DT, Mon, NOTES, type Entrada, type Estat, type Sala } from './sim.ts';
 import { Vista } from './vista.ts';
 import type { NomActe } from './portada.ts';
 import { So } from './so.ts';
+import { TECLES as COMUNES, botoTactil, mouMenu, preparaMobil, type Accio } from './comu.ts';
 import { MATERIALS, type Cos } from './sim.ts';
 import { CAPITOLS, Escena, calla, cartell, diu } from './historia.ts';
 import { statsFeta, statsJuga, statsSala } from './estadistiques.ts';
-import { preparaMobil } from './pantalla.ts';
 import { hiHaNova, recarrega, veDeRecarrega, vigila } from './versio.ts';
 import { ALTRE, T, canviaIdioma, compta, omple, posaText, posaTextos, salaEn } from './text.ts';
 
@@ -54,8 +54,8 @@ const avisa = (com: 'atrapada' | 'perduda' | null) => { $('avis').hidden = !com;
 /** La primera vegada de la partida que es fa mal de cada manera, diu per què torna enrere. */
 let tancaMal = 0;
 function diuMal(com: 'aigua' | 'caiguda' | 'vista'): void {
-  if (guio || partida.mals.includes(com)) return;
-  partida.mals.push(com); desa(); $('mal').textContent = T.avis[com]; $('mal').hidden = false;
+  if (guio) return;                                    // (cada vegada, com a Orbital: no només la primera)
+  $('mal').textContent = T.avis[com]; $('mal').hidden = false;
   clearTimeout(tancaMal); tancaMal = window.setTimeout(() => { $('mal').hidden = true; }, 3500);
 }
 let guio: number[][] | null = null;                   // ?demo: el joc es juga sol amb la solució del comprovador
@@ -130,7 +130,9 @@ async function entra(): Promise<void> {
 
 // --- Entrada: teclat i dits ---
 const premut = new Set<string>(); let salta = 0, usa = false, canvia = false, ajup = 0;
-const TECLES: Record<string, string> = { ArrowLeft: 'esq', KeyA: 'esq', ArrowRight: 'dre', KeyD: 'dre', Space: 'salt', ArrowUp: 'salt', KeyW: 'salt', KeyE: 'usa', Enter: 'usa', NumpadEnter: 'usa', ArrowDown: 'baixa', KeyS: 'baixa', KeyQ: 'canvia', Tab: 'canvia', KeyZ: 'enr', Backspace: 'enr' };
+/** Les tecles són les comunes amb l'Orbital Aqua (src/control.ts); aquí ↑ salta i ↓ s'ajup. R i M van a part. */
+const A90: Partial<Record<Accio, string>> = { esq: 'esq', dre: 'dre', amunt: 'salt', avall: 'baixa', salt: 'salt', usa: 'usa', canvia: 'canvia', enr: 'enr' };
+const TECLES: Record<string, string> = Object.fromEntries(Object.entries(COMUNES).flatMap(([k, a]) => (A90[a] ? [[k, A90[a]!]] : [])));
 addEventListener('pointerdown', () => so.desperta());
 document.addEventListener('visibilitychange', () => so.dorm(document.hidden));
 const posaSo = () => { const nom = so.apagat ? T.menu.so_no : T.menu.so_si; $('m-so').textContent = nom; $('b-so').classList.toggle('no', so.apagat); $('b-so').ariaLabel = nom; posaText($('b-so').querySelector('span')!, nom); };
@@ -157,9 +159,7 @@ addEventListener('keyup', (ev) => { const a = TECLES[ev.code]; if (a) premut.del
 addEventListener('blur', () => premut.clear());
 addEventListener('contextmenu', (ev) => ev.preventDefault());
 for (const [id, a] of [['t-esq', 'esq'], ['t-dre', 'dre'], ['t-salt', 'salt'], ['t-usa', 'usa'], ['t-enr', 'enr'], ['t-canvia', 'canvia'], ['t-ajup', 'baixa']]) {
-  const b = $(id);
-  b.addEventListener('pointerdown', (ev) => { ev.preventDefault(); b.setPointerCapture(ev.pointerId); b.classList.add('on'); prem(a); });
-  for (const f of ['pointerup', 'pointercancel']) b.addEventListener(f, () => { b.classList.remove('on'); premut.delete(a); });
+  botoTactil($(id), () => prem(a), () => premut.delete(a));      // (com a l'Orbital Aqua: src/control.ts)
 }
 posaSo(); $('m-so').onclick = silenci; $('b-so').onclick = () => { silenci(); $('b-so').blur(); };
 $('b-torna').onclick = () => { if (!canviant) void obre(num, true); $('b-torna').blur(); };
@@ -288,9 +288,7 @@ $('salta').onclick = () => escena?.fora();
 function tecles(ev: KeyboardEvent): void {
   if (mode === 'escena') { if (ev.code === 'Escape') { prouEscenes = true; escena?.fora(); } return; }
   if (ev.code === 'Escape' && !$('sales').hidden) { tancaSales(); return; }
-  const d = { ArrowDown: 1, ArrowRight: 1, KeyS: 1, ArrowUp: -1, ArrowLeft: -1, KeyW: -1 }[ev.code]; if (!d) return;
-  const on = !$('sales').hidden ? 'sales' : !$('fi').hidden ? 'fi' : 'menu', bs = [...$(on).querySelectorAll<HTMLButtonElement>('button')].filter((b) => !b.hidden && !b.disabled);
-  ev.preventDefault(); bs[(bs.indexOf(document.activeElement as HTMLButtonElement) + d + bs.length) % bs.length].focus();
+  mouMenu(ev, $(!$('sales').hidden ? 'sales' : !$('fi').hidden ? 'fi' : 'menu'));      // (com a l'Orbital Aqua: src/control.ts)
 }
 
 function enrere(): void {

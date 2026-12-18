@@ -8,7 +8,8 @@ l'altre, una escena muda a la portada.
 
 Al mateix repo, a [orbita-aqua/](orbita-aqua/README.md), hi ha l'**Orbital Aqua**, el joc que la segueix (de costat, amb la
 gravetat que es gira). Cada joc té el seu `package.json`, la seva build i les seves regles; comparteixen el que es veu i se
-sent ([src/comu.ts](src/comu.ts): la persona i el so). La CI només publica la 90, i només quan canvia la 90: un canvi que
+sent ([src/comu.ts](src/comu.ts): la persona, el so, la marca, la tecla Tab...). El que encara no és comú i ho hauria de ser és a
+[IGUALS.md](IGUALS.md): si en fas una a un joc, fes-la per als dos. La CI només publica la 90, i només quan canvia la 90: un canvi que
 només toca `orbita-aqua/` no la torna a publicar.
 
 ```bash
