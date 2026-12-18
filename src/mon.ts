@@ -80,6 +80,7 @@ export class Mon {
     this.e = { t, g: this.trams.map((q) => q.g), blocs, fora: [], aigua: this.trams.map((q, i) => ({ y: q.tanc ? this.metaAigua(i, q.g) : 0, v: 0 })), asc: this.trams.map((q) => ({ y: q.ascensor?.ya ?? 0, v: 0, k: 0, fet: false })),
       jo: { x: ex + 0.5 + T.cap[0] * 0.05, y: ey + 0.5, vt: 0, vn: 0, manera: g < 0 ? 'flota' : 'aire', cara: (g === 2) !== !!T.d.mirall ? -1 : 1, aire: 1, demanat: 0, forca: 0, empeny: false, duu: -1, trepitja: [], enf: null } };
     if (g >= 0) { const [dx, dy] = AVALL[g]; this.e.jo.x += dx * (0.5 - RY - 0.001); this.e.jo.y += dy * (0.5 - RY - 0.001); }
+    if (t === 0) { const j = this.e.jo; j.x += ex === T.ox ? 0.15 : ex === T.ox + T.W - 1 ? -0.15 : 0; j.y += ey === T.oy ? 0.15 : ey === T.oy + T.H - 1 ? -0.15 : 0; }      // (a l'entrada, la reixa és una mica endins: no hi surt enganxada)
     this.portaOberta = this.trams.map(() => false); this.fets = [];
   }
   copia(): Estat { return structuredClone(this.e); }
