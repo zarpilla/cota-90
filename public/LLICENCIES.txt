@@ -1,4 +1,4 @@
 Textures (public/tex): Poly Haven, https://polyhaven.com — CC0.
 Models de l'Iri i la Vet (public/models), sons i música (public/so): Mala Herba Soft, de Resclosa 90.
 three.js: MIT.
-Lletres: Saira Stencil One i Saira Condensed (The Saira Project Authors, Omnibus-Type) — SIL Open Font License 1.1, http://scripts.sil.org/OFL
+Lletres: Saira Stencil One i Saira Condensed (The Saira Project Authors, Omnibus-Type); Pixelify Sans, al logo de Mala Herba Soft (The Pixelify Sans Project Authors) — SIL Open Font License 1.1, http://scripts.sil.org/OFL

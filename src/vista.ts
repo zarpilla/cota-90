@@ -7,6 +7,8 @@
  * - Cap on cau tot es veu en cinc llocs: la fletxa de les palanques, els llums que pengen, la pols, la ratlla de llum de les
  *   cares que fan de terra i l'aigua.
  * - `mapa` (tecla V) allunya la càmera fins que hi cap l'estació sencera. No és un dibuix a part: és la mateixa escena.
+ * - `portada`: com la de Resclosa 90, la mateixa escena: l'estació tallada a la dreta, amb la Vet a l'entrada, i a l'esquerra l'espai i
+ *   Aqua, on va el títol. La càmera va i ve a poc a poc i segueix una mica el ratolí.
  */
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -17,6 +19,8 @@ import type { Pla } from './estacio/pla.ts';
 
 const { sin, cos, min, max, abs, PI } = Math;
 const FONS = -2.6, DAVANT = 0.55, ANGLE = 26;
+/** A la portada, on va Aqua: es desplaça el cel sencer. */
+const PORT_CEL = [-58, -47];
 const atzar = (l: number) => () => { l = (l * 1664525 + 1013904223) % 4294967296; return l / 4294967296; };
 type Std = THREE.MeshStandardMaterial;
 
@@ -41,6 +45,9 @@ class Gotes {
 export class Vista {
   renderer = new THREE.WebGLRenderer({ antialias: true }); escena = new THREE.Scene(); cam = new THREE.PerspectiveCamera(ANGLE, 1, 1, 3000);
   /** Veure-ho tot: l'estació sencera, amb el camí fet. */ mapa = false;
+  /** La portada: la càmera emmarca l'entrada i Aqua. */ portada = false;
+  /** Al pròxim frame, la càmera hi va de cop, sense lliscar (en obrir el joc). */ deCop = false;
+  private portK = 0; private ratoli = [0, 0]; private gir = [0, 0]; private port = { x: 0, y: 0 };
   trepitja: (k: number) => void = () => {};
   private m!: Mon; private jo!: Persona; private suport = new THREE.Group(); private angle = 0; private s = 0; private ant = { x: 0, y: 0 }; private t = 0; private mapaK = 0; private tremola = 0;
   private ull = { x: 0, y: 0, alt: 10, ix: -0.16, iy: 0.16 }; private cel = new THREE.Group();
@@ -55,6 +62,7 @@ export class Vista {
     const r = this.renderer; r.setPixelRatio(min(2, devicePixelRatio)); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.1; document.body.prepend(r.domElement);
     this.escena.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture; this.escena.environmentIntensity = 0.2; this.escena.background = new THREE.Color('#03050b');
     const mida = () => { r.setSize(innerWidth, innerHeight); this.cam.aspect = innerWidth / innerHeight; }; addEventListener('resize', mida); mida();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') this.ratoli = [(e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2]; });
   }
 
   /** `pla`: el plànol de l'estació sencera; el que encara no s'ha fet hi surt en fantasma, al mapa. */
@@ -193,7 +201,12 @@ export class Vista {
     for (let i = 0; i < 26; i++) { const T = m.trams[Math.floor(r() * m.trams.length)], sd = r() < 0.5, w = 0.5 + r() * 1.6, y = r() < 0.5 ? T.oy - 0.15 : T.oy + T.H + 0.15; if (sd) { const px = T.ox + 1 + r() * (T.W - 2), py = y; if (m.lletra(Math.floor(px), Math.floor(py)) === ' ' && m.lletra(Math.floor(px + w / 2), Math.floor(py)) === ' ' && m.lletra(Math.floor(px - w / 2), Math.floor(py)) === ' ') caixaA(w, 0.3, 1 + r(), fosc, px, py, -0.9 - r(), marc); } }
     { const T = m.trams[m.trams.length - 1], dalt = T.oy + T.H; if (!pla) caixaA(0.12, 3.2, 0.12, ferro, T.ox + 4, dalt + 1.6, -1.5, marc); const p = new THREE.Mesh(new THREE.SphereGeometry(1.3, 24, 10, 0, PI * 2, 0, 0.9), llis('#9aa6b0', 0.5, 0.6)); (p.material as Std).side = THREE.DoubleSide; p.position.set(T.ox + 4, dalt + 2.4, -1.5); p.rotation.set(2.6, 0, 0.6); if (!pla) marc.add(p); const v = brilla('#ff5436', pla ? 0.01 : 1.2, 0.8); v.position.set(T.ox + 4, dalt + 3.3, -1.4); E.add(v); this.mous.push((t) => { (v.material as THREE.SpriteMaterial).opacity = max(0, sin(t * 1.7)) ** 2; });
       const nau = new THREE.Group(), blanc = llis('#c9c2b2', 0.55, 0.3), tar = llis('#c8622a', 0.5, 0.3), cos1 = new THREE.Mesh(new THREE.CapsuleGeometry(1.15, 3.4, 8, 24), blanc); cos1.rotation.z = PI / 2; cos1.castShadow = true; nau.add(cos1); const franja = new THREE.Mesh(new THREE.CylinderGeometry(1.17, 1.17, 0.5, 28), tar); franja.rotation.z = PI / 2; franja.position.x = 0.9; nau.add(franja); for (const s of [-1, 1]) { const o = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.55, 1.6, 16), fosc); o.rotation.z = -PI / 2; o.position.set(2.6, s * 0.75, 0); nau.add(o); caixaA(1.3, 0.12, 1.4, tar, 1.9, s * 1.25, 0, nau); } const vi = new THREE.Mesh(new THREE.SphereGeometry(0.62, 20, 14), llum('#ffc064', 1.4)); vi.position.set(-2.05, 0.25, 0.55); vi.scale.set(0.8, 0.6, 0.7); nau.add(vi);
-      const [sx, sy] = pla ? m.trams[0].entrada : T.sortida, cx4 = pla ? -1 : T.cap[0]; nau.position.set(sx + 0.5 + cx4 * 6.2, sy + 0.5, -0.9); if (cx4 < 0) nau.rotation.y = PI; E.add(nau); this.mous.push((t) => { nau.position.y = sy + 0.5 + sin(t * 0.5) * 0.12; nau.rotation.x = sin(t * 0.37) * 0.04; }); }
+      const [sx, sy] = pla ? m.trams[0].entrada : T.sortida, cx4 = pla ? -1 : T.cap[0]; nau.position.set(sx + 0.5 + cx4 * 6.2, sy + 0.5, -0.9); if (cx4 < 0) nau.rotation.y = PI; E.add(nau); this.mous.push((t) => { nau.visible = this.portK < 0.5; nau.position.y = sy + 0.5 + sin(t * 0.5) * 0.12; nau.rotation.x = sin(t * 0.37) * 0.04; }); }
+    // --- El rètol, pintat al tall de sota l'entrada (com el «90» de la presa) ---
+    { const T = m.trams[0], cv = document.createElement('canvas'); cv.width = 1024; cv.height = 128; const q = cv.getContext('2d')!; q.fillStyle = '#e4dcc8'; q.textBaseline = 'middle'; q.font = '96px "Saira Stencil One"'; q.fillText('ORBITAL AQUA', 8, 70); const w0 = q.measureText('ORBITAL AQUA ').width; q.font = '700 58px "Saira Condensed"'; q.fillText('· KESSEL S.A.', w0 + 10, 72);
+      q.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 900; i++) { q.globalAlpha = r() * 0.5; q.beginPath(); q.arc(r() * 1024, r() * 128, r() * 4, 0, 7); q.fill(); }
+      const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; const o = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 0.8), new THREE.MeshStandardMaterial({ map: tx, transparent: true, opacity: 0.72, roughness: 1, depthWrite: false })); o.position.set(T.ox + 0.5 + 3.2, T.oy + 0.5, DAVANT + 0.01); E.add(o);
+      this.port = { x: T.ox, y: T.oy + T.H * 0.5 }; }
     // --- El que encara no s'ha fet: el plànol, en fantasma, només al mapa ---
     if (pla) { const s1 = pla.sales[0], dx = m.trams[0].ox - s1.x, dy = m.trams[0].oy - s1.y, N = m.trams.filter((T) => T.num).length, rs = [...pla.sales.filter((s) => s.n > N && s.forma !== 'fora'), ...pla.passos.filter((q) => q.w && q.de >= N)];
       const P: number[] = [], L: number[] = []; for (const q of rs) { const [a, b, c, d] = [q.x + dx, q.x + q.w + dx, q.y + dy, q.y + q.h + dy]; P.push(a, c, FONS, b, c, FONS, b, d, FONS, a, c, FONS, b, d, FONS, a, d, FONS); L.push(a, c, FONS, b, c, FONS, b, c, FONS, b, d, FONS, b, d, FONS, a, d, FONS, a, d, FONS, a, c, FONS); }
@@ -276,11 +289,13 @@ export class Vista {
 
     // --- La càmera ---
     const q = this.ull, as = this.cam.aspect, k = pas(this.mapa || this.mapaK > 0.02 ? 1.9 : 3), w0 = this.tot; this.mapaK += ((this.mapa ? 1 : 0) - this.mapaK) * pas(2.4); this.tremola = max(0, this.tremola - dt);
-    const mx = T.ox + T.W / 2, my = T.oy + T.H / 2, [tx, ty, ta] = this.mapa ? [(w0.x0 + w0.x1) / 2, (w0.y0 + w0.y1) / 2, max((w0.y1 - w0.y0) * 1.12, ((w0.x1 - w0.x0) * 1.06) / as)] : [j.x + (mx - j.x) * 0.35, j.y + (my - j.y) * 0.35, max(8.8, 13.5 / as)];
-    q.x += (tx - q.x) * k; q.y += (ty - q.y) * k; q.alt += (ta - q.alt) * k; const U = g < 0 ? [0, 0.4] : [-AVALL[g][0], -AVALL[g][1]]; q.ix += ((this.mapa ? -0.05 : -0.1 * abs(U[1]) + U[0] * 0.17) - q.ix) * pas(2.2); q.iy += ((this.mapa ? 0.05 : 0.04 * abs(U[0]) + U[1] * 0.17) - q.iy) * pas(2.2);
+    // (a la portada: l'entrada, a la dreta del mig, i va i ve a poc a poc seguint una mica el ratolí)
+    const cop = this.deCop; this.deCop = false; this.portK += ((this.portada ? 1 : 0) - this.portK) * (cop ? 1 : pas(2.2)); if (this.portK > 0.001) { const meta = [sin(t * 0.11) * 0.5 + this.ratoli[0] * 0.6, sin(t * 0.073) * 0.25 + this.ratoli[1] * 0.35]; this.gir.forEach((v, i) => { this.gir[i] = v + (meta[i] - v) * pas(1.8); }); }
+    const mx = T.ox + T.W / 2, my = T.oy + T.H / 2, pa = max(12.5, 22 / as), [tx, ty, ta] = this.portada ? [this.port.x - pa * as * 0.06 + this.gir[0], this.port.y - 1.8 + this.gir[1], pa] : this.mapa ? [(w0.x0 + w0.x1) / 2, (w0.y0 + w0.y1) / 2, max((w0.y1 - w0.y0) * 1.12, ((w0.x1 - w0.x0) * 1.06) / as)] : [j.x + (mx - j.x) * 0.35, j.y + (my - j.y) * 0.35, max(8.8, 13.5 / as)];
+    const kk = cop ? 1 : k; q.x += (tx - q.x) * kk; q.y += (ty - q.y) * kk; q.alt += (ta - q.alt) * kk; const U = g < 0 ? [0, 0.4] : [-AVALL[g][0], -AVALL[g][1]]; q.ix += ((this.portada ? -0.13 - this.gir[0] * 0.06 : this.mapa ? -0.05 : -0.1 * abs(U[1]) + U[0] * 0.17) - q.ix) * (cop ? 1 : pas(2.2)); q.iy += ((this.portada ? 0.07 - this.gir[1] * 0.05 : this.mapa ? 0.05 : 0.04 * abs(U[0]) + U[1] * 0.17) - q.iy) * (cop ? 1 : pas(2.2));
     const h = q.alt, w = h * as, d = h / 2 / Math.tan((ANGLE * PI) / 360), s = min(0.4, this.tremola) * 0.12, cx = q.x + (a() - 0.5) * s, cy = q.y + (a() - 0.5) * s, ux = cx + q.ix * d, uy = cy + q.iy * d, n = this.cam.near / d;
     this.cam.position.set(ux, uy, d); this.cam.updateMatrixWorld(); this.cam.projectionMatrix.makePerspective((cx - w / 2 - ux) * n, (cx + w / 2 - ux) * n, (cy + h / 2 - uy) * n, (cy - h / 2 - uy) * n, this.cam.near, this.cam.far, this.cam.coordinateSystem); this.cam.projectionMatrixInverse.copy(this.cam.projectionMatrix).invert();
-    this.cel.position.set(ux - q.ix * 300 - (q.x - mx) * 0.6, uy - q.iy * 300 - (q.y - my) * 0.6, d); const ms = this.mapa || this.mapaK > 0.1 ? 34 : 14, sc = this.sol.shadow.camera; if (sc.right !== ms) { sc.left = sc.bottom = -ms; sc.right = sc.top = ms; sc.updateProjectionMatrix(); } this.sol.target.position.set(q.x, q.y, -1); this.sol.position.set(q.x - 13, q.y + 16, 22); this.sol.target.updateMatrixWorld();
+    this.cel.position.set(ux - q.ix * 300 - (q.x - mx) * 0.6 + this.portK * PORT_CEL[0], uy - q.iy * 300 - (q.y - my) * 0.6 + this.portK * PORT_CEL[1], d); const ms = this.mapa || this.mapaK > 0.1 ? 34 : 14, sc = this.sol.shadow.camera; if (sc.right !== ms) { sc.left = sc.bottom = -ms; sc.right = sc.top = ms; sc.updateProjectionMatrix(); } this.sol.target.position.set(q.x, q.y, -1); this.sol.position.set(q.x - 13, q.y + 16, 22); this.sol.target.updateMatrixWorld();
     // el mapa: els números i el camí fet
     const K = this.mapaK; for (const o of this.fantasma) { const mt = (o as THREE.Mesh).material as THREE.MeshBasicMaterial; mt.opacity = K * (o instanceof THREE.LineSegments ? 0.55 : 0.45); o.visible = K > 0.02; }
     for (const et of this.etiquetes) { const mt = et.o.material as THREE.MeshBasicMaterial; mt.opacity = K * (et.i <= e.t ? 1 : 0.28); et.o.visible = K > 0.02; } this.cami.visible = K > 0.02; if (this.cami.visible) { (this.cami.material as THREE.MeshBasicMaterial).opacity = K; const o = new THREE.Object3D(), N = min(6000, cami.length); for (let i = 0; i < N; i++) { const c = cami[cami.length - N + i]; o.position.set(c.x, c.y, DAVANT + 0.1); o.scale.setScalar(0.13 + 0.05 * sin(t * 4 - i * 0.12)); o.updateMatrix(); this.cami.setMatrixAt(i, o.matrix); } this.cami.count = N; this.cami.instanceMatrix.needsUpdate = true; }

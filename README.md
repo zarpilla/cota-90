@@ -9,14 +9,14 @@ prototip (sis trencaclosques i dos pous) és a `trams/prototip/`: `?prototip` pe
 
 ```
 npm install
-npm run dev        # http://localhost:5189  (?tram=3 comença pel tercer; ?qui=iri)
+npm run dev        # http://localhost:5189  (la portada; ?tram=3 comença pel tercer, sense portada; ?qui=iri)
 npm run comprova   # tots els trams es poden fer? i sense dreceres?  (-- cami: escriu les solucions)
 npm run estacio    # el plànol quadra? i els trams jugables són on diu el plànol?
 npm run build
 ```
 
 Fletxes per caminar (a les parets, amunt i avall; amunt i avall també per les escales verticals), Espai per saltar i enfilar-se, E per girar la gravetat, V per veure tota
-l'estació, Z enrere, R torna a començar el tram, M so. Per provar: N i P passen de tram.
+l'estació, Z enrere, R torna a començar el tram, M so, Esc a la portada. Per provar: N i P passen de tram.
 
 ## La regla del mapa
 
