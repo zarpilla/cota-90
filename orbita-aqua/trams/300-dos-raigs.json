@@ -1,0 +1,41 @@
+{
+  "nom": "Dos raigs",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      1,
+      2,
+      2,
+      3
+    ]
+  ],
+  "frases": [
+    "Un raig puja de terra i l'altre baixa del sostre."
+  ],
+  "nota": "Una caixa per a cada raig. La de terra tapa el raig de terra amb la gravetat avall; la del mig, el del sostre amb la gravetat amunt, i en tornar-la avall cau a la placa de la porta.",
+  "valoracio": {
+    "dificultat": 3
+  },
+  "mapa": [
+    "##########v####",
+    "#...........gD#",
+    "#............D#",
+    "#............D#",
+    "#............D#",
+    "#............D#",
+    "#............D#",
+    "S..b...gb.p..DX",
+    "#####^#########"
+  ]
+}

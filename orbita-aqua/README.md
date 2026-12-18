@@ -3,8 +3,8 @@
 Una de les estacions de la Kessel en òrbita d'Aqua, el planeta de Vesper on el mar es va assecar: el «dipòsit vell que
 encara raja». A sota, Aqua és ocre i de sal, sense núvols; l'única aigua que es veu és la de dins.
 
-Un sol recorregut vist de costat en una estació en òrbita, amb la gravetat que es gira. Jugable ara: les sales 1–26 de les 91
-(**l'arrel**, **la fulla esquerra** i el començament de **la fulla dreta**), amb les mides i al lloc que diu el plànol, lligades
+Un sol recorregut vist de costat en una estació en òrbita, amb la gravetat que es gira. Jugable ara: les sales 1–30 de les 91
+(**l'arrel**, **la fulla esquerra** i la meitat de **la fulla dreta**, amb els raigs), amb les mides i al lloc que diu el plànol, lligades
 amb escales, escales verticals, ascensors i una plataforma que va de costat. El primer
 prototip (sis trencaclosques i dos pous) és a `trams/prototip/`: `?prototip` per jugar-lo, `npm run comprova -- prototip`.
 
@@ -52,6 +52,7 @@ ja la mou): per saber si una caixa cal, cal treure-la i provar-ho. Una placa toc
 | `g` | palanca: canvia entre dues gravetats (`palanques`, de dalt a baix i d'esquerra a dreta) |
 | `o` | plataforma que es desprèn quan la deixes |
 | `b` `p` `D` | caixa, placa, porta (oberta si totes les plaques del tram tenen pes) |
+| `>` `<` `^` `v` | emissor de raig, encastat a la paret: tira el raig cap on apunta fins que topa amb una paret o amb un bloc (una caixa, una plataforma que ha caigut). Si la toca, el tram torna a començar |
 | `H` | escala vertical: s'hi puja i s'hi baixa; a dalt s'atura arran de la casella més alta |
 | `a` `A` | l'ascensor: on té el terra a baix (`a`) i a dalt (`A`); arrenca si t'hi estàs quieta. Si `a` i `A` són a la mateixa fila, és una plataforma que va de costat |
 

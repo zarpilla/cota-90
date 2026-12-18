@@ -30,7 +30,13 @@ export interface Palanca { x: number; y: number; entre: [G, G] }
 export interface Tanc { x0: number; x1: number; y0: number; y1: number; gruix: number }
 export interface Ascensor { x0: number; x1: number; /** On té el terra, a baix i a dalt; de costat (`hor`), on té la vora esquerra a cada parada. */ ya: number; yb: number;
   /** La plataforma que va de costat: a quina alçada té el terra, i quina amplada fa. */ hor?: { y: number; w: number } }
-export interface Tram { d: Dades; /** Quin puzle és (0, si és un pas). */ num: number; mapa: string[]; finestres: [number, number, number, number][]; /** Cap on se'n surt. */ cap: [number, number]; ox: number; oy: number; W: number; H: number; g: G; palanques: Palanca[]; plaques: [number, number][]; portes: [number, number][]; fragils: [number, number][]; caixes: [number, number][]; ascensor: Ascensor | null; entrada: [number, number]; sortida: [number, number]; tanc: Tanc | null }
+/** Un emissor de raig, encastat a la paret (`>` `<` `^` `v`): tira un raig cap a `d` fins que topa amb el que és ple o amb un bloc. */
+export interface Emissor { x: number; y: number; d: [number, number] }
+/** Un raig, ara: d'on surt i fins on arriba (en caselles, de cantell a cantell). */
+export interface Raig { t: number; x0: number; y0: number; x1: number; y1: number; d: [number, number] }
+const EMISSOR: Record<string, [number, number]> = { '>': [1, 0], '<': [-1, 0], '^': [0, 1], v: [0, -1] };
+export const es_emissor = (c: string): boolean => c in EMISSOR;
+export interface Tram { d: Dades; /** Els emissors de raig. */ emissors: Emissor[]; /** Quin puzle és (0, si és un pas). */ num: number; mapa: string[]; finestres: [number, number, number, number][]; /** Cap on se'n surt. */ cap: [number, number]; ox: number; oy: number; W: number; H: number; g: G; palanques: Palanca[]; plaques: [number, number][]; portes: [number, number][]; fragils: [number, number][]; caixes: [number, number][]; ascensor: Ascensor | null; entrada: [number, number]; sortida: [number, number]; tanc: Tanc | null }
 /** Un bloc solt: la casella on és (o on va) i on es veu ara. `o`: abans era una plataforma. */
 export interface Bloc { id: number; o: boolean; t: number; c: [number, number]; x: number; y: number; v: number; emp: number; /** Empesa: a quina velocitat va. */ vp: number }
 export interface Estat {
@@ -43,7 +49,7 @@ export interface Estat {
 export type Manera = 'terra' | 'aire' | 'neda' | 'enfila' | 'flota' | 'escala' | 'fora';
 export interface Jo { x: number; y: number; vt: number; vn: number; manera: Manera; cara: 1 | -1; aire: number; demanat: number; forca: number; empeny: boolean; /** La caixa que empeny (id), o -1. */ duu: number; /** Acaba d'entrar al tram amb la fletxa premuda: no empeny res fins que la deixi anar. */ entra?: boolean; trepitja: number[]; enf: { k: number; dura: number; de: [number, number]; a: [number, number]; cantell: number; alt: number } | null }
 export interface Entrada { dx: number; dy: number; salta: boolean; usa: boolean }
-export interface Fet { que: 'ascensor' | 'palanca' | 'salt' | 'terra' | 'terraFort' | 'enfila' | 'xap' | 'cop' | 'despren' | 'empeny' | 'porta' | 'tram' | 'fora' | 'caixa' | 'fi' | 'aigua'; x: number; y: number; f: number }
+export interface Fet { que: 'raig' | 'ascensor' | 'palanca' | 'salt' | 'terra' | 'terraFort' | 'enfila' | 'xap' | 'cop' | 'despren' | 'empeny' | 'porta' | 'tram' | 'fora' | 'caixa' | 'fi' | 'aigua'; x: number; y: number; f: number }
 
 export const RX = 0.2, RY = 0.465;
 export const VEL = 2.4;
@@ -68,7 +74,8 @@ export class Mon {
       const pa = troba('a').map(a), pb = troba('A').map(a), x0a = Math.min(...pa.map((q) => q[0])), x1a = Math.max(...pa.map((q) => q[0])) + 1, ascensor: Ascensor | null = !pa.length || !pb.length ? null : pa[0][1] !== pb[0][1] ? { x0: x0a, x1: x1a, ya: pa[0][1], yb: pb[0][1] } : { x0: x0a, x1: x1a, ya: x0a, yb: Math.min(...pb.map((q) => q[0])), hor: { y: pa[0][1], w: x1a - x0a } };      // (si les dues parades són a la mateixa fila, va de costat)
       const cap: [number, number] = x[0] === W - 1 ? [1, 0] : x[0] === 0 ? [-1, 0] : x[1] === H - 1 ? [0, 1] : [0, -1], w = d.aigua, wx = w && (mir ? [W - 1 - w.a[0], W - 1 - w.de[0]] : [w.de[0], w.a[0]]), t = this.trams.length;
       for (let i = 0; i < H; i++) for (let c = 0; c < W; c++) { const k = this.clau(c + ox, oy + H - 1 - i), ja = this.celles.get(k); if (ja) throw new Error(`El tram «${d.nom}» trepitja «${this.trams[ja.t].d.nom}» a (${c + ox}, ${oy + H - 1 - i})`); this.celles.set(k, { c: mapa[i][c], t }); }
-      this.trams.push({ d, num: d.pas ? 0 : ++num, mapa, cap, ox, oy, W, H, g: gir(d.g), entrada: a(s), sortida: a(x), plaques: troba('p').map(a), portes: troba('D').map(a), fragils: troba('o').map(a), caixes: troba('b').map(a), ascensor,
+      const emissors = Object.keys(EMISSOR).flatMap((c) => troba(c).map(a).map(([X, Y]) => ({ x: X, y: Y, d: [mir ? -EMISSOR[c][0] : EMISSOR[c][0], EMISSOR[c][1]] as [number, number] })));
+      this.trams.push({ emissors, d, num: d.pas ? 0 : ++num, mapa, cap, ox, oy, W, H, g: gir(d.g), entrada: a(s), sortida: a(x), plaques: troba('p').map(a), portes: troba('D').map(a), fragils: troba('o').map(a), caixes: troba('b').map(a), ascensor,
         finestres: (d.finestres ?? []).map(([c, f, W1, H1]) => [mir ? W - c - W1 : c, f, W1, H1]),
         palanques: troba('g').map((p, i) => ({ x: p[0] + ox + 0.5, y: p[1] + oy + 0.5, entre: d.palanques[i].map(gir) as [G, G] })),
         tanc: w && wx ? { x0: ox + wx[0], x1: ox + wx[1] + 1, y0: oy + H - 1 - w.a[1], y1: oy + H - w.de[1], gruix: w.gruix } : null });
@@ -106,7 +113,7 @@ export class Mon {
   /** Una casella plena: la paret, una plataforma que encara hi és, una porta tancada, o la comporta que es tanca darrere d'ella. */
   ple(x: number, y: number): boolean {
     const q = this.celles.get(this.clau(x, y)); if (!q) { const T = this.trams[0]; return x === T.entrada[0] - T.cap[0] && (y === T.entrada[1] - T.cap[1] || y === T.entrada[1] + 1 - T.cap[1]); } const { c, t } = q;      // (per on ha entrat, ja és tancat: l'entrada fa dues caselles d'alt)
-    return c === '#' || (c === 'X' && t < this.e.t) || (c === 'D' && !this.portaOberta[t]) || (c === 'o' && !this.e.fora.includes(this.clau(x, y)));
+    return c === '#' || c in EMISSOR || (c === 'X' && t < this.e.t) || (c === 'D' && !this.portaOberta[t]) || (c === 'o' && !this.e.fora.includes(this.clau(x, y)));
   }
   /** Una placa té pes a sobre: una caixa ben posada, o ella. */
   trepitjada(x: number, y: number): boolean { const j = this.e.jo; return this.e.blocs.some((b) => b.c[0] === x && b.c[1] === y && Math.abs(b.x - x - 0.5) + Math.abs(b.y - y - 0.5) < 0.1) || (j.x > x && j.x < x + 1 && j.y > y && j.y < y + 1); }
@@ -138,8 +145,24 @@ export class Mon {
       const abans = g, vx = abans < 0 ? j.vt : COSTAT[abans][0] * j.vt - AVALL[abans][0] * j.vn, vy = abans < 0 ? j.vn : COSTAT[abans][1] * j.vt - AVALL[abans][1] * j.vn;
       e.t++; this.gira(this.g, vx, vy, abans); j.entra = true; this.fets.push({ que: 'tram', x: j.x, y: j.y, f: 1 });
     }
+    if ((j.manera as Manera) !== 'fora' && this.trams[e.t].emissors.length && this.tocaRaig()) { j.manera = 'fora'; this.fets.push({ que: 'raig', x: j.x, y: j.y, f: 1 }); return; }
     const u = this.trams[this.trams.length - 1]; if (e.t === this.trams.length - 1 && (j.x - u.sortida[0] - 0.5) * u.cap[0] + (j.y - u.sortida[1] - 0.5) * u.cap[1] > 0.2 && Math.abs((j.x - u.sortida[0] - 0.5) * u.cap[1]) + Math.abs((j.y - u.sortida[1] - 0.5) * u.cap[0]) < 0.7) this.fets.push({ que: 'fi', x: j.x, y: j.y, f: 1 });
     const T = this.trams[e.t]; if (j.x < T.ox - 3 || j.x > T.ox + T.W + 3 || j.y < T.oy - 2.5 || j.y > T.oy + T.H + 2.5) { j.manera = 'fora'; this.fets.push({ que: 'fora', x: j.x, y: j.y, f: 1 }); }
+  }
+
+  /** Els raigs d'un tram, ara: cada un, fins a la primera casella plena o fins al primer bloc que li passa pel mig. */
+  raigs(t: number): Raig[] {
+    return this.trams[t].emissors.map((q) => {
+      const [dx, dy] = q.d, cx = q.x + 0.5, cy = q.y + 0.5; let fi = 0.5;
+      for (let k = 1; k < 200; k++) { const x = q.x + dx * k, y = q.y + dy * k; if (this.ple(x, y) || this.lletra(x, y) === ' ') { fi = k - 0.5; break; } fi = k + 0.5; }
+      for (const b of this.e.blocs) { const al = (b.x - cx) * dx + (b.y - cy) * dy, de = Math.abs((b.x - cx) * dy) + Math.abs((b.y - cy) * dx); if (de < B && al > 0 && al - B < fi) fi = Math.max(0.5, al - B); }
+      return { t, x0: cx + dx * 0.5, y0: cy + dy * 0.5, x1: cx + dx * fi, y1: cy + dy * fi, d: q.d };
+    });
+  }
+  /** Un raig la toca? (amb una mica de marge: rasant, no) */
+  private tocaRaig(): boolean {
+    const j = this.e.jo, [hx, hy] = this.mides(max0(this.g)), m = 0.06;
+    return this.raigs(this.e.t).some((r) => { const xa = Math.min(r.x0, r.x1), xb = Math.max(r.x0, r.x1), ya = Math.min(r.y0, r.y1), yb = Math.max(r.y0, r.y1); return j.x + hx - m > xa && j.x - hx + m < xb && j.y + hy - m > ya && j.y - hy + m < yb; });
   }
 
   /** La palanca que té a mà. */

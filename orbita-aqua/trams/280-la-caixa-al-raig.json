@@ -1,0 +1,42 @@
+{
+  "nom": "La caixa al raig",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      2,
+      2,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "El raig ve del sostre. Si alguna cosa li tapa la boca..."
+  ],
+  "nota": "La caixa, a la columna del raig: tapa la placa, però el raig passa per sobre. Amb la gravetat amunt, la caixa puja fins a la boca del raig i el tapa tot; s'hi passa per sobre, pel sostre. A l'altra banda, en tornar-la avall, la caixa cau a la placa.",
+  "valoracio": {
+    "dificultat": 3
+  },
+  "mapa": [
+    "########v########",
+    "#...........g..D#",
+    "#..............D#",
+    "#..............D#",
+    "#..............D#",
+    "#..............D#",
+    "#..............D#",
+    "#..............D#",
+    "S.g.b...p......DX",
+    "#################"
+  ]
+}

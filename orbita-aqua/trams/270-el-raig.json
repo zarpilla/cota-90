@@ -1,0 +1,42 @@
+{
+  "nom": "El raig",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      11,
+      1,
+      3,
+      2
+    ]
+  ],
+  "frases": [
+    "Un raig de punta a punta. No el toquis."
+  ],
+  "nota": "El raig travessa la sala per sobre de la paret. La caixa, sota la llosa que fa de sostret: en girar la gravetat, puja fins a la llosa i tapa el raig. Però només d'allà endavant: s'ha de caure amunt a la dreta de la caixa, no abans.",
+  "valoracio": {
+    "dificultat": 2
+  },
+  "mapa": [
+    "##################",
+    "#..............g.#",
+    "#................#",
+    "#.....#..........#",
+    ">............#...#",
+    "#...##...#.......#",
+    "#........#.......#",
+    "#........#.......#",
+    "S...g.b..#.......X",
+    "##################"
+  ]
+}

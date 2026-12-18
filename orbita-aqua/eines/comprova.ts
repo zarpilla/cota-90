@@ -40,7 +40,7 @@ function fes(a: Accio, no: Prohibit = {}): { guanya: boolean; malament: boolean 
   for (let t = 0; t < 9; t += DT) {
     const g = m.g, R = g < 0 ? [1, 0] : COSTAT[g], U = g < 0 ? [0, 1] : [-AVALL[g][0], -AVALL[g][1]], d = t < a.aguanta ? a.d : 0, v = t < a.aguanta ? a.v ?? 0 : 0;
     m.pas(DT, { dx: R[0] * d + U[0] * v, dy: R[1] * d + U[1] * v, salta: !!a.salta && t === 0, usa: !!a.usa && t === 0 });
-    for (const f of m.fets.splice(0)) { if (f.que === 'fi' || f.que === 'tram') guanya = true; if (f.que === 'fora' || (no.despren && f.que === 'despren')) malament = true; }
+    for (const f of m.fets.splice(0)) { if (f.que === 'fi' || f.que === 'tram') guanya = true; if (f.que === 'fora' || f.que === 'raig' || (no.despren && f.que === 'despren')) malament = true; }
     if (guanya || malament) break;
     const j = m.e.jo;
     if (t > Math.min(a.aguanta, 0.6) && m.quiet() && (j.manera === 'terra' || j.manera === 'escala' || (j.manera === 'neda' && Math.abs(j.vn) < 0.3) || j.manera === 'flota')) break;

@@ -159,5 +159,33 @@
   "260-la-plataforma-i-la-caixa": {
     "La plataforma i la caixa": "The platform and the crate",
     "Una placa al sostre i una a terra. Una caixa i una plataforma.": "A plate on the ceiling and one on the floor. A crate and a platform."
+  },
+  "265-escala": {
+    "Ascensor": "Lift"
+  },
+  "270-el-raig": {
+    "El raig": "The beam",
+    "Un raig de punta a punta. No el toquis.": "A beam from wall to wall. Don't touch it."
+  },
+  "275-escala": {
+    "Ascensor": "Lift"
+  },
+  "280-la-caixa-al-raig": {
+    "La caixa al raig": "The crate in the beam",
+    "El raig ve del sostre. Si alguna cosa li tapa la boca...": "The beam comes from the ceiling. If something blocked its mouth..."
+  },
+  "285-escala": {
+    "Escala vertical": "Ladder"
+  },
+  "290-la-butxaca": {
+    "La butxaca": "The pocket",
+    "Hi ha un forat a la paret, just davant del raig.": "There's a hole in the wall, right in front of the beam."
+  },
+  "295-esglao": {
+    "Esglaó": "Step"
+  },
+  "300-dos-raigs": {
+    "Dos raigs": "Two beams",
+    "Un raig puja de terra i l'altre baixa del sostre.": "One beam rises from the floor and the other comes down from the ceiling."
   }
 }
