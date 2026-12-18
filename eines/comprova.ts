@@ -56,7 +56,7 @@ m.trams.forEach((T, i) => {
   const t0 = Date.now(), r = resol(e), tot = T.mapa.join(''), nom = `${fitxers[i].slice(0, 3)} «${T.d.nom}»${T.num ? '' : ' (pas)'}`;
   if (!r.cami) { mal++; console.log(`✗ ${nom}: NO es pot fer (${r.estats} estats)`); return; }
   console.log(`✓ ${nom}: ${r.cami.length} accions, ${r.cami.filter((a) => a === 'E').length} palanques, ${r.estats} estats, ${Date.now() - t0} ms`); if (escriu) console.log('   ' + r.cami.join(' '));
-  const prova = (si: boolean, no: Prohibit, que: string) => { if (si && resol(e, no).cami) { mal++; console.log(`   ⚠ es pot fer sense ${que}`); } };
+  const prova = (si: boolean, no: Prohibit, que: string) => { const q = si ? resol(e, no).cami : null; if (q) { mal++; console.log(`   ⚠ es pot fer sense ${que}`); if (escriu) console.log('     ' + q.join(' ')); } };
   prova(tot.includes('g'), { palanca: true }, 'tocar cap palanca'); prova(tot.includes('o'), { despren: true }, 'que es desprengui res'); prova(tot.includes('b'), { caixa: true }, 'moure la caixa');
   e = r.e;
 });

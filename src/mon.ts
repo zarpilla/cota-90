@@ -25,7 +25,8 @@ export interface Dades {
 }
 export interface Palanca { x: number; y: number; entre: [G, G] }
 export interface Tanc { x0: number; x1: number; y0: number; y1: number; gruix: number }
-export interface Ascensor { x0: number; x1: number; /** On té el terra, a baix i a dalt. */ ya: number; yb: number }
+export interface Ascensor { x0: number; x1: number; /** On té el terra, a baix i a dalt; de costat (`hor`), on té la vora esquerra a cada parada. */ ya: number; yb: number;
+  /** La plataforma que va de costat: a quina alçada té el terra, i quina amplada fa. */ hor?: { y: number; w: number } }
 export interface Tram { d: Dades; /** Quin puzle és (0, si és un pas). */ num: number; mapa: string[]; finestres: [number, number, number, number][]; /** Cap on se'n surt. */ cap: [number, number]; ox: number; oy: number; W: number; H: number; g: G; palanques: Palanca[]; plaques: [number, number][]; portes: [number, number][]; fragils: [number, number][]; caixes: [number, number][]; ascensor: Ascensor | null; entrada: [number, number]; sortida: [number, number]; tanc: Tanc | null }
 /** Un bloc solt: la casella on és (o on va) i on es veu ara. `o`: abans era una plataforma. */
 export interface Bloc { id: number; o: boolean; t: number; c: [number, number]; x: number; y: number; v: number; emp: number; /** Empesa: a quina velocitat va. */ vp: number }
@@ -61,7 +62,7 @@ export class Mon {
       const troba = (c: string) => { const r: [number, number][] = []; d.mapa.forEach((f, i) => [...f].forEach((q, x) => { if (q === c) r.push([mir ? W - 1 - x : x, H - 1 - i]); })); return r; };
       const gir = (n: NomG): G => { const g = DE_NOM[n]; return mir && g === 1 ? 3 : mir && g === 3 ? 1 : g; };
       const s = troba('S')[0], x = troba('X')[0], ox = on[0] - s[0], oy = on[1] - s[1], a = ([X, Y]: [number, number]): [number, number] => [X + ox, Y + oy];
-      const pa = troba('a').map(a), pb = troba('A').map(a), ascensor = pa.length && pb.length ? { x0: Math.min(...pa.map((q) => q[0])), x1: Math.max(...pa.map((q) => q[0])) + 1, ya: pa[0][1], yb: pb[0][1] } : null;
+      const pa = troba('a').map(a), pb = troba('A').map(a), x0a = Math.min(...pa.map((q) => q[0])), x1a = Math.max(...pa.map((q) => q[0])) + 1, ascensor: Ascensor | null = !pa.length || !pb.length ? null : pa[0][1] !== pb[0][1] ? { x0: x0a, x1: x1a, ya: pa[0][1], yb: pb[0][1] } : { x0: x0a, x1: x1a, ya: x0a, yb: Math.min(...pb.map((q) => q[0])), hor: { y: pa[0][1], w: x1a - x0a } };      // (si les dues parades són a la mateixa fila, va de costat)
       const cap: [number, number] = x[0] === W - 1 ? [1, 0] : x[0] === 0 ? [-1, 0] : x[1] === H - 1 ? [0, 1] : [0, -1], w = d.aigua, wx = w && (mir ? [W - 1 - w.a[0], W - 1 - w.de[0]] : [w.de[0], w.a[0]]), t = this.trams.length;
       for (let i = 0; i < H; i++) for (let c = 0; c < W; c++) { const k = this.clau(c + ox, oy + H - 1 - i), ja = this.celles.get(k); if (ja) throw new Error(`El tram «${d.nom}» trepitja «${this.trams[ja.t].d.nom}» a (${c + ox}, ${oy + H - 1 - i})`); this.celles.set(k, { c: mapa[i][c], t }); }
       this.trams.push({ d, num: d.pas ? 0 : ++num, mapa, cap, ox, oy, W, H, g: gir(d.g), entrada: a(s), sortida: a(x), plaques: troba('p').map(a), portes: troba('D').map(a), fragils: troba('o').map(a), caixes: troba('b').map(a), ascensor,
@@ -131,7 +132,7 @@ export class Mon {
   private caixes(x: number, y: number, hx: number, hy: number, ignora?: Set<Bloc>): Caixa[] {
     const r: Caixa[] = [];
     for (let i = Math.floor(x - hx + E); i <= Math.floor(x + hx - E); i++) for (let k = Math.floor(y - hy + E); k <= Math.floor(y + hy - E); k++) if (this.ple(i, k)) r.push([i, i + 1, k, k + 1]);
-    this.trams.forEach((T, i) => { const q = T.ascensor, py = this.e.asc[i].y; if (q && x + hx > q.x0 + E && x - hx < q.x1 - E && y + hy > py - 0.3 + E && y - hy < py - E) r.push([q.x0, q.x1, py - 0.3, py]); });      // (el terra de l'ascensor)
+    this.trams.forEach((T, i) => { const q = T.ascensor; if (!q) return; const [a, b, py] = this.terraAsc(q, this.e.asc[i].y); if (x + hx > a + E && x - hx < b - E && y + hy > py - 0.3 + E && y - hy < py - E) r.push([a, b, py - 0.3, py]); });      // (el terra de l'ascensor)
     for (const b of this.e.blocs) if (!ignora?.has(b) && Math.abs(b.x - x) < B + hx - E && Math.abs(b.y - y) < B + hy - E) r.push([b.x - B, b.x + B, b.y - B, b.y + B, b]);
     return r;
   }
@@ -193,15 +194,17 @@ export class Mon {
     }
     e.blocs = e.blocs.filter((b) => { const T = this.trams[b.t]; return b.y > T.oy - 7 && b.y < T.oy + T.H + 7 && b.x > T.ox - 9 && b.x < T.ox + T.W + 9; });
   }
-  /** L'ascensor: si s'hi està quieta una estona, la porta a l'altra parada; i fins que no en baixa, no torna. */
+  /** On és el terra d'un ascensor o d'una plataforma que va de costat: d'on a on, i a quina alçada. `p`: on és, al llarg del seu camí. */
+  private terraAsc(q: Ascensor, p: number): [number, number, number] { return q.hor ? [p, p + q.hor.w, q.hor.y] : [q.x0, q.x1, p]; }
+  /** L'ascensor (o la plataforma de costat): si s'hi està quieta una estona, la porta a l'altra parada; i fins que no en baixa, no torna. */
   private mouAscensors(dt: number): void {
     const e = this.e, j = e.jo;
     this.trams.forEach((T, i) => {
       const q = T.ascensor, s = e.asc[i]; if (!q) return;
-      const sobre = i === e.t && this.g === 0 && j.manera === 'terra' && Math.abs(j.y - RY - s.y) < 0.03 && j.x > q.x0 && j.x < q.x1;
-      if (!s.v) { if (!sobre) { s.k = 0; s.fet = false; return; } if (s.fet) return; s.k += dt; if (s.k < 0.4) return; s.v = s.y < (q.ya + q.yb) / 2 ? 1e-3 : -1e-3; this.fets.push({ que: 'ascensor', x: (q.x0 + q.x1) / 2, y: s.y, f: 1 }); }
+      const [a, b, py] = this.terraAsc(q, s.y), sobre = i === e.t && this.g === 0 && j.manera === 'terra' && Math.abs(j.y - RY - py) < 0.03 && j.x > a && j.x < b;
+      if (!s.v) { if (!sobre) { s.k = 0; s.fet = false; return; } if (s.fet) return; s.k += dt; if (s.k < 0.4) return; s.v = s.y < (q.ya + q.yb) / 2 ? 1e-3 : -1e-3; this.fets.push({ que: 'ascensor', x: (a + b) / 2, y: py, f: 1 }); }
       const meta = s.v > 0 ? q.yb : q.ya, falta = Math.abs(meta - s.y), v = Math.min(ASC, Math.abs(s.v) + 5 * dt, Math.sqrt(2 * 5 * falta) + 0.25), d = Math.min(falta, v * dt) * Math.sign(s.v);
-      s.y += d; if (sobre) j.y += d; s.v = Math.sign(s.v) * v; if (falta - Math.abs(d) < 1e-6) { s.y = meta; s.v = 0; s.fet = true; this.fets.push({ que: 'cop', x: (q.x0 + q.x1) / 2, y: s.y, f: 2 }); }
+      s.y += d; if (sobre) { if (q.hor) j.x += d; else j.y += d; } s.v = Math.sign(s.v) * v; if (falta - Math.abs(d) < 1e-6) { s.y = meta; s.v = 0; s.fet = true; this.fets.push({ que: 'cop', x: (a + b) / 2 + (q.hor ? d : 0), y: py + (q.hor ? 0 : d), f: 2 }); }
     });
   }
   private deixaTot(ks: number[]): number[] { for (const k of ks) this.despren(k); return []; }

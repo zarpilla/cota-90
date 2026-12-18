@@ -1,0 +1,62 @@
+{
+  "nom": "La gran ziga-zaga",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      1,
+      1,
+      3,
+      3
+    ],
+    [
+      23,
+      2,
+      2,
+      3
+    ]
+  ],
+  "frases": [
+    "Cinc parets. La caixa ha de fer tot el camí."
+  ],
+  "nota": "Com «La ziga-zaga», però més llarg: per sota les parets del sostre i per sobre les de terra, girant la gravetat a cada pas, fins a la placa de la porta.",
+  "mapa": [
+    "############################",
+    "#......g.#.....g.#......g.D#",
+    "#....#...#...#...#...#....D#",
+    "#....#...#...#...#...#....D#",
+    "#....#...#...#...#...#....D#",
+    "#....#...#...#...#...#....D#",
+    "#....#...#...#...#...#....D#",
+    "#....#...#...#...#...#....D#",
+    "#....#...#...#...#...#....D#",
+    "S.bg.#.....g.#.....g.#...pDX",
+    "############################"
+  ]
+}

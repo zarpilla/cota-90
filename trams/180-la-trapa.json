@@ -1,0 +1,45 @@
+{
+  "nom": "La trapa",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      2,
+      1,
+      6,
+      2
+    ],
+    [
+      10,
+      1,
+      3,
+      2
+    ]
+  ],
+  "frases": [
+    "Una trapa al sostre. S'obre amb una placa, però s'hi ha d'arribar."
+  ],
+  "nota": "La caixa a la placa de sota el voladís, que l'hi aguanta; es gira la gravetat i es puja per la trapa. Dalt, es torna a girar i es baixa pel forat.",
+  "mapa": [
+    "##################",
+    "#............g...#",
+    "#................#",
+    "#................#",
+    "####DD########.###",
+    "#.........#......#",
+    "#.........#......#",
+    "#......####......#",
+    "Sg.b.....p#......X",
+    "##################"
+  ]
+}

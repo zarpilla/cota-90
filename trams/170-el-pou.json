@@ -1,0 +1,38 @@
+{
+  "nom": "El pou",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      11,
+      1,
+      4,
+      3
+    ]
+  ],
+  "frases": [
+    "Un pou massa ample per saltar-lo. I una caixa que no és on hauria de ser."
+  ],
+  "nota": "La caixa és encallada al racó del sostre: s'hi puja girant la gravetat, es treu del racó i, quan torna a caure, s'empeny al pou. Hi fa de pont.",
+  "mapa": [
+    "#################",
+    "#....bg.##......#",
+    "#...###.##......#",
+    "#.......##......#",
+    "#...............#",
+    "#...............#",
+    "#..#####..####..#",
+    "S.g#####..####..X",
+    "#################"
+  ]
+}

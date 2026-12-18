@@ -1,0 +1,40 @@
+{
+  "nom": "La plataforma i la caixa",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      2,
+      3,
+      4,
+      3
+    ]
+  ],
+  "frases": [
+    "Una placa al sostre i una a terra. Una caixa i una plataforma."
+  ],
+  "nota": "La caixa, del racó del sostre al racó de la placa, pel sostre. La plataforma, en deixar-la, cau al clot de la placa de terra. Quan la gravetat torna avall, totes dues s'hi queden.",
+  "mapa": [
+    "##################",
+    "#.....bg.....p.D.#",
+    "#....###...###.D.#",
+    "#..............D.#",
+    "#..............D.#",
+    "#..............D.#",
+    "#..............D.#",
+    "#..............D.#",
+    "#..######o####.D.#",
+    "Sg#######p####.D.X",
+    "##################"
+  ]
+}
