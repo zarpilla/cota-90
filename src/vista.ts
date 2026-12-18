@@ -136,6 +136,15 @@ export class Vista {
       const peu = punta ? 0.1 : 0; for (const q of [-1, 1]) caixaA(0.055, 1 - peu, 0.2, ferro, q * 0.125, peu / 2, zf, g); caixaA(0.2, 1 - peu, 0.1, franja, 0, peu / 2, zf + 0.02, g);
       for (const q of punta ? [1] : [-1, 1]) { caixaA(0.33, 0.07, 0.23, bastiment, 0, q * 0.465, zf, g); for (const k of [-0.11, 0.11]) caixaA(0.035, 0.035, 0.03, this.mats.ferroC, k, q * 0.465, zf + 0.125, g); }
       return g; };
+    /** Les comportes entre sales (s'obren soles quan s'hi acosta): una planxa d'acer pintat, partida pel mig, que s'obre cap amunt i cap
+     *  avall; costelles al llarg, un cantell de cara i la franja de perill a la junta. Les reixes queden per a les portes que obre una placa. */
+    const pintat = llis('#8fa6ad', 0.5, 0.45), pintatF = llis('#6f868d', 0.55, 0.45), z0 = FONS + 0.12, z1 = DAVANT - 0.12, zc = (z0 + z1) / 2, gruix = z1 - z0, junta = avis(1, 0.15);
+    const comporta = (alt: number) => { const g = new THREE.Group(), h = alt / 2; g.userData.h = h;
+      for (const s of [1, -1]) { const m = new THREE.Group(); m.position.y = -0.5 + h * (s > 0 ? 1.5 : 0.5); m.userData.y = m.position.y; m.userData.s = s; g.add(m);
+        caixaA(0.13, h - 0.01, gruix, pintat, 0, 0, zc, m); for (let z = z0 + 0.3; z < z1 - 0.15; z += 0.55) caixaA(0.16, h - 0.12, 0.3, pintatF, 0, 0, z + 0.12, m);          // (plafons en relleu, no costelles fosques: que no sembli una reixa)
+        caixaA(0.22, h - 0.01, 0.09, ferro, 0, 0, z1, m); caixaA(0.23, 0.07, 0.1, junta, 0, -s * (h / 2 - 0.04), z1, m); caixaA(0.15, 0.07, gruix - 0.02, junta, 0, -s * (h / 2 - 0.04), zc, m);
+        for (const q of [-0.3, 0.3]) caixaA(0.035, 0.035, 0.03, this.mats.ferroC, 0.06 * Math.sign(q), q * h, z1 + 0.05, m); }
+      return g; };
     /** La caixa del motor, a la paret de cara, amb el llum que diu si és oberta. */
     const motor = (x: number, y: number, rot: number) => { const g = new THREE.Group(); g.position.set(x, y, DAVANT + 0.04); g.rotation.z = rot; caixaA(0.56, 0.4, 0.14, ferro, 0, 0, 0, g); caixaA(0.4, 0.05, 0.03, fosc, 0, -0.12, 0.08, g); const l = caixaA(0.24, 0.07, 0.04, this.mats.llumP.clone(), 0, 0.06, 0.08, g); l.castShadow = false; for (const k of [-0.22, 0.22]) caixaA(0.035, 0.035, 0.03, this.mats.ferroC, k, 0.13, 0.08, g); E.add(g); return l; };
     const marc = new THREE.Group(); E.add(marc); const vidre = new THREE.MeshBasicMaterial({ color: '#5fa8d8', transparent: true, opacity: 0.07, depthWrite: false });
@@ -172,7 +181,7 @@ export class Vista {
         caixaA(w - 0.5, 0.06, 0.06, this.mats.ferroC, 0, 1.1, 0.3, o); const l = brilla('#ffcf8a', 1.4, 0.5); l.position.set(0, 0.25, -0.2); o.add(l); o.position.set(cx2, q.ya, 0); E.add(o); this.ascs.push({ i, o, cables, dalt: q.yb + 2 }); }
       // (les portes entre trams: s'obren quan s'hi acosta, i es tanquen darrere d'ella)
       { const porta = (x: number, y: number, vert: boolean, i2: number, alt = 1) => { const o = new THREE.Group();
-          o.position.set(x, y, 0); if (!vert) o.rotation.z = -PI / 2; for (let k = 0; k < alt; k++) { const c = reixa(k === 0); c.position.y = k; o.add(c); } E.add(o);
+          o.position.set(x, y, 0); if (!vert) o.rotation.z = -PI / 2; const c = comporta(alt); o.add(c); E.add(o);
           const l = motor(x + (vert ? 0 : alt - 0.28), y + (vert ? alt - 0.28 : 0), vert ? 0 : -PI / 2); this.portesT.push({ o, l, i: i2, x, y, vert, k: 0 }); };
         const [sx, sy] = T.sortida, [cx3, cy3] = T.cap; porta(sx + 0.5 + cx3 * 0.5, sy + 0.5 + cy3 * 0.5, !!cx3, i);
         if (i === 0 && pla) { const [ex, ey] = T.entrada; porta(ex + 0.5 - cx3 * 0.5 + 0.35, ey + 0.5, true, -1, 2);
@@ -293,7 +302,7 @@ export class Vista {
     for (const p of this.plaques) { const on = m.oberta(p.i), pes = m.trepitjada(p.x, p.y); p.m.emissive.set(on ? '#5dffa0' : pes ? '#ffd25a' : '#ff8a3c'); if (p.tapa) p.tapa.position.y += ((pes ? -0.475 : -0.44) - p.tapa.position.y) * pas(14); } for (const p of this.portes) { const k = (p.o.userData.k = (p.o.userData.k ?? 0) + ((m.oberta(p.i) ? 1 : 0) - (p.o.userData.k ?? 0)) * pas(8)); for (const c of p.o.children) c.position.y = c.userData.y + k * c.userData.d; }
     // ascensors i portes
     for (const a of this.ascs) { const y = e.asc[a.i].y; a.o.position.y = y; for (const c of a.cables) { const l = max(0.1, a.dalt - y); c.scale.y = l; c.position.y = l / 2; } }
-    for (const p of this.portesT) { const obre = p.i === e.t && abs(j.x - p.x) < 1.7 && abs(j.y - p.y) < 1.3; p.k += ((obre ? 1 : 0) - p.k) * pas(obre ? 9 : 6); if (p.vert) p.o.position.y = p.y + p.k * 0.97; else p.o.position.x = p.x + p.k * 0.97; (p.l.material as Std).emissive.set(p.k > 0.5 ? '#5dffa0' : '#ff8a3c'); }
+    for (const p of this.portesT) { const obre = p.i === e.t && abs(j.x - p.x) < 1.7 && abs(j.y - p.y) < 1.3; p.k += ((obre ? 1 : 0) - p.k) * pas(obre ? 9 : 6); for (const c of p.o.children) for (const mt of c.children) mt.position.y = mt.userData.y + mt.userData.s * p.k * (c.userData.h - 0.02); (p.l.material as Std).emissive.set(p.k > 0.5 ? '#5dffa0' : '#ff8a3c'); }
     // plataformes i blocs
     for (const [k, o] of this.fragils) { const t = j.trepitja.includes(k); o.visible = !e.fora.includes(k); o.position.y = Math.floor(k % 1000) - 500 + 0.5 - (t ? 0.03 + a() * 0.02 : 0); o.userData.led.emissiveIntensity = t ? (sin(this.t * 14) > 0 ? 4 : 0.3) : 0.5; }
     const hi = new Set<number>(); for (const b of e.blocs) { hi.add(b.id); let o = this.blocs.get(b.id); if (!o) { o = b.o ? this.fragilN() : this.caixaN(); if (b.o) o.userData.led.emissiveIntensity = 0; this.escena.add(o); this.blocs.set(b.id, o); } o.position.set(b.x, b.y, -0.05); } for (const [id, o] of this.blocs) if (!hi.has(id)) { o.removeFromParent(); this.blocs.delete(id); }
