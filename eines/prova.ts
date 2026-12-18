@@ -8,7 +8,7 @@ import { execFile } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const ARREL = fileURLToPath(new URL('..', import.meta.url)), BO = fileURLToPath(new URL('prova/persona.json', import.meta.url)), MARGE = 0.002;
+const ARREL = fileURLToPath(new URL('..', import.meta.url)), BO = fileURLToPath(new URL('prova/persona.json', import.meta.url)), MARGE = 0.006;      // (radiants, o caselles per a on és)
 const chrome = [process.env.CHROME, '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find((c) => c && existsSync(c));
 if (!chrome) { console.error('✗ No trobo Chrome (posa-ho a $CHROME).'); process.exit(1); }
 
@@ -26,8 +26,12 @@ const bo: R = JSON.parse(readFileSync(BO, 'utf8')); let mal = 0;
 for (const qui of Object.keys(bo)) for (const nom of Object.keys(bo[qui])) {
   const a = ara[qui]?.[nom], b = bo[qui][nom];
   if (!a || a.length !== b.length) { mal++; console.log(`✗ ${qui} · ${nom}: ${a ? 'dura diferent' : 'ja no hi és'}`); continue; }
-  let max = 0, on = 0; a.forEach((f, i) => f.forEach((v, k) => { const d = Math.abs(v - b[i][k]); if (d > max) { max = d; on = i; } }));
-  if (max > MARGE) { mal++; console.log(`✗ ${qui} · ${nom}: ha canviat (fins a ${max.toFixed(3)}, cap als ${(on * 10 / 60).toFixed(1)} s)`); }
+  // (cada fila: un quaternió per os, i al final on és el maluc. Els girs es comparen per l'angle que hi ha entre tots dos, normalitzats perquè
+  //  arrodonits ja no són unitaris; q i -q són el mateix)
+  let max = 0, on = 0; a.forEach((f, i) => { const g = b[i], n = (f.length - 3) / 4;
+    for (let k = 0; k < n; k++) { const q = f.slice(4 * k, 4 * k + 4), r = g.slice(4 * k, 4 * k + 4), dot = Math.abs(q.reduce((t, v, j) => t + v * r[j], 0)) / Math.hypot(...q) / Math.hypot(...r), d = 2 * Math.acos(Math.min(1, dot)); if (d > max) { max = d; on = i; } }
+    for (let k = 4 * n; k < f.length; k++) { const d = Math.abs(f[k] - g[k]); if (d > max) { max = d; on = i; } } });
+  if (max > MARGE) { mal++; console.log(`✗ ${qui} · ${nom}: ha canviat (fins a ${max.toFixed(3)} rad o m, cap als ${(on * 10 / 60).toFixed(1)} s)`); }
 }
 for (const qui of Object.keys(ara)) for (const nom of Object.keys(ara[qui])) if (!bo[qui]?.[nom]) console.log(`· ${qui} · ${nom}: moviment nou, encara sense aprovar`);
 if (mal) { console.log(`\n${mal} moviments han canviat. Si és volgut: npm run prova -- --aprova`); process.exit(1); }

@@ -46,7 +46,7 @@ async function prova(qui: string): Promise<Record<string, number[][]>> {
       p.anima(g(f / FPS), 1 / FPS);
       if (f % CADA) continue;
       p.grup.updateMatrixWorld(true); const fila: number[] = [];
-      for (const o of [p.grup, ...ossos]) { o.getWorldQuaternion(q); fila.push(q.x, q.y, q.z, q.w); }
+      for (const o of [p.grup, ...ossos]) { o.getWorldQuaternion(q); const k = q.w < 0 ? -1 : 1; fila.push(q.x * k, q.y * k, q.z * k, q.w * k); }      // (q i -q són el mateix gir: sempre amb w positiva)
       const m = ossos[0].getWorldPosition(new THREE.Vector3()); fila.push(m.x, m.y, m.z);
       r[nom].push(fila.map(arrodoneix));
     }
