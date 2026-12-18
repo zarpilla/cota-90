@@ -29,7 +29,7 @@
   "frases": [
     "Aquí cada palanca gira només la gravetat de qui la toca."
   ],
-  "nota": "Presentació de les dues gravetats: aquí una palanca només gira la de qui la toca. La porta vol les dues plaques, la de terra i la del sostre. Una va amunt (4,14) i es posa a la del sostre; l'altra, a la de terra, i la porta s'obre: la de terra se'n va a la porta i s'hi queda, que així no es tanca. La del sostre torna avall (5,1), i fora juntes.",
+  "nota": "Presentació de les dues gravetats: aquí una palanca només gira la de qui la toca. La porta vol les dues plaques, la de terra i la del sostre. Una va amunt (4,14) i es posa a la del sostre; l'altra, a la de terra, arran de la porta, i la porta s'obre: la de terra fa un pas a la porta i s'hi queda, que així no es tanca. La del sostre torna avall (5,1), i fora juntes.",
   "valoracio": {
     "dificultat": 3,
     "punts": "2 palanques + 2 plaques (l'altra fa de pes) + truc de la porta = 5"
@@ -49,7 +49,7 @@
     "#.............D...#",
     "#.............D...#",
     "#.............D...#",
-    "S...g....p....D...X",
+    "S...g........pD...X",
     "###################"
   ],
   "dues": true
