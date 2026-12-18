@@ -12,7 +12,7 @@ import { ALTRE, T as TX, canviaIdioma, omple, posaText, posaTextos, tramEn } fro
 const $ = (id: string) => document.getElementById(id)!, par = new URLSearchParams(location.search), qui = par.get('qui') === 'iri' ? 'iri' : 'vet', NOM = qui === 'iri' ? 'Iri' : 'Vet';
 const PROTO = par.has('prototip'), fitxers = (PROTO ? import.meta.glob('../trams/prototip/*.json', { eager: true, import: 'default' }) : import.meta.glob('../trams/*.json', { eager: true, import: 'default' })) as Record<string, Dades>;
 posaTextos();
-const m = new Mon(Object.entries(fitxers).sort(([a], [b]) => a.localeCompare(b)).map(([f, d]) => tramEn(f.replace(/^.*\/|\.json$/g, ''), d))), so = new So('orbita.so', ['pas_ferro_0', 'pas_ferro_1', 'pas_ferro_2', 'pas_ferro_3', 'salt', 'enfila', 'terra', 'terra_fort', 'palanca', 'gravetat', 'cop_metall', 'cop_pedra', 'surt', 'xap', 'reixa', 'aigua_bucle', 'arrossega_metall_bucle']), vista = new Vista(), PUZLES = m.trams.filter((T) => T.num).length;
+const m = new Mon(Object.entries(fitxers).sort(([a], [b]) => a.localeCompare(b)).map(([f, d]) => tramEn(f.replace(/^.*\/|\.json$/g, ''), d))), so = new So('orbita.so', ['pas_pedra_0', 'pas_pedra_1', 'pas_pedra_2', 'pas_pedra_3', 'salt', 'enfila', 'terra', 'terra_fort', 'palanca', 'gravetat', 'cop_metall', 'cop_pedra', 'surt', 'xap', 'reixa', 'aigua_bucle', 'arrossega_metall_bucle']), vista = new Vista(), PUZLES = m.trams.filter((T) => T.num).length;
 type Desat = { e: Estat; cami: number };
 let enPortada = true, enrere: Desat[] = [], inici!: Desat, estable!: Desat, acabat = false, rellotge = 0, ultim = { x: 0, y: 0, t: 0 }, vist = -1; const cami: { x: number; y: number }[] = [];
 const desat = (): Desat => ({ e: m.copia(), cami: cami.length });
@@ -99,6 +99,6 @@ $('m-idioma').textContent = ALTRE.nom; $('m-idioma').lang = ALTRE.id; $('m-idiom
 let abans = performance.now();
 function bucle(t: number): void { const dt = Math.min(0.05, (t - abans) / 1000); abans = t; juga(dt); requestAnimationFrame(bucle); }
 await document.fonts.load('400 40px "Saira Stencil One"'); await document.fonts.load('700 20px "Pixelify Sans"'); await document.fonts.load('700 20px "Saira Condensed"');
-vista.trepitja = (k) => { if (m.e.jo.manera === 'terra') so.pas('ferro', k, 10); };
+vista.trepitja = (k) => { if (m.e.jo.manera === 'terra') so.pas('pedra', k, 10); };      // (els passos de la 90: els de ferro sonaven malament)
 await vista.carrega(m, qui, PROTO ? null : fesPla()); if (par.has('tram')) comenca(Math.max(0, m.trams.findIndex((T) => T.num === Number(par.get('tram'))))); else { mostraPortada(); vista.deCop = true; } requestAnimationFrame(bucle);
 (window as unknown as { joc: unknown }).joc = { m, vista, premudes, obre, cami, usa: () => (usa = true), comenca, mostraPortada };

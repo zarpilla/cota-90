@@ -19,6 +19,7 @@ import { alFons, altPorta, amagat, ANGLE, DAVANT, FONS, lloc as onEs, net as sen
 import { Davant } from './davant.ts';
 import { T } from './text.ts';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { animaActivador, fesActivador, type Activador } from './activador.ts';
 
 const ZB = -0.34;                       // les barres on es penja, una mica endins
 const PASSADIS = 1.25, MIG = 0.45;       // darrere de cada porta: quant fa de fondo, i mitja amplada del pas
@@ -91,7 +92,7 @@ export class Vista {
   private encesos!: { cableOn: Std; cableOff: Std };
   private blocs: { o: THREE.Group; coure?: Std; sura: Sura }[] = [];
   private aigues: { m: THREE.Mesh; u: Record<string, { value: number }> }[] = [];
-  private rodes: { o: THREE.Object3D; lletra: string; mat: Std; tipus: string; x: number; y: number }[] = [];
+  private rodes: { o: THREE.Object3D; lletra: string; mat: Std; tipus: string; x: number; y: number }[] = []; private activadors: (Activador & { x: number; y: number })[] = [];
   private plaques: { o: THREE.Object3D; mat: Std; f: object; y: number; signe: number }[] = [];
   private llums: { mat: Std; f: object; color: string }[] = [];
   private reixes: VistaReixa[] = [];
@@ -629,13 +630,14 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
         this.cilindre(0.05, 1.9, M.cantell, x, y + 0.1, -1.6, 'z'); this.cilindre(0.2, 0.2, M.ferro, x, y + 0.1, -FONS + 0.15, 'z');
         this.rodes.push({ o: g, lletra: f.lletra, mat: v, tipus: 'roda', x, y });
       } else if (p.tipus === 'volant' || p.tipus === 'comporta') this.feComporta(m, f, p.tipus);
-      else if (p.tipus === 'palanca') {
+      else if (p.tipus === 'palanca' && p.gravetat) {      // (l'activador de la gravetat: el de l'Orbital Aqua, del mòdul comú; lila, com sempre a la 90)
+        const ac = fesActivador([0, Math.PI], '#a46bff'); ac.o.position.set(x, y, -0.7); this.caixa(0.06, 0.06, 1.6, M.fosc, 0, 0, -0.85, ac.o); this.sala.add(ac.o); this.activadors.push({ ...ac, x, y });
+      } else if (p.tipus === 'palanca') {
         const c = p.gravetat ? '#a46bff' : p.mou ? '#ffb13d' : '#ff5640', v = led(c), dalt = p.gravetat && m.tiles[f.y - 1]?.[f.x] === '' && m.tiles[f.y + 1]?.[f.x] !== '' ? -1 : 1;
         const g = new THREE.Group(); g.position.set(x, y - 0.12 * dalt, -0.78); g.scale.y = dalt;
         this.caixa(0.36, 0.5, 0.26, M.ferro, 0, -0.1, -0.05, g, 0.03); this.caixa(0.2, 0.06, 0.02, v, 0, -0.22, 0.09, g);
         const b = new THREE.Group(); b.position.set(0, 0.08, 0.1); this.caixa(0.05, 0.42, 0.05, M.cantell, 0, 0.2, 0, b); const pom = new THREE.Mesh(new THREE.SphereGeometry(0.075, 14, 12), v); pom.position.y = 0.43; b.add(pom); g.add(b);
         this.caixa(0.06, 0.06, 1.6, M.fosc, 0, -0.15, -0.95, g);
-        if (p.gravetat) { const a = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.02, 8, 40), v); a.position.set(0, 0.1, -0.12); g.add(a); }
         this.sala.add(g); this.rodes.push({ o: b, lletra: f.lletra, mat: v, tipus: 'palanca', x, y });
       } else if (p.tipus === 'fusible') this.feCaixaFusible(f, m.caixes.indexOf(f));
       else if (p.tipus === 'placa') {
@@ -923,7 +925,7 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
     const fixos = new Set<THREE.Material>([...Object.values(this.mats), ...Object.values(this.encesos), ...[...this.pells.values()].flatMap((p) => Object.values(p))]);
     this.sala.traverse((o) => { if (o instanceof THREE.Mesh || o instanceof THREE.Points) { o.geometry.dispose(); for (const x of [o.material].flat() as THREE.Material[]) if (!fixos.has(x)) { (x as Std).map?.image instanceof HTMLCanvasElement && (x as Std).map!.dispose(); x.dispose(); } } });
     this.sala.clear();
-    this.escena.add(this.crit); this.blocs = []; this.aigues = []; this.rodes = []; this.plaques = []; this.llums = []; this.reixes = []; this.cables = []; this.caps = []; this.raigs = []; this.cadenes = []; this.penjats = []; this.gotes = []; this.bombetes = []; this.agulles = []; this.herbes = []; this.fulles = []; this.fusibles = []; this.topalls = []; this.taulers = []; this.carros = []; this.fil = null; this.canonades = []; this.passa = null; this.on = null; this.portes = this.onSonLesPortes(m);
+    this.escena.add(this.crit); this.blocs = []; this.aigues = []; this.rodes = []; this.activadors = []; this.plaques = []; this.llums = []; this.reixes = []; this.cables = []; this.caps = []; this.raigs = []; this.cadenes = []; this.penjats = []; this.gotes = []; this.bombetes = []; this.agulles = []; this.herbes = []; this.fulles = []; this.fusibles = []; this.topalls = []; this.taulers = []; this.carros = []; this.fil = null; this.canonades = []; this.passa = null; this.on = null; this.portes = this.onSonLesPortes(m);
     this.murs(m); this.vidres(m); this.fons(m, num); this.clauJuana = null; this.contrapesos = []; this.comportes = []; if (m.sala.casa) this.feCasa(m.sala.casa); this.peces(m); this.feCanonades(m); this.cablejat(m); m.e.blocs.forEach((b, i) => this.feBloc(b, i, m));
     for (const q of senyals(m)) if (q.on) this.feSenyal(...q.on); for (const p of Object.values(this.persones)) p.realca(this.amb.realca ?? 0);
     this.ajunta(); this.davant.munta(m, this.sala, this.amb.boira);
@@ -1025,7 +1027,7 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
   private estatDe(m: Mon, e: Cos) {
     const jo = e === m.e, ma = jo ? m.aMa() : null, p = e.puja, b = p && p.bloc >= 0 ? m.e.blocs[p.bloc] : null, dir = p ? (p.x1 + (b?.x ?? 0) > p.x0 ? 1 : -1) : 1;
     let mira: [number, number] | null = ma ? [ma.x + 0.5, ma.y + 0.6] : null;
-    if (!mira) { const r = this.rodes.filter((q) => Math.abs(q.x - e.x) < 3 && Math.abs(q.y - e.y) < 2.5)[0]; if (r) mira = [r.x, r.y]; }
+    if (!mira) { const r = [...this.rodes, ...this.activadors].filter((q) => Math.abs(q.x - e.x) < 3 && Math.abs(q.y - e.y) < 2.5)[0]; if (r) mira = [r.x, r.y]; }
     const creua = this.onEs(e.qui), s = m.e.girat ? -1 : 1;
     if (creua) return { prepara: false, espera: false, pes: 1, puja: null, x: creua.x, y: e.y, z: creua.z * s, rumb: Math.atan2(creua.dx, creua.dz * s), cara: e.cara, terra: true, vy: 0, fusible: e.fusible, empeny: false, vora: null, girat: m.e.girat, mal: '' as const, mira: null, toca: null };
     return {
@@ -1126,6 +1128,7 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
       else if (p.tipus === 'clau') { r.o.rotation.z += ((e.claus.includes(r.lletra) ? Math.PI / 2 : 0) - r.o.rotation.z) * suau; r.mat.emissiveIntensity = prop ? 0.35 + Math.sin(this.t * 5) * 0.2 : 0; }
       else if (p.tipus === 'palanca') { const on = p.gravetat ? e.girat : p.mou ? e.mogudes.includes(p.mou[0]) : e.apagats.includes(p.commuta![0]); r.o.rotation.z += ((on ? -0.65 : 0.65) - r.o.rotation.z) * suau; r.mat.emissiveIntensity = prop ? 3 + Math.sin(this.t * 5) * 1.6 : 1.1; }
     }
+    for (const ac of this.activadors) animaActivador(ac, e.girat ? Math.PI : 0, !!ma && quiet && ma.x + 0.5 === ac.x && ma.y + 0.5 === ac.y, this.t, dt);
     this.canonades.forEach((c, i) => { const l = [...new Set(m.comandaments.filter((f) => m.sala.peces[f.lletra].tipus === 'clau').map((f) => f.lletra))][i], on = e.claus.includes(l); c.emissiveIntensity += ((on ? (m.aiguaQuieta() ? 0.16 : 0.6 + Math.sin(this.t * 9) * 0.2) : 0) - c.emissiveIntensity) * suau; });
     for (const c of this.contrapesos) c.o.position.y += (c.y + (m.aguantat(c.lletra) ? 0.75 : 0) - c.o.position.y) * (1 - Math.exp(-dt * 3.5));
     for (const c of this.comportes) { const on = c.buida.every((id) => e.buidades.includes(id)); c.o.position.y += (c.y + (on ? c.puja : 0) - c.o.position.y) * (1 - Math.exp(-dt * 1.8)); c.led.emissive.set(on ? '#8dff9a' : '#ff3a26'); }

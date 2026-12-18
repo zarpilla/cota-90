@@ -177,8 +177,10 @@ export class Mon {
 
   /** La palanca que té a mà. */
   aMa(): Palanca | null { const j = this.e.jo; return j.manera === 'enfila' || j.manera === 'escala' || j.manera === 'fora' ? null : this.trams[this.e.t].palanques.find((p) => Math.abs(p.x - j.x) < 0.75 && Math.abs(p.y - j.y) < 0.95) ?? null; }
+  /** La palanca que té a mà, si ara la pot fer servir (a l'aire només si no hi ha gravetat). */
+  potUsar(): Palanca | null { return this.e.jo.manera === 'aire' && this.g >= 0 ? null : this.aMa(); }
   private usa(): void {
-    const p = this.aMa(), j = this.e.jo; if (!p || (j.manera === 'aire' && this.g >= 0)) return;
+    const p = this.potUsar(); if (!p) return;
     const abans = this.g, nova = abans === p.entre[0] ? p.entre[1] : p.entre[0]; this.e.g[this.e.t] = nova; this.fets.push({ que: 'palanca', x: p.x, y: p.y, f: 1 });
     for (const b of this.e.blocs) if (b.t === this.e.t) b.v = 0;
     this.gira(nova, 0, 0, abans);
