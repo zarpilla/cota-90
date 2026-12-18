@@ -111,8 +111,9 @@ export class Mon {
    *  ha a `x`, a la casella de la fila `k`. Només aguanten des de dalt: el cap hi passa. */
   rampes(x: number, k: number): number[] {
     const i = Math.floor(x), t = x - i - 0.5, s = t < 0 ? -1 : 1, a = Math.abs(t), c = this.lletra(i, k), e = (p: number, q: number) => this.lletra(p, q) === 'e', buit = (p: number, q: number) => { const l = this.lletra(p, q); return l !== 'e' && l !== ' ' && !this.ple(p, q); };
-    if (c === 'e') { const r: number[] = []; if (e(i + s, k + 1)) r.push(k + 1 + a); if (e(i + s, k - 1) || (!r.length && buit(i + s, k) && this.ple(i + s, k - 1))) r.push(k + 1 - a); return r.length ? r : [k + 1]; }
-    return buit(i, k) && this.ple(i, k - 1) && e(i + s, k) && !e(i, k + 1) ? [k + a] : [];          // (al peu, només pel costat d'on no ve el tram: per sota no s'hi puja)
+    // (al peu, si el terra del costat té sostre, com una porta, la rampa comença on el cap ja hi passa, i és més dreta)
+    if (c === 'e') { const r: number[] = []; if (e(i + s, k + 1)) r.push(k + 1 + a); if (e(i + s, k - 1)) r.push(k + 1 - a); else if (!e(i + s, k + 1) && buit(i + s, k) && this.ple(i + s, k - 1)) r.push(this.ple(i + s, k + 1) ? k + Math.max(0, 1 - a / 0.29) : k + 1 - a); return r.length ? r : [k + 1]; }
+    return buit(i, k) && this.ple(i, k - 1) && e(i + s, k) && !this.ple(i, k + 1) && !e(i, k + 1) ? [k + a] : [];          // (sota el tram que puja no n'hi ha: no es veu un tram girat a sota)
   }
   /** Les baranes: al replà d'un tomb, pel costat que no té cap tram ni paret ni terra al costat, perquè no en caigui. [x de la
    *  vora, terra del replà, cap a on (1: dreta, -1: esquerra)]. */
@@ -274,8 +275,8 @@ export class Mon {
     const pn = -j.vn * dt, ty = this.caixes(j.x + D[0] * pn, j.y + D[1] * pn, hx, hy, ja), sota = j.y - RY;
     // (l'escala: dreta, s'hi enganxa, amunt o avall, com si fos una rampa; caient, hi aterra)
     if (u > 0.5) j.sentit = 1; else if (u < -0.5) j.sentit = -1;          // (amunt o avall tria el tram, al replà)
-    const rp = pn >= 0 && !neda ? (j.manera === 'terra' ? this.rampa(j.x, sota + 0.13, sota, sota - Math.max(pn, 0.13) - E, j.sentit ?? 1) : this.rampa(j.x, sota + 0.02)) : null, sostre = ty.length ? Math.max(...ty.map((c) => c[3])) : -Infinity;
-    if (rp !== null && rp > sota - Math.max(pn, j.manera === 'terra' ? 0.13 : 0) - E && rp >= sostre && !this.caixes(j.x, rp + RY + E, hx, hy, ja).length) {
+    const rp = pn >= 0 && !neda ? (j.manera === 'terra' ? this.rampa(j.x, sota + 0.16, sota, sota - Math.max(pn, 0.16) - E, j.sentit ?? 1) : this.rampa(j.x, sota + 0.02)) : null, sostre = ty.length ? Math.max(...ty.map((c) => c[3])) : -Infinity;
+    if (rp !== null && rp > sota - Math.max(pn, j.manera === 'terra' ? 0.16 : 0) - E && rp >= sostre && !this.caixes(j.x, rp + RY + E, hx, hy, ja).length) {
       if (j.manera === 'aire') { const f = -j.vn; if (f > 1) this.fets.push({ que: f > 10 ? 'terraFort' : 'terra', x: j.x, y: j.y, f }); }
       if (j.manera === 'terra' && Math.abs(rp - sota) > 0.002) j.sentit = rp > sota ? 1 : -1; j.y = rp + RY + E; j.vn = 0; j.manera = 'terra';
     } else if (ty.length) {
