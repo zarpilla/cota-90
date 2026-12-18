@@ -88,7 +88,7 @@ export class Vista {
         if (buit(m.lletra(x, y + 1))) quad('paret', [[x, y + 1, b], [x + 1, y + 1, b], [x + 1, y + 1, a], [x, y + 1, a]], [0, 1, 0], (p) => [p[0] * 0.4, p[2] * 0.4]);
         if (buit(m.lletra(x, y - 1))) quad('paret', [[x, y, a], [x + 1, y, a], [x + 1, y, b], [x, y, b]], [0, -1, 0], (p) => [p[0] * 0.4, p[2] * 0.4]);
       } else {
-        const f = T.H - 1 - (y - T.oy), k = x - T.ox, trencat = c === '.' && (k === 0 || k === T.W - 1 || f === 0 || f === T.H - 1), finestra = T.finestres.some(([a, b, w, h]) => k >= a && k < a + w && f >= b && f < b + h);
+        const f = T.H - 1 - (y - T.oy), k = x - T.ox, trencat = c === '.' && (k === 0 || k === T.W - 1 || f === 0 || f === T.H - 1) && !['S', 'X'].includes(m.lletra(x, y - 1)) && !['S', 'X'].includes(m.lletra(x, y + 1)), finestra = T.finestres.some(([a, b, w, h]) => k >= a && k < a + w && f >= b && f < b + h);      // (trencat: sense paret al fons; al costat d'una porta, no, que hi ha la reixa)
         if (!trencat && !finestra) quad('fons', [[x, y, FONS], [x + 1, y, FONS], [x + 1, y + 1, FONS], [x, y + 1, FONS]], [0, 0, 1], (p) => [p[0] * 0.25, p[1] * 0.25]);
       }
     }
@@ -152,11 +152,11 @@ export class Vista {
         for (const s of [-1, 1]) { caixaA(0.06, 1.1, 0.06, this.mats.ferroC, s * (w / 2 - 0.15), 0.55, 0.3, o); const c = caixaA(0.04, 1, 0.04, fosc, s * (w / 2 - 0.35), 0, FONS + 0.4, o); c.castShadow = false; cables.push(c); caixaA(0.08, q.yb - q.ya + 3, 0.08, fosc, cx2 + s * (w / 2 - 0.1), (q.ya + q.yb) / 2 + 1, FONS + 0.1, marc); }
         caixaA(w - 0.5, 0.06, 0.06, this.mats.ferroC, 0, 1.1, 0.3, o); const l = brilla('#ffcf8a', 1.4, 0.5); l.position.set(0, 0.25, -0.2); o.add(l); o.position.set(cx2, q.ya, 0); E.add(o); this.ascs.push({ i, o, cables, dalt: q.yb + 2 }); }
       // (les portes entre trams: s'obren quan s'hi acosta, i es tanquen darrere d'ella)
-      { const porta = (x: number, y: number, vert: boolean, i2: number) => { const o = new THREE.Group();
-          o.position.set(x, y, 0); if (!vert) o.rotation.z = -PI / 2; o.add(reixa(true)); E.add(o);
-          const l = motor(x + (vert ? 0 : 0.72), y + (vert ? 0.72 : 0), vert ? 0 : -PI / 2); this.portesT.push({ o, l, i: i2, x, y, vert, k: 0 }); };
+      { const porta = (x: number, y: number, vert: boolean, i2: number, alt = 1) => { const o = new THREE.Group();
+          o.position.set(x, y, 0); if (!vert) o.rotation.z = -PI / 2; for (let k = 0; k < alt; k++) { const c = reixa(k === 0); c.position.y = k; o.add(c); } E.add(o);
+          const l = motor(x + (vert ? 0 : alt - 0.28), y + (vert ? alt - 0.28 : 0), vert ? 0 : -PI / 2); this.portesT.push({ o, l, i: i2, x, y, vert, k: 0 }); };
         const [sx, sy] = T.sortida, [cx3, cy3] = T.cap; porta(sx + 0.5 + cx3 * 0.5, sy + 0.5 + cy3 * 0.5, !!cx3, i);
-        if (i === 0 && pla) { const [ex, ey] = T.entrada; porta(ex + 0.5 - cx3 * 0.5 + 0.35, ey + 0.5, true, -1); } }      // (la de l'entrada, una mica endins: que no sobresurti cap a l'espai)
+        if (i === 0 && pla) { const [ex, ey] = T.entrada; porta(ex + 0.5 - cx3 * 0.5 + 0.35, ey + 0.5, true, -1, 2); } }      // (la de l'entrada: més alta, de dues caselles, i una mica endins perquè no sobresurti cap a l'espai)
       // (els llums que pengen)
       for (let k = 2; k < T.W - 2; k += 5) { let millor = -1; for (let f = 2; f < T.H - 2; f++) { const net = [-1, 0, 1].every((a) => [-1, 0, 1].every((b) => T.mapa[f + b][k + a] === '.')); if (net && (millor < 0 || abs(f - T.H / 2) < abs(millor - T.H / 2))) millor = f; } if (millor < 0) continue;
         const o = new THREE.Group(), x = T.ox + k + 0.5, y = fila(millor) - 0.5; caixaA(0.025, 0.8, 0.025, fosc, 0, -0.4, 0, o).castShadow = false; const p = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.16, 18, 1, true), llis('#2b343b')); p.position.y = -0.82; const b = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 8), llum('#ffc98a', 5)); b.position.y = -0.9; const h = brilla('#ffb668', 1.3, 0.45); h.position.y = -0.9; o.add(p, b, h); caixaA(0.09, 0.09, -FONS - 1.6, fosc, 0, 0, (FONS + 1.6) / 2, o).castShadow = false; o.position.set(x, y, -1.6); E.add(o); this.llums.push({ o, i, a: 0, v: 0, x, y }); }

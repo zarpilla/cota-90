@@ -98,7 +98,7 @@ export class Mon {
   escala(x: number, y: number): boolean { return this.lletra(Math.floor(x), Math.floor(y)) === 'H'; }
   /** Una casella plena: la paret, una plataforma que encara hi és, una porta tancada, o la comporta que es tanca darrere d'ella. */
   ple(x: number, y: number): boolean {
-    const q = this.celles.get(this.clau(x, y)); if (!q) { const T = this.trams[0]; return x === T.entrada[0] - T.cap[0] && y === T.entrada[1] - T.cap[1]; } const { c, t } = q;      // (per on ha entrat, ja és tancat)
+    const q = this.celles.get(this.clau(x, y)); if (!q) { const T = this.trams[0]; return x === T.entrada[0] - T.cap[0] && (y === T.entrada[1] - T.cap[1] || y === T.entrada[1] + 1 - T.cap[1]); } const { c, t } = q;      // (per on ha entrat, ja és tancat: l'entrada fa dues caselles d'alt)
     return c === '#' || (c === 'X' && t < this.e.t) || (c === 'D' && !this.portaOberta[t]) || (c === 'o' && !this.e.fora.includes(this.clau(x, y)));
   }
   /** L'escala: cada graó (`e`) és un tram de quatre esglaons, i s'hi camina com per una rampa que puja (o baixa) fins al graó del
