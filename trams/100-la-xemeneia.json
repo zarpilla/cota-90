@@ -1,0 +1,33 @@
+{
+  "nom": "La xemeneia",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      9,
+      1,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "El passadís és just per a una."
+  ],
+  "nota": "La caixa tapa el passadís. S'ha d'empènyer fins a sota de la xemeneia i fer-la caure amunt; si va més enllà, tapa la sortida.",
+  "mapa": [
+    "##############",
+    "#########....#",
+    "#########....#",
+    "#########....#",
+    "###.#####....#",
+    "###.#####....#",
+    "X...g..b.....S",
+    "##############"
+  ]
+}

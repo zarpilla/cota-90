@@ -1,0 +1,36 @@
+{
+  "nom": "Dues plaques",
+  "g": "avall",
+  "musica": "alba",
+  "palanques": [],
+  "finestres": [
+    [
+      2,
+      1,
+      5,
+      3
+    ],
+    [
+      11,
+      1,
+      3,
+      2
+    ]
+  ],
+  "frases": [
+    "Dues plaques: totes dues han de tenir pes alhora."
+  ],
+  "nota": "La caixa a la primera placa; per l'escala vertical, a la plataforma que cau a la segona.",
+  "mapa": [
+    "###################",
+    "#..............D..#",
+    "#..............D..#",
+    "#........H.....D..#",
+    "#........H##o..D..#",
+    "#........H.....D..#",
+    "#........H.....D..#",
+    "#........H.....D..#",
+    "S.b..p...H..p..D..X",
+    "###################"
+  ]
+}

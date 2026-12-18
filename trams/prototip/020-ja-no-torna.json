@@ -1,0 +1,42 @@
+{
+  "nom": "Ja no torna",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      2,
+      2,
+      5,
+      4
+    ],
+    [
+      11,
+      2,
+      5,
+      4
+    ]
+  ],
+  "frases": [
+    "Aquest tros de terra no aguantarà gaire."
+  ],
+  "nota": "La plataforma que cau, en girar la gravetat, cau amunt i fa de graó.",
+  "mapa": [
+    "##################",
+    "#.......##.......X",
+    "#.......##.......#",
+    "#................#",
+    "#.......##.......#",
+    "#.......##.......#",
+    "#.......##.......#",
+    "S..g....##.......#",
+    "#######o##########",
+    "#######.##########",
+    "##################"
+  ]
+}

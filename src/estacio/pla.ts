@@ -57,7 +57,7 @@ export function fesPla(): Pla {
   cap = 8; sala(74, 30, 'fora'); const ult = sales[sales.length - 1]; ult.surt = [ult.x + 70, ult.y + 24];
 
   const C: [string, string, number, number, 'start' | 'middle' | 'end'][] = [
-    ["L'arrel", 'Arribar. Caminar, saltar, enfilar-se; la primera palanca.', 56, 12, 'start'],
+    ["L'arrel", 'Caixes, plataformes que cauen i plaques; al final, la primera palanca.', 56, 12, 'start'],
     ['La fulla esquerra', 'El sostre és un altre terra. Caixes i plaques.', -104, 100, 'middle'],
     ['La fulla dreta', 'El que cau, cau cap on mana la gravetat.', 106, 116, 'middle'],
     ['La tija', 'Gravetat cap a les parets: una sala per pis.', -30, 152, 'end'],

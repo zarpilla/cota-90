@@ -1,0 +1,36 @@
+{
+  "nom": "La placa",
+  "g": "avall",
+  "musica": "alba",
+  "palanques": [],
+  "finestres": [
+    [
+      5,
+      1,
+      5,
+      3
+    ],
+    [
+      11,
+      1,
+      4,
+      2
+    ]
+  ],
+  "frases": [
+    "Una placa a terra, i una porta que no s'obre."
+  ],
+  "nota": "La caixa s'ha de fer caure del lleixó i dur-la a la placa: s'hi arriba per darrere baixant pel forat i passant per sota.",
+  "mapa": [
+    "#################",
+    "#..D............#",
+    "#..D............#",
+    "#..D............#",
+    "#..D............#",
+    "#..D............#",
+    "#..D........b...S",
+    "#..D.......###.##",
+    "X..D...p........#",
+    "#################"
+  ]
+}
