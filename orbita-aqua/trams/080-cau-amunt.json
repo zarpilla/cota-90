@@ -1,0 +1,44 @@
+{
+  "nom": "Cau amunt",
+  "mirall": true,
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      1,
+      1,
+      5,
+      2
+    ],
+    [
+      11,
+      1,
+      5,
+      2
+    ]
+  ],
+  "frases": [
+    "Ja no torna. Però cap on cau, això sí que ho triem."
+  ],
+  "nota": "La plataforma que cau, en girar la gravetat, cau amunt i fa de graó.",
+  "mapa": [
+    "##################",
+    "#.......##.......X",
+    "#.......##.......#",
+    "#................#",
+    "#.......##.......#",
+    "S..g....##.......#",
+    "#######o##########",
+    "#######.##########",
+    "##################"
+  ],
+  "valoracio": {
+    "dificultat": 2
+  }
+}

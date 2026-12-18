@@ -1,0 +1,39 @@
+{
+  "nom": "Pou de servei",
+  "pas": true,
+  "g": "amunt",
+  "musica": "nucli",
+  "palanques": [],
+  "finestres": [
+    [
+      1,
+      2,
+      3,
+      2
+    ],
+    [
+      1,
+      6,
+      3,
+      2
+    ]
+  ],
+  "frases": [
+    "Un ascensor que és només un forat. Cau amunt."
+  ],
+  "nota": "Lliga el pis de baix amb el de sobre.",
+  "mapa": [
+    "#####",
+    "X...#",
+    "#...#",
+    "#...#",
+    "#...#",
+    "#...#",
+    "#...#",
+    "#...#",
+    "#...#",
+    "#...#",
+    "S...#",
+    "#####"
+  ]
+}

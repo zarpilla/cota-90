@@ -1,0 +1,17 @@
+{
+  "nom": "Escala",
+  "pas": true,
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [],
+  "finestres": [],
+  "mapa": [
+    "####",
+    "#..#",
+    "S..#",
+    "#..#",
+    "#..#",
+    "#e.X",
+    "####"
+  ]
+}

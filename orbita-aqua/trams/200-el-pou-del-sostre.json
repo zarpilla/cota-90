@@ -1,0 +1,49 @@
+{
+  "nom": "El pou del sostre",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      2,
+      3,
+      5,
+      3
+    ],
+    [
+      12,
+      3,
+      4,
+      3
+    ]
+  ],
+  "frases": [
+    "Un pou, però cap amunt."
+  ],
+  "nota": "Per terra, la paret no es pot passar; pel sostre, hi ha un pou. La caixa, empesa pel sostre, hi cau amunt i hi fa de pont.",
+  "mapa": [
+    "###################",
+    "#########..########",
+    "#########..########",
+    "#............g....#",
+    "#........##.......#",
+    "#........##.......#",
+    "#........##.......#",
+    "#........##.......#",
+    "#........##.......#",
+    "S..b..g..##.......X",
+    "###################"
+  ],
+  "valoracio": {
+    "dificultat": 2
+  }
+}

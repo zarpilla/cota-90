@@ -1,0 +1,45 @@
+{
+  "nom": "El que no hi passa per dalt",
+  "mirall": true,
+  "g": "amunt",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      2,
+      3,
+      3,
+      3
+    ],
+    [
+      8,
+      3,
+      5,
+      3
+    ]
+  ],
+  "frases": [
+    "La placa del sostre obre la porta. Però la caixa s'encalla."
+  ],
+  "nota": "Pel sostre la caixa topa amb el sortint; per terra no. S'ha de dur per baix fins a sota de la placa i fer-la caure amunt.",
+  "mapa": [
+    "##################",
+    "S...bg.#..p...D..X",
+    "#.............D..#",
+    "#.............D..#",
+    "#.............D..#",
+    "#.............D..#",
+    "#.............D..#",
+    "#..g..........D..#",
+    "##################"
+  ]
+}

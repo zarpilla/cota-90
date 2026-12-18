@@ -1,0 +1,48 @@
+{
+  "nom": "La caixa al sostre",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      6,
+      2,
+      3,
+      4
+    ],
+    [
+      12,
+      2,
+      4,
+      4
+    ]
+  ],
+  "frases": [
+    "La placa és al sostre."
+  ],
+  "nota": "La caixa sota la placa i la gravetat amunt: la caixa hi cau. A l'altra banda de la porta, una altra palanca per tornar a terra.",
+  "mapa": [
+    "##################",
+    "#.g.D....p.......#",
+    "#...D............S",
+    "#...D............#",
+    "#...D............#",
+    "#...D............#",
+    "#...D............#",
+    "#...D............#",
+    "X...D......g.b...#",
+    "##################"
+  ],
+  "valoracio": {
+    "dificultat": 2
+  }
+}

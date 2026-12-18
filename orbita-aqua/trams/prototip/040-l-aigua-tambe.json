@@ -1,0 +1,51 @@
+{
+  "nom": "L'aigua també",
+  "mirall": true,
+  "g": "amunt",
+  "musica": "torre",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      5,
+      5,
+      5,
+      4
+    ]
+  ],
+  "aigua": {
+    "de": [
+      4,
+      1
+    ],
+    "a": [
+      10,
+      12
+    ],
+    "gruix": 4
+  },
+  "frases": [
+    "Tot un núvol, aquí dins. I penjat del sostre."
+  ],
+  "nota": "L'aigua cau cap on cau tot. La sortida només queda a l'altura de l'aigua quan l'aigua és a baix.",
+  "mapa": [
+    "###############",
+    "####.......####",
+    "####.......####",
+    "####.......####",
+    "####.......####",
+    "S......g...####",
+    "####.......####",
+    "####..........#",
+    "####..........X",
+    "####.......####",
+    "####.......####",
+    "####.......####",
+    "####.......####",
+    "###############"
+  ]
+}

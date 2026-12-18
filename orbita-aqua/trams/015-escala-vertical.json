@@ -1,0 +1,25 @@
+{
+  "nom": "Escala vertical",
+  "pas": true,
+  "g": "avall",
+  "musica": "alba",
+  "palanques": [],
+  "finestres": [],
+  "mapa": [
+    "###",
+    "#.#",
+    "XH#",
+    "#H#",
+    "#H#",
+    "#H#",
+    "#H#",
+    "#H#",
+    "#H#",
+    "#H#",
+    "#H#",
+    "#H#",
+    "#H#",
+    "SH#",
+    "###"
+  ]
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<link rel="icon" href="data:,">
+<title>Orbital Aqua</title>
+<style>
+  @font-face{font-family:"Saira Condensed";font-weight:500;src:url(/src/fonts/saira-condensed-latin-500-normal.woff2) format("woff2")}
+  @font-face{font-family:"Saira Condensed";font-weight:700;src:url(/src/fonts/saira-condensed-latin-700-normal.woff2) format("woff2")}
+  @font-face{font-family:"Saira Stencil One";src:url(/src/fonts/saira-stencil-one-latin-400-normal.woff2) format("woff2")}
+  @font-face{font-family:"Pixelify Sans";font-weight:400 700;src:url(/src/fonts/pixelify-sans.woff2) format("woff2")}
+  html,body{margin:0;height:100%;overflow:hidden;background:#05070c;color:#e6e0d2;font:500 18px/1.35 "Saira Condensed",system-ui,sans-serif;user-select:none}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+  #dalt{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(18px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));display:flex;gap:2px;align-items:center;text-shadow:0 1px 3px #000}
+  #titol{font:400 22px "Saira Stencil One",sans-serif;letter-spacing:.04em;color:#f0a45c;margin-right:14px}
+  #nom{flex:1;opacity:.85}
+  @media (max-width:700px){#titol{display:none}}
+  /* (la botonera, com a Resclosa 90) */
+  #dalt button{position:relative;width:44px;height:44px;padding:0;display:grid;place-items:center;background:none;border:0;border-radius:3px;color:#e6e0d2;transition:background .12s,color .12s}
+  #dalt svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px #000)}
+  #dalt button:focus-visible{background:#f2e6cc;color:#0c2326;outline:0}
+  #dalt button:focus-visible svg{filter:none}
+  #dalt button span{position:absolute;top:calc(100% + 6px);right:0;padding:3px 10px;border-radius:3px;background:#0b0f11e6;color:#e6e0d2;white-space:nowrap;font-size:17px;text-shadow:none;opacity:0;pointer-events:none;transition:opacity .12s}
+  #dalt button kbd{font:700 1em "Saira Condensed",sans-serif;color:#f0a45c;margin-left:.45em}
+  #dalt button:focus-visible span{opacity:1}
+  @media (hover:hover){#dalt button:hover{background:#f2e6cc;color:#0c2326}#dalt button:hover svg{filter:none}#dalt button:hover span{opacity:1}}
+  @media (pointer:coarse){#dalt button kbd{display:none}}
+  #b-so .ones{display:inline}#b-so .ratlla,#b-so.no .ones{display:none}#b-so.no .ratlla{display:inline}#b-so.no svg{opacity:.6}
+  #ajuda{position:fixed;bottom:12px;left:0;right:0;text-align:center;opacity:.6;font-size:16px;pointer-events:none;text-shadow:0 1px 3px #000}
+  #ajuda b{color:#f0a45c;font-weight:700}
+  #frase,#avis{position:fixed;left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:4px;background:#0b0f11e0;opacity:0;transition:opacity .4s;pointer-events:none;max-width:80vw;text-align:center}
+  #frase{bottom:56px}#frase b{color:#f0a45c;margin-right:.4em}
+  #avis{top:56px;color:#ffd7a0}
+  #pista{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);padding:4px 12px;border-radius:4px;background:#0b0f11c0;color:#ffcf8a;opacity:0;transition:opacity .2s;pointer-events:none}
+  .si{opacity:1!important}
+  body:not(.joc) :is(#dalt,#ajuda,#frase,#avis,#pista){display:none!important}
+  button{font:inherit;color:inherit;cursor:pointer}
+  #portada{position:fixed;inset:0;z-index:2;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+  #portada.hi{opacity:1;visibility:visible;transition:opacity .6s,visibility 0s}
+  #portada h1{position:absolute;left:max(4.2vw,env(safe-area-inset-left));top:6vh;margin:0;display:flex;flex-direction:column;font-weight:400;line-height:.9}
+  #portada h1 .t{text-transform:uppercase;font:400 clamp(44px,12.5vh,124px)/.92 "Saira Stencil One",sans-serif;letter-spacing:.015em;color:#e9dcc2;text-shadow:0 2px 24px #000}
+  #portada h1 .s{font:700 clamp(24px,6.6vh,64px)/1.1 "Saira Condensed",sans-serif;color:#d69a5a;margin-top:.12em;text-shadow:0 2px 14px #000}
+  #menu{position:absolute;left:max(4.2vw,env(safe-area-inset-left));bottom:max(5vh,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-start;gap:.15em}
+  #menu button,#s-tanca{margin-left:-.5em;background:none;border:0;border-radius:3px;padding:.16em .5em;font-size:clamp(20px,4.1vh,40px);font-weight:700;line-height:1.15;color:#f3ede2;text-shadow:0 1px 10px #000}
+  #menu button small{font-size:.62em;font-weight:500;opacity:.85;margin-left:.45em}
+  :is(#menu button,#s-tanca):is(:hover,:focus-visible){background:#f2e6cc;color:#14100b;text-shadow:none;outline:0}
+  @media (max-height:500px){#menu{display:grid;grid-template-columns:auto auto;column-gap:1.2em;justify-items:start}}
+  #segell{position:absolute;right:max(2.5vw,env(safe-area-inset-right));bottom:max(3vh,env(safe-area-inset-bottom));margin:0;display:flex;align-items:center;gap:.55em;font:700 18px/1 "Pixelify Sans","Courier New",monospace;letter-spacing:.02em;color:#ece7dc;text-shadow:0 1px 6px #000}
+  #segell svg{width:24px;height:24px;flex:none;filter:drop-shadow(0 1px 3px #000)}#segell b{font-weight:inherit}#segell b span{color:#9cc46a}
+  @media (min-height:800px){#segell{font-size:26px}#segell svg{width:36px;height:36px}}
+  #sales{position:fixed;inset:0;z-index:3;background:#05070cf2;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow-y:auto;padding:max(5vh,20px) max(6vw,env(safe-area-inset-left));box-sizing:border-box}
+  body:has(#sales:not([hidden])) #menu{visibility:hidden}
+  #sales header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1em}
+  #sales h2{margin:0;font:400 clamp(26px,5vh,46px)/1.1 "Saira Stencil One",sans-serif;color:#e9dcc2}
+  #sales ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+  #sales li button{width:100%;text-align:left;display:grid;grid-template-columns:2.1em 1fr;column-gap:.3em;align-items:baseline;background:#121823;border:1px solid #ffffff14;border-radius:5px;padding:8px 12px}
+  #sales li button:hover,#sales li button:focus-visible{background:#1f2a3a;outline:0}#sales li b{font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums;color:#d69a5a}
+  #sales li.feta b{color:#8fe0a8}#sales li.tancada button{opacity:.38;cursor:default;background:#121823}
+</style>
+</head>
+<body>
+<div id="dalt"><span id="titol" data-t="titol"></span><span id="nom"></span>
+  <button id="b-so"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/><path class="ones" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.3a8 8 0 0 1 0 11.4"/><path class="ratlla" d="m16 9.5 5 5m0-5-5 5"/></svg><span aria-hidden="true"><kbd>M</kbd></span></button>
+  <button id="b-enrere" data-nom="botons.enrere"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 4 11l5 5"/><path d="M4 11h10a5.5 5.5 0 0 1 0 11h-3"/></svg><span aria-hidden="true" data-t="botons.enrere"><kbd>Z</kbd></span></button>
+  <button id="b-torna" data-nom="botons.torna"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5"/><path d="M5.6 10A7.5 7.5 0 1 1 4.5 14"/></svg><span aria-hidden="true" data-t="botons.torna"><kbd>R</kbd></span></button>
+  <button id="b-surt" data-nom="botons.portada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11.5 8-7 8 7M6.5 9.8V19h11V9.8M12 19v-4.5"/></svg><span aria-hidden="true" data-t="botons.portada"><kbd>Esc</kbd></span></button>
+</div>
+<main id="portada"><h1><span class="t" data-t="titol"></span><span class="s" data-t="subtitol"></span></h1>
+  <nav id="menu" data-nom="menu.nom"><button id="m-continua" hidden></button><button id="m-nova"></button><button id="m-sales" data-t="menu.sales"></button><button id="m-so"></button><button id="m-idioma"></button></nav>
+  <p id="segell" role="img" data-nom="segell"><svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="#9cc46a" d="M5 4h2v8H5zM2 2h3v2H2zM3 4h2v1H3zM7 0h3v2H7zM7 2h2v1H7z"/><path fill="#5c5670" d="M0 11h4v1H0zM8 11h4v1H8zM3 10h1v1H3zM8 10h1v1H8z"/></svg><b aria-hidden="true">Mala Herba <span>Soft</span></b></p>
+</main>
+<section id="sales" hidden><header><h2 data-t="sales.titol"></h2><button id="s-tanca" data-t="sales.torna"></button></header><ol id="s-llista"></ol></section>
+<div id="frase"></div><div id="avis"></div><div id="pista"></div>
+<div id="ajuda" data-t="ajuda"></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

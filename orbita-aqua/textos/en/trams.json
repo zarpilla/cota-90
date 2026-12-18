@@ -1,0 +1,163 @@
+{
+  "010-arribar": {
+    "Arribar": "Arrival",
+    "Hi som. La porta és a l'altra banda d'aquesta paret.": "We're here. The door is on the other side of this wall."
+  },
+  "015-escala-vertical": {
+    "Escala vertical": "Ladder"
+  },
+  "020-ja-no-torna": {
+    "Ja no torna": "No going back",
+    "Aquesta plataforma no aguanta gaire.": "This platform won't hold for long."
+  },
+  "030-la-placa": {
+    "La placa": "The plate",
+    "Una placa a terra, i una porta que no s'obre.": "A plate on the floor, and a door that won't open."
+  },
+  "035-escala": {
+    "Escala": "Stairs"
+  },
+  "040-l-ordre": {
+    "L'ordre": "In order",
+    "Dues caixes. Una per a la placa i una per pujar.": "Two crates. One for the plate and one to climb on."
+  },
+  "050-cau-a-la-placa": {
+    "Cau a la placa": "Drop on the plate",
+    "Si la caixa no hi arriba, potser hi arriba una altra cosa.": "If the crate can't get there, maybe something else can."
+  },
+  "060-dues-plaques": {
+    "Dues plaques": "Two plates",
+    "Dues plaques: totes dues han de tenir pes alhora.": "Two plates: both need weight on them at once."
+  },
+  "065-ascensor": {
+    "Ascensor": "Lift"
+  },
+  "070-cap-amunt": {
+    "Cap amunt": "Upwards",
+    "Les plaques fan la gravetat. I les plaques tenen palanca.": "The plates make the gravity. And the plates have a lever."
+  },
+  "080-cau-amunt": {
+    "Cau amunt": "Falling up",
+    "Ja no torna. Però cap on cau, això sí que ho triem.": "It's not coming back. But which way it falls, that we get to choose."
+  },
+  "090-la-caixa-al-sostre": {
+    "La caixa al sostre": "The crate on the ceiling",
+    "La placa és al sostre.": "The plate is on the ceiling."
+  },
+  "100-la-xemeneia": {
+    "La xemeneia": "The chimney",
+    "El passadís és just per a una.": "The passage only fits one."
+  },
+  "105-escala": {
+    "Ascensor": "Lift"
+  },
+  "110-pel-sostre": {
+    "Pel sostre": "Across the ceiling",
+    "La caixa no passa la paret. Per dalt, potser sí.": "The crate won't get past the wall. Over the top, maybe."
+  },
+  "115-escala": {
+    "Escala": "Stairs"
+  },
+  "120-a-terra-i-al-sostre": {
+    "A terra i al sostre": "Floor and ceiling",
+    "Una placa a terra i una al sostre. I la gravetat només va cap a una banda.": "One plate on the floor and one on the ceiling. And gravity only goes one way."
+  },
+  "125-escala": {
+    "Escala": "Stairs"
+  },
+  "130-encallada-al-sostre": {
+    "Encallada al sostre": "Stuck to the ceiling",
+    "Una placa al sostre, i una sota el voladís que la hi aguantaria.": "A plate on the ceiling, and a ledge under it that would hold something there."
+  },
+  "135-escala": {
+    "Escala": "Stairs"
+  },
+  "140-la-bastida": {
+    "La bastida": "The scaffold",
+    "Aquesta plataforma només cau un cop. Que caigui on toca.": "This platform only falls once. Better make it fall the right way."
+  },
+  "145-escala": {
+    "Escala": "Stairs"
+  },
+  "150-el-forat": {
+    "El forat": "The hole",
+    "La placa és a dalt, i la caixa a baix.": "The plate is upstairs, and the crate is downstairs."
+  },
+  "155-escala-vertical": {
+    "Escala vertical": "Ladder"
+  },
+  "160-una-a-dalt-i-una-a-baix": {
+    "Una a dalt i una a baix": "One up, one down",
+    "Dues caixes: una ha de quedar a baix, i l'altra a dalt.": "Two crates: one has to stay down, and the other up."
+  },
+  "165-plataforma": {
+    "Plataforma": "Platform"
+  },
+  "170-els-graons": {
+    "Els graons": "The steps",
+    "Quatre d'alçada. D'un en un, s'hi arriba.": "Four high. One at a time, you get there."
+  },
+  "175-escala": {
+    "Escala": "Stairs"
+  },
+  "180-un-grao-al-sostre": {
+    "Un graó al sostre": "A step on the ceiling",
+    "Una placa a terra i una al sostre. I al sostre, una paret.": "One plate on the floor and one on the ceiling. And on the ceiling, a wall."
+  },
+  "185-escala-vertical": {
+    "Escala vertical": "Ladder"
+  },
+  "190-el-tunel": {
+    "El túnel": "The tunnel",
+    "Les caixes passen pel túnel. Però només d'una en una, i només cap on les empenys.": "The crates go through the tunnel. But only one at a time, and only the way you push them."
+  },
+  "195-escala": {
+    "Escala": "Stairs"
+  },
+  "200-el-pou-del-sostre": {
+    "El pou del sostre": "The ceiling pit",
+    "Un pou, però cap amunt.": "A pit, but upwards."
+  },
+  "205-escala": {
+    "Escala": "Stairs"
+  },
+  "210-la-ziga-zaga": {
+    "La ziga-zaga": "Zigzag",
+    "Parets de terra i parets de sostre. La caixa haurà d'anar per baix i per dalt.": "Floor walls and ceiling walls. The crate will have to go under and over."
+  },
+  "215-escala": {
+    "Escala": "Stairs"
+  },
+  "220-el-grao": {
+    "El graó": "The step",
+    "Dues caselles d'alçada. Amb un graó n'hi hauria prou.": "Two cells high. A step would do."
+  },
+  "225-escala": {
+    "Escala": "Stairs"
+  },
+  "230-el-pou-i-la-trapa": {
+    "El pou i la trapa": "The pit and the hatch",
+    "Un pou i una trapa. Dues caixes, i cadascuna té la seva feina.": "A pit and a hatch. Two crates, and each has its own job."
+  },
+  "235-plataforma": {
+    "Plataforma": "Platform"
+  },
+  "240-la-gran-ziga-zaga": {
+    "La gran ziga-zaga": "The long zigzag",
+    "Cinc parets. La caixa ha de fer tot el camí.": "Five walls. The crate has to go all the way."
+  },
+  "245-escala": {
+    "Escala": "Stairs"
+  },
+  "250-cau-amunt": {
+    "Cau amunt": "Falling up",
+    "Tot el que cau, cau cap on mana la gravetat. També això.": "Whatever falls, falls the way gravity says. This too."
+  },
+  "255-escala": {
+    "Escala": "Stairs"
+  },
+  "260-la-plataforma-i-la-caixa": {
+    "La plataforma i la caixa": "The platform and the crate",
+    "Una placa al sostre i una a terra. Una caixa i una plataforma.": "A plate on the ceiling and one on the floor. A crate and a platform."
+  }
+}

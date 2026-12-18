@@ -1,0 +1,49 @@
+{
+  "nom": "Pel sostre",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      3,
+      1,
+      4,
+      2
+    ],
+    [
+      12,
+      1,
+      5,
+      3
+    ]
+  ],
+  "frases": [
+    "La caixa no passa la paret. Per dalt, potser sí."
+  ],
+  "mapa": [
+    "###################",
+    "#....g............#",
+    "#.................#",
+    "#........##.......#",
+    "#........##.......#",
+    "#........##.......#",
+    "#........##.......#",
+    "#.D......##.......#",
+    "#.D......##.......#",
+    "X.Dp.....##...b.g.S",
+    "###################"
+  ],
+  "nota": "La caixa s'ha de dur a l'altra banda de la paret pel sostre: es gira la gravetat, s'empeny la caixa per dalt i, de l'altra banda, es torna a girar perquè caigui a la placa.",
+  "valoracio": {
+    "dificultat": 2
+  }
+}

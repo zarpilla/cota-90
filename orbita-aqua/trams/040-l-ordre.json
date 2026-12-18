@@ -1,0 +1,31 @@
+{
+  "nom": "L'ordre",
+  "g": "avall",
+  "musica": "alba",
+  "palanques": [],
+  "finestres": [
+    [
+      3,
+      1,
+      5,
+      2
+    ]
+  ],
+  "frases": [
+    "Dues caixes. Una per a la placa i una per pujar."
+  ],
+  "nota": "Primer la caixa de la dreta al forat de la placa; si s'empeny abans la de l'esquerra, es queda encallada.",
+  "mapa": [
+    "###############",
+    "#...........D.#",
+    "#...........D.#",
+    "#...........D.#",
+    "#..........#D.#",
+    "S.b..b.....#D.X",
+    "#######p#######",
+    "###############"
+  ],
+  "valoracio": {
+    "dificultat": 2
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "titol": "Orbital Aqua",
+  "subtitol": "Una història de Vesper",
+  "empresa": "Kessel S.A.",
+  "segell": "Mala Herba Soft",
+  "menu": {
+    "nom": "Menú",
+    "comenca": "Comença",
+    "de_nou": "Torna a començar",
+    "continua": "Continua",
+    "continua_sala": "sala {n}",
+    "sales": "Sales",
+    "so_si": "So: sí",
+    "so_no": "So: no"
+  },
+  "sales": { "titol": "Sales", "torna": "Torna", "tancada": "Encara no hi has arribat" },
+  "botons": { "so": "So", "enrere": "Enrere", "torna": "Torna a començar", "portada": "Portada" },
+  "ajuda": "*Fletxes* caminar (a les parets, amunt i avall) · *Espai* saltar i enfilar-se · *E* girar la gravetat · *V* veure tota l'estació · *Z* enrere · *R* tornar a començar el tram · *M* so · *Esc* portada",
+  "tram": "{n} de {m}",
+  "pista": "E: girar la gravetat",
+  "caixa": "Una caixa al cap.",
+  "fora": "Cap a fora.",
+  "fi": "{n} de 91 trencaclosques. Encara queda tota l'estació.",
+  "fi_prototip": "{n} trencaclosques. Heu passat per tot això."
+}

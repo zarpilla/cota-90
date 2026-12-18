@@ -1,0 +1,60 @@
+{
+  "nom": "De costat",
+  "mirall": true,
+  "g": "avall",
+  "musica": "torre",
+  "palanques": [
+    [
+      "esquerra",
+      "dreta"
+    ],
+    [
+      "dreta",
+      "esquerra"
+    ],
+    [
+      "avall",
+      "dreta"
+    ]
+  ],
+  "finestres": [
+    [
+      9,
+      1,
+      4,
+      4
+    ],
+    [
+      2,
+      1,
+      3,
+      4
+    ],
+    [
+      9,
+      9,
+      4,
+      3
+    ]
+  ],
+  "frases": [
+    "Aquestes plaques són a les parets."
+  ],
+  "nota": "Gravetat cap a les parets: ziga-zaga per esquivar el sortint. S'ha de saltar l'esvoranc.",
+  "mapa": [
+    "################",
+    "#..............#",
+    "#..............X",
+    "#..............#",
+    "#g.............#",
+    "#..............#",
+    "#.....###......#",
+    "......###....###",
+    "#.....###....###",
+    "#..............#",
+    "#.............g#",
+    "#..............#",
+    "S....g.........#",
+    "################"
+  ]
+}

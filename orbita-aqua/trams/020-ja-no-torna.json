@@ -1,0 +1,32 @@
+{
+  "nom": "Ja no torna",
+  "g": "avall",
+  "musica": "alba",
+  "palanques": [],
+  "finestres": [
+    [
+      5,
+      1,
+      6,
+      3
+    ]
+  ],
+  "frases": [
+    "Aquesta plataforma no aguanta gaire."
+  ],
+  "nota": "La plataforma que es desprèn cau a terra i es converteix en una caixa: és el graó per arribar a la sortida.",
+  "mapa": [
+    "###############",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "X.............#",
+    "####.....o....#",
+    "####.......#..S",
+    "###############"
+  ],
+  "valoracio": {
+    "dificultat": 1
+  }
+}

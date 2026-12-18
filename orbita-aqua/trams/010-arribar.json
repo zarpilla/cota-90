@@ -1,0 +1,40 @@
+{
+  "nom": "Arribar",
+  "g": "avall",
+  "musica": "alba",
+  "palanques": [],
+  "finestres": [
+    [
+      2,
+      2,
+      4,
+      3
+    ],
+    [
+      8,
+      2,
+      6,
+      3
+    ]
+  ],
+  "frases": [
+    "Hi som. La porta és a l'altra banda d'aquesta paret."
+  ],
+  "nota": "La caixa, contra la paret, fa de graó: la paret fa dos d'alçada i sola no s'hi puja.",
+  "mapa": [
+    "##################",
+    "#................#",
+    "#................#",
+    "#................#",
+    "#................#",
+    "#................#",
+    "#................#",
+    "#................#",
+    "............##...#",
+    "S..#..b.....##...X",
+    "##################"
+  ],
+  "valoracio": {
+    "dificultat": 1
+  }
+}

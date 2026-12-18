@@ -1,0 +1,48 @@
+{
+  "nom": "El forat",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      3,
+      1,
+      3,
+      2
+    ],
+    [
+      10,
+      1,
+      3,
+      2
+    ]
+  ],
+  "frases": [
+    "La placa és a dalt, i la caixa a baix."
+  ],
+  "nota": "La caixa, sota el forat; de dalt estant, es gira la gravetat i la caixa puja pel forat fins al sostre. Pel sostre, fins sobre la placa, i avall.",
+  "mapa": [
+    "################",
+    "#.......g......#",
+    "#..............#",
+    "#...p....g..H..#",
+    "#######.####H###",
+    "#.D.........H..#",
+    "#.D.........H..#",
+    "#.D.........H..#",
+    "X.D.......b.H..S",
+    "################"
+  ],
+  "valoracio": {
+    "dificultat": 3
+  }
+}

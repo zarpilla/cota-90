@@ -1,0 +1,57 @@
+{
+  "nom": "La ziga-zaga",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      1,
+      1,
+      3,
+      3
+    ],
+    [
+      14,
+      2,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "Parets de terra i parets de sostre. La caixa haurà d'anar per baix i per dalt."
+  ],
+  "nota": "Cada paret deixa un pas just: les de terra, a dalt; la del sostre, a baix. La caixa hi passa alternant la gravetat, i ella al darrere.",
+  "mapa": [
+    "####################",
+    "#......g.#.....g..D#",
+    "#....#...#...#....D#",
+    "#....#...#...#....D#",
+    "#....#...#...#....D#",
+    "#....#...#...#....D#",
+    "#....#...#...#....D#",
+    "#....#...#...#....D#",
+    "#....#...#...#....D#",
+    "S.bg.#.....g.#..p.DX",
+    "####################"
+  ],
+  "valoracio": {
+    "dificultat": 3
+  }
+}

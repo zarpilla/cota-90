@@ -1,0 +1,48 @@
+{
+  "nom": "El túnel",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      1,
+      2,
+      4,
+      3
+    ],
+    [
+      9,
+      3,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "Les caixes passen pel túnel. Però només d'una en una, i només cap on les empenys."
+  ],
+  "nota": "Les dues caixes, pel túnel, a l'altra banda: la primera fins al peu del forat del sostre, la segona fins al peu de la paret del sostre. Amunt: la segona fa de graó, i la primera entra al forat, a la placa. Avall, i la del graó torna pel túnel fins a la placa de terra.",
+  "mapa": [
+    "###################",
+    "#.....###...#g.pD.#",
+    "#.....###...#..#D.#",
+    "#.....###.......D.#",
+    "#.....###.......D.#",
+    "#.....###.......D.#",
+    "#.....###.......D.#",
+    "#.....###.......D.#",
+    "S..bpb....g.....D.X",
+    "###################"
+  ],
+  "valoracio": {
+    "dificultat": 4
+  }
+}
