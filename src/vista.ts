@@ -46,10 +46,10 @@ export class Vista {
   private ull = { x: 0, y: 0, alt: 10, ix: -0.16, iy: 0.16 }; private cel = new THREE.Group();
   private u = { uU: { value: new THREE.Vector2(0, 1) }, uRect: { value: new THREE.Vector4() }, uK: { value: 1 }, t: { value: 0 } };
   private pal: { o: THREE.Group; fletxa: THREE.Object3D; i: number; a: number }[] = []; private llums: { o: THREE.Group; i: number; a: number; v: number; x: number; y: number }[] = []; private focus: THREE.PointLight[] = []; private sol!: THREE.DirectionalLight;
-  private fragils = new Map<number, THREE.Object3D>(); private blocs = new Map<number, THREE.Object3D>(); private portes: { o: THREE.Mesh; i: number }[] = []; private plaques: { m: Std; i: number }[] = []; private aigues: { i: number; peces: THREE.Mesh[]; u: Record<string, { value: number }> }[] = [];
+  private fragils = new Map<number, THREE.Object3D>(); private blocs = new Map<number, THREE.Object3D>(); private portes: { o: THREE.Object3D; i: number }[] = []; private plaques: { m: Std; i: number }[] = []; private aigues: { i: number; peces: THREE.Mesh[]; u: Record<string, { value: number }> }[] = [];
   private etiquetes: { o: THREE.Mesh; i: number }[] = []; private cami!: THREE.InstancedMesh; private gotes!: Gotes; private pols!: Gotes; private espurnes!: Gotes; private motes!: THREE.Points; private motesTram = -1;
   private mats!: Record<'ferro' | 'caixa' | 'fragil' | 'graó' | 'viu' | 'ferroC' | 'porta' | 'llumP', Std>;
-  private ascs: { i: number; o: THREE.Group; cables: THREE.Mesh[]; dalt: number }[] = []; private portesT: { o: THREE.Mesh; l: THREE.Mesh; i: number; x: number; y: number; vert: boolean; k: number }[] = []; private fantasma: THREE.Object3D[] = []; private caixaM: (m: THREE.Material, vora: string) => THREE.Group = () => new THREE.Group(); private caixaN: () => THREE.Group = () => new THREE.Group();
+  private ascs: { i: number; o: THREE.Group; cables: THREE.Mesh[]; dalt: number }[] = []; private portesT: { o: THREE.Object3D; l: THREE.Mesh; i: number; x: number; y: number; vert: boolean; k: number }[] = []; private fantasma: THREE.Object3D[] = []; private caixaM: (m: THREE.Material, vora: string) => THREE.Group = () => new THREE.Group(); private caixaN: () => THREE.Group = () => new THREE.Group();
 
   constructor() {
     const r = this.renderer; r.setPixelRatio(min(2, devicePixelRatio)); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.1; document.body.prepend(r.domElement);
@@ -107,6 +107,21 @@ export class Vista {
       for (const y of [-0.2, 0.2]) caixaA(0.98, 0.05, 0.95, pinturaF, 0, y, 0, g);
       caixaA(0.3, 0.16, 0.02, placa, 0, 0.2, Z + 0.03, g); for (const x of [-0.08, 0.04]) caixaA(x < 0 ? 0.08 : 0.12, 0.04, 0.01, fosc, x, 0.2, Z + 0.045, g);
       return g; };
+    // (les portes: reixes com les de Resclosa 90, amb la franja de perill groga i negra)
+    const ratlles = (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 64; const x = c.getContext('2d')!; x.fillStyle = '#d9a21b'; x.fillRect(0, 0, 64, 64); x.fillStyle = '#17191b';
+      for (let i = -64; i < 128; i += 32) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 16, 0); x.lineTo(i + 80, 64); x.lineTo(i + 64, 64); x.fill(); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })();
+    const avis = (rx: number, ry: number) => { const t = ratlles.clone(); t.repeat.set(rx, ry); t.needsUpdate = true; return new THREE.MeshStandardMaterial({ map: t, roughness: 0.6, metalness: 0.2 }); };
+    /** Una casella de reixa, com les de Resclosa 90: barrots d'acer de davant a darrere, dos travessers, i de cara el muntant amb la franja
+     *  de perill i un collaret a cada junta. A la punta (`punta`: cap avall, a la casella), les pues. S'amaga cap amunt (dins la paret). */
+    const franja = avis(1, 3), cilindre = new THREE.CylinderGeometry(0.045, 0.045, 1, 10), pua = new THREE.ConeGeometry(0.062, 0.17, 8);
+    const reixa = (punta: boolean) => { const g = new THREE.Group(), zf = DAVANT - 0.16;
+      for (let z = FONS + 0.2; z < DAVANT - 0.2; z += 0.3) { const o = new THREE.Mesh(cilindre, this.mats.ferroC); o.castShadow = true; o.position.z = z; g.add(o); if (punta) { o.scale.y = 0.82; o.position.y = 0.09; const p = new THREE.Mesh(pua, this.mats.ferroC); p.position.set(0, -0.405, z); p.rotation.x = PI; g.add(p); } }
+      for (const q of [-0.25, 0.25]) caixaA(0.15, 0.08, DAVANT - FONS - 0.35, bastiment, 0, q, (DAVANT + FONS) / 2 - 0.12, g);
+      const peu = punta ? 0.1 : 0; for (const q of [-1, 1]) caixaA(0.055, 1 - peu, 0.2, ferro, q * 0.125, peu / 2, zf, g); caixaA(0.2, 1 - peu, 0.1, franja, 0, peu / 2, zf + 0.02, g);
+      for (const q of punta ? [1] : [-1, 1]) { caixaA(0.33, 0.07, 0.23, bastiment, 0, q * 0.465, zf, g); for (const k of [-0.11, 0.11]) caixaA(0.035, 0.035, 0.03, this.mats.ferroC, k, q * 0.465, zf + 0.125, g); }
+      return g; };
+    /** La caixa del motor, a la paret de cara, amb el llum que diu si és oberta. */
+    const motor = (x: number, y: number, rot: number) => { const g = new THREE.Group(); g.position.set(x, y, DAVANT + 0.04); g.rotation.z = rot; caixaA(0.56, 0.4, 0.14, ferro, 0, 0, 0, g); caixaA(0.4, 0.05, 0.03, fosc, 0, -0.12, 0.08, g); const l = caixaA(0.24, 0.07, 0.04, this.mats.llumP.clone(), 0, 0.06, 0.08, g); l.castShadow = false; for (const k of [-0.22, 0.22]) caixaA(0.035, 0.035, 0.03, this.mats.ferroC, k, 0.13, 0.08, g); E.add(g); return l; };
     const marc = new THREE.Group(); E.add(marc); const vidre = new THREE.MeshBasicMaterial({ color: '#5fa8d8', transparent: true, opacity: 0.07, depthWrite: false });
     m.trams.forEach((T, i) => {
       const cx = T.ox + T.W / 2, cy = T.oy + T.H / 2, fila = (f: number) => T.oy + T.H - f;
@@ -119,18 +134,20 @@ export class Vista {
         const suport = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, -FONS - 0.62, 10), ferro); suport.rotation.x = PI / 2; suport.position.z = (FONS + 0.62) / 2; o.add(base, an, f, suport); o.position.set(p.x, p.y, -0.62); E.add(o); this.pal.push({ o, fletxa: f, i, a: 0 });
       }
       for (const [x, y] of T.fragils) { const o = this.caixaM(fragil, '#ffb347'); o.position.set(x + 0.5, y + 0.5, -0.05); E.add(o); this.fragils.set(m.clau(x, y), o); }
-      if (T.portes.length) { const ys = T.portes.map((p) => p[1]), y0 = min(...ys), y1 = max(...ys) + 1, x = T.portes[0][0]; const o = caixaA(0.5, y1 - y0, DAVANT - FONS, llis('#8a5a2c', 0.55, 0.6), x + 0.5, (y0 + y1) / 2, (DAVANT + FONS) / 2); for (let y = y0 + 0.5; y < y1; y++) { const b = caixaA(0.54, 0.12, DAVANT - FONS + 0.02, fosc, 0, y - (y0 + y1) / 2, 0, o); b.castShadow = false; } this.portes.push({ o, i }); }
+      if (T.portes.length) { const ys = T.portes.map((p) => p[1]), y0 = min(...ys), y1 = max(...ys) + 1, x = T.portes[0][0]; const o = new THREE.Group(); o.position.set(x + 0.5, 0, 0); for (let y = y0; y < y1; y++) { const c = reixa(y === y0); c.position.y = y + 0.5; c.userData = { y: y + 0.5, d: y1 - y }; o.add(c); } motor(x + 0.5, y1 + 0.72, 0); E.add(o); this.portes.push({ o, i }); }      // (oberta, es plega com un telescopi dins la casella de paret de dalt)
       for (const [x, y] of T.plaques) { const pl = llum('#ff8a3c', 2); for (const [a, b] of AVALL) if (m.lletra(x + a, y + b) === '#') caixaA(a ? 0.05 : 0.9, b ? 0.05 : 0.9, 1, pl, x + 0.5 + a * 0.48, y + 0.5 + b * 0.48, -0.05).castShadow = false; const [px, py] = T.portes[0]; caixaA(abs(px - x), 0.05, 0.05, pl, (x + px) / 2 + 0.5, y + 0.5, FONS + 0.06).castShadow = false; void py; this.plaques.push({ m: pl, i }); }
       // (escales: graons de ferro, només al fons; escales verticals; l'ascensor)
       for (let f = 0; f < T.H; f++) for (let k = 0; k < T.W; k++) { const c = T.mapa[f][k], x = T.ox + k + 0.5, y = fila(f) - 0.5, fons = -0.1 - FONS;
         // (cada graó són quatre esglaons, a l'alçada de la rampa per on camina; al costat del terra, els primers)
         if (c !== '#') for (let q = 0; q < 4; q++) { const sx = x - 0.5 + 0.125 + q * 0.25, kf = Math.floor(y); for (const h of m.rampes(sx, kf)) { const b = c === 'e' ? h - 0.42 : kf, a2 = h - b; if (a2 < 0.02) continue; caixaA(0.25, a2, fons, this.mats.graó, sx, b + a2 / 2, FONS + fons / 2, marc); caixaA(0.25, 0.05, fons + 0.02, this.mats.viu, sx, h - 0.025, FONS + fons / 2, marc).castShadow = false; } }
-        if (c === 'H') { for (const s of [-0.3, 0.3]) caixaA(0.07, 1, 0.07, this.mats.ferroC, x + s, y, -0.5, marc); for (const v of [-0.25, 0.25]) caixaA(0.6, 0.05, 0.05, this.mats.ferroC, x, y + v, -0.5, marc); } }
+        if (c === 'H') { for (const s of [-0.21, 0.21]) caixaA(0.06, 1, 0.06, this.mats.ferroC, x + s, y, -0.42, marc); for (const v of [-0.375, -0.125, 0.125, 0.375]) caixaA(0.42, 0.035, 0.035, this.mats.ferroC, x, y + v, -0.42, marc); } }      // (l'escala vertical, estreta: hi cap just ella)
       if (T.ascensor) { const q = T.ascensor, w = q.x1 - q.x0, cx2 = (q.x0 + q.x1) / 2, o = new THREE.Group(), cables: THREE.Mesh[] = []; caixaA(w - 0.06, 0.3, DAVANT - FONS - 0.1, this.mats.ferroC, 0, -0.15, (DAVANT + FONS) / 2, o); caixaA(w - 0.06, 0.05, DAVANT - FONS - 0.08, this.mats.viu, 0, 0.01, (DAVANT + FONS) / 2, o).castShadow = false;
         for (const s of [-1, 1]) { caixaA(0.06, 1.1, 0.06, this.mats.ferroC, s * (w / 2 - 0.15), 0.55, 0.3, o); const c = caixaA(0.04, 1, 0.04, fosc, s * (w / 2 - 0.35), 0, FONS + 0.4, o); c.castShadow = false; cables.push(c); caixaA(0.08, q.yb - q.ya + 3, 0.08, fosc, cx2 + s * (w / 2 - 0.1), (q.ya + q.yb) / 2 + 1, FONS + 0.1, marc); }
         caixaA(w - 0.5, 0.06, 0.06, this.mats.ferroC, 0, 1.1, 0.3, o); const l = brilla('#ffcf8a', 1.4, 0.5); l.position.set(0, 0.25, -0.2); o.add(l); o.position.set(cx2, q.ya, 0); E.add(o); this.ascs.push({ i, o, cables, dalt: q.yb + 2 }); }
       // (les portes entre trams: s'obren quan s'hi acosta, i es tanquen darrere d'ella)
-      { const porta = (x: number, y: number, vert: boolean, i2: number) => { const o = caixaA(vert ? 0.16 : 1, vert ? 1 : 0.16, DAVANT - FONS - 0.05, this.mats.porta, x, y, (DAVANT + FONS) / 2 - 0.02); const l = caixaA(vert ? 0.17 : 0.3, vert ? 0.3 : 0.17, 0.05, this.mats.llumP.clone(), x, y, DAVANT - 0.03); l.castShadow = false; this.portesT.push({ o, l, i: i2, x, y, vert, k: 0 }); };
+      { const porta = (x: number, y: number, vert: boolean, i2: number) => { const o = new THREE.Group();
+          o.position.set(x, y, 0); if (!vert) o.rotation.z = -PI / 2; o.add(reixa(true)); E.add(o);
+          const l = motor(x + (vert ? 0 : 0.72), y + (vert ? 0.72 : 0), vert ? 0 : -PI / 2); this.portesT.push({ o, l, i: i2, x, y, vert, k: 0 }); };
         const [sx, sy] = T.sortida, [cx3, cy3] = T.cap; porta(sx + 0.5 + cx3 * 0.5, sy + 0.5 + cy3 * 0.5, !!cx3, i);
         if (i === 0 && pla) { const [ex, ey] = T.entrada; porta(ex + 0.5 - cx3 * 0.5, ey + 0.5, true, -1); } }
       // (els llums que pengen)
@@ -207,7 +224,8 @@ export class Vista {
   private gest(): Gest {
     const j = this.m.e.jo, e = j.enf; const fet = e ? abs((j.x - e.de[0]) * COSTAT[max(0, this.m.g)][0] + (j.y - e.de[1]) * COSTAT[max(0, this.m.g)][1]) : 0, pujat = e ? abs((j.x - e.de[0]) * AVALL[max(0, this.m.g)][0] + (j.y - e.de[1]) * AVALL[max(0, this.m.g)][1]) : 0;
     const esc = j.manera === 'escala';
-    return { penja: esc ? 1.05 : undefined, rumb: esc ? PI : null, x: this.s, y: 0, z: 0, cara: j.cara, terra: j.manera === 'terra' || j.manera === 'neda', vy: j.manera === 'flota' ? 0.4 : j.vn, empeny: j.empeny, girat: false, mal: '', mira: null, toca: null, prepara: false, pes: 1, vora: null, espera: true, puja: e ? { k: e.k, x: this.s + j.cara * max(0.02, e.cantell - fet), y: e.alt - pujat, alt: e.alt } : null };
+    const D = AVALL[max(0, this.m.g)];
+    return { escala: esc ? (-(j.x * D[0] + j.y * D[1]) - RY - 0.125) / 0.25 : undefined, rumb: esc ? PI : null, x: this.s, y: 0, z: 0, cara: j.cara, terra: j.manera === 'terra' || j.manera === 'neda', vy: j.manera === 'flota' ? 0.4 : j.vn, empeny: j.empeny, girat: false, mal: '', mira: null, toca: null, prepara: false, pes: 1, vora: null, espera: true, puja: e ? { k: e.k, x: this.s + j.cara * max(0.02, e.cantell - fet), y: e.alt - pujat, alt: e.alt } : null };
   }
 
   frame(dt: number, cami: { x: number; y: number }[]): void {
@@ -222,10 +240,10 @@ export class Vista {
     for (const p of this.pal) { const d = cap(p.i); let q = ((d < 0 ? 0 : d) * (PI / 2) - p.a) % (2 * PI); if (q > PI) q -= 2 * PI; if (q < -PI) q += 2 * PI; p.a += q * pas(9); p.fletxa.rotation.z = p.a; }
     for (const l of this.llums) { const d = cap(l.i); if (d < 0) { l.v += sin(t * 0.6 + l.x) * dt * 0.4; l.v *= 1 - dt * 0.3; } else l.v += (-sin(l.a - d * (PI / 2)) * 26 - l.v * 1.7) * dt; l.a += l.v * dt; l.o.rotation.z = l.a; }
     const prop = [...this.llums].sort((p, q) => Math.hypot(p.x - j.x, p.y - j.y) - Math.hypot(q.x - j.x, q.y - j.y)); this.focus.forEach((f, k) => { const l = prop[k]; if (l) f.position.set(l.x + sin(l.a) * 0.95, l.y - cos(l.a) * 0.95, -1.1); });
-    for (const p of this.plaques) { const on = m.oberta(p.i); p.m.emissive.set(on ? '#5dffa0' : '#ff8a3c'); } for (const p of this.portes) { const k = (p.o.userData.k = (p.o.userData.k ?? 0) + ((m.oberta(p.i) ? 1 : 0) - (p.o.userData.k ?? 0)) * pas(8)); p.o.scale.z = max(0.04, 1 - k * 0.96); p.o.position.z = (DAVANT + FONS) / 2 - k * 1.5; }
+    for (const p of this.plaques) { const on = m.oberta(p.i); p.m.emissive.set(on ? '#5dffa0' : '#ff8a3c'); } for (const p of this.portes) { const k = (p.o.userData.k = (p.o.userData.k ?? 0) + ((m.oberta(p.i) ? 1 : 0) - (p.o.userData.k ?? 0)) * pas(8)); for (const c of p.o.children) c.position.y = c.userData.y + k * c.userData.d; }
     // ascensors i portes
     for (const a of this.ascs) { const y = e.asc[a.i].y; a.o.position.y = y; for (const c of a.cables) { const l = max(0.1, a.dalt - y); c.scale.y = l; c.position.y = l / 2; } }
-    for (const p of this.portesT) { const obre = p.i === e.t && abs(j.x - p.x) < 1.7 && abs(j.y - p.y) < 1.3; p.k += ((obre ? 1 : 0) - p.k) * pas(obre ? 9 : 6); if (p.vert) p.o.position.y = p.y + p.k * 0.97; else p.o.position.x = p.x + p.k * 0.97; (p.l.material as Std).emissive.set(p.k > 0.5 ? '#5dffa0' : '#ff8a3c'); p.l.position.copy(p.o.position); p.l.position.z = DAVANT - 0.03; }
+    for (const p of this.portesT) { const obre = p.i === e.t && abs(j.x - p.x) < 1.7 && abs(j.y - p.y) < 1.3; p.k += ((obre ? 1 : 0) - p.k) * pas(obre ? 9 : 6); if (p.vert) p.o.position.y = p.y + p.k * 0.97; else p.o.position.x = p.x + p.k * 0.97; (p.l.material as Std).emissive.set(p.k > 0.5 ? '#5dffa0' : '#ff8a3c'); }
     // plataformes i blocs
     for (const [k, o] of this.fragils) { o.visible = !e.fora.includes(k); o.position.y = Math.floor(k % 1000) - 500 + 0.5 - (j.trepitja.includes(k) ? 0.03 + a() * 0.02 : 0); }
     const hi = new Set<number>(); for (const b of e.blocs) { hi.add(b.id); let o = this.blocs.get(b.id); if (!o) { o = b.o ? this.caixaM(this.mats.fragil, '#ffb347') : this.caixaN(); this.escena.add(o); this.blocs.set(b.id, o); } o.position.set(b.x, b.y, -0.05); } for (const [id, o] of this.blocs) if (!hi.has(id)) { o.removeFromParent(); this.blocs.delete(id); }

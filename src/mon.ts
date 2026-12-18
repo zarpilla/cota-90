@@ -292,9 +292,9 @@ export class Mon {
     const prova = (x: number, y: number) => !this.caixes(x, y, hx, hy).length;
     // amunt i avall, sense passar de dalt de tot
     const pn = j.vn * dt, ny = [j.x - D[0] * pn, j.y - D[1] * pn] as const; if (pn && prova(ny[0], ny[1]) && (pn < 0 || this.escala(ny[0] - D[0] * (0.999 - RY), ny[1] - D[1] * (0.999 - RY)))) { j.x = ny[0]; j.y = ny[1]; }
-    // de costat; quiet, es posa al mig de l'escala
-    const pt = j.vt * dt; if (pt && prova(j.x + R[0] * pt, j.y + R[1] * pt)) { j.x += R[0] * pt; j.y += R[1] * pt; }
-    if (!pt) { if (R[0]) j.x += (Math.floor(j.x) + 0.5 - j.x) * Math.min(1, dt * 10); else j.y += (Math.floor(j.y) + 0.5 - j.y) * Math.min(1, dt * 10); }
+    // de costat, només per baixar-ne on hi ha terra (a dalt, a la sortida; o a baix); si no, es queda al mig de l'escala
+    const pt = j.vt * dt, sx = j.x + R[0] * pt, sy = j.y + R[1] * pt; if (pt && prova(sx, sy) && !prova(sx + D[0] * 0.05, sy + D[1] * 0.05)) { j.x = sx; j.y = sy; } else j.vt = 0;
+    if (!j.vt) { if (R[0]) j.x += (Math.floor(j.x) + 0.5 - j.x) * Math.min(1, dt * 10); else j.y += (Math.floor(j.y) + 0.5 - j.y) * Math.min(1, dt * 10); }
     if (!this.escala(j.x, j.y)) { j.manera = this.caixes(j.x + D[0] * 0.03, j.y + D[1] * 0.03, hx, hy).length ? 'terra' : 'aire'; j.vn = 0; }
   }
   private enfilant(dt: number, g: 0 | 1 | 2 | 3): void {
