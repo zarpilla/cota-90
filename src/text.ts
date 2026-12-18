@@ -45,8 +45,7 @@ export function salaEn(id: string, s: Sala): Sala {
   return { ...s, nom: passa(f, s.nom), pistes: s.pistes.map((p) => passa(f, p)), frases: s.frases && frases(s.frases), trobada: s.trobada && { ...s.trobada, frases: frases(s.trobada.frases) } };
 }
 export function capitolEn(c: Capitol, i: number): Capitol {
-  const f = (enCapitols as unknown as Frases[])[i], ms = (q: Capitol['final']) => q?.map((m) => ({ ...m, diu: passa(f, m.diu) }));
-  return { ...c, nom: passa(f, c.nom), obertura: ms(c.obertura), final: ms(c.final) };
+  return { ...c, nom: passa((enCapitols as unknown as Frases[])[i], c.nom) };
 }
 
 /** Posa un text davant del que l'element ja té a dins (la tecla d'un botó). Entre asteriscos, en negreta. */

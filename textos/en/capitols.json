@@ -1,135 +1,29 @@
 [
   {
-    "La reixa": "The gate",
-    "Soc al moll. No hi ha ningú.": "I'm at the dock. There's no one here.",
-    "A la claveguera tampoc. M'estranya, amb la pudor que fa.": "No one in the sewer either. Which is odd, with a smell like this.",
-    "Entrem, agafem els plànols de la Draga i sortim.": "We go in, we take the plans for the Dredge and we get out.",
-    "Dit així sembla fàcil.": "You make it sound easy.",
-    "Vet. Ha caigut la reixa de la claveguera.": "Vet. The sewer gate's come down.",
-    "I la del moll.": "So has the one at the dock.",
-    "I ara per on sortim?": "So how do we get out now?",
-    "De moment, cap avall.": "For now, down."
+    "La reixa": "The gate"
   },
   {
-    "Les bombes": "The pumps",
-    "Quants pisos té, això?": "How many floors has this place got?",
-    "Segons el pla d'incendis, sis.": "Six, according to the fire plan.",
-    "I nosaltres som al…?": "And we're on…?",
-    "Al quart. Els plànols són al primer.": "The fourth. The plans are on the first.",
-    "L'has vista?": "Did you see it?",
-    "No. L'he sentida.": "No. I heard it.",
-    "Ara sento uns cops. A la paret.": "Now I can hear knocking. On the wall.",
-    "Soc jo.": "That's me."
+    "Les bombes": "The pumps"
   },
   {
-    "Les parets senten": "The walls have ears",
-    "On ets?": "Where are you?",
-    "A l'altra banda d'una paret.": "On the other side of a wall.",
-    "Gruixuda?": "A thick one?",
-    "De la Kessel. Més aviat prima.": "It's a Kessel wall. So, thin.",
-    "Aquí s'acaba la paret. La meva galeria gira.": "This is where the wall ends. My gallery turns off.",
-    "La meva baixa. Cap al poble.": "Mine goes down. Towards the village.",
-    "Aquella bombeta falla.": "That bulb keeps flickering.",
-    "Falla molt bé.": "It's very good at it.",
-    "Hi passo per davant. M'ho miraré.": "I'm going past it anyway. I'll take a look."
+    "Les parets senten": "The walls have ears"
   },
   {
-    "El poble": "The village",
-    "Soc al poble.": "I'm in the village.",
-    "Com és?": "What's it like?",
-    "Tranquil. No hi ha ningú.": "Quiet. There's no one here.",
-    "I la bombeta?": "And the bulb?",
-    "Encesa. Algú no paga la llum.": "On. Somebody isn't paying the bill.",
-    "Vet. No fallava la bombeta.": "Vet. It wasn't the bulb.",
-    "I doncs?": "What was it?",
-    "És la Juana. Feia senyals.": "It's Juana. She was signalling.",
-    "La Juana d'Aqua?": "Juana from Aqua?",
-    "La tenen tancada, fent números. I no la puc treure.": "They've got her locked in, doing sums. And I can't get her out.",
-    "Què cal?": "What would it take?",
-    "Buidar el pantà.": "Draining the reservoir.",
-    "Ah. Només això.": "Oh. Is that all."
+    "El poble": "The village"
   },
   {
-    "El nucli": "The core",
-    "Soc al nucli. Hi ha màquines que fan plànols soles.": "I'm in the core. There are machines drawing plans all by themselves.",
-    "I ningú no les vigila?": "And nobody watches them?",
-    "Només un paper a la porta: «No trepitgeu el terra».": "Just a note on the door: “Do not step on the floor.”",
-    "I què faràs?": "So what are you going to do?",
-    "Trepitjar-lo.": "Step on it.",
-    "Tinc els plànols de la Draga.": "I've got the plans for the Dredge.",
-    "No neteja el fons. L'ha d'enfonsar vint metres.": "It isn't for cleaning the bottom. It's for sinking it twenty metres.",
-    "Amb el poble a sota.": "With the village underneath.",
-    "Els números són amb la lletra de la Juana.": "The numbers are in Juana's handwriting.",
-    "L'hi obliguen.": "They're making her do it.",
-    "Tres són mal fets.": "Three of them are wrong.",
-    "La Juana no s'equivoca.": "Juana doesn't make mistakes.",
-    "No. Per això.": "No. That's the point.",
-    "Ara sona una alarma.": "Now there's an alarm going off.",
-    "Per tu?": "For you?",
-    "Aquí no hi ha ningú més.": "There's no one else here."
+    "El nucli": "The core"
   },
   {
-    "Tancada": "Locked in",
-    "Ja no sona.": "It's stopped ringing.",
-    "T'han trobat?": "Did they find you?",
-    "No ha vingut ningú. Han baixat les reixes, soles.": "No one came. The gates came down, all by themselves.",
-    "Les de davant?": "The ones in front?",
-    "I les de darrere.": "And the ones behind.",
-    "Pujo.": "I'm coming up.",
-    "La sortida és per allà.": "The way out is over there.",
-    "Sí.": "Yes.",
-    "Encara té el llum encès.": "Her light's still on.",
-    "I la taula parada.": "And the table's laid.",
-    "Al plànol hi ha quatre comportes.": "There are four floodgates on the plan.",
-    "Són a baix de tot?": "Are they right at the bottom?",
-    "És clar.": "Of course they are."
+    "Tancada": "Locked in"
   },
   {
-    "Juntes": "Together",
-    "Les comportes són al poble, sota l'aigua.": "The floodgates are in the village, under the water.",
-    "Doncs cap avall.": "Down we go, then.",
-    "Acabem de pujar.": "We just came up.",
-    "I si les obrim, què passa amb la casa?": "And if we open them, what happens to the house?",
-    "Ho diu el plànol. Amb la seva lletra.": "It's on the plan. In her handwriting.",
-    "«Quan l'aigua baixi, la porta s'obrirà sola.»": "“When the water drops, the door will open by itself.”",
-    "Fa anys que ho sap.": "She's known for years.",
-    "I que ella sola no hi arriba.": "And that she can't reach them on her own.",
-    "I nosaltres som dues.": "And there are two of us.",
-    "Quatre comportes.": "Four floodgates.",
-    "Comencem per la primera.": "Let's start with the first one.",
-    "Quina és, la primera?": "Which one is the first?",
-    "La que fa més soroll.": "Whichever makes the most noise.",
-    "Que ens senti, doncs.": "Let her hear us, then."
+    "Juntes": "Together"
   },
   {
-    "Les quatre comportes": "The four floodgates",
-    "La primera és sota el carrer de dalt.": "The first is under the top street.",
-    "I la quarta?": "And the fourth?",
-    "A dins de casa seva.": "Inside her house.",
-    "L'han tancada amb la clau a dins.": "They locked her in with the key inside.",
-    "Amb la clau, sí. Amb el fusible, no.": "With the key, yes. Not with the fuse.",
-    "Ja el trobarem.": "We'll find it.",
-    "Ja puc apagar el llum.": "I can turn the light off now.",
-    "Deixa'l. Fa companyia.": "Leave it on. It keeps us company.",
-    "Ho sentiu? El pantà se'n va.": "Hear that? The reservoir is draining.",
-    "I nosaltres, per on?": "And which way do we go?",
-    "Pel respirador. Fins a dalt de tot.": "Up the breather. All the way to the top.",
-    "Quants esglaons?": "How many steps?",
-    "Quatre-cents dotze. He tingut temps de comptar-los.": "Four hundred and twelve. I've had time to count them."
+    "Les quatre comportes": "The four floodgates"
   },
   {
-    "L'alba": "Dawn",
-    "La torre del respirador arriba fins a dalt.": "The breather tower goes all the way up.",
-    "Però els graons no són per a mi. Fa massa anys que no en pujo cap.": "But steps are not for me. I haven't climbed any in years.",
-    "Ja trobarem la manera.": "We'll find a way.",
-    "Tu vine quan et cridem. La resta la posem nosaltres.": "You come when we call. We'll see to the rest.",
-    "Mireu. La plaça.": "Look. The square.",
-    "Era més petita del que em pensava.": "It was smaller than I thought.",
-    "La Cantimplora és aquí.": "The Canteen is here.",
-    "Això vola?": "That thing flies?",
-    "Quan en té ganes.": "When it feels like it.",
-    "Juana. El quart número, quin era?": "Juana. The fourth number, which was it?",
-    "El pes del poble. Hi havien posat zero.": "The weight of the village. They had put zero.",
-    "Anem.": "Let's go."
+    "L'alba": "Dawn"
   }
 ]

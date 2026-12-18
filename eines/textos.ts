@@ -20,7 +20,7 @@ for (const f of readdirSync(arrel + 'sales').sort()) {
 }
 for (const id of Object.keys(enSales)) if (!ids.has(id)) mals.push(`${id}: traduïda, però la sala no hi és`);
 const enCap = llegeix('textos/en/capitols.json') as Record<string, string>[];
-(llegeix('dades/capitols.json') as Capitol[]).forEach((c, i) => compara(`capítol ${i + 1}`, [c.nom, ...[...(c.obertura ?? []), ...(c.final ?? [])].map((m) => m.diu)], enCap[i]));
+(llegeix('dades/capitols.json') as Capitol[]).forEach((c, i) => compara(`capítol ${i + 1}`, [c.nom], enCap[i]));
 
 const claus = (o: object, p = ''): [string, string][] => Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' ? claus(v, `${p}${k}.`) : [[p + k, v as string] as [string, string]]));
 const ca = new Map(claus(llegeix('textos/ca/joc.json'))), en = new Map(claus(llegeix('textos/en/joc.json'))); quantes += ca.size;

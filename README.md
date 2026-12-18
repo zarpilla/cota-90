@@ -3,8 +3,8 @@
 *Una història de Vesper.*
 
 Joc de puzles de pantalla fixa al món d'Aigua Verne i Vesper: 2D per jugar, diorama 3D per mirar. L'Iri i la Vet entren per
-separat en una resclosa de la Kessel ([guio/argument.md](guio/argument.md)). Són 90 sales en nou capítols, cadascun amb
-obertura i final.
+separat en una resclosa de la Kessel ([guio/argument.md](guio/argument.md)). Són 90 sales en nou capítols, i entre l'un i
+l'altre, una escena muda a la portada.
 
 ```bash
 npm install
@@ -21,18 +21,17 @@ començar), M (so), Esc (portada).
 ## Què hi ha
 
 - `sales/*.json`: cada sala, sencera. Per fer-ne una de nova només cal un fitxer (l'ordre és el del nom: `1-03-la-caixa` és la tercera del capítol 1).
-- `dades/capitols.json`: els capítols. `fet`: ja és sencer. `obertura` i `final`: què s'hi diu, i on mira la càmera (`on`: `moll`,
-  `claveguera`, `fons`, `presa`, `prop`: el fons amb la Draga passant a tocar) i què hi passa (`fa`: `obre`, `tanca`, `tremola`, `falla`: la finestra encesa fa pampallugues).
+- `dades/capitols.json`: els capítols: el nom, i `fet`: ja és sencer.
 - `dades/materials.json`: de què són els blocs (si suren, quant pesen, si condueixen o reflecteixen).
 - `dades/ambients.json`: l'aspecte de cada ambient (materials, llum, finestres, què es veu a fora, decoració; `realca`, de 0 a 1: com de ressaltades surten elles, on la paret és fosca). Cada ambient nou ha de tenir les dues capes de música.
 - `src/sim.ts`: les regles, sense dibuix. `src/main.ts`: tecles, dits, anar enrere.
 - `src/vista.ts`: el diorama. Es construeix sol a partir del mapa: parets, finestres, canonades, llums i peces.
 - `src/camera.ts`: on és la càmera a cada sala, i què hi queda tapat. És a un costat i una mica amunt, però no es gira: el tall de davant es veu recte i sempre al mateix lloc. Si un pis tapa una sortida, hi posa sol un senyal verd al davant.
 - `src/davant.ts`: les siluetes de primer pla (a totes les sales, una o dues a cada una: cables, cadenes, llums, roba estesa, joncs...). No han de tapar ningú, ni res que es toqui, ni els cables encesos.
-- `src/portada.ts`: la portada, que també és l'escenari de l'obertura i del final. `src/peixos.ts`: els peixos del pantà. `src/rierol.ts`: el rierol de la claveguera. `src/cel.ts` i `dades/hores.json`: el cel i els colors de cada hora; si s'hi queda algú mirant, s'hi fa de nit i de dia (per veure'n una, a la consola: `joc.vista.portada.cel.hora = 13`). `src/historia.ts`: les frases i el cartell.
+- `src/portada.ts`: la portada, que també és l'escenari de les escenes. `src/peixos.ts`: els peixos del pantà. `src/rierol.ts`: el rierol de la claveguera. `src/cel.ts` i `dades/hores.json`: el cel i els colors de cada hora; si s'hi queda algú mirant, s'hi fa de nit i de dia (per veure'n una, a la consola: `joc.vista.portada.cel.hora = 13`). `src/historia.ts`: les frases i el cartell.
 - `src/persona.ts`: els moviments de l'Iri, la Vet i la Juana, calculats en directe. Els models els fa `models/persones.py` (Blender).
 - `src/vida.ts`: el que es mou sol a cada sala (peixos, vapor, una rata...). Cada sala diu què hi ha, a `vida`.
-- Les escenes del joc (`src/main.ts`, `ACTES`): cada capítol comença amb la que hi porta, i el 9 acaba amb el final; totes es veuen també a `?escenes`. Les obertures i els finals antics (`dades/capitols.json`) ja no surten al joc, només a `?escenes`. Fitxers: `src/acte.ts`, el que tenen en comú; `src/inici.ts`, l'inici (`?escenes=inici`: entren, i el rètol diu 214); `src/reixes.ts`, de l'1 al 2 (cauen les reixes i el rètol torna a zero); `src/cop.ts`, del 2 al 3 (la Draga topa amb la presa); `src/celler.ts`, del 3 al 4 (el muntacàrregues cau i l'Iri arriba a un celler del poble); `src/teulada.ts`, del 4 al 5 (la Draga arrenca una teulada); `src/planol.ts`, del 5 al 6 (la Vet agafa el plànol i queda tancada); `src/moll.ts`, del 6 al 7 (podrien marxar, i tornen a entrar); `src/espelma.ts`, del 7 al 8 (la Kessel talla l'aire i la Juana encén una espelma); `src/encalla.ts`, del 8 al 9 (l'aigua baixa i la Draga s'encalla al fang); `src/alba.ts`, el final (`?escenes=fi`: el pantà es buida, se'n van amb la Cantimplora i el rètol es queda a zero). `src/soterrani.ts`: el túnel i el celler de sota el poble. `src/draga.ts`: la Draga en volum. `src/alarma.ts`: el rètol i els focus de la Kessel.
+- Les escenes del joc (`src/main.ts`, `ACTES`): cada capítol comença amb la que hi porta, i el 9 acaba amb el final; totes es veuen també a `?escenes`. Fitxers: `src/acte.ts`, el que tenen en comú; `src/inici.ts`, l'inici (`?escenes=inici`: entren, i el rètol diu 214); `src/reixes.ts`, de l'1 al 2 (cauen les reixes i el rètol torna a zero); `src/cop.ts`, del 2 al 3 (la Draga topa amb la presa); `src/celler.ts`, del 3 al 4 (el muntacàrregues cau i l'Iri arriba a un celler del poble); `src/teulada.ts`, del 4 al 5 (la Draga arrenca una teulada); `src/planol.ts`, del 5 al 6 (la Vet agafa el plànol i queda tancada); `src/moll.ts`, del 6 al 7 (podrien marxar, i tornen a entrar); `src/espelma.ts`, del 7 al 8 (la Kessel talla l'aire i la Juana encén una espelma); `src/encalla.ts`, del 8 al 9 (l'aigua baixa i la Draga s'encalla al fang); `src/alba.ts`, el final (`?escenes=fi`: el pantà es buida, se'n van amb la Cantimplora i el rètol es queda a zero). `src/soterrani.ts`: el túnel i el celler de sota el poble. `src/draga.ts`: la Draga en volum. `src/alarma.ts`: el rètol i els focus de la Kessel.
 - `src/estadistiques.ts`: els avisos anònims al panell de Mala Herba Soft (partides, temps i, de cada sala, qui hi entra, qui demana una pista i qui se'n surt). Ni en local, ni amb `?demo`, `?sala` o `?escenes`.
 - `src/so.ts`: el so. Els fitxers són a `public/so`, tots sintetitzats amb `eines/sons.py` i `eines/musica.py`.
 - `src/cerca.ts`: prova tot el que es pot fer. El fan servir el comprovador i l'avís de quan et quedes atrapat.

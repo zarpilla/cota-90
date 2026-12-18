@@ -1,6 +1,6 @@
 /**
  * La portada: la Resclosa 90 tallada pel mig. S'hi arriba de vespre i, si algú s'hi queda mirant, s'hi fa de nit i de dia (src/cel.ts). A l'esquerra, l'embassament amb el poble a sota; al mig, la presa,
- * amb el moll de servei a dalt (la Vet) i la claveguera a baix (l'Iri). També és on passen l'obertura i el final del capítol.
+ * amb el moll de servei a dalt (la Vet) i la claveguera a baix (l'Iri). També és on passen les escenes (src/acte.ts).
  * Les mides són les del joc: una casella = 1. La càmera, com la de les sales (src/camera.ts): a un costat i amunt, sense girar-se; el tall
  * i el títol queden quiets, i tot el que hi ha darrere es desplaça quan la càmera es mou, sola o seguint el ratolí.
  */
@@ -37,7 +37,7 @@ const PLANS: Record<Pla, [x: number, y: number, alt: number]> = {  // on mira la
   presa: [13.8, 4.6, 5.2], prop: [6.4, 4.3, 6.6],              // (presa: la galeria de dins; prop: el fons, amb la Draga passant a tocar)
   maquines: [14.3, -1.25, 4.6], poble: [5.9, 1.25, 3.6],      // (maquines: la sala de sota la claveguera, on la Vet és sola; poble: l'Iri al carrer, davant la finestra encesa)
 };
-const ALBA = 6.7, pos = (o: THREE.Object3D) => ({ o, y: o.position.y });
+const pos = (o: THREE.Object3D) => ({ o, y: o.position.y });
 const ULL = [-5, 2.7], AMPLE = 16 / 9;                            // quant se separa la càmera del mig, a la portada; a les escenes, en proporció
 const TAN = Math.tan((ANGLE * Math.PI) / 360), LLUNY = PLANS.portada[2] / 2 / TAN;
 /** El primer pla: el braç d'una grua, entre qui mira i la presa. Va enganxat a la banda dreta de la pantalla. */
@@ -219,11 +219,8 @@ export class Portada {
     for (const s of [-1, 1]) { posa(new THREE.CylinderGeometry(0.2, 0.28, 0.5, 20), fosc, s * 1.25, -0.72, 0, 0, s * 0.2); const b = brilla('#9fe8ff', 1.1, 0.7, 0, 0, 0); g.add(b); b.position.set(s * 1.3, -1.05, 0.1); posa(new THREE.BoxGeometry(0.06, 0.5, 0.06), fosc, s * 0.5, -1.2, 0, 0, s * 0.2); }
     const l = new THREE.PointLight('#ffd9a0', 5, 7, 1.6); l.position.set(2.2, -0.6, 1.2); g.add(l); g.visible = false; this.escena.add(g); this.mous.push((t) => { const a = this.aMa; if (a) { g.position.set(a[0], a[1], a[3]); g.rotation.z = a[2]; } else { g.position.set(7.7, 8.9 + Math.sin(t * 0.9) * 0.08, -1.6); g.rotation.z = Math.sin(t * 0.7) * 0.02; } });
   }
-  /** Quanta aigua hi ha a la presa en començar una escena (null: plena, com sempre), i si ja es fa de dia. */
-  comesta(nivell: number | null = null, alba = false): void { this.u.nivell.value = this.metaAigua = nivell ?? NIVELL; this.cel.historia = alba ? ALBA : VESPRE; if (alba) this.cel.hora = ALBA; this.nau.visible = false; }
-  buida(): void { this.metaAigua = -0.3; }
-  /** Totes tres, al moll, i la Cantimplora que les ha vingut a buscar. */
-  moll(): void { this.nau.visible = true; this.aGaleria = []; this.fora.clear(); this.posa([['vet', 10.75, 7.27, -1], ['juana', 11.35, 7.27, -1], ['iri', 11.95, 7.27, -1]]); }
+  /** Com sempre: la presa plena, de vespre, i sense la Cantimplora. */
+  comesta(): void { this.u.nivell.value = this.metaAigua = NIVELL; this.cel.historia = VESPRE; this.nau.visible = false; }
 
   /** Tot el que no es mou i és del mateix material, en una sola malla. */
   private ajunta(): void {
@@ -247,36 +244,15 @@ export class Portada {
   entra(oberta: boolean, iri = true, vet = true): void {
     this.treuActe();
     this.morse = -1; this.llumFinestra = null;
-    this.oberta = this.meta = oberta ? 1 : 0; this.cau = 0; this.aGaleria = []; this.fora.clear(); this.posa([...(vet ? [['vet', 11.35, 7.27, 1] as const] : []), ...(iri ? [['iri', 18, TERRA, -1] as const] : [])]);
+    this.oberta = this.meta = oberta ? 1 : 0; this.cau = 0; this.posa([...(vet ? [['vet', 11.35, 7.27, 1] as const] : []), ...(iri ? [['iri', 18, TERRA, -1] as const] : [])]);
   }
   /** Qui es veu, i on. Les altres surten de l'escena. */
-  private posa(qui: (readonly ['iri' | 'vet' | 'juana', x: number, y: number, cara: 1 | -1, z?: number])[]): void {
+  private posa(qui: (readonly ['iri' | 'vet', x: number, y: number, cara: 1 | -1, z?: number])[]): void {
     for (const p of Object.values(this.persones)) if (p.grup.parent === this.escena) p.grup.removeFromParent();
     this.gent = qui.map(([q, x, y, cara, z = 0]) => { const p = this.persones[q]!, g = { p, x, y, cara, z }; this.escena.add(p.grup); p.grup.visible = true; p.trepitja = p.sona = p.calla = () => {}; p.teletransporta(this.gest(g)); return g; });
   }
-  /** Qui hi ha a la galeria de la presa. Mentre estan separades, la de la Vet no és la de l'Iri: té la llum més freda. */
-  galeria(qui: ('iri' | 'vet')[]): void {
-    for (const q of qui) this.fora.delete(q); this.aGaleria = qui; this.recol();
-    const freda = qui.length === 1 && qui[0] === 'vet'; this.tub.emissive.set(freda ? '#cfe6dc' : '#ffd9a0'); this.llumGaleria.color.set(freda ? '#a9cfc4' : '#f0b068');
-  }
-  /** Lluny de la galeria: l'Iri al poble i la Vet a la sala de les màquines. Hi són tota l'escena, i es veuen des dels plans que les agafen. */
-  lluny(q: 'iri' | 'vet'): void { if (this.fora.has(q)) return; this.fora.add(q); this.aGaleria = this.aGaleria.filter((x) => x !== q); this.recol(); }
-  private aGaleria: ('iri' | 'vet')[] = []; private fora = new Set<'iri' | 'vet'>();
-  private recol(): void {
-    const Y = 3.5, Z = -1.1, g = this.aGaleria, a = (q: 'iri' | 'vet', x: number, y: number, cara: 1 | -1, z: number) => [q, x, y, cara, z] as const;
-    this.posa([...(g.length > 1 ? [a('iri', 13.5, Y, 1, Z), a('vet', 14.15, Y, -1, Z)] : g[0] === 'vet' ? [a('vet', 14, Y, -1, Z)] : g[0] === 'iri' ? [a('iri', 13.6, Y, 1, Z)] : []),
-      ...[...this.fora].map((q) => (q === 'iri' ? a('iri', 6.5, 0.32, -1, -0.9) : a('vet', 14.2, -2.4, 1, -1)))]);
-  }
   private gest(g: { x: number; y: number; cara: 1 | -1 }) { return { prepara: false, espera: false, pes: 1, puja: null, x: g.x, y: g.y, z: 0, rumb: null, cara: g.cara, terra: true, vy: 0, empeny: false, vora: null, girat: false, mal: '', mira: null, toca: null } as Parameters<Persona['anima']>[0]; }
   mira(p: Pla, alMoment = false): void { this.cap = p; if (p === 'fons' || p === 'prop') { this.passa = this.t - (p === 'prop' ? 9.8 : 20); this.aTocar = p === 'prop'; } if (alMoment) { this.ara = [...PLANS[p]]; this.cel.comenca(); } }
-  /** Canvia de pla de cop, sense lliscar (darrere d'un fos a negre). */
-  talla(p: Pla): void { this.mira(p); this.ara = [...PLANS[p]]; }
-  /** Tot tremola una estona (la Draga, que passa). */
-  sacseja(segons: number): void { this.tremola = segons; }
-  /** La finestra encesa fa pampallugues: tres de curtes, tres de llargues, tres de curtes, i torna a començar. */
-  falla(): void { this.morse = this.t; }
-  obre(si: boolean): void { this.meta = si ? 1 : 0; this.cau = 0; if (!si) this.tremola = 0; }
-
   pinta(dt: number, aspecte: number): void {
     const t = (this.t += dt); this.u.t.value = t; this.u.vist.value += ((this.cap === 'portada' ? 1 : 0) - this.u.vist.value) * Math.min(1, dt * 5);
     if (this.meta) this.oberta = Math.min(1, this.oberta + dt * 0.8); else if (this.oberta > 0) { this.cau += dt * 16; this.oberta = Math.max(0, this.oberta - this.cau * dt); if (!this.oberta) this.tremola = 0.5; }

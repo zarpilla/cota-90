@@ -60,12 +60,6 @@
   },
   "escenes": {
     "titol": "Escenes",
-    "seguides": "Seguides",
-    "totes": "Totes",
-    "com": "Clic o espai: frase següent. «Salta-ho»: escena següent. Esc: torna aquí.",
-    "obertura": "Obertura",
-    "final": "Final",
-    "noves": "Noves (prova)",
     "actes": {
       "inici": {
         "nom": "L'inici",

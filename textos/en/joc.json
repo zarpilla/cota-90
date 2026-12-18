@@ -60,12 +60,6 @@
   },
   "escenes": {
     "titol": "Scenes",
-    "seguides": "In a row",
-    "totes": "All of them",
-    "com": "Click or space: next line. “Skip”: next scene. Esc: back here.",
-    "obertura": "Opening",
-    "final": "Ending",
-    "noves": "New (trial)",
     "actes": {
       "inici": {
         "nom": "The beginning",

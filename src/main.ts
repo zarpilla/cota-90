@@ -182,10 +182,10 @@ async function seguent(): Promise<void> {
   acaba(T.fi.prou, T.fi.prou_text, false); void fosc(false);
 }
 
-// --- La portada, l'obertura i el final de capítol ---
+// --- La portada, les escenes i el final de capítol ---
 function acaba(titol: string, text: string, mes: boolean): void { $('fi-titol').textContent = titol; $('fi-text').textContent = text; $('b-mes').hidden = !mes; $('fi').hidden = false; $('b-fi').focus({ preventScroll: true }); }
-function aPortada(iri = true, vet = true, oberta = false): void {
-  vista.portada.comesta(); mode = 'portada'; canviant = true; premut.clear(); calla(); document.body.classList.remove('joc'); vista.portada.entra(oberta, iri, vet); so.posaMusica('poble');
+function aPortada(iri = true, vet = true): void {
+  vista.portada.comesta(); mode = 'portada'; canviant = true; premut.clear(); calla(); document.body.classList.remove('joc'); vista.portada.entra(false, iri, vet); so.posaMusica('poble');
 }
 function portada(): void {
   aPortada(); vista.portada.mira('portada', true); $('fi').hidden = $('salta').hidden = true; $('portada').classList.add('hi');
@@ -198,17 +198,11 @@ function portada(): void {
 }
 function surt(): void { so.toca('canvi', 0.3); void fosc(true).then(() => { portada(); void fosc(false); }); }
 async function juga(n: number): Promise<void> { statsJuga(partida.fetes.length === 0); so.desperta(); $('portada').classList.remove('hi'); await fosc(true); $('sales').hidden = true; await obre(n); await entra(); }
-async function representa(ms: NonNullable<(typeof CAPITOLS)[0]['obertura']> | NomActe): Promise<void> {
-  mode = 'escena'; escena = new Escena(vista.portada, (nom, vol, to, x = 16) => (nom === 'motor' ? so.toca('palanca', vol, x) : so.toca(nom, vol, x, to)), fosc); $('salta').hidden = false;
-  if (typeof ms === 'string') await escena.acte(ms, T.escenes.actes[ms].frases, (nom, vol, to) => so.dura(nom, vol, to)); else await escena.fes(ms); escena = null; $('salta').hidden = true;
+async function representa(nom: NomActe): Promise<void> {
+  mode = 'escena'; escena = new Escena(vista.portada, (nom, vol, to, x = 16) => (nom === 'motor' ? so.toca('palanca', vol, x) : so.toca(nom, vol, x, to))); $('salta').hidden = false;
+  await escena.acte(nom, T.escenes.actes[nom].frases, (n, vol, to) => so.dura(n, vol, to)); escena = null; $('salta').hidden = true;
 }
-/** La portada a punt perquè hi passi l'obertura o el final d'un capítol. (L'obertura del primer surt de la portada mateixa, amb totes dues a fora.) */
-function posaEscena(cap: number, que: Que): void {
-  const ob = que === 'obertura', sol = ob && cap === 1;
-  aPortada(sol, sol, !ob && cap === 1); if (cap === 9) vista.portada.comesta(ob ? 4.6 : 3.4, !ob);
-  vista.portada.mira(sol ? 'portada' : CAPITOLS[cap - 1][que]?.[0]?.on ?? 'fons', true);
-}
-/** Un capítol des del principi: l'obertura, el cartell i la primera sala. */
+/** Un capítol des del principi: l'escena que hi porta, el cartell i la primera sala. */
 async function comenca(cap = 1): Promise<void> {
   const n = ID.findIndex((_, i) => capDe(i) === cap); statsJuga(cap === 1);
   so.desperta(); partida.segons = partida.enreres = 0; if (cap === 1) partida.total = 0; partida.sala = ID[n]; if (cap === 1) partida.fetes = partida.fetes.filter((f) => !CAPITOLS[Number(f[0]) - 1].fet); desa();
@@ -216,7 +210,7 @@ async function comenca(cap = 1): Promise<void> {
   await actua(ACTES.find((a) => a.cap === cap)!); await fosc(true);
   const c = cartell(cap); await obre(n, true); vista.aLaPorta(mon); canviant = true; await c; await entra(); void diu(sales[n].frases ?? []);
 }
-/** Segueix on era; si li toca començar un capítol, des de l'obertura. */
+/** Segueix on era; si li toca començar un capítol, des de l'escena que hi porta. */
 function continua(): void { const n = ID.indexOf(partida.sala), c = capDe(n); if (c > 1 && (n === 0 || capDe(n - 1) !== c) && !partida.fetes.includes(ID[n])) void comenca(c); else void juga(n); }
 async function tancaCapitol(cap: number): Promise<void> {
   const ultim = cap === CAPITOLS.length;
@@ -227,21 +221,9 @@ async function tancaCapitol(cap: number): Promise<void> {
   acaba(ultim ? T.fi.final : omple(T.fi.capitol, cap), text, ID.some((_, i) => capDe(i) > cap));
   $('b-mes').textContent = CAPITOLS[cap]?.fet ? omple(T.capitol, cap + 1) : T.fi.proves; if (CAPITOLS[cap]?.fet) $('b-mes').focus({ preventScroll: true });      // (si encara no hi ha cap sala del següent, no hi surt)
 }
-// --- `?escenes`: totes les obertures i els finals, per tornar-los a veure sense jugar. No toca la partida desada ---
-type Que = 'obertura' | 'final';
-const ESCENES = CAPITOLS.flatMap((c, i) => (['obertura', 'final'] as const).filter((q) => c[q]?.length).map((que) => ({ cap: i + 1, que, id: `${i + 1}-${que}` })));
+// --- `?escenes`: totes les escenes, per tornar-les a veure sense jugar. No toca la partida desada ---
 const ambEscenes = params.has('escenes');
-let prouEscenes = false;      // (Esc: cap a la llista, encara que es vegin totes seguides)
-async function veuEscenes(es: typeof ESCENES): Promise<void> {
-  prouEscenes = false; so.desperta(); (document.activeElement as HTMLElement | null)?.blur();
-  for (const { cap, que } of es) {
-    await fosc(true); $('sales').hidden = true; $('portada').classList.remove('hi'); posaEscena(cap, que);
-    $('quina').textContent = `${omple(T.capitol, cap)} · ${T.escenes[que]}`; $('quina').hidden = false;
-    void fosc(false); await representa(CAPITOLS[cap - 1][que]!); if (prouEscenes) break;
-    if (que === 'obertura') { await fosc(true); await cartell(cap); if (prouEscenes) break; }
-  }
-  await fosc(true); $('quina').hidden = true; portada(); llistaEscenes(es.length === 1 ? es[0].id : ''); void fosc(false);
-}
+let prouEscenes = false;      // (Esc: cap a la llista)
 /** Les escenes del joc: la que obre cada capítol (la de l'1 és l'inici; les altres venen del capítol d'abans) i la del final. */
 const ACTES: { id: string; nom: NomActe; cap: number; musica: string }[] = [{ id: 'inici', nom: 'inici', cap: 1, musica: 'galeries' }, { id: '1-2', nom: 'reixes', cap: 2, musica: 'galeries' }, { id: '2-3', nom: 'cop', cap: 3, musica: 'bombes' }, { id: '3-4', nom: 'celler', cap: 4, musica: 'poble' }, { id: '4-5', nom: 'teulada', cap: 5, musica: 'nucli' }, { id: '5-6', nom: 'planol', cap: 6, musica: 'maquines' }, { id: '6-7', nom: 'moll', cap: 7, musica: 'bombes' }, { id: '7-8', nom: 'espelma', cap: 8, musica: 'poble' }, { id: '8-9', nom: 'encalla', cap: 9, musica: 'poble_sec' }, { id: 'fi', nom: 'alba', cap: 0, musica: 'alba' }];
 /** Una escena nova, a la portada buida i amb la seva música; comença a les fosques i les aclareix. */
@@ -257,11 +239,8 @@ function llistaEscenes(darrera = ''): void {
     const li = document.createElement('li'), b = document.createElement('button'), s = document.createElement('span'), p = document.createElement('small');
     b.dataset.escena = id; b.style.gridTemplateColumns = '0 1fr'; s.style.gridColumn = '2'; s.textContent = titol; p.textContent = sota; b.append(s, p); b.onclick = veu; li.append(b); return li;
   };
-  const grup = (titol: string, lis: HTMLLIElement[]) => { const h = document.createElement('h3'), ol = document.createElement('ol'); h.textContent = titol; ol.append(...lis); l.append(h, ol); };
   l.replaceChildren(); $('s-ordre').hidden = true; $('s-titol').textContent = T.escenes.titol;
-  grup(T.escenes.noves, ACTES.map((a) => boto(a.id, T.escenes.actes[a.nom].nom, T.escenes.actes[a.nom].que, () => void veuActe(a))));
-  grup(T.escenes.seguides, [boto('totes', T.escenes.totes, T.escenes.com, () => void veuEscenes(ESCENES))]);
-  CAPITOLS.forEach((c, i) => grup(`${i + 1}. ${c.nom}`, ESCENES.filter((e) => e.cap === i + 1).map((e) => boto(e.id, T.escenes[e.que], c[e.que]!.find((m) => m.diu)?.diu ?? '', () => void veuEscenes([e])))));
+  const ol = document.createElement('ol'); ol.append(...ACTES.map((a) => boto(a.id, T.escenes.actes[a.nom].nom, T.escenes.actes[a.nom].que, () => void veuActe(a)))); l.append(ol);
   $('sales').hidden = false; (l.querySelector<HTMLElement>(`[data-escena="${darrera}"]`) ?? l.querySelector('button'))?.focus();
 }
 /** Les notes de cada sala (`valoracio`), per comparar-les mentre es fa el joc: només en desenvolupament, o amb ?notes. */
@@ -304,10 +283,10 @@ function llista(): void {
 const tancaSales = () => { $('sales').hidden = true; $('m-sales').focus({ preventScroll: true }); };
 $('m-continua').onclick = continua; $('m-nova').onclick = () => void comenca(); $('m-sales').onclick = llista; $('m-idioma').textContent = ALTRE.nom; $('m-idioma').lang = ALTRE.id; $('m-idioma').onclick = canviaIdioma; $('s-tanca').onclick = tancaSales;
 $('b-fi').onclick = () => { void fosc(true).then(() => { portada(); void fosc(false); }); }; $('b-mes').onclick = () => { const c = capDe(num) + 1; if (CAPITOLS[c - 1].fet) void comenca(c); else { $('fi').hidden = true; void juga(ID.findIndex((_, i) => capDe(i) >= c)); } };
-$('salta').onclick = () => escena?.fora(); $('c').addEventListener('pointerdown', () => escena?.seguent());
-/** Tecles fora del joc: a l'obertura, passar; als menús, moure's. */
+$('salta').onclick = () => escena?.fora();
+/** Tecles fora del joc: en una escena, Esc la salta; als menús, moure's. */
 function tecles(ev: KeyboardEvent): void {
-  if (mode === 'escena') { if (ev.code === 'Escape') { prouEscenes = true; escena?.fora(); } else if (['Space', 'Enter', 'NumpadEnter', 'ArrowRight', 'KeyE'].includes(ev.code) && !(ev.target instanceof HTMLButtonElement && !ev.target.hidden)) escena?.seguent(); return; }
+  if (mode === 'escena') { if (ev.code === 'Escape') { prouEscenes = true; escena?.fora(); } return; }
   if (ev.code === 'Escape' && !$('sales').hidden) { tancaSales(); return; }
   const d = { ArrowDown: 1, ArrowRight: 1, KeyS: 1, ArrowUp: -1, ArrowLeft: -1, KeyW: -1 }[ev.code]; if (!d) return;
   const on = !$('sales').hidden ? 'sales' : !$('fi').hidden ? 'fi' : 'menu', bs = [...$(on).querySelectorAll<HTMLButtonElement>('button')].filter((b) => !b.hidden && !b.disabled);
@@ -380,7 +359,7 @@ await vista.portada.prepara(vista.pbr);
 const segueix = !provada && !demo && veDeRecarrega() && ID.includes(partida.sala);       // (ve d'una recarrega per versió nova)
 if (segueix) num = ID.indexOf(partida.sala);
 if (provada || demo || segueix) await obre(num); else portada();
-if (ambEscenes && !provada && !demo) { const e = ESCENES.find((x) => x.id === params.get('escenes')); const a = ACTES.find((x) => x.id === params.get('escenes')); if (a) void veuActe(a); else if (e) void veuEscenes([e]); else llistaEscenes(); }
+if (ambEscenes && !provada && !demo) { const a = ACTES.find((x) => x.id === params.get('escenes')); if (a) void veuActe(a); else llistaEscenes(); }
 $('carrega').hidden = true;
 requestAnimationFrame(volta); if (provada || demo || segueix) void entra();
 vigila(() => { if (mode === 'portada' && !escena && $('sales').hidden && $('fi').hidden) recarrega(); });
