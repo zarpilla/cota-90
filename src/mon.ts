@@ -46,7 +46,7 @@ export const VEL = 2.4;
 const ACC = 16, ACC_AIRE = 6, GRAV = 30, SALT = 8.3, MAX_V = 15, COIOT = 0.08, ABANS = 0.14;      // (el salt arriba a 1,15 caselles)
 const ENFILA = 1.1, ENFILA_AIRE = 0.6, ENFILA_AIGUA = 0.85, DINS = 0.62;                        // fins on s'enfila; i quant té a dins de l'aigua
 const B = 0.485, E = 1e-4, VEL_ESC = 2, ASC = 3.2;
-const EMPENTA = 2.1, ARRENCA = 5, ESPERA = 0.2;     // empènyer (com a Resclosa 90): la velocitat de la caixa, com arrenca, i quanta estona fa força abans
+const EMPENTA = 2.1, ARRENCA = 5, ESPERA = 0.2, EMPENY_D = 0.265;     // (i a quina distància de la caixa té el cos: la de Resclosa 90, on la persona hi posa les mans)     // empènyer (com a Resclosa 90): la velocitat de la caixa, com arrenca, i quanta estona fa força abans
 
 type Caixa = [x0: number, x1: number, y0: number, y1: number, b?: Bloc];
 
@@ -228,14 +228,14 @@ export class Mon {
     if (neda) { const falta = w!.fons - DINS; j.vn += (Math.min(1, falta) * 30 - (j.vn - w!.v * 0.6) * 6) * dt; j.vn = Math.max(-7, Math.min(5, j.vn)); } else j.vn = Math.max(-MAX_V, j.vn - GRAV * dt);
     // de costat: topar i empènyer
     const ja = new Set(this.caixes(j.x, j.y, hx, hy).flatMap((c) => (c[4] ? [c[4]] : [])));          // (un bloc que ja té a sobre no la tanca)
-    const pt = j.vt * dt, tx = j.duu >= 0 && this.segueix(d, g, hx, hy, ja) ? [] : this.caixes(j.x + R[0] * pt, j.y + R[1] * pt, hx, hy, ja);
+    const pt = j.vt * dt, tx = j.duu >= 0 && this.segueix(d, g, hx, hy, ja, dt) ? [] : this.caixes(j.x + R[0] * pt, j.y + R[1] * pt, hx, hy, ja);
     if (j.duu < 0) {
       const peus = j.x * D[0] + j.y * D[1] + RY, esglao = tx.length ? peus - Math.min(...tx.map((c) => cara(c, D))) : 0;          // (un graonet de no res, com el d'una caixa al seu forat: hi passa per sobre)
       if (tx.length && esglao > 0 && esglao < 0.06 && !this.caixes(j.x + R[0] * pt - D[0] * esglao, j.y + R[1] * pt - D[1] * esglao, hx, hy, ja).length) { j.x += R[0] * pt - D[0] * esglao; j.y += R[1] * pt - D[1] * esglao; j.forca = 0; }
       else if (!tx.length) { j.x += R[0] * pt; j.y += R[1] * pt; j.forca = 0; }
       else {
         const b = tx.length === 1 ? tx[0][4] : undefined, s = pt > 0 ? 1 : -1;
-        if (b && j.manera === 'terra' && d * s > 0.5) { j.empeny = true; j.forca += dt; j.vt = 0; if (j.forca > ESPERA && !b.emp && !b.v && this.potAnar(b, s, g)) { j.duu = b.id; this.arrenca(b, s, g); this.segueix(d, g, hx, hy, ja); } }
+        if (b && j.manera === 'terra' && d * s > 0.5) { j.empeny = true; j.forca += dt; j.vt = 0; if (j.forca > ESPERA && !b.emp && !b.v && this.potAnar(b, s, g)) { j.duu = b.id; this.arrenca(b, s, g); this.segueix(d, g, hx, hy, ja, dt); } }
         else { j.vt = 0; j.forca = 0; }
       }
     }
@@ -265,12 +265,12 @@ export class Mon {
   }
   private arrenca(b: Bloc, s: number, g: 0 | 1 | 2 | 3): void { const R = COSTAT[g]; b.c = [b.c[0] + R[0] * s, b.c[1] + R[1] * s]; b.emp = s; this.fets.push({ que: 'empeny', x: b.x, y: b.y, f: s }); }
   /** Empenyent (com a Resclosa 90): hi va enganxada fins al final de la casella; si encara empeny i la caixa hi cap, una altra. Torna fals si la deixa. */
-  private segueix(d: number, g: 0 | 1 | 2 | 3, hx: number, hy: number, ja: Set<Bloc>): boolean {
+  private segueix(d: number, g: 0 | 1 | 2 | 3, hx: number, hy: number, ja: Set<Bloc>, dt: number): boolean {
     const j = this.e.jo, b = this.e.blocs.find((q) => q.id === j.duu), R = COSTAT[g], s = j.cara;
     const deixa = () => { j.duu = -1; j.vt = 0; if (b) b.vp = 0; return false; };
     if (!b || j.manera !== 'terra' || b.v) return deixa();
     if (!b.emp) { if (d * s < 0.5 || !this.potAnar(b, s, g)) return deixa(); this.arrenca(b, s, g); }
-    const ara = j.x * R[0] + j.y * R[1], on = b.x * R[0] + b.y * R[1] - s * (B + hx + 0.002), nx = j.x + R[0] * (on - ara), ny = j.y + R[1] * (on - ara);
+    const ara = j.x * R[0] + j.y * R[1], meta = b.x * R[0] + b.y * R[1] - s * (B + EMPENY_D), lim = (b.vp + 0.6) * dt, on = ara + Math.max(-lim, Math.min(lim, meta - ara)), nx = j.x + R[0] * (on - ara), ny = j.y + R[1] * (on - ara);      // (s'hi posa a poc a poc, sense saltar)
     if (this.caixes(nx, ny, hx, hy, new Set([...ja, b])).length) return deixa();
     j.x = nx; j.y = ny; j.vt = s * b.vp; j.empeny = true; j.forca = 0;
     return true;
