@@ -14,7 +14,9 @@ export class So {
   private bufers = new Map<string, Promise<AudioBuffer | null>>(); private a = new Map<string, AudioBuffer>();
   private bucles = new Map<string, Capa>(); private ambient = ''; private pista: { fons: Capa; tema: Capa; nom: string } | null = null;
   private viu = 0; private ultims = new Map<string, number>(); private llargs = new Map<string, Capa>();
-  apagat = localStorage.getItem(CLAU) === '0';
+  apagat: boolean;
+  /** `clau`: on es recorda si està apagat; `solts`: els sons que es carreguen en despertar (l'Orbital Aqua en fa servir menys). */
+  constructor(private clau = CLAU, private solts: readonly string[] = SOLTS) { this.apagat = localStorage.getItem(clau) === '0'; }
 
   desperta(): void {
     if (!this.ctx) {
@@ -23,13 +25,13 @@ export class So {
       this.efectes = c.createGain(); this.efectes.gain.value = 0.75; this.efectes.connect(this.sortida);
       this.filtre = c.createBiquadFilter(); this.filtre.type = 'lowpass'; this.filtre.frequency.value = 18000;
       this.musica = c.createGain(); this.musica.gain.value = 0.85; this.musica.connect(this.filtre).connect(this.sortida);
-      for (const n of SOLTS) void this.carrega(n);
+      for (const n of this.solts) void this.carrega(n);
       const nom = this.ambient; this.ambient = ''; if (nom) this.posaMusica(nom);
     }
     if (this.ctx.state === 'suspended' && !document.hidden) void this.ctx.resume();
   }
   dorm(si: boolean): void { if (this.ctx) void (si ? this.ctx.suspend() : this.ctx.resume()); }
-  alterna(): boolean { this.apagat = !this.apagat; localStorage.setItem(CLAU, this.apagat ? '0' : '1'); if (this.ctx) this.sortida.gain.setTargetAtTime(this.apagat ? 0 : 1, this.ctx.currentTime, 0.05); return this.apagat; }
+  alterna(): boolean { this.apagat = !this.apagat; localStorage.setItem(this.clau, this.apagat ? '0' : '1'); if (this.ctx) this.sortida.gain.setTargetAtTime(this.apagat ? 0 : 1, this.ctx.currentTime, 0.05); return this.apagat; }
 
   private carrega(nom: string): Promise<AudioBuffer | null> {
     let p = this.bufers.get(nom);

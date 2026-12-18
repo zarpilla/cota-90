@@ -30,11 +30,12 @@ jobs:
           node-version: 24
           cache: npm
 
-      # Si una sala no té solució, no es publica res
-      - name: Comprova les sales i compila
+      # Si una sala no té solució, o la persona (el mòdul comú amb l'Orbital Aqua) no es mou com s'havia aprovat, no es publica res
+      - name: Comprova les sales i la persona, i compila
         run: |
           npm ci --no-audit --no-fund
           npm run comprova
+          CHROME=$(command -v google-chrome) npm run prova
           npm run build
           test -s dist/index.html
 
