@@ -17,6 +17,7 @@
   "ajuda": "*Fletxes* caminar (a les parets, amunt i avall) · *Espai* saltar i enfilar-se · *E* girar la gravetat · *V* veure tota l'estació · *Z* enrere · *R* tornar a començar el tram · *M* so · *Esc* portada",
   "tram": "{n} de {m}",
   "pista": "E: girar la gravetat",
+  "caixa": "Una caixa al cap.",
   "fora": "Cap a fora.",
   "fi": "{n} de 91 trencaclosques. Encara queda tota l'estació.",
   "fi_prototip": "{n} trencaclosques. Heu passat per tot això."

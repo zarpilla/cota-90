@@ -50,6 +50,7 @@ function passa(): void {
     if (f.que === 'palanca') { desa(estable); so.toca('palanca'); so.toca('gravetat', 0.8); } else if (f.que === 'salt') so.toca('salt', 0.6); else if (f.que === 'terra') so.toca('terra', Math.min(0.8, 0.2 + f.f * 0.06)); else if (f.que === 'terraFort') so.toca('terra_fort', 0.8); else if (f.que === 'enfila') so.toca('enfila', 0.6); else if (f.que === 'xap') so.toca('xap', 0.7);
     else if (f.que === 'aigua') { so.toca('xap'); so.toca('terra_fort', 0.7); } else if (f.que === 'cop') so.toca('cop_metall', Math.min(0.9, 0.2 + f.f * 0.05)); else if (f.que === 'despren') { desa(estable); so.toca('cop_metall', 0.5); } else if (f.que === 'porta') so.toca('reixa', 0.7); else if (f.que === 'ascensor') so.toca('reixa', 0.5);
     else if (f.que === 'tram') { so.toca('reixa', 0.4); enrere = []; inici = estable = desat(); titol(); guarda(); }
+    else if (f.que === 'caixa') { avis(TX.caixa); setTimeout(() => { if (m.e.jo.manera === 'fora') recupera(estable); }, 1500); }
     else if (f.que === 'fora') { avis(TX.fora); setTimeout(() => { if (m.e.jo.manera === 'fora') recupera(estable); }, 1300); }
     else if (f.que === 'fi' && !acabat) { acabat = true; so.toca('surt'); vista.mapa = true; avis(omple(PROTO ? TX.fi_prototip : TX.fi, { n: PUZLES })); }
   }

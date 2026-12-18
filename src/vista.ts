@@ -288,7 +288,7 @@ export class Vista {
     const j = this.m.e.jo, e = j.enf; const fet = e ? abs((j.x - e.de[0]) * COSTAT[max(0, this.m.g)][0] + (j.y - e.de[1]) * COSTAT[max(0, this.m.g)][1]) : 0, pujat = e ? abs((j.x - e.de[0]) * AVALL[max(0, this.m.g)][0] + (j.y - e.de[1]) * AVALL[max(0, this.m.g)][1]) : 0;
     const esc = j.manera === 'escala';
     const D = AVALL[max(0, this.m.g)];
-    return { escala: esc ? (-(j.x * D[0] + j.y * D[1]) - RY - 0.125) / 0.25 : undefined, rumb: esc ? PI : null, x: this.s, y: 0, z: 0, cara: j.cara, terra: j.manera === 'terra' || j.manera === 'neda', vy: j.manera === 'flota' ? 0.4 : j.vn, empeny: j.empeny, girat: false, mal: '', mira: null, toca: null, prepara: false, pes: 1, vora: null, espera: true, puja: e ? { k: e.k, x: this.s + j.cara * max(0.02, e.cantell - fet), y: e.alt - pujat, alt: e.alt } : null };
+    return { escala: esc ? (-(j.x * D[0] + j.y * D[1]) - RY - 0.125) / 0.25 : undefined, rumb: esc ? PI : null, x: this.s, y: 0, z: 0, cara: j.cara, terra: j.manera === 'terra' || j.manera === 'neda', vy: j.manera === 'flota' ? 0.4 : j.vn, empeny: j.empeny, girat: false, mal: this.m.aixafada ? 'caiguda' : '', mira: null, toca: null, prepara: false, pes: 1, vora: null, espera: true, puja: e ? { k: e.k, x: this.s + j.cara * max(0.02, e.cantell - fet), y: e.alt - pujat, alt: e.alt } : null };
   }
 
   frame(dt: number, cami: { x: number; y: number }[]): void {
