@@ -13,7 +13,6 @@ const $ = (id: string) => document.getElementById(id)!, par = new URLSearchParam
 const PROTO = par.has('prototip'), fitxers = (PROTO ? import.meta.glob('../trams/prototip/*.json', { eager: true, import: 'default' }) : import.meta.glob('../trams/*.json', { eager: true, import: 'default' })) as Record<string, Dades>;
 posaTextos();
 const m = new Mon(Object.entries(fitxers).sort(([a], [b]) => a.localeCompare(b)).map(([f, d]) => tramEn(f.replace(/^.*\/|\.json$/g, ''), d))), so = new So('orbita.so', ['pas_pedra_0', 'pas_pedra_1', 'pas_pedra_2', 'pas_pedra_3', 'salt', 'enfila', 'terra', 'terra_fort', 'palanca', 'gravetat', 'cop_metall', 'cop_pedra', 'surt', 'xap', 'reixa', 'aigua_bucle', 'arrossega_metall_bucle']), vista = new Vista(), PUZLES = m.trams.filter((T) => T.num).length;
-m.empenyLent = par.get('empeny') === 'lent';      // (prova de la tasca 1312: ?empeny=lent)
 type Desat = { e: Estat; cami: number };
 let enPortada = true, enrere: Desat[] = [], inici!: Desat, estable!: Desat, acabat = false, rellotge = 0, ultim = { x: 0, y: 0, t: 0 }, vist = -1; const cami: { x: number; y: number }[] = [];
 const desat = (): Desat => ({ e: m.copia(), cami: cami.length });
