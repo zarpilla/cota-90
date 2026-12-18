@@ -53,6 +53,7 @@ const EMPENTA = 2.1, ARRENCA = 5, ESPERA = 0.2, EMPENY_D = 0.2;       // (i a qu
 type Caixa = [x0: number, x1: number, y0: number, y1: number, b?: Bloc];
 
 export class Mon {
+  /** Prova (tasca 1312): empènyer costa més d'arrencar, i la caixa s'atura en arribar a una placa (cal deixar anar la fletxa). */ empenyLent = false;
   trams: Tram[] = []; e!: Estat; fets: Fet[] = []; private portaOberta: boolean[] = []; private celles = new Map<number, { c: string; t: number }>();
 
   constructor(dades: Dades[]) {
@@ -240,7 +241,7 @@ export class Mon {
       else if (!tx.length) { j.x += R[0] * pt; j.y += R[1] * pt; j.forca = 0; }
       else {
         const b = tx.length === 1 ? tx[0][4] : undefined, s = pt > 0 ? 1 : -1;
-        if (b && j.manera === 'terra' && d * s > 0.5 && !j.entra) { j.empeny = true; j.forca += dt; j.vt = 0; if (j.forca > ESPERA && !b.emp && !b.v && this.potAnar(b, s, g)) { j.duu = b.id; this.arrenca(b, s, g); this.segueix(d, g, hx, hy, ja, dt); } }
+        if (b && j.manera === 'terra' && d * s > 0.5 && !j.entra) { j.empeny = true; j.forca += dt; j.vt = 0; if (j.forca > (this.empenyLent ? 0.4 : ESPERA) && !b.emp && !b.v && this.potAnar(b, s, g)) { j.duu = b.id; this.arrenca(b, s, g); this.segueix(d, g, hx, hy, ja, dt); } }
         else { j.vt = 0; j.forca = 0; }
       }
     }
@@ -271,7 +272,8 @@ export class Mon {
     const deixa = () => { j.duu = -1; j.vt = 0; if (b) b.vp = 0; return false; };
     if (d * s < -0.1) return deixa();          // (fletxa a l'altre costat: la deixa anar)
     if (!b || (j.manera !== 'terra' && !(j.manera === 'aire' && j.aire < 0.12 && Math.abs(j.vn) < 1.5)) || b.v) return deixa();          // (un salt de no res, com el d'una caixa dins un forat, no la fa deixar)
-    if (!b.emp) { if (d * s < 0.5 || !this.potAnar(b, s, g)) return deixa(); this.arrenca(b, s, g); }
+    if (!b.emp) { if (this.empenyLent && this.lletra(b.c[0], b.c[1]) === 'p') { j.entra = true; return deixa(); }          // (a la placa, s'hi queda: per tornar-la a empènyer, cal deixar anar la fletxa)
+      if (d * s < 0.5 || !this.potAnar(b, s, g)) return deixa(); this.arrenca(b, s, g); }
     const ara = j.x * R[0] + j.y * R[1], meta = b.x * R[0] + b.y * R[1] - s * (B + EMPENY_D), lim = (b.vp + 0.6) * dt, on = ara + Math.max(-lim, Math.min(lim, meta - ara)), nx = j.x + R[0] * (on - ara), ny = j.y + R[1] * (on - ara);      // (s'hi posa a poc a poc, sense saltar)
     const ign = new Set([...ja, b]), t = this.caixes(nx, ny, hx, hy, ign); let px = nx, py = ny;
     if (t.length) { const D = AVALL[g], esglao = j.x * D[0] + j.y * D[1] + RY - Math.min(...t.map((c) => cara(c, D)));          // (el graonet d'una caixa dins un forat: hi passa per sobre sense deixar d'empènyer)
