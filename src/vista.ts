@@ -11,7 +11,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { Persona, type Gest } from './persona.ts';
+import { Persona, type Gest } from '@resclosa/comu.ts';
 import { AVALL, COSTAT, Mon, RY, type Fet, type G } from './mon.ts';
 import type { Pla } from './estacio/pla.ts';
 
@@ -178,7 +178,7 @@ export class Vista {
     { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(220 * 3), 3)); this.motes = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.06, map: halo, color: '#a8dcff', transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending })); this.motes.frustumCulled = false; E.add(this.motes); }
     this.gotes = new Gotes(500, '#bfe6ee', halo); this.pols = new Gotes(160, '#9aa2a6', halo); this.espurnes = new Gotes(120, '#ffc46a', halo, true); E.add(this.gotes.punts, this.pols.punts, this.espurnes.punts);
     this.cami = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshBasicMaterial({ color: '#ffb04a', toneMapped: false, depthTest: false, transparent: true }), 6000); this.cami.count = 0; this.cami.frustumCulled = false; this.cami.renderOrder = 11; E.add(this.cami);
-    this.ajunta(marc); this.jo = persona; persona.realca(0.9, '#000'); persona.trepitja = (k) => this.trepitja(k); this.suport.add(persona.grup); E.add(this.suport);
+    this.ajunta(marc); this.jo = persona; persona.realca(0.9); persona.trepitja = (k) => this.trepitja(k); this.suport.add(persona.grup); E.add(this.suport);
   }
   private tot = { x0: 0, x1: 1, y0: 0, y1: 1 }; private mous: ((t: number) => void)[] = [];
   /** Tot el que no es mou i és del mateix material, en una sola malla. */
