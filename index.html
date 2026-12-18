@@ -12,10 +12,21 @@
   @font-face{font-family:"Pixelify Sans";font-weight:400 700;src:url(/src/fonts/pixelify-sans.woff2) format("woff2")}
   html,body{margin:0;height:100%;overflow:hidden;background:#05070c;color:#e6e0d2;font:500 18px/1.35 "Saira Condensed",system-ui,sans-serif;user-select:none}
   canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
-  #dalt{position:fixed;top:12px;left:18px;right:18px;display:flex;gap:16px;align-items:baseline;text-shadow:0 1px 3px #000}
-  #titol{font:400 22px "Saira Stencil One",sans-serif;letter-spacing:.04em;color:#f0a45c}
+  #dalt{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(18px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));display:flex;gap:2px;align-items:center;text-shadow:0 1px 3px #000}
+  #titol{font:400 22px "Saira Stencil One",sans-serif;letter-spacing:.04em;color:#f0a45c;margin-right:14px}
   #nom{flex:1;opacity:.85}
-  #so,#ambient{opacity:.6}
+  @media (max-width:700px){#titol{display:none}}
+  /* (la botonera, com a Resclosa 90) */
+  #dalt button{position:relative;width:44px;height:44px;padding:0;display:grid;place-items:center;background:none;border:0;border-radius:3px;color:#e6e0d2;transition:background .12s,color .12s}
+  #dalt svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px #000)}
+  #dalt button:focus-visible{background:#f2e6cc;color:#0c2326;outline:0}
+  #dalt button:focus-visible svg{filter:none}
+  #dalt button span{position:absolute;top:calc(100% + 6px);right:0;padding:3px 10px;border-radius:3px;background:#0b0f11e6;color:#e6e0d2;white-space:nowrap;font-size:17px;text-shadow:none;opacity:0;pointer-events:none;transition:opacity .12s}
+  #dalt button kbd{font:700 1em "Saira Condensed",sans-serif;color:#f0a45c;margin-left:.45em}
+  #dalt button:focus-visible span{opacity:1}
+  @media (hover:hover){#dalt button:hover{background:#f2e6cc;color:#0c2326}#dalt button:hover svg{filter:none}#dalt button:hover span{opacity:1}}
+  @media (pointer:coarse){#dalt button kbd{display:none}}
+  #b-so .ones{display:inline}#b-so .ratlla,#b-so.no .ones{display:none}#b-so.no .ratlla{display:inline}#b-so.no svg{opacity:.6}
   #ajuda{position:fixed;bottom:12px;left:0;right:0;text-align:center;opacity:.6;font-size:16px;pointer-events:none;text-shadow:0 1px 3px #000}
   #ajuda b{color:#f0a45c;font-weight:700}
   #frase,#avis{position:fixed;left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:4px;background:#0b0f11e0;opacity:0;transition:opacity .4s;pointer-events:none;max-width:80vw;text-align:center}
@@ -49,7 +60,12 @@
 </style>
 </head>
 <body>
-<div id="dalt"><span id="titol" data-t="titol"></span><span id="nom"></span><span id="so"></span></div>
+<div id="dalt"><span id="titol" data-t="titol"></span><span id="nom"></span>
+  <button id="b-so"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/><path class="ones" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.3a8 8 0 0 1 0 11.4"/><path class="ratlla" d="m16 9.5 5 5m0-5-5 5"/></svg><span aria-hidden="true"><kbd>M</kbd></span></button>
+  <button id="b-enrere" data-nom="botons.enrere"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 4 11l5 5"/><path d="M4 11h10a5.5 5.5 0 0 1 0 11h-3"/></svg><span aria-hidden="true" data-t="botons.enrere"><kbd>Z</kbd></span></button>
+  <button id="b-torna" data-nom="botons.torna"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5"/><path d="M5.6 10A7.5 7.5 0 1 1 4.5 14"/></svg><span aria-hidden="true" data-t="botons.torna"><kbd>R</kbd></span></button>
+  <button id="b-surt" data-nom="botons.portada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11.5 8-7 8 7M6.5 9.8V19h11V9.8M12 19v-4.5"/></svg><span aria-hidden="true" data-t="botons.portada"><kbd>Esc</kbd></span></button>
+</div>
 <main id="portada"><h1><span class="t" data-t="titol"></span><span class="s" data-t="subtitol"></span></h1>
   <nav id="menu" data-nom="menu.nom"><button id="m-continua" hidden></button><button id="m-nova"></button><button id="m-sales" data-t="menu.sales"></button><button id="m-so"></button><button id="m-idioma"></button></nav>
   <p id="segell" role="img" data-nom="segell"><svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="#9cc46a" d="M5 4h2v8H5zM2 2h3v2H2zM3 4h2v1H3zM7 0h3v2H7zM7 2h2v1H7z"/><path fill="#5c5670" d="M0 11h4v1H0zM8 11h4v1H8zM3 10h1v1H3zM8 10h1v1H8z"/></svg><b aria-hidden="true">Mala Herba <span>Soft</span></b></p>

@@ -39,8 +39,11 @@ export function tramEn(id: string, d: Dades): Dades {
   return { ...d, nom: p(d.nom), frases: d.frases?.map(p) };
 }
 
-/** Entre asteriscos, en negreta. */
-export function posaText(e: Element, t: string): void { e.replaceChildren(...t.split('*').map((s, i) => { if (i % 2 === 0) return s; const b = document.createElement('b'); b.textContent = s; return b; })); }
+/** Posa un text davant del que l'element ja té a dins (la tecla d'un botó). Entre asteriscos, en negreta. */
+export function posaText(e: Element, t: string): void {
+  for (const n of [...e.childNodes]) if (n.nodeType === Node.TEXT_NODE || n.nodeName === 'B') n.remove();
+  e.prepend(...t.split('*').map((s, i) => { if (i % 2 === 0) return s; const b = document.createElement('b'); b.textContent = s; return b; }));
+}
 /** Els textos fixos de la pàgina: `data-t`, el que s'hi llegeix; `data-nom`, com es diu per a un lector de pantalla. */
 export function posaTextos(): void {
   const busca = (k: string) => k.split('.').reduce<unknown>((o, p) => (o as Record<string, unknown>)[p], T) as string;
