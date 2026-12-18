@@ -3,14 +3,15 @@
 Una de les estacions de la Kessel en òrbita d'Aqua, el planeta de Vesper on el mar es va assecar: el «dipòsit vell que
 encara raja». A sota, Aqua és ocre i de sal, sense núvols; l'única aigua que es veu és la de dins.
 
-Un sol recorregut vist de costat en una estació en òrbita, amb la gravetat que es gira. Jugable ara: **l'arrel**, les sales 1–10
-de les 91, amb les mides i al lloc que diu el plànol, lligades amb una escala vertical, una escala i un ascensor. El primer
+Un sol recorregut vist de costat en una estació en òrbita, amb la gravetat que es gira. Jugable ara: les sales 1–16 de les 91
+(**l'arrel** i la primera meitat de **la fulla esquerra**), amb les mides i al lloc que diu el plànol, lligades amb escales,
+escales verticals i un ascensor. La 17 espera la plataforma que es mou, que encara no hi és. El primer
 prototip (sis trencaclosques i dos pous) és a `trams/prototip/`: `?prototip` per jugar-lo, `npm run comprova -- prototip`.
 
 ```
 npm install
 npm run dev        # http://localhost:5189  (la portada; ?tram=3 comença pel tercer, sense portada; ?qui=iri)
-npm run comprova   # tots els trams es poden fer? i sense dreceres?  (-- cami: escriu les solucions)
+npm run comprova   # tots els trams es poden fer? i sense dreceres?  (-- cami: escriu les solucions; -- des=150: només d'aquest tram endavant)
 npm run estacio    # el plànol quadra? i els trams jugables són on diu el plànol?
 npm run textos     # tot és en català i en anglès?
 npm run build

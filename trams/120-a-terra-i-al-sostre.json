@@ -1,0 +1,46 @@
+{
+  "nom": "A terra i al sostre",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      5,
+      2,
+      4,
+      3
+    ],
+    [
+      11,
+      3,
+      5,
+      3
+    ]
+  ],
+  "frases": [
+    "Una placa a terra i una al sostre. I la gravetat només va cap a una banda."
+  ],
+  "mapa": [
+    "##################",
+    "#g.D.......p.....#",
+    "#..D.............#",
+    "#..D.............#",
+    "#..D.............#",
+    "#..D.............#",
+    "#..D.............#",
+    "#..D.............#",
+    "#..D.###.........#",
+    "X..D..p..b...b.g.S",
+    "##################"
+  ],
+  "nota": "Una caixa a la placa de sota el voladís, que la hi aguanta quan la gravetat va amunt, i l'altra sota la placa del sostre. Es passa la porta pel sostre."
+}

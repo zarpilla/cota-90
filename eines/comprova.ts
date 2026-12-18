@@ -2,7 +2,8 @@
  * Juga el joc sencer provant-ho tot, tram a tram i amb el cos de debò (les mateixes regles que el joc): cada tram comença tal com
  * ha acabat l'anterior, al mateix mapa. Es pot fer? quantes accions vol? i es pot fer sense el que se suposa que cal?
  * També comprova que el mapa és real: que cap tram en trepitja un altre. I n'escriu el plànol.
- * `npm run comprova` (-- cami: escriu també les solucions; -- prototip: els sis trams del primer prototip).
+ * `npm run comprova` (-- cami: escriu també les solucions; -- prototip: els sis trams del primer prototip; -- des=150: comença per aquest
+ * tram, tal com s'hi entra, i se salta els d'abans).
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { AVALL, COSTAT, Mon, type Dades, type Estat } from '../src/mon.ts';
@@ -48,8 +49,9 @@ function resol(inici: Estat, no: Prohibit = {}): { cami: string[] | null; e: Est
   return { cami: null, e: inici, estats };
 }
 
-let mal = 0, e = m.copia();
+let mal = 0, e = m.copia(); const des = process.argv.find((a) => a.startsWith('des='))?.slice(4), primer = des ? Math.max(0, fitxers.findIndex((f) => f.startsWith(des))) : 0;
 m.trams.forEach((T, i) => {
+  if (i < primer) return;
   if (e.t !== i) { m.comenca(i); e = m.copia(); }
   const t0 = Date.now(), r = resol(e), tot = T.mapa.join(''), nom = `${fitxers[i].slice(0, 3)} «${T.d.nom}»${T.num ? '' : ' (pas)'}`;
   if (!r.cami) { mal++; console.log(`✗ ${nom}: NO es pot fer (${r.estats} estats)`); return; }

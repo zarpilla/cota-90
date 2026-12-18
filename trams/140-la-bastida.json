@@ -1,0 +1,39 @@
+{
+  "nom": "La bastida",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      5,
+      3,
+      4,
+      3
+    ]
+  ],
+  "frases": [
+    "Aquesta plataforma només cau un cop. Que caigui on toca."
+  ],
+  "nota": "La caixa sota la primera placa del sostre; per l'escala, a la plataforma que cau, i girar la gravetat des de dalt: la plataforma cau amunt, a la segona placa. Es passa la porta pel sostre.",
+  "mapa": [
+    "#################",
+    "#.gD...p...p....#",
+    "#..D............#",
+    "#..D............#",
+    "#..D.......g.H..#",
+    "#..D.......o#H..#",
+    "#..D.........H..#",
+    "#..D.........H..#",
+    "X..D.....b...H..S",
+    "#################"
+  ]
+}

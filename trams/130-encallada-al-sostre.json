@@ -1,0 +1,45 @@
+{
+  "nom": "Encallada al sostre",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      6,
+      3,
+      4,
+      2
+    ],
+    [
+      13,
+      2,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "Una placa al sostre, i una sota el voladís que la hi aguantaria."
+  ],
+  "nota": "Al revés de l'anterior: una caixa al racó del sostre, on el voladís l'aguanta quan la gravetat torna avall, i l'altra a la placa de terra.",
+  "mapa": [
+    "##################",
+    "#...#p.....g.....#",
+    "#..D####.........#",
+    "#..D.............#",
+    "#..D.............#",
+    "#..D.............#",
+    "#..D.............#",
+    "#..D.............#",
+    "X..D....b.p...b.gS",
+    "##################"
+  ]
+}

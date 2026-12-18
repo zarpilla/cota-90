@@ -1,0 +1,38 @@
+{
+  "nom": "Una a dalt i una a baix",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      5,
+      2,
+      4,
+      2
+    ]
+  ],
+  "frases": [
+    "Dues caixes: una ha de quedar a baix, i l'altra a dalt."
+  ],
+  "nota": "Una caixa sota el voladís de terra i l'altra al racó del sostre: cadascuna s'hi queda encallada quan la gravetat va cap a l'altra banda.",
+  "mapa": [
+    "###############",
+    "#..D....g..p#.#",
+    "#..D....####..#",
+    "#..D..........#",
+    "#..D..........#",
+    "#..D..........#",
+    "#..D###.......#",
+    "X..Dp...b..b.gS",
+    "###############"
+  ]
+}
