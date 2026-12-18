@@ -39,7 +39,7 @@ export interface Estat {
   jo: Jo;
 }
 export type Manera = 'terra' | 'aire' | 'neda' | 'enfila' | 'flota' | 'escala' | 'fora';
-export interface Jo { x: number; y: number; vt: number; vn: number; manera: Manera; cara: 1 | -1; aire: number; demanat: number; forca: number; empeny: boolean; /** La caixa que empeny (id), o -1. */ duu: number; trepitja: number[]; enf: { k: number; dura: number; de: [number, number]; a: [number, number]; cantell: number; alt: number } | null }
+export interface Jo { x: number; y: number; vt: number; vn: number; manera: Manera; cara: 1 | -1; aire: number; demanat: number; forca: number; empeny: boolean; /** La caixa que empeny (id), o -1. */ duu: number; /** Acaba d'entrar al tram amb la fletxa premuda: no empeny res fins que la deixi anar. */ entra?: boolean; trepitja: number[]; enf: { k: number; dura: number; de: [number, number]; a: [number, number]; cantell: number; alt: number } | null }
 export interface Entrada { dx: number; dy: number; salta: boolean; usa: boolean }
 export interface Fet { que: 'ascensor' | 'palanca' | 'salt' | 'terra' | 'terraFort' | 'enfila' | 'xap' | 'cop' | 'despren' | 'empeny' | 'porta' | 'tram' | 'fora' | 'caixa' | 'fi' | 'aigua'; x: number; y: number; f: number }
 
@@ -77,9 +77,9 @@ export class Mon {
 
   /** Tot com al principi d'un tram (els d'abans, com si ja s'hi hagués passat). */
   /** Li ha caigut una caixa al cap (fins que torna a començar). */
-  aixafada = false;
+  aixafada = false; /** La caixa que li ha caigut al cap: acaba de caure-hi a sobre, perquè es vegi què ha passat. */ private aixafa: { b: number; fet: number } | null = null;
   comenca(t: number): void {
-    this.aixafada = false;
+    this.aixafada = false; this.aixafa = null;
     const T = this.trams[t], [ex, ey] = T.entrada, g = T.g; let id = 0;
     const blocs: Bloc[] = []; this.trams.forEach((q, i) => q.caixes.forEach((c) => blocs.push({ id: id++, o: false, t: i, c: [...c], x: c[0] + 0.5, y: c[1] + 0.5, v: 0, emp: 0, vp: 0 })));
     this.e = { t, g: this.trams.map((q) => q.g), blocs, fora: [], aigua: this.trams.map((q, i) => ({ y: q.tanc ? this.metaAigua(i, q.g) : 0, v: 0 })), asc: this.trams.map((q) => ({ y: q.ascensor?.ya ?? 0, v: 0, k: 0, fet: false })),
@@ -89,7 +89,7 @@ export class Mon {
     this.portaOberta = this.trams.map(() => false); this.fets = [];
   }
   copia(): Estat { return structuredClone(this.e); }
-  posa(e: Estat): void { this.e = structuredClone(e); this.fets = []; this.aixafada = false; this.portaOberta = this.trams.map((_, i) => this.premuda(i)); }
+  posa(e: Estat): void { this.e = structuredClone(e); this.fets = []; this.aixafada = false; this.aixafa = null; this.portaOberta = this.trams.map((_, i) => this.premuda(i)); }
 
   get g(): G { return this.e.g[this.e.t]; }
   lletra(x: number, y: number): string { return this.celles.get(this.clau(x, y))?.c ?? ' '; }
@@ -125,7 +125,7 @@ export class Mon {
 
   // --- El pas ---
   pas(dt: number, ent: Entrada): void {
-    const e = this.e, j = e.jo; if (j.manera === 'fora') return;
+    const e = this.e, j = e.jo; if (j.manera === 'fora') { this.cauAlCap(dt); return; }
     if (ent.usa && j.manera !== 'enfila') this.usa();
     this.mouAigua(dt); this.mouBlocs(dt); this.mouAscensors(dt); if ((j.manera as Manera) === 'fora') return;          // (una caixa li ha caigut al cap)
     const g = this.g; if (g < 0) this.flota(dt, ent); else if (j.manera === 'enfila') this.enfilant(dt, g as 0); else if (j.manera === 'escala') this.escalant(dt, ent, g as 0); else this.camina(dt, ent, g as 0);
@@ -134,7 +134,7 @@ export class Mon {
     const s = this.trams[e.t + 1], [cx, cy] = this.trams[e.t].cap;
     if (s && (cx ? Math.abs(j.y - s.entrada[1] - 0.5) < 0.6 : Math.abs(j.x - s.entrada[0] - 0.5) < 0.6) && (j.x - s.entrada[0] - 0.5) * cx + (j.y - s.entrada[1] - 0.5) * cy >= 0 && j.manera !== 'enfila') {
       const abans = g, vx = abans < 0 ? j.vt : COSTAT[abans][0] * j.vt - AVALL[abans][0] * j.vn, vy = abans < 0 ? j.vn : COSTAT[abans][1] * j.vt - AVALL[abans][1] * j.vn;
-      e.t++; this.gira(this.g, vx, vy, abans); this.fets.push({ que: 'tram', x: j.x, y: j.y, f: 1 });
+      e.t++; this.gira(this.g, vx, vy, abans); j.entra = true; this.fets.push({ que: 'tram', x: j.x, y: j.y, f: 1 });
     }
     const u = this.trams[this.trams.length - 1]; if (e.t === this.trams.length - 1 && (j.x - u.sortida[0] - 0.5) * u.cap[0] + (j.y - u.sortida[1] - 0.5) * u.cap[1] > 0.2 && Math.abs((j.x - u.sortida[0] - 0.5) * u.cap[1]) + Math.abs((j.y - u.sortida[1] - 0.5) * u.cap[0]) < 0.7) this.fets.push({ que: 'fi', x: j.x, y: j.y, f: 1 });
     const T = this.trams[e.t]; if (j.x < T.ox - 3 || j.x > T.ox + T.W + 3 || j.y < T.oy - 2.5 || j.y > T.oy + T.H + 2.5) { j.manera = 'fora'; this.fets.push({ que: 'fora', x: j.x, y: j.y, f: 1 }); }
@@ -174,13 +174,18 @@ export class Mon {
       if (g < 0) continue;
       const [gx, gy] = AVALL[g], queda = dx * gx + dy * gy, nx = b.c[0] + gx, ny = b.c[1] + gy;
       const buit = !this.tapat(nx, ny) && !e.blocs.some((q) => q !== b && q.c[0] === nx && q.c[1] === ny), ella = Math.abs(nx + 0.5 - j.x) < 0.5 + hx - 0.03 && Math.abs(ny + 0.5 - j.y) < 0.5 + hy - 0.03, lliure = buit && !ella;
-      if (queda < 0.02 + b.v * dt && buit && ella && j.manera !== 'fora') { j.manera = 'fora'; this.aixafada = true; this.fets.push({ que: 'caixa', x: j.x, y: j.y, f: 1 }); }          // (com a la 90: una caixa que cau i la troba a sota li cau al cap, i torna a començar)
+      if (queda < 0.02 + b.v * dt && buit && ella && j.manera !== 'fora') { j.manera = 'fora'; this.aixafada = true; this.aixafa = { b: b.id, fet: 0 }; this.fets.push({ que: 'caixa', x: j.x, y: j.y, f: 1 }); }          // (com a la 90: una caixa que cau i la troba a sota li cau al cap, i torna a començar)
       if (queda < 0.02 + b.v * dt && lliure) { b.c = [nx, ny]; }
       else if (queda <= E) { b.v = 0; continue; }
       b.v = Math.min(MAX_V, b.v + GRAV * dt); const p = b.v * dt, falta = (b.c[0] + 0.5 - b.x) * gx + (b.c[1] + 0.5 - b.y) * gy;
       if (p >= falta) { b.x = b.c[0] + 0.5; b.y = b.c[1] + 0.5; const f = b.v; if (f > 1.5) this.fets.push({ que: 'cop', x: b.x, y: b.y, f }); b.v = 0; } else { b.x += gx * p; b.y += gy * p; }
     }
     e.blocs = e.blocs.filter((b) => { const T = this.trams[b.t]; return b.y > T.oy - 7 && b.y < T.oy + T.H + 7 && b.x > T.ox - 9 && b.x < T.ox + T.W + 9; });
+  }
+  /** La caixa que l'ha aixafada cau fins al cap d'ella (que s'ajup): mitja casella, i un cop. */
+  private cauAlCap(dt: number): void {
+    const q = this.aixafa, b = q && this.e.blocs.find((c) => c.id === q.b); if (!q || !b || q.fet >= 0.45) return; const [gx, gy] = AVALL[max0(this.e.g[b.t])];
+    b.v = Math.min(MAX_V, b.v + GRAV * dt); const p = Math.min(b.v * dt, 0.45 - q.fet); q.fet += p; b.x += gx * p; b.y += gy * p; if (q.fet >= 0.45) { this.fets.push({ que: 'cop', x: b.x, y: b.y, f: Math.max(4, b.v) }); b.v = 0; }
   }
   /** On és el terra d'un ascensor o d'una plataforma que va de costat: d'on a on, i a quina alçada. `p`: on és, al llarg del seu camí. */
   private terraAsc(q: Ascensor, p: number): [number, number, number] { return q.hor ? [p, p + q.hor.w, q.hor.y] : [q.x0, q.x1, p]; }
@@ -217,11 +222,12 @@ export class Mon {
     const e = this.e, j = e.jo, R = COSTAT[g], D = AVALL[g], [hx, hy] = this.mides(g), d = Math.max(-1, Math.min(1, ent.dx * R[0] + ent.dy * R[1]));
     const w = this.aigua(g), neda = !!w && w.fons > DINS - 0.08; j.empeny = false;
     if (ent.salta) j.demanat = ABANS; j.demanat = Math.max(0, j.demanat - dt);
-    if (Math.abs(d) > 0.1) j.cara = d > 0 ? 1 : -1;
+    if (Math.abs(d) > 0.1) j.cara = d > 0 ? 1 : -1; else j.entra = false;
     const u = -(ent.dx * D[0] + ent.dy * D[1]); if (!neda && (u > 0.5 || (u < -0.5 && j.manera === 'aire')) && this.escala(j.x, j.y)) { j.manera = 'escala'; j.vt = j.vn = 0; j.empeny = false; j.duu = -1; j.trepitja = this.deixaTot(j.trepitja); return; }
     if (neda && j.manera !== 'neda') { if (j.manera === 'aire') this.fets.push({ que: 'xap', x: j.x, y: j.y, f: Math.abs(j.vn) }); j.manera = 'neda'; } else if (!neda && j.manera === 'neda') j.manera = 'aire';
-    if (Math.abs(d) > 0.1 && (j.demanat > 0 || neda || (j.manera === 'aire' && j.vn < 4)) && this.provaEnfilar(d > 0 ? 1 : -1, g, neda)) return;
-    const vel = neda ? 1.8 : VEL; j.vt += (d * vel - j.vt) * Math.min(1, dt * (neda ? 5 : j.manera === 'terra' ? ACC : ACC_AIRE));
+    const cap = Math.abs(d) > 0.1 ? d : j.manera === 'aire' && Math.abs(j.vt) > 0.8 ? Math.sign(j.vt) : 0;          // (a l'aire, si ha deixat anar la fletxa però encara hi va, també s'hi agafa)
+    if (cap && (j.demanat > 0 || neda || (j.manera === 'aire' && j.vn < 4)) && this.provaEnfilar(cap > 0 ? 1 : -1, g, neda)) return;
+    const vel = neda ? 1.8 : VEL; if (j.manera !== 'aire' || Math.abs(d) > 0.1) j.vt += (d * vel - j.vt) * Math.min(1, dt * (neda ? 5 : j.manera === 'terra' ? ACC : ACC_AIRE));          // (a l'aire, sense fletxa, no es frena: el salt fa el que havia de fer)
     j.aire = j.manera === 'terra' ? 0 : j.aire + dt;
     if (j.demanat > 0 && j.aire < COIOT && !neda) { j.vn = SALT; j.manera = 'aire'; j.aire = COIOT; j.demanat = 0; this.fets.push({ que: 'salt', x: j.x, y: j.y, f: 1 }); }
     if (neda) { const falta = w!.fons - DINS; j.vn += (Math.min(1, falta) * 30 - (j.vn - w!.v * 0.6) * 6) * dt; j.vn = Math.max(-7, Math.min(5, j.vn)); } else j.vn = Math.max(-MAX_V, j.vn - GRAV * dt);
@@ -234,7 +240,7 @@ export class Mon {
       else if (!tx.length) { j.x += R[0] * pt; j.y += R[1] * pt; j.forca = 0; }
       else {
         const b = tx.length === 1 ? tx[0][4] : undefined, s = pt > 0 ? 1 : -1;
-        if (b && j.manera === 'terra' && d * s > 0.5) { j.empeny = true; j.forca += dt; j.vt = 0; if (j.forca > ESPERA && !b.emp && !b.v && this.potAnar(b, s, g)) { j.duu = b.id; this.arrenca(b, s, g); this.segueix(d, g, hx, hy, ja, dt); } }
+        if (b && j.manera === 'terra' && d * s > 0.5 && !j.entra) { j.empeny = true; j.forca += dt; j.vt = 0; if (j.forca > ESPERA && !b.emp && !b.v && this.potAnar(b, s, g)) { j.duu = b.id; this.arrenca(b, s, g); this.segueix(d, g, hx, hy, ja, dt); } }
         else { j.vt = 0; j.forca = 0; }
       }
     }
