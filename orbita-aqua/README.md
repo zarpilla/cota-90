@@ -68,4 +68,5 @@ o una frase que canvia: `npm run textos` diu què falta.
 ## Codi
 
 `src/mon.ts`, les regles, sense dibuix; `src/vista.ts`, el dibuix; `src/main.ts`, tecles i desfer; `eines/comprova.ts`, el
-comprovador, que fa servir les mateixes regles. Llicències de textures, lletres i sons: `public/LLICENCIES.txt`.
+comprovador, que fa servir les mateixes regles. La persona i el so són de Resclosa 90, al mateix repo (`../src/comu.ts`, que
+es fa servir com a `@resclosa/comu.ts`): si s'hi toca res, `npm run prova` a l'arrel del repo. Llicències de textures, lletres i sons: `public/LLICENCIES.txt`.

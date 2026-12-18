@@ -1,9 +1,9 @@
 /**
- * El que Resclosa 90 comparteix amb l'Orbital Aqua (../orbita, que ho importa d'aquí): la persona (l'Iri i la Vet, amb tots els
+ * El que Resclosa 90 comparteix amb l'Orbital Aqua (orbita-aqua/, al mateix repo, que ho importa d'aquí): la persona (l'Iri i la Vet, amb tots els
  * seus moviments) i el so. Les regles de cada joc, no: són massa diferents.
  *
  * Abans de canviar res del que surt d'aquí: `npm run prova` (també el fa la CI abans de publicar). Compara els posats de la
- * persona amb els aprovats; si el canvi és volgut, `npm run prova -- --aprova`. I després, a ../orbita, `npm run build`.
+ * persona amb els aprovats; si el canvi és volgut, `npm run prova -- --aprova`. I després, a orbita-aqua/, `npm run build`.
  */
 export { Persona, type Gest, type Posat } from './persona.ts';
 export { So } from './so.ts';

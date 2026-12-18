@@ -6,6 +6,11 @@ Joc de puzles de pantalla fixa al món d'Aigua Verne i Vesper: 2D per jugar, dio
 separat en una resclosa de la Kessel ([guio/argument.md](guio/argument.md)). Són 90 sales en nou capítols, i entre l'un i
 l'altre, una escena muda a la portada.
 
+Al mateix repo, a [orbita-aqua/](orbita-aqua/README.md), hi ha l'**Orbital Aqua**, el joc que la segueix (de costat, amb la
+gravetat que es gira). Cada joc té el seu `package.json`, la seva build i les seves regles; comparteixen el que es veu i se
+sent ([src/comu.ts](src/comu.ts): la persona i el so). La CI només publica la 90, i només quan canvia la 90: un canvi que
+només toca `orbita-aqua/` no la torna a publicar.
+
 ```bash
 npm install
 npm run dev          # http://localhost:5195  (la portada; ?sala=1-03 obre una sala; ?demo el joc es juga sol; ?escenes, la llista de les obertures i els finals de capítol, i ?escenes=4-final, només aquella (?escenes=1-2 … 7-8, les noves); ?ambient=alba la vesteix diferent)
