@@ -1,0 +1,65 @@
+# Compila Orbital Aqua i el puja a malaherbasoft.cat/orbital-aqua/ (sense enllaçar des de la web), com fa publica.yml amb la 90.
+# La CI del web (repo malaherbasoft) exclou /orbital-aqua/ del seu rsync --delete.
+#
+# Secrets del repo (els mateixos que publica.yml): DEPLOY_SSH_KEY, DEPLOY_KNOWN_HOSTS i DEPLOY_TARGET.
+# Cada push a main que toqui l'Orbital o el mòdul comú (src/) el publica. Si el missatge del commit conté [skip deploy], no es publica.
+name: Publica Orbital Aqua
+
+on:
+  push:
+    branches: [main]
+    paths: ['orbita-aqua/**', 'src/**', 'package*.json', '.github/workflows/publica-orbita.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# El mateix grup que la 90: les dues CI no pugen alhora.
+concurrency:
+  group: publica
+  cancel-in-progress: false
+
+jobs:
+  publica:
+    if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[skip deploy]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            orbita-aqua/package-lock.json
+
+      # El mòdul comú (../src) fa servir les dependències de l'arrel; si un tram no té solució, no es publica res
+      - name: Comprova els trams i compila
+        run: |
+          npm ci --no-audit --no-fund
+          cd orbita-aqua
+          npm ci --no-audit --no-fund
+          npm run comprova
+          npm run build
+          test -s dist/index.html
+
+      - name: Configura SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          test -n "$SSH_KEY" || { echo 'Falten els secrets DEPLOY_* al repo'; exit 1; }
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Puja el joc
+        env:
+          DEPLOY_TARGET: ${{ secrets.DEPLOY_TARGET }}
+        run: |
+          test -n "$DEPLOY_TARGET" || { echo 'Falta el secret DEPLOY_TARGET'; exit 1; }
+          rsync -rlz --delete --delay-updates --checksum --chmod=D755,F644 \
+            -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes" \
+            orbita-aqua/dist/ "$DEPLOY_TARGET:orbital-aqua/"
