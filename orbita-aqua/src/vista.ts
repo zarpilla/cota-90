@@ -56,7 +56,7 @@ export class Vista {
   private u = { uU: { value: new THREE.Vector2(0, 1) }, uRect: { value: new THREE.Vector4() }, uK: { value: 1 }, t: { value: 0 } };
   private pal: (Activador & { i: number; p: Palanca })[] = []; private llums: { o: THREE.Group; i: number; a: number; v: number; x: number; y: number }[] = []; private focus: THREE.PointLight[] = []; private sol!: THREE.DirectionalLight;
   private fragils = new Map<number, THREE.Object3D>(); private blocs = new Map<number, THREE.Object3D>(); private portes: { o: THREE.Object3D; i: number }[] = []; private plaques: { m: Std; i: number; tapa: THREE.Object3D | null; x: number; y: number; fil: Std; halos: THREE.Sprite[]; pols: THREE.Sprite[]; xa: number; xb: number; k: number }[] = []; private aigues: { i: number; peces: THREE.Mesh[]; u: Record<string, { value: number }> }[] = [];
-  private etiquetes: { o: THREE.Mesh; i: number }[] = []; private cami!: THREE.InstancedMesh; private gotes!: Gotes; private pols!: Gotes; private espurnes!: Gotes; private motes!: THREE.Points; private motesTram = -1;
+  private etiquetes: { o: THREE.Mesh; i: number }[] = []; private cami!: THREE.InstancedMesh; private gotes!: Gotes; private pols!: Gotes; private espurnes!: Gotes; private bufs: { o: THREE.Sprite; vx: number; vy: number; k: number; dura: number; mida: number; op: number }[] = []; private motes!: THREE.Points; private motesTram = -1;
   private mats!: Record<'ferro' | 'caixa' | 'fragil' | 'viu' | 'ferroC' | 'porta' | 'llumP', Std>;
   private ascs: { i: number; o: THREE.Group; cables: THREE.Mesh[]; dalt: number; hor: number }[] = []; private portesT: { o: THREE.Object3D; l: THREE.Mesh; i: number; x: number; y: number; vert: boolean; k: number }[] = []; private fantasma: THREE.Object3D[] = []; private caixaN: () => THREE.Group = () => new THREE.Group(); private fragilN: () => THREE.Group = () => new THREE.Group();
 
@@ -267,6 +267,7 @@ export class Vista {
     // --- Pols que cau cap on cau tot, gotes, espurnes i el camí fet ---
     { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(220 * 3), 3)); this.motes = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.06, map: halo, color: '#a8dcff', transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending })); this.motes.frustumCulled = false; E.add(this.motes); }
     this.gotes = new Gotes(500, '#bfe6ee', halo); this.pols = new Gotes(160, '#9aa2a6', halo); this.espurnes = new Gotes(120, '#ffc46a', halo, true); E.add(this.gotes.punts, this.pols.punts, this.espurnes.punts);
+    this.bufs = []; for (let i = 0; i < 24; i++) { const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: halo, color: '#ddd5c6', transparent: true, opacity: 0, depthWrite: false })); o.visible = false; o.renderOrder = 7; E.add(o); this.bufs.push({ o, vx: 0, vy: 0, k: 1, dura: 1, mida: 0.3, op: 0.2 }); }      // (la pols que aixequen els peus, com a la 90)
     this.cami = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshBasicMaterial({ color: '#ffb04a', toneMapped: false, depthTest: false, transparent: true }), 6000); this.cami.count = 0; this.cami.frustumCulled = false; this.cami.renderOrder = 11; E.add(this.cami);
     this.ajunta(marc); this.jo = persona; persona.realca(0.9); persona.trepitja = (k) => this.trepitja(k); this.suport.add(persona.grup); E.add(this.suport);
   }
@@ -287,8 +288,19 @@ export class Vista {
     this.ull.x = j.x; this.ull.y = j.y; for (const p of this.portes) p.o.userData.k = this.m.oberta(p.i) ? 1 : 0;
   }
 
+  /** Una mica de pols a terra, als peus de qui és a (x, y), amb la gravetat que hi ha: `quant`, de 0 a 1 (com a la 90). */
+  polseguera(x: number, y: number, quant: number, ample = 0.5): void {
+    const g = max(0, this.m.g), D = AVALL[g], R = COSTAT[g], a = Math.random;
+    for (let i = 0; i < Math.ceil(2 + quant * 5); i++) {
+      const b = this.bufs.find((q) => q.k >= 1); if (!b) return; const s = a() < 0.5 ? -1 : 1, sv = s * (0.3 + a() * 0.9) * (0.4 + quant), uv = 0.1 + a() * 0.35 * quant, d = s * ample * a();
+      b.k = 0; b.dura = 0.5 + a() * 0.5; b.mida = 0.34 + quant * 0.5; b.op = 0.3 + quant * 0.4; b.vx = R[0] * sv - D[0] * uv; b.vy = R[1] * sv - D[1] * uv; b.o.visible = true;
+      b.o.position.set(x + D[0] * 0.44 + R[0] * d, y + D[1] * 0.44 + R[1] * d, -0.3 + a() * 0.9); b.o.material.opacity = 0;
+    }
+  }
+
   fet(f: Fet): void {
     const a = Math.random, g = this.m.g;
+    if (f.que === 'salt') this.polseguera(f.x, f.y, 0.3, 0.15); if (f.que === 'terra' || f.que === 'terraFort') this.polseguera(f.x, f.y, min(1, f.f * 0.09), 0.2);
     if (f.que === 'palanca') { this.tremola = 0.35; for (let i = 0; i < 24; i++) this.espurnes.tira(f.x, f.y, -0.4, (a() - 0.5) * 4, (a() - 0.5) * 4, 0.3 + a() * 0.4, 0.08, g); }
     if (f.que === 'cop' || f.que === 'terraFort') { const D = AVALL[max(0, g)], R = COSTAT[max(0, g)]; if (f.que === 'cop') this.tremola = min(0.3, f.f * 0.02); for (let i = 0; i < 14; i++) { const s = (a() - 0.5) * 2; this.pols.tira(f.x + D[0] * 0.45 + R[0] * s * 0.4, f.y + D[1] * 0.45 + R[1] * s * 0.4, 0.2, R[0] * s * 1.6 - D[0] * a() * 0.6, R[1] * s * 1.6 - D[1] * a() * 0.6, 0.5 + a() * 0.4, 0.2, g, 1); } }
     if (f.que === 'empeny') { const D = AVALL[max(0, g)], R = COSTAT[max(0, g)]; for (let i = 0; i < 10; i++) { const s = -f.f * (0.3 + a() * 0.4); this.pols.tira(f.x + D[0] * 0.47 + R[0] * s * 0.6, f.y + D[1] * 0.47 + R[1] * s * 0.6, 0.1 + a() * 0.4, R[0] * s * 1.2 - D[0] * a() * 0.3, R[1] * s * 1.2 - D[1] * a() * 0.3, 0.4 + a() * 0.4, 0.14, g, 1); } }
@@ -331,7 +343,8 @@ export class Vista {
     for (const w of this.aigues) { const q = m.trams[w.i].tanc!, s = e.aigua[w.i]; w.u.a.value = max(q.y0, s.y - q.gruix / 2); w.u.b.value = min(q.y1, s.y + q.gruix / 2); w.u.mou.value += (min(1, abs(s.v) / 5) - w.u.mou.value) * pas(s.v ? 6 : 0.9); if (abs(s.v) > 2) for (let i = 0; i < 5; i++) this.gotes.tira(q.x0 + a() * (q.x1 - q.x0), s.y - (Math.sign(s.v) * q.gruix) / 2, FONS + a() * 3, (a() - 0.5) * 1.5, s.v * 0.5, 0.6, 0.12, e.g[w.i]); }
     // la pols, cap on cau tot
     { const p = this.motes.geometry.attributes.position, D = g < 0 ? [0, 0] : AVALL[g], nou = this.motesTram !== e.t; this.motesTram = e.t; for (let i = 0; i < p.count; i++) { let x = p.getX(i), y = p.getY(i); if (nou) { x = T.ox + 1 + a() * (T.W - 2); y = T.oy + 1 + a() * (T.H - 2); p.setZ(i, FONS + a() * 2.8); } const v = 0.5 + (i % 7) * 0.16; x += (D[0] * v + sin(t + i) * 0.08) * dt; y += (D[1] * v + cos(t * 0.8 + i) * 0.08) * dt; const w = T.W - 2, h = T.H - 2; x = T.ox + 1 + ((((x - T.ox - 1) % w) + w) % w); y = T.oy + 1 + ((((y - T.oy - 1) % h) + h) % h); p.setX(i, x); p.setY(i, y); } p.needsUpdate = true; }
-    const ph = innerHeight * this.renderer.getPixelRatio() * 2.15; this.gotes.pinta(dt, ph); this.pols.pinta(dt, ph); this.espurnes.pinta(dt, ph);
+    const ph = innerHeight * this.renderer.getPixelRatio() * 2.15; this.gotes.pinta(dt, ph); this.pols.pinta(dt, ph);
+    for (const b of this.bufs) { if (b.k >= 1) { b.o.visible = false; continue; } b.k += dt / b.dura; b.vx *= 1 - dt * 3; b.vy *= 1 - dt * 3; b.o.position.x += b.vx * dt; b.o.position.y += b.vy * dt; b.o.scale.setScalar(b.mida * (0.5 + b.k * 1.6)); b.o.material.opacity = b.op * sin(min(1, b.k) ** 0.6 * PI); } this.espurnes.pinta(dt, ph);
 
     // --- La càmera ---
     this.sala = max(0, this.sala - dt); const q = this.ull, as = this.cam.aspect, k = pas(this.mapa || this.mapaK > 0.02 ? 1.9 : 3), w0 = this.tot; this.mapaK += ((this.mapa ? 1 : 0) - this.mapaK) * pas(2.4); this.tremola = max(0, this.tremola - dt);
