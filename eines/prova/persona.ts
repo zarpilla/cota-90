@@ -29,6 +29,7 @@ const MOVIMENTS: [nom: string, segons: number, gest: (t: number) => Partial<Gest
   ['la veuen', 1, () => ({ mal: 'vista' })],
   ['porta', 1.2, (t) => ({ rumb: Math.PI, z: -t })],
   ['fusible', 1.5, (t) => ({ fusible: true, x: 1.4 * t })],
+  ['escala de mà', 2.5, (t) => ({ terra: false, rumb: Math.PI, escala: t < 2 ? 4 * t : 8 })],      // (l'Orbital Aqua)
   ['escena', 1, () => ({ actua: { E: [0.6, 1.1, 0.2], D: [-0.2, 0.4, 0.1], cap: [0.2, 0.4], tronc: [0.1, 0] } })],
   ['espera', 70, () => ({ espera: true })],                 // (fa gestos a l'atzar, i s'asseu)
 ];
@@ -36,10 +37,10 @@ const MOVIMENTS: [nom: string, segons: number, gest: (t: number) => Partial<Gest
 const atzar = (llavor: number) => { let l = llavor; return () => { l = (l * 1664525 + 1013904223) % 4294967296; return l / 4294967296; }; };
 const q = new THREE.Quaternion(), arrodoneix = (v: number) => Math.round(v * 1000) / 1000;
 async function prova(qui: string): Promise<Record<string, number[][]>> {
-  const p = await Persona.carrega(qui), ossos: THREE.Object3D[] = []; p.grup.traverse((o) => { if (o instanceof THREE.Bone) ossos.push(o); });
   const r: Record<string, number[][]> = {};
-  MOVIMENTS.forEach(([nom, segons, gest], i) => {
-    Math.random = atzar(1000 + i);
+  for (const [nom, segons, gest] of MOVIMENTS) {      // (cada moviment, amb una persona nova: no n'hi passa res d'un a l'altre)
+    const p = await Persona.carrega(qui), ossos: THREE.Object3D[] = []; p.grup.traverse((o) => { if (o instanceof THREE.Bone) ossos.push(o); });
+    Math.random = atzar([...nom].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1e6, 7));      // (l'atzar va amb el nom: afegir un moviment no en canvia cap altre)
     const g = (t: number): Gest => ({ ...quieta, ...gest(t) }); p.teletransporta(g(0)); r[nom] = [];
     for (let f = 0; f <= segons * FPS; f++) {
       p.anima(g(f / FPS), 1 / FPS);
@@ -49,7 +50,7 @@ async function prova(qui: string): Promise<Record<string, number[][]>> {
       const m = ossos[0].getWorldPosition(new THREE.Vector3()); fila.push(m.x, m.y, m.z);
       r[nom].push(fila.map(arrodoneix));
     }
-  });
+  }
   return r;
 }
 const sortida = document.getElementById('resultat')!;

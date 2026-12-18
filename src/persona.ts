@@ -21,6 +21,7 @@ export interface Gest {
   duta?: number;                                                    // quant l'ha moguda de costat el que trepitja: això no ho ha caminat
   espera: boolean;                                                  // és la que s'espera: fa gestos més sovint
   penja?: number;                                                   // penjada d'una barra: a quina alçada la té, des dels peus
+  escala?: number;                                                  // pujant una escala de mà: on té els peus, en esglaons (un cada quart de casella; un enter, arran d'un). Ho fa servir l'Orbital Aqua
   ajupida?: 'escala' | 'ma';                                        // agenollada: fa d'esglaó, o allarga la mà cap avall
   fusible?: boolean;                                                // en porta un a la mà
   agafa?: { x: number; y: number; k: number; estira: number; tira: boolean };   // enfilant-se amb ajuda: on s'agafen les mans; la de dalt tira enrere
@@ -68,6 +69,7 @@ function cos2(s: number): number { return Math.cos(s * 2.4) * 0.35; }
 type Os = { os: THREE.Bone; repos: THREE.Quaternion; pare: THREE.Quaternion; inv: THREE.Quaternion };
 const X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1);
 const X1 = new THREE.Vector3(), D = new THREE.Quaternion(), T = new THREE.Quaternion();
+const ESGLAO = 0.25;                                               // (a l'escala de mà, d'un esglaó a l'altre)
 const MALUC = 0.49, TURMELL = 0.065, CUIXA = 0.221, CAMA = 0.206, BRAC = 0.1475, AVANT = 0.175;
 const PASSA_MANS = 0.3;                // quant avança cada mà (del cos)
 const suau = (a: number, b: number, v: number, dt: number) => a + (b - a) * (1 - Math.exp(-v * dt));
@@ -108,7 +110,7 @@ export class Persona {
   sona: (gest: string) => void = () => {};
   calla: () => void = () => {};
   // Penjada: quant hi és, el balanceig (angle i velocitat), quant cedeixen els braços, i per on van les mans
-  private penja = 0; private pendol = 0; private pendolV = 0; private cedeix = 0; private cedeixV = 0; private mans = 0; private barra = 1; private fusible: THREE.Group | null = null;
+  private esc = 0; private escU = 0; private penja = 0; private pendol = 0; private pendolV = 0; private cedeix = 0; private cedeixV = 0; private mans = 0; private barra = 1; private fusible: THREE.Group | null = null;
   private trena = [0, 0, 0, 0]; private trenaV = [0, 0, 0, 0];
 
   private pells = new Set<THREE.MeshStandardMaterial>();
@@ -170,10 +172,10 @@ export class Persona {
     const v = Math.abs(this.vel), mou = g.terra && v > 0.25 && !g.vora;          // (a la vora d'una plataforma que es mou, no camina)
     if (g.terra && !this.terraAbans) this.ajup = this.puja > 0.3 ? 0.5 : min(1.5, 0.3 + abs(this.vyAbans) * 0.13);
     if (!g.terra && this.terraAbans && g.vy > 2) this.salta = this.salta > 0.5 ? 0 : 1;
-    if (g.puja) this.ultimaPuja = g.puja;
-    const a = (k: 'prep' | 'puja' | 'esforc' | 'g' | 'corre' | 'push' | 'aire' | 'cau' | 'balanc' | 'ma' | 'ofega' | 'alto' | 'vora' | 'penja' | 'agen' | 'allarga', meta: number, r = 16) => { this[k] = suau(this[k], meta, r, dt); return this[k]; };
+    if (g.puja) this.ultimaPuja = g.puja; if (g.escala !== undefined) this.escU = g.escala;
+    const a = (k: 'prep' | 'puja' | 'esforc' | 'g' | 'corre' | 'push' | 'aire' | 'cau' | 'balanc' | 'ma' | 'ofega' | 'alto' | 'vora' | 'penja' | 'agen' | 'allarga' | 'esc', meta: number, r = 16) => { this[k] = suau(this[k], meta, r, dt); return this[k]; };
     const corre = a('corre', mou && !g.empeny ? Math.min(1, v / 2.6) : 0), push = a('push', g.empeny ? 1 : 0, 13);
-    const penja = this.pesa(g, velAbans, dt), aire = a('aire', g.terra || g.puja || g.penja ? 0 : 1, 20), cau = a('cau', !g.terra && !g.puja && !g.penja && g.vy < -1 ? 1 : 0, 9), ofega = a('ofega', g.mal === 'aigua' ? 1 : 0, 6), alto = a('alto', g.mal === 'vista' ? 1 : 0, 14);
+    const penja = this.pesa(g, velAbans, dt), esc = a('esc', g.escala !== undefined ? 1 : 0, 14), aire = a('aire', g.terra || g.puja || g.penja || g.escala !== undefined ? 0 : 1, 20), cau = a('cau', !g.terra && !g.puja && !g.penja && g.escala === undefined && g.vy < -1 ? 1 : 0, 9), ofega = a('ofega', g.mal === 'aigua' ? 1 : 0, 6), alto = a('alto', g.mal === 'vista' ? 1 : 0, 14);
     const ma = a('ma', g.toca && g.terra ? 1 : 0, 14), vora = a('vora', g.vora && !g.ajupida ? 1 : 0, 10), agen = a('agen', g.ajupida ? 1 : 0, g.ajupida ? 13 : 10), allarga = a('allarga', g.ajupida === 'ma' ? 1 : 0, 10);
     // A la vora: se'n va cap al buit, es fa enrere fins que torna a tenir els peus a lloc i, al cap d'un parell de segons, es calma
     if (g.vora) { this.buit = g.vora; this.voraT = vora < 0.05 ? 0 : this.voraT + dt; }
@@ -232,6 +234,7 @@ export class Persona {
         const s = n === 'E' ? 1 : -1, pd = sin(this.mans * 2 * PI) * s * min(1, v / 1.2) * 0.07;
         x += (0.015 + s * 0.02 + pd - this.pendolV * 0.035 - x) * penja; y += (0.035 + abs(pd) * 0.5 + (s > 0 ? 0.03 : 0) - y) * penja; r += (-0.75 - r) * penja;
       }
+      if (esc > 0.01) { const l = this.esglao(n === 'E' ? 0 : 1); x += (0.13 - x) * esc; y += (l / ESCALA - y) * esc; r += (0.05 - r) * esc; }     // (a l'escala de mà: cada peu, d'esglaó en esglaó)
       if (agen > 0.01) { const dr = n === 'D'; x += ((dr ? -0.2 : 0.15) - x) * agen; y += ((dr ? 0.02 : 0) - y) * agen; r += ((dr ? -1.1 : 0) - r) * agen; }      // (un genoll a terra)
       const xut = ofega * Math.sin(this.t * 14 + (n === 'E' ? 0 : Math.PI)) * 0.12;
       const [c, g2] = dosOssos(x + xut, MALUC - TURMELL - baixa - y, CUIXA, CAMA, 1);
@@ -277,6 +280,7 @@ export class Persona {
         const on = q * PASSA_MANS * k + (n === 'E' ? 0.05 : -0.05) * (1 - k);
         const [B, C] = dosOssos(on, espatlla - this.barra / ESCALA - this.cedeix * penja + alt * k, BRAC, AVANT, -1); mescla(penja, B + inclina, C, 0.03);
       }
+      if (esc > 0.01) { const [B, C] = dosOssos(0.27, espatlla - (this.esglao(n === 'E' ? 1 : 0) + 3 * ESGLAO) / ESCALA, BRAC, AVANT, -1); mescla(esc, B + inclina, C, 0.1); }      // (i cada mà, tres esglaons més amunt, amb el peu de l'altre costat)
       if (g.fusible && n === 'D' && !g.empeny && !g.puja) mescla(1 - max(prep, ma, aire, vora) * 0.8, 0.12 + corre * osc * 0.25, 1.25, 0.12);     // (el porta davant, a la vista)
       if (agen > 0.01) mescla(agen, inclina + (n === 'D' ? 0.55 + 0.1 * allarga : 0.35), 0.35 - 0.25 * (n === 'D' ? allarga : 0), 0.08);      // (les mans, al genoll de davant; o la dreta, cap avall)
       if (ag && ag.k > 0.01 && (ag.tira || n === 'D')) {              // agafades de la mà: la de baix, amb una; la de dalt, amb totes dues
@@ -317,6 +321,9 @@ export class Persona {
       if (te) { const m = this.ossos.get('maD')!.os; this.grup.updateMatrixWorld(true); m.getWorldPosition(X1); this.cos.worldToLocal(X1); this.clau.position.copy(X1); this.clau.position.y += 0.05 + (vol > 0.01 ? 4 * vol * (1 - vol) * 0.42 : 0); this.clau.rotation.set(0, PI / 2, vol > 0.01 ? vol * PI * 4 : 0); }
     }
   }
+  /** A l'escala de mà: a quina alçada té un peu (`o` = 0) o l'altre (1), sobre els seus peus. Es queda en un esglaó mentre el cos en puja
+   *  un, i llavors passa al de dos més amunt. */
+  private esglao(o: number): number { const c = (this.escU + o) / 2, f = c - Math.floor(c), k = f < 0.5 ? 0 : (f - 0.5) * 2, s = k * k * (3 - 2 * k); return ESGLAO * (-2 * f + 2 * s + 1) + Math.sin(PI * s) * 0.05; }
   /** Penjada: el cos es gronxa segons com hi ha arribat i com avança, i els braços cedeixen amb el pes. Torna quant hi és (0..1). */
   private pesa(g: Gest, velAbans: number, dt: number): number {
     if (g.penja) {
