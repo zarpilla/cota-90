@@ -27,7 +27,7 @@ const premudes = new Set<string>(); let salta = false, usa = false;
 addEventListener('keydown', (ev) => {
   so.desperta(); const k = ev.key.length === 1 ? ev.key.toLowerCase() : ev.key;
   if (k.startsWith('Arrow')) { ev.preventDefault(); premudes.add(k); }
-  else if (k === ' ') { ev.preventDefault(); if (!ev.repeat) salta = true; }
+  else if (k === ' ' || k === 'Enter') { ev.preventDefault(); if (!ev.repeat) salta = true; }
   else if (ev.repeat && k !== 'z') return;
   else if (k === 'e') usa = true;
   else if (k === 'z' || k === 'Backspace') desfes();

@@ -285,12 +285,19 @@ export class Mon {
     const cantell = Math.max(0.2, Math.min(...t.map((c) => { const q = R[0] ? (s * R[0] > 0 ? c[0] : c[1]) : s * R[1] > 0 ? c[2] : c[3]; return Math.abs(q - (R[0] ? j.x : j.y)); })));
     j.enf = { k: 0, dura: 0.28 + 0.34 * puja, de: [j.x, j.y], a, cantell, alt: puja }; j.manera = 'enfila'; j.demanat = 0; j.vt = 0; j.vn = 0; j.empeny = false; j.duu = -1; for (const k of j.trepitja) this.despren(k); j.trepitja = []; this.fets.push({ que: 'enfila', x: j.x, y: j.y, f: 1 }); return true;
   }
-  /** A l'escala vertical: amunt i avall, i de costat per sortir-ne. Espai per deixar-la anar. No se'n surt per dalt: s'atura amb els peus arran de la casella més alta, que és on hi ha la sortida. */
+  /** A l'escala vertical: amunt i avall, i de costat (o Espai) per sortir-ne on hi ha terra. No es deixa anar. No se'n surt per dalt: s'atura amb els peus arran de la casella més alta, que és on hi ha la sortida. */
   private escalant(dt: number, ent: Entrada, g: 0 | 1 | 2 | 3): void {
     const j = this.e.jo, R = COSTAT[g], D = AVALL[g], [hx, hy] = this.mides(g), d = ent.dx * R[0] + ent.dy * R[1], u = -(ent.dx * D[0] + ent.dy * D[1]);
-    if (ent.salta) { j.manera = 'aire'; j.vn = 0; return; }
-    if (Math.abs(d) > 0.1) j.cara = d > 0 ? 1 : -1; j.vt = Math.abs(d) > 0.1 ? d * 1.6 : 0; j.vn = Math.abs(u) > 0.1 ? u * VEL_ESC : 0;
     const prova = (x: number, y: number) => !this.caixes(x, y, hx, hy).length;
+    // sortir-ne cap a un costat on hi ha terra arran dels peus (a dalt de tot, o a baix): amb la fletxa d'aquell costat, o amb Espai (primer cap on mira); si no hi ha on sortir, Espai no fa res
+    const surt = (s: 1 | -1): boolean => {
+      const a: [number, number] = [j.x + R[0] * s * 0.75, j.y + R[1] * s * 0.75];
+      if (!prova(a[0], a[1]) || !prova(j.x + R[0] * s * 0.4, j.y + R[1] * s * 0.4) || prova(a[0] + D[0] * 0.05, a[1] + D[1] * 0.05)) return false;
+      j.cara = s; j.enf = { k: 0, dura: 0.3, de: [j.x, j.y], a, cantell: 0.3, alt: 0 }; j.manera = 'enfila'; j.vt = 0; j.vn = 0; return true;
+    };
+    if (ent.salta && (surt(j.cara) || surt(-j.cara as 1 | -1))) return;
+    if (Math.abs(d) > 0.5 && surt(d > 0 ? 1 : -1)) return;
+    if (Math.abs(d) > 0.1) j.cara = d > 0 ? 1 : -1; j.vt = Math.abs(d) > 0.1 ? d * 1.6 : 0; j.vn = Math.abs(u) > 0.1 ? u * VEL_ESC : 0;
     // amunt i avall, sense passar de dalt de tot
     const pn = j.vn * dt, ny = [j.x - D[0] * pn, j.y - D[1] * pn] as const; if (pn && prova(ny[0], ny[1]) && (pn < 0 || this.escala(ny[0] - D[0] * (0.999 - RY), ny[1] - D[1] * (0.999 - RY)))) { j.x = ny[0]; j.y = ny[1]; }
     // de costat, només per baixar-ne on hi ha terra (a dalt, a la sortida; o a baix); si no, es queda al mig de l'escala
