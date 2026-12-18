@@ -34,7 +34,7 @@
   },
   "070-cap-amunt": {
     "Cap amunt": "Upwards",
-    "Les plaques fan la gravetat. I les plaques tenen palanca.": "The plates make the gravity. And the plates have a lever."
+    "Aquesta palanca mana la gravetat. Tota la sala li fa cas.": "This lever runs the gravity. The whole room listens to it."
   },
   "080-cau-amunt": {
     "Cau amunt": "Falling up",
@@ -149,8 +149,8 @@
   "245-escala": {
     "Ascensor": "Lift"
   },
-  "250-cau-amunt": {
-    "Cau amunt": "Falling up",
+  "250-el-tap": {
+    "El tap": "The plug",
     "Tot el que cau, cau cap on mana la gravetat. També això.": "Whatever falls, falls the way gravity says. This too."
   },
   "255-escala": {
