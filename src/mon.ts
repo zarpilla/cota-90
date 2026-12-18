@@ -113,6 +113,15 @@ export class Mon {
     if (c === 'e') { const r: number[] = []; if (e(i + s, k + 1)) r.push(k + 1 + a); if (e(i + s, k - 1) || (!r.length && buit(i + s, k) && this.ple(i + s, k - 1))) r.push(k + 1 - a); return r.length ? r : [k + 1]; }
     return buit(i, k) && this.ple(i, k - 1) && e(i + s, k) && !e(i, k + 1) ? [k + a] : [];          // (al peu, només pel costat d'on no ve el tram: per sota no s'hi puja)
   }
+  /** Les baranes: al replà d'un tomb, pel costat que no té cap tram ni paret ni terra al costat, perquè no en caigui. [x de la
+   *  vora, terra del replà, cap a on (1: dreta, -1: esquerra)]. */
+  get baranes(): [number, number, 1 | -1][] {
+    if (this._baranes) return this._baranes; const r: [number, number, 1 | -1][] = [], e = (p: number, q: number) => this.lletra(p, q) === 'e';
+    for (const [k, { c }] of this.celles) { if (c !== 'e') continue; const [x, y] = this.deClau(k);
+      for (const s of [1, -1] as const) { const n = this.lletra(x + s, y); if (e(x + s, y + 1) || e(x + s, y - 1) || n === 'e' || n === ' ' || this.ple(x + s, y) || this.ple(x + s, y - 1)) continue; r.push([s > 0 ? x + 1 : x, y + 1, s]); } }
+    return (this._baranes = r);
+  }
+  private _baranes?: [number, number, 1 | -1][];
   /** És dreta enmig d'una escala de graons (no al graó de dalt de tot, que és on se'n surt). */
   private aLEscala(j: Jo, g: 0 | 1 | 2 | 3): boolean {
     if (g !== 0 || j.manera !== 'terra') return false; const i = Math.floor(j.x), k = Math.floor(j.y - RY - 0.01);
@@ -140,6 +149,7 @@ export class Mon {
   private caixes(x: number, y: number, hx: number, hy: number, ignora?: Set<Bloc>): Caixa[] {
     const r: Caixa[] = [];
     for (let i = Math.floor(x - hx + E); i <= Math.floor(x + hx - E); i++) for (let k = Math.floor(y - hy + E); k <= Math.floor(y + hy - E); k++) if (this.ple(i, k)) r.push([i, i + 1, k, k + 1]);
+    for (const [bx, by, s] of this.baranes) { const a = s > 0 ? bx - 0.04 : bx, b = a + 0.04; if (x + hx > a + E && x - hx < b - E && y + hy > by + E && y - hy < by + 1.3 - E) r.push([a, b, by, by + 1.3]); }          // (la barana no es deixa saltar ni enfilar: per dalt, invisible, va més amunt)
     this.trams.forEach((T, i) => { const q = T.ascensor; if (!q) return; const [a, b, py] = this.terraAsc(q, this.e.asc[i].y); if (x + hx > a + E && x - hx < b - E && y + hy > py - 0.3 + E && y - hy < py - E) r.push([a, b, py - 0.3, py]); });      // (el terra de l'ascensor)
     for (const b of this.e.blocs) if (!ignora?.has(b) && Math.abs(b.x - x) < B + hx - E && Math.abs(b.y - y) < B + hy - E) r.push([b.x - B, b.x + B, b.y - B, b.y + B, b]);
     return r;
