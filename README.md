@@ -12,6 +12,7 @@ npm install
 npm run dev        # http://localhost:5189  (la portada; ?tram=3 comença pel tercer, sense portada; ?qui=iri)
 npm run comprova   # tots els trams es poden fer? i sense dreceres?  (-- cami: escriu les solucions)
 npm run estacio    # el plànol quadra? i els trams jugables són on diu el plànol?
+npm run textos     # tot és en català i en anglès?
 npm run build
 ```
 
@@ -53,6 +54,12 @@ Un fitxer a `trams/`, en l'ordre del número. Es comprova amb `npm run comprova`
 
 `g` és la gravetat del principi: `avall`, `amunt`, `esquerra`, `dreta` o `cap`. `mirall` gira el tram, per anar cap a l'esquerra.
 `aigua` hi posa un tanc; `finestres`, forats a la paret del fons (`[columna, fila, amplada, alçada]`).
+
+## Idiomes
+
+Català i anglès, com a Resclosa 90: `?lang=en`, o el botó de la portada, o el del navegador. El menú, l'ajuda i els avisos són a
+`textos/<idioma>/joc.json`; els trams s'escriuen en català i `textos/en/trams.json` els tradueix frase a frase. Un tram nou
+o una frase que canvia: `npm run textos` diu què falta.
 
 ## Codi
 

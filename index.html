@@ -28,7 +28,7 @@
   #portada{position:fixed;inset:0;z-index:2;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
   #portada.hi{opacity:1;visibility:visible;transition:opacity .6s,visibility 0s}
   #portada h1{position:absolute;left:max(4.2vw,env(safe-area-inset-left));top:6vh;margin:0;display:flex;flex-direction:column;font-weight:400;line-height:.9}
-  #portada h1 .t{font:400 clamp(44px,12.5vh,124px)/.92 "Saira Stencil One",sans-serif;letter-spacing:.015em;color:#e9dcc2;text-shadow:0 2px 24px #000}
+  #portada h1 .t{text-transform:uppercase;font:400 clamp(44px,12.5vh,124px)/.92 "Saira Stencil One",sans-serif;letter-spacing:.015em;color:#e9dcc2;text-shadow:0 2px 24px #000}
   #portada h1 .s{font:700 clamp(24px,6.6vh,64px)/1.1 "Saira Condensed",sans-serif;color:#d69a5a;margin-top:.12em;text-shadow:0 2px 14px #000}
   #menu{position:absolute;left:max(4.2vw,env(safe-area-inset-left));bottom:max(5vh,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-start;gap:.15em}
   #menu button,#s-tanca{margin-left:-.5em;background:none;border:0;border-radius:3px;padding:.16em .5em;font-size:clamp(20px,4.1vh,40px);font-weight:700;line-height:1.15;color:#f3ede2;text-shadow:0 1px 10px #000}
@@ -49,14 +49,14 @@
 </style>
 </head>
 <body>
-<div id="dalt"><span id="titol">Orbital Aqua</span><span id="nom"></span><span id="so"></span></div>
-<main id="portada"><h1><span class="t">ORBITAL AQUA</span><span class="s">Una història de Vesper</span></h1>
-  <nav id="menu" aria-label="Menú"><button id="m-continua" hidden></button><button id="m-nova"></button><button id="m-sales">Sales</button><button id="m-so"></button></nav>
-  <p id="segell" role="img" aria-label="Mala Herba Soft"><svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="#9cc46a" d="M5 4h2v8H5zM2 2h3v2H2zM3 4h2v1H3zM7 0h3v2H7zM7 2h2v1H7z"/><path fill="#5c5670" d="M0 11h4v1H0zM8 11h4v1H8zM3 10h1v1H3zM8 10h1v1H8z"/></svg><b aria-hidden="true">Mala Herba <span>Soft</span></b></p>
+<div id="dalt"><span id="titol" data-t="titol"></span><span id="nom"></span><span id="so"></span></div>
+<main id="portada"><h1><span class="t" data-t="titol"></span><span class="s" data-t="subtitol"></span></h1>
+  <nav id="menu" data-nom="menu.nom"><button id="m-continua" hidden></button><button id="m-nova"></button><button id="m-sales" data-t="menu.sales"></button><button id="m-so"></button><button id="m-idioma"></button></nav>
+  <p id="segell" role="img" data-nom="segell"><svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="#9cc46a" d="M5 4h2v8H5zM2 2h3v2H2zM3 4h2v1H3zM7 0h3v2H7zM7 2h2v1H7z"/><path fill="#5c5670" d="M0 11h4v1H0zM8 11h4v1H8zM3 10h1v1H3zM8 10h1v1H8z"/></svg><b aria-hidden="true">Mala Herba <span>Soft</span></b></p>
 </main>
-<section id="sales" hidden><header><h2>Sales</h2><button id="s-tanca">Torna</button></header><ol id="s-llista"></ol></section>
+<section id="sales" hidden><header><h2 data-t="sales.titol"></h2><button id="s-tanca" data-t="sales.torna"></button></header><ol id="s-llista"></ol></section>
 <div id="frase"></div><div id="avis"></div><div id="pista"></div>
-<div id="ajuda"><b>Fletxes</b> caminar (a les parets, amunt i avall) · <b>Espai</b> saltar i enfilar-se · <b>E</b> girar la gravetat · <b>V</b> veure tota l'estació · <b>Z</b> enrere · <b>R</b> tornar a començar el tram · <b>M</b> so · <b>Esc</b> portada</div>
+<div id="ajuda" data-t="ajuda"></div>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

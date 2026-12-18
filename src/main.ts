@@ -7,10 +7,12 @@ import { Mon, type Dades, type Estat } from './mon.ts';
 import { Vista } from './vista.ts';
 import { So } from '@resclosa/comu.ts';
 import { fesPla } from './estacio/pla.ts';
+import { ALTRE, T as TX, canviaIdioma, omple, posaTextos, tramEn } from './text.ts';
 
 const $ = (id: string) => document.getElementById(id)!, par = new URLSearchParams(location.search), qui = par.get('qui') === 'iri' ? 'iri' : 'vet', NOM = qui === 'iri' ? 'Iri' : 'Vet';
 const PROTO = par.has('prototip'), fitxers = (PROTO ? import.meta.glob('../trams/prototip/*.json', { eager: true, import: 'default' }) : import.meta.glob('../trams/*.json', { eager: true, import: 'default' })) as Record<string, Dades>;
-const m = new Mon(Object.entries(fitxers).sort(([a], [b]) => a.localeCompare(b)).map(([, d]) => d)), so = new So('orbita.so', ['pas_ferro_0', 'pas_ferro_1', 'pas_ferro_2', 'pas_ferro_3', 'salt', 'enfila', 'terra', 'terra_fort', 'palanca', 'gravetat', 'cop_metall', 'cop_pedra', 'surt', 'xap', 'reixa', 'aigua_bucle', 'arrossega_metall_bucle']), vista = new Vista(), PUZLES = m.trams.filter((T) => T.num).length;
+posaTextos();
+const m = new Mon(Object.entries(fitxers).sort(([a], [b]) => a.localeCompare(b)).map(([f, d]) => tramEn(f.replace(/^.*\/|\.json$/g, ''), d))), so = new So('orbita.so', ['pas_ferro_0', 'pas_ferro_1', 'pas_ferro_2', 'pas_ferro_3', 'salt', 'enfila', 'terra', 'terra_fort', 'palanca', 'gravetat', 'cop_metall', 'cop_pedra', 'surt', 'xap', 'reixa', 'aigua_bucle', 'arrossega_metall_bucle']), vista = new Vista(), PUZLES = m.trams.filter((T) => T.num).length;
 type Desat = { e: Estat; cami: number };
 let enPortada = true, enrere: Desat[] = [], inici!: Desat, estable!: Desat, acabat = false, rellotge = 0, ultim = { x: 0, y: 0, t: 0 }, vist = -1; const cami: { x: number; y: number }[] = [];
 const desat = (): Desat => ({ e: m.copia(), cami: cami.length });
@@ -22,7 +24,7 @@ function obre(i: number): void { m.comenca(i); guarda(); enrere = []; cami.lengt
 let fraseT = 0;
 function frase(t: string): void { const e = $('frase'); e.innerHTML = `<b>${NOM}</b> ${t}`; e.classList.add('si'); clearTimeout(fraseT); fraseT = window.setTimeout(() => e.classList.remove('si'), 4500); }
 function avis(t: string): void { $('avis').textContent = t; $('avis').classList.toggle('si', !!t); }
-function titol(): void { const T = m.trams[m.e.t]; $('nom').textContent = T.num ? `${T.num} de ${PUZLES} · ${T.d.nom}` : T.d.nom; if (!enPortada && vist < m.e.t) { vist = m.e.t; if (T.d.frases?.[0]) frase(T.d.frases[0]); } so.posaMusica(T.d.musica); }
+function titol(): void { const T = m.trams[m.e.t]; $('nom').textContent = T.num ? `${omple(TX.tram, { n: T.num, m: PUZLES })} · ${T.d.nom}` : T.d.nom; if (!enPortada && vist < m.e.t) { vist = m.e.t; if (T.d.frases?.[0]) frase(T.d.frases[0]); } so.posaMusica(T.d.musica); }
 
 const premudes = new Set<string>(); let salta = false, usa = false;
 addEventListener('keydown', (ev) => {
@@ -48,8 +50,8 @@ function passa(): void {
     if (f.que === 'palanca') { desa(estable); so.toca('palanca'); so.toca('gravetat', 0.8); } else if (f.que === 'salt') so.toca('salt', 0.6); else if (f.que === 'terra') so.toca('terra', Math.min(0.8, 0.2 + f.f * 0.06)); else if (f.que === 'terraFort') so.toca('terra_fort', 0.8); else if (f.que === 'enfila') so.toca('enfila', 0.6); else if (f.que === 'xap') so.toca('xap', 0.7);
     else if (f.que === 'aigua') { so.toca('xap'); so.toca('terra_fort', 0.7); } else if (f.que === 'cop') so.toca('cop_metall', Math.min(0.9, 0.2 + f.f * 0.05)); else if (f.que === 'despren') { desa(estable); so.toca('cop_metall', 0.5); } else if (f.que === 'porta') so.toca('reixa', 0.7); else if (f.que === 'ascensor') so.toca('reixa', 0.5);
     else if (f.que === 'tram') { so.toca('reixa', 0.4); enrere = []; inici = estable = desat(); titol(); guarda(); }
-    else if (f.que === 'fora') { avis('Cap a fora.'); setTimeout(() => { if (m.e.jo.manera === 'fora') recupera(estable); }, 1300); }
-    else if (f.que === 'fi' && !acabat) { acabat = true; so.toca('surt'); vista.mapa = true; avis(PROTO ? `${PUZLES} trencaclosques. Heu passat per tot això.` : `${PUZLES} de 91 trencaclosques. Encara queda tota l'estació.`); }
+    else if (f.que === 'fora') { avis(TX.fora); setTimeout(() => { if (m.e.jo.manera === 'fora') recupera(estable); }, 1300); }
+    else if (f.que === 'fi' && !acabat) { acabat = true; so.toca('surt'); vista.mapa = true; avis(omple(PROTO ? TX.fi_prototip : TX.fi, { n: PUZLES })); }
   }
 }
 
@@ -62,7 +64,7 @@ function juga(dt: number): void {
   const c = cami[cami.length - 1]; if (!acabat && j.manera !== 'fora' && (!c || Math.hypot(c.x - j.x, c.y - j.y) > 0.33)) cami.push({ x: j.x, y: j.y });
   const emp = m.e.blocs.find((b) => b.emp && b.vp > 0.1); so.dura('arrossega_metall_bucle', emp ? 0.18 + emp.vp * 0.12 : 0, emp ? 0.75 + emp.vp * 0.18 : 1); so.passa(dt, false);      // (com a Resclosa 90)
   so.dura('aigua_bucle', j.manera === 'neda' ? 0.3 : m.e.aigua.some((a) => Math.abs(a.v) > 1) ? 0.9 : 0);
-  const t = !acabat && !vista.mapa && m.aMa() && j.manera !== 'aire' ? 'E: girar la gravetat' : ''; if ($('pista').textContent !== t) { $('pista').textContent = t; $('pista').classList.toggle('si', !!t); }
+  const t = !acabat && !vista.mapa && m.aMa() && j.manera !== 'aire' ? TX.pista : ''; if ($('pista').textContent !== t) { $('pista').textContent = t; $('pista').classList.toggle('si', !!t); }
   vista.frame(dt, cami);
 }
 
@@ -72,20 +74,21 @@ function llegeix(): { t: number; lluny: number } { try { const d = JSON.parse(lo
 function guarda(): void { if (enPortada) return; const d = llegeix(); try { localStorage.setItem(CLAU, JSON.stringify({ t: m.e.t, lluny: Math.max(d.lluny, m.e.t) })); } catch { /* (sense desar) */ } }
 /** El número de sala d'un tram: el d'un pas és el de la sala d'abans. */
 const sala = (i: number): number => { for (let k = i; k >= 0; k--) if (m.trams[k].num) return m.trams[k].num; return 1; };
-function posaSo(): void { const t = so.apagat ? 'So: no' : 'So: sí'; $('so').textContent = $('m-so').textContent = t; }
+function posaSo(): void { const t = so.apagat ? TX.menu.so_no : TX.menu.so_si; $('so').textContent = $('m-so').textContent = t; }
 function mostraPortada(): void {
   enPortada = true; vista.portada = true; obre(0); document.body.classList.remove('joc'); $('portada').classList.add('hi');
-  const d = llegeix(), b = $('m-continua'); b.hidden = d.t <= 0; b.innerHTML = `Continua <small>sala ${sala(d.t)}</small>`; $('m-nova').textContent = d.t > 0 ? 'Torna a començar' : 'Comença'; posaSo();
+  const d = llegeix(), b = $('m-continua'); b.hidden = d.t <= 0; b.replaceChildren(TX.menu.continua + ' '); const sm = document.createElement('small'); sm.textContent = omple(TX.menu.continua_sala, { n: sala(d.t) }); b.append(sm); $('m-nova').textContent = d.t > 0 ? TX.menu.de_nou : TX.menu.comenca; posaSo();
   $(d.t > 0 ? 'm-continua' : 'm-nova').focus({ preventScroll: true });
 }
 function comenca(i: number): void { $('sales').hidden = true; $('portada').classList.remove('hi'); document.body.classList.add('joc'); enPortada = false; vista.portada = false; (document.activeElement as HTMLElement | null)?.blur(); so.desperta(); obre(i); }
 function obreSales(): void {
   const d = llegeix(), l = $('s-llista'); l.innerHTML = '';
-  m.trams.forEach((T, i) => { if (!T.num) return; const li = document.createElement('li'), b = document.createElement('button'), obert = i <= d.lluny; li.className = !obert ? 'tancada' : i < d.lluny ? 'feta' : ''; b.innerHTML = `<b>${T.num}</b><span>${obert ? T.d.nom : '· · ·'}</span>`; b.disabled = !obert; b.onclick = () => comenca(i); li.append(b); l.append(li); });
+  m.trams.forEach((T, i) => { if (!T.num) return; const li = document.createElement('li'), b = document.createElement('button'), obert = i <= d.lluny; li.className = !obert ? 'tancada' : i < d.lluny ? 'feta' : ''; const nb = document.createElement('b'), nm = document.createElement('span'); nb.textContent = String(T.num); nm.textContent = obert ? T.d.nom : '· · ·'; b.append(nb, nm); if (!obert) b.title = TX.sales.tancada; b.disabled = !obert; b.onclick = () => comenca(i); li.append(b); l.append(li); });
   $('sales').hidden = false; ($('s-llista').querySelector('button:not([disabled])') as HTMLButtonElement | null)?.focus();
 }
 function tancaSales(): void { $('sales').hidden = true; $('m-sales').focus(); }
 $('m-continua').onclick = () => comenca(llegeix().t); $('m-nova').onclick = () => comenca(0); $('m-sales').onclick = obreSales; $('s-tanca').onclick = tancaSales; $('m-so').onclick = () => { so.desperta(); so.alterna(); posaSo(); };
+$('m-idioma').textContent = ALTRE.nom; $('m-idioma').lang = ALTRE.id; $('m-idioma').onclick = canviaIdioma;
 
 let abans = performance.now();
 function bucle(t: number): void { const dt = Math.min(0.05, (t - abans) / 1000); abans = t; juga(dt); requestAnimationFrame(bucle); }

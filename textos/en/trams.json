@@ -1,0 +1,15 @@
+{
+  "010-arribar": { "Arribar": "Arrival", "Hi som. La porta és a l'altra banda d'aquesta paret.": "We're here. The door is on the other side of this wall." },
+  "015-escala-vertical": { "Escala vertical": "Ladder" },
+  "020-ja-no-torna": { "Ja no torna": "No going back", "Aquesta plataforma no aguanta gaire.": "This platform won't hold for long." },
+  "030-la-placa": { "La placa": "The plate", "Una placa a terra, i una porta que no s'obre.": "A plate on the floor, and a door that won't open." },
+  "035-escala": { "Escala": "Stairs" },
+  "040-l-ordre": { "L'ordre": "In order", "Dues caixes. Una per a la placa i una per pujar.": "Two crates. One for the plate and one to climb on." },
+  "050-cau-a-la-placa": { "Cau a la placa": "Drop on the plate", "Si la caixa no hi arriba, potser hi arriba una altra cosa.": "If the crate can't get there, maybe something else can." },
+  "060-dues-plaques": { "Dues plaques": "Two plates", "Dues plaques: totes dues han de tenir pes alhora.": "Two plates: both need weight on them at once." },
+  "065-ascensor": { "Ascensor": "Lift" },
+  "070-cap-amunt": { "Cap amunt": "Upwards", "Les plaques fan la gravetat. I les plaques tenen palanca.": "The plates make the gravity. And the plates have a lever." },
+  "080-cau-amunt": { "Cau amunt": "Falling up", "Ja no torna. Però cap on cau, això sí que ho triem.": "It's not coming back. But which way it falls, that we get to choose." },
+  "090-la-caixa-al-sostre": { "La caixa al sostre": "The crate on the ceiling", "La placa és al sostre.": "The plate is on the ceiling." },
+  "100-la-xemeneia": { "La xemeneia": "The chimney", "El passadís és just per a una.": "The passage only fits one." }
+}

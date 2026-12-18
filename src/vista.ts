@@ -16,6 +16,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Persona, type Gest } from '@resclosa/comu.ts';
 import { AVALL, COSTAT, Mon, RY, type Fet, type G } from './mon.ts';
 import type { Pla } from './estacio/pla.ts';
+import { T as TX } from './text.ts';
 
 const { sin, cos, min, max, abs, PI } = Math;
 const FONS = -2.6, DAVANT = 0.55, ANGLE = 26;
@@ -203,7 +204,7 @@ export class Vista {
       const nau = new THREE.Group(), blanc = llis('#c9c2b2', 0.55, 0.3), tar = llis('#c8622a', 0.5, 0.3), cos1 = new THREE.Mesh(new THREE.CapsuleGeometry(1.15, 3.4, 8, 24), blanc); cos1.rotation.z = PI / 2; cos1.castShadow = true; nau.add(cos1); const franja = new THREE.Mesh(new THREE.CylinderGeometry(1.17, 1.17, 0.5, 28), tar); franja.rotation.z = PI / 2; franja.position.x = 0.9; nau.add(franja); for (const s of [-1, 1]) { const o = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.55, 1.6, 16), fosc); o.rotation.z = -PI / 2; o.position.set(2.6, s * 0.75, 0); nau.add(o); caixaA(1.3, 0.12, 1.4, tar, 1.9, s * 1.25, 0, nau); } const vi = new THREE.Mesh(new THREE.SphereGeometry(0.62, 20, 14), llum('#ffc064', 1.4)); vi.position.set(-2.05, 0.25, 0.55); vi.scale.set(0.8, 0.6, 0.7); nau.add(vi);
       const [sx, sy] = pla ? m.trams[0].entrada : T.sortida, cx4 = pla ? -1 : T.cap[0]; nau.position.set(sx + 0.5 + cx4 * 6.2, sy + 0.5, -0.9); if (cx4 < 0) nau.rotation.y = PI; E.add(nau); this.mous.push((t) => { nau.visible = this.portK < 0.5; nau.position.y = sy + 0.5 + sin(t * 0.5) * 0.12; nau.rotation.x = sin(t * 0.37) * 0.04; }); }
     // --- El rètol, pintat al tall de sota l'entrada (com el «90» de la presa) ---
-    { const T = m.trams[0], cv = document.createElement('canvas'); cv.width = 1024; cv.height = 128; const q = cv.getContext('2d')!; q.fillStyle = '#e4dcc8'; q.textBaseline = 'middle'; q.font = '96px "Saira Stencil One"'; q.fillText('ORBITAL AQUA', 8, 70); const w0 = q.measureText('ORBITAL AQUA ').width; q.font = '700 58px "Saira Condensed"'; q.fillText('· KESSEL S.A.', w0 + 10, 72);
+    { const T = m.trams[0], cv = document.createElement('canvas'); cv.width = 1024; cv.height = 128; const q = cv.getContext('2d')!; q.fillStyle = '#e4dcc8'; q.textBaseline = 'middle'; q.font = '96px "Saira Stencil One"'; const nom = TX.titol.toUpperCase(); q.fillText(nom, 8, 70); const w0 = q.measureText(nom + ' ').width; q.font = '700 58px "Saira Condensed"'; q.fillText('· ' + TX.empresa.toUpperCase(), w0 + 10, 72);
       q.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 900; i++) { q.globalAlpha = r() * 0.5; q.beginPath(); q.arc(r() * 1024, r() * 128, r() * 4, 0, 7); q.fill(); }
       const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; const o = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 0.8), new THREE.MeshStandardMaterial({ map: tx, transparent: true, opacity: 0.72, roughness: 1, depthWrite: false })); o.position.set(T.ox + 0.5 + 3.2, T.oy + 0.5, DAVANT + 0.01); E.add(o);
       this.port = { x: T.ox, y: T.oy + T.H * 0.5 }; }

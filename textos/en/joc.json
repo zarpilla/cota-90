@@ -1,0 +1,23 @@
+{
+  "titol": "Orbital Aqua",
+  "subtitol": "A Vesper story",
+  "empresa": "Kessel Corp.",
+  "segell": "Mala Herba Soft",
+  "menu": {
+    "nom": "Menu",
+    "comenca": "Start",
+    "de_nou": "Start again",
+    "continua": "Continue",
+    "continua_sala": "room {n}",
+    "sales": "Rooms",
+    "so_si": "Sound: on",
+    "so_no": "Sound: off"
+  },
+  "sales": { "titol": "Rooms", "torna": "Back", "tancada": "You haven't got this far yet" },
+  "ajuda": "*Arrows* walk (up and down the walls too) · *Space* jump and climb · *E* turn gravity · *V* see the whole station · *Z* back · *R* restart the section · *M* sound · *Esc* title screen",
+  "tram": "{n} of {m}",
+  "pista": "E: turn gravity",
+  "fora": "Out into space.",
+  "fi": "{n} of 91 puzzles. The whole station is still ahead.",
+  "fi_prototip": "{n} puzzles. You've been through all of this."
+}
