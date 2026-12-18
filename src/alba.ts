@@ -1,11 +1,11 @@
 /**
- * El final: es fa de dia. Totes tres, al moll, miren com el pantà es buida: surten les teulades, els carrers, la plaça i, al mig, la Draga
+ * El final: es fa de dia. Totes tres, al moll, miren com el pantà es buida: surten les teulades, els carrers, la plaça i, al mig, l'Eruga
  * encallada on la Juana havia fet que s'encallés. La Cantimplora s'acosta al moll; hi pugen (l'Iri, l'última, encara s'hi gira un moment) i se
  * n'enlaira per sobre de la presa. La càmera la segueix i baixa fins al rètol de la Kessel, al peu de la presa: «Dies sense incidents: 000».
  * Amb el dia, el llum del rètol s'apaga. «Mireu. La plaça.» «Anem.»
  */
 import * as THREE from 'three';
-import { Draga } from './draga.ts';
+import { Eruga } from './eruga.ts';
 import { Acte, corba, entre, type Eines } from './acte.ts';
 import type { Gest } from './persona.ts';
 
@@ -23,15 +23,15 @@ const NAU: [number, number, number, number, number][] = [[0, 7.7, 8.9, 0, -1.6],
 
 export class Alba extends Acte {
   readonly dura = FI; protected frases: [number, number][] = [[8.9, 10.7], [PUGEN - 1.3, PUGEN - 0.1]]; protected fondaria: [number, number] = [ZI, ZV];
-  private g = new THREE.Group(); private draga: Draga;
+  private g = new THREE.Group(); private eruga: Eruga;
 
   constructor(e: Eines) {
-    super(e); this.draga = new Draga(e.ferro, e.taca); this.g.add(this.draga.grup); this.g.visible = false; e.escena.add(this.g);
+    super(e); this.eruga = new Eruga(e.ferro, e.taca); this.g.add(this.eruga.grup); this.g.visible = false; e.escena.add(this.g);
   }
 
   protected munta(): void {
-    const { e } = this, j = e.juana, D = this.draga; this.g.visible = e.alarma.grup.visible = true; e.alarma.posaXifres([0, 0, 0]); e.soterrani.mostra(true);      // (buit, es veu el tall de terra, i el celler)
-    // (la Draga, com va quedar: de morro dins el fang, apagada)
+    const { e } = this, j = e.juana, D = this.eruga; this.g.visible = e.alarma.grup.visible = true; e.alarma.posaXifres([0, 0, 0]); e.soterrani.mostra(true);      // (buit, es veu el tall de terra, i el celler)
+    // (l'Eruga, com va quedar: de morro dins el fang, apagada)
     D.posa(1.0, 0.16 - 0.87, -0.15); D.grup.rotation.set(0, 0, -0.2); D.mou(-0.05, 0, 0, 0.45);
     e.escena.add(j.grup); j.grup.visible = true; j.sona = j.calla = () => {}; j.trepitja = (k) => this.veu.so(`pas_ferro_${Math.floor(Math.random() * 4)}`, 0.08 + k * 0.08, 0.95, 11); j.teletransporta(this.juana());
   }

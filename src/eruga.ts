@@ -1,6 +1,6 @@
 /**
- * La Draga, en volum: una màquina d'erugues que va pel fons de l'embassament, sense ningú a dins. Mira cap a +X, i el seu terra és y = 0.
- * Qui la fa anar (src/cop.ts) només li diu on és (`grup.position.x`), com té el braç i quant gira el cap; les erugues van amb el que avança.
+ * L'Eruga, en volum: una màquina de cadenes que va pel fons de l'embassament, sense ningú a dins. Mira cap a +X, i el seu terra és y = 0.
+ * Qui la fa anar (src/cop.ts) només li diu on és (`grup.position.x`), com té el braç i quant gira el cap; les cadenes van amb el que avança.
  */
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -8,7 +8,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 type Std = THREE.MeshStandardMaterial;
 const EIX: [number, number] = [1.95, 1.78];      // d'on surt el braç
 const LLARG = 2.4;                               // del colze al cap que talla
-const ROD = 0.36, MIG = 1.75;                    // l'eruga: radi dels extrems i mitja llargada
+const ROD = 0.36, MIG = 1.75;                    // la cadena: radi dels extrems i mitja llargada
 const PLAQUES = 34;
 
 /** Peces que no es mouen l'una respecte de l'altra: una malla per material. La textura va a escala del món. */
@@ -34,7 +34,7 @@ function perfil(pts: number[][], d: number, bisell = 0.05): THREE.BufferGeometry
   const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y))), { depth: d - bisell * 2, bevelEnabled: true, bevelThickness: bisell, bevelSize: bisell, bevelSegments: 2 }); g.translate(0, 0, -d / 2 + bisell); return g;
 }
 
-export class Draga {
+export class Eruga {
   grup = new THREE.Group(); colze = new THREE.Group(); private cap = new THREE.Group();
   private plaques!: THREE.InstancedMesh; private tornada = 0; private xAbans: number | null = null;
   private ull!: Std; private halo!: THREE.Sprite; private feix!: THREE.ShaderMaterial; private focus = new THREE.SpotLight('#d8fff2', 0, 15, 0.42, 0.75, 1.1); private con!: THREE.Mesh;
@@ -54,7 +54,7 @@ export class Draga {
     for (const [x, h] of [[-2.15, 0.95], [-1.95, 0.7]]) { p.posa(new THREE.CylinderGeometry(0.1, 0.12, h, 14), gris, x, 2.05 + h / 2, -0.35); p.posa(new THREE.CylinderGeometry(0.14, 0.14, 0.08, 14), fosc, x, 2.05 + h, -0.35); }
     p.posa(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-0.2, 2.5, 0.5], [0.4, 3.35, 0.45], [-0.8, 3.75, 0.3], [-2.3, 3.2, 0.2], [-3.3, 1.5, 0.1], [-4.4, 0.35, 0], [-7.5, 0.2, 0]].map((q) => new THREE.Vector3(...q))), 70, 0.17, 12), fosc);
     for (const z of [-0.5, 0.5]) { p.tub([1.0, 2.15, z], [1.0, 2.75, z], 0.025, fosc, 6); p.tub([-0.1, 3.02, z], [1.0, 2.75, z], 0.025, fosc, 6); }
-    // --- Les erugues: el bastidor i les rodes (les plaques es mouen) ---
+    // --- Les cadenes: el bastidor i les rodes (les plaques es mouen) ---
     for (const z of [-0.84, 0.84]) {
       const f = new THREE.Shape(); f.absarc(MIG, 0, ROD - 0.07, -Math.PI / 2, Math.PI / 2, false); f.absarc(-MIG, 0, ROD - 0.07, Math.PI / 2, (3 * Math.PI) / 2, false);
       const g = new THREE.ExtrudeGeometry(f, { depth: 0.3, bevelEnabled: false, curveSegments: 14 }); g.translate(0, 0, -0.15); p.posa(g, negre, -0.25, ROD + 0.04, z);
@@ -64,7 +64,7 @@ export class Draga {
     this.plaques = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.07, 0.46), gris, PLAQUES * 2); this.plaques.castShadow = this.plaques.receiveShadow = true; this.plaques.frustumCulled = false; this.grup.add(this.plaques);
 
     // --- El nom, estergit al buc, i les ratlles d'avís al morro ---
-    const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 200; const x = cv.getContext('2d')!; x.fillStyle = '#f4ecd6'; x.textBaseline = 'middle'; x.font = '150px "Saira Stencil One"'; x.fillText('DRAGA 1', 10, 108);
+    const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 200; const x = cv.getContext('2d')!; x.fillStyle = '#f4ecd6'; x.textBaseline = 'middle'; x.font = '150px "Saira Stencil One"'; x.fillText('ERUGA 1', 10, 108);
     x.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 500; i++) { x.globalAlpha = ((i * 37) % 50) / 100; x.beginPath(); x.arc((i * 397) % 1024, (i * 211) % 200, (i * 13) % 5, 0, 7); x.fill(); }
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const nom = new THREE.Mesh(new THREE.PlaneGeometry(1.75, 0.342), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 1, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })); nom.position.set(0.3, 1.22, 0.765); this.grup.add(nom);
 
@@ -102,7 +102,7 @@ export class Draga {
     this.ull.emissiveIntensity = 5 * llum; (this.halo.material as THREE.SpriteMaterial).opacity = 0.75 * llum; this.feix.uniforms.k.value = llum; this.focus.intensity = 95 * llum;
     this.con.rotation.z = Math.PI / 2 + mira; this.focus.target.position.set(0.9 + Math.cos(mira) * 4, 2.55 + Math.sin(mira) * 4, 0.1);
     const x = this.grup.position.x; if (this.xAbans !== null) this.tornada += x - this.xAbans; this.xAbans = x;
-    // Les plaques donen la volta a l'eruga amb el que ha avançat
+    // Les plaques donen la volta a la cadena amb el que ha avançat
     const volta = 4 * MIG + 2 * Math.PI * ROD, m = new THREE.Matrix4(), q = new THREE.Quaternion(), Z = new THREE.Vector3(0, 0, 1), P = new THREE.Vector3(), U = new THREE.Vector3(1, 1, 1);
     for (let i = 0; i < PLAQUES; i++) {
       let s = (((i / PLAQUES) * volta + this.tornada) % volta + volta) % volta, a = 0;      // (per sobre, cap endavant)
@@ -115,8 +115,8 @@ export class Draga {
     }
     this.plaques.instanceMatrix.needsUpdate = true;
   }
-  /** Les erugues giren sense que avanci (encallada): `d`, quant giren. Abans de `mou`. */
+  /** Les cadenes giren sense que avanci (encallada): `d`, quant giren. Abans de `mou`. */
   rodola(d: number): void { this.tornada += d; }
-  /** Torna a començar: el que ha avançat d'un salt no fa girar les erugues. */
+  /** Torna a començar: el que ha avançat d'un salt no fa girar les cadenes. */
   posa(x: number, y: number, z: number): void { this.grup.position.set(x, y, z); this.xAbans = x; }
 }

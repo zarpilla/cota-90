@@ -6,6 +6,7 @@
  */
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import type { Persona } from './persona.ts';
 import { T } from './text.ts';
 import { Cel, VESPRE } from './cel.ts';
@@ -34,7 +35,7 @@ export type Pla = 'portada' | 'moll' | 'claveguera' | 'fons' | 'presa' | 'prop' 
 const NIVELL = 6.55, DAVANT = 1, TERRA = 1.2;                    // la pell de l'aigua; el tall, de cara; el terra de baix, fora de la presa
 const PLANS: Record<Pla, [x: number, y: number, alt: number]> = {  // on mira la càmera i quantes caselles d'alçada hi caben
   portada: [9.8, 6.5, 13], moll: [11.2, 8.1, 6.6], claveguera: [16.2, 3.3, 6.6], fons: [5.6, 3.2, 6.8],
-  presa: [13.8, 4.6, 5.2], prop: [6.4, 4.3, 6.6],              // (presa: la galeria de dins; prop: el fons, amb la Draga passant a tocar)
+  presa: [13.8, 4.6, 5.2], prop: [6.4, 4.3, 6.6],              // (presa: la galeria de dins; prop: el fons, amb l'Eruga passant a tocar)
   maquines: [14.3, -1.25, 4.6], poble: [5.9, 1.25, 3.6],      // (maquines: la sala de sota la claveguera, on la Vet és sola; poble: l'Iri al carrer, davant la finestra encesa)
 };
 const pos = (o: THREE.Object3D) => ({ o, y: o.position.y });
@@ -57,7 +58,7 @@ export class Portada {
   cam = new THREE.PerspectiveCamera(ANGLE, 1, 1, 160);
   private t = 0; private cel!: Cel; private u = { t: { value: 0 }, vist: { value: 1 }, nivell: { value: NIVELL }, fosc: { value: 1 }, dia: { value: 0 } };
   private nocturns: ((k: number) => void)[] = []; private davant = new Davant(); private primer = new THREE.Group(); private siluetes: THREE.Material[] = []; private ratoli = [0, 0]; private gir = [0, 0];   // (nocturns: els llums que de dia s'apaguen)
-  private reixa = new THREE.Group(); private oberta = 0; private meta = 0; private cau = 0; private tremola = 0; private passa = -4; private aTocar = false; private morse = -1;   // passa: quan ha començat a passar la Draga
+  private reixa = new THREE.Group(); private oberta = 0; private meta = 0; private cau = 0; private tremola = 0; private passa = -4; private aTocar = false; private morse = -1;   // passa: quan ha començat a passar l'Eruga
   private nau = new THREE.Group(); private aMa: [x: number, y: number, gir: number, z: number] | null = null; private baixen: { o: THREE.Object3D; y: number }[] = []; private metaAigua = NIVELL;
   private ara = [...PLANS.portada]; private cap: Pla = 'portada'; private mous: ((t: number, dt: number) => void)[] = [];
   private sec = new THREE.Vector3(0, 0, -99); private sala = { quieta: false } as Sala; private llumFinestra: number | null = null;      // (on la cara de l'aigua no tenyeix el tall: x de, x a, i fins a quina alçada)
@@ -197,26 +198,27 @@ export class Portada {
     const mar = new THREE.Group(); E.add(mar); const peixos = new Peixos(mar as unknown as THREE.Scene, atzar(23)); this.mous.push((t) => { mar.visible = bo.visible = this.u.nivell.value > NIVELL - 0.4; if (mar.visible) peixos.pinta(t); });
     const bg = new THREE.BufferGeometry(), bp = new Float32Array(60 * 3), bf = [...Array(60)].map(() => [r(), r(), r()]); bg.setAttribute('position', new THREE.BufferAttribute(bp, 3)); const bo = new THREE.Points(bg, new THREE.PointsMaterial({ size: 0.07, map: halo, color: '#bff2ea', transparent: true, opacity: 0.6, depthWrite: false })); bo.frustumCulled = false; E.add(bo);
     this.mous.push((t) => { bf.forEach(([a, b, c], i) => { const k = (t * (0.05 + c * 0.05) + a) % 1; bp.set([[-3.2, 3.4, 9.6][i % 3] + (b - 0.5) * 0.5 + Math.sin(t + i) * 0.07, 0.3 + k * (NIVELL - 0.4), -1.2 - c * 2], i * 3); }); bg.attributes.position.needsUpdate = true; });
-    const draga = new THREE.Group(), md = new THREE.MeshBasicMaterial({ color: '#04191d', fog: false, transparent: true, opacity: 0.9 }); const sil = (pts: number[][]) => { const o = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)))), md); draga.add(o); };
-    sil([[-3.6, 0], [-3, 0.9], [0.8, 1.1], [1.4, 1.7], [2.4, 1.7], [2.8, 0.9], [3.6, 0.5], [3.4, -0.5], [-3, -0.6]]); sil([[3.2, 0.3], [4.8, -0.9], [5.3, -0.6], [5.6, -1.5], [4.7, -1.6], [4.4, -1.1], [3, -0.2]]); sil([[-2.6, -0.5], [-2.2, -1.2], [1.8, -1.2], [2.2, -0.5]]); draga.scale.setScalar(1.25); E.add(draga);
-    const ull = brilla('#cffff0', 2.4, 0.8, 0, 0, 0); draga.add(ull); ull.position.set(3.1, 0.6, 0.1); this.mous.push((t) => { const k = ((t - this.passa + 70) % 70) / (this.aTocar ? 22 : 34); draga.visible = k < 1 && mar.visible; draga.position.z = this.aTocar ? -6.9 : -17; draga.position.x = -20 + k * 32; draga.position.y = (this.aTocar ? 5 : 4.1) + Math.sin(t * 0.4) * 0.15; if (draga.position.x > 8) (ull.material as THREE.SpriteMaterial).opacity = Math.max(0, 0.8 - (draga.position.x - 8) * 0.25); else (ull.material as THREE.SpriteMaterial).opacity = 0.8; md.opacity = Math.min(0.9, Math.max(0, (13 - draga.position.x) * 0.3)); });
+    const eruga = new THREE.Group(), md = new THREE.MeshBasicMaterial({ color: '#04191d', fog: false, transparent: true, opacity: 0.9 }); const sil = (pts: number[][]) => { const o = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)))), md); eruga.add(o); };
+    sil([[-3.6, 0], [-3, 0.9], [0.8, 1.1], [1.4, 1.7], [2.4, 1.7], [2.8, 0.9], [3.6, 0.5], [3.4, -0.5], [-3, -0.6]]); sil([[3.2, 0.3], [4.8, -0.9], [5.3, -0.6], [5.6, -1.5], [4.7, -1.6], [4.4, -1.1], [3, -0.2]]); sil([[-2.6, -0.5], [-2.2, -1.2], [1.8, -1.2], [2.2, -0.5]]); eruga.scale.setScalar(1.25); E.add(eruga);
+    const ull = brilla('#cffff0', 2.4, 0.8, 0, 0, 0); eruga.add(ull); ull.position.set(3.1, 0.6, 0.1); this.mous.push((t) => { const k = ((t - this.passa + 70) % 70) / (this.aTocar ? 22 : 34); eruga.visible = k < 1 && mar.visible; eruga.position.z = this.aTocar ? -6.9 : -17; eruga.position.x = -20 + k * 32; eruga.position.y = (this.aTocar ? 5 : 4.1) + Math.sin(t * 0.4) * 0.15; if (eruga.position.x > 8) (ull.material as THREE.SpriteMaterial).opacity = Math.max(0, 0.8 - (eruga.position.x - 8) * 0.25); else (ull.material as THREE.SpriteMaterial).opacity = 0.8; md.opacity = Math.min(0.9, Math.max(0, (13 - eruga.position.x) * 0.3)); });
     // --- El primer pla ---
     const [cx, cy] = PLANS.portada; for (const s of PRIMER) this.siluetes.push(this.davant.posa(s, this.primer, '#17343d', LLUNY, ([x, y], z) => { const k = (LLUNY + DAVANT - z) / LLUNY; return [cx + ULL[0] + (x - cx - ULL[0]) * k, cy + ULL[1] + (y - cy - ULL[1]) * k]; }));
-    E.add(this.primer); this.ajunta(); this.feNau(llis, brilla);
+    E.add(this.primer); this.ajunta(); this.feNau(brilla);
     const eines: Eines = { escena: E, presa, extrudeix, tall, formigo, ferro, pedra, taca: halo, iri: this.persones.iri!, vet: this.persones.vet!, tub: this.tub, llumGaleria: this.llumGaleria, rierol: rierol.des, reixa: this.reixa, sala: this.sala, alarma: new Alarma(ferro, halo), sol: tallPoble, sec: this.sec, morse: (si) => { this.morse = si ? this.t : -1; }, finestra: (k) => { this.llumFinestra = k; }, nivell: (n) => { this.u.nivell.value = this.metaAigua = n ?? NIVELL; }, juana: this.persones.juana!, hora: (h) => { this.cel.historia = this.cel.hora = h ?? VESPRE; }, nau: (on) => { this.aMa = on; this.nau.visible = !!on; }, soterrani: null as unknown as Soterrani,
       contorn: [[[12.4, -11], [12.4, 8], [14.5, 8], [14.5, 6.9], [16.12, 2.45], [15.75, 2.45], [15.75, TERRA], [16.6, TERRA], [21.05, -11]], galeria, sala] };
     eines.soterrani = new Soterrani(eines); E.add(eines.alarma.grup, eines.soterrani.grup); this.actes = { reixes: new Reixes(eines), cop: new Cop(eines), celler: new Celler(eines), teulada: new Teulada(eines), planol: new Planol(eines), moll: new Moll(eines), espelma: new Espelma(eines), encalla: new Encalla(eines), alba: new Alba(eines), inici: new Inici(eines) };
   }
 
-  /** La Cantimplora: rodona i plana com el que diu el nom, amb el tap a dalt i la cabina al morro. Només ve al final. */
-  private feNau(llis: (c: string, r?: number, m?: number) => Std, brilla: (c: string, mida: number, op: number, x: number, y: number, z: number) => THREE.Sprite): void {
-    const g = this.nau, verd = llis('#5f7a5a', 0.55, 0.45), fosc = llis('#2a3230', 0.6, 0.6), llauto = llis('#b98a45', 0.35, 0.7), vidre = new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffd08a').multiplyScalar(1.3), fog: false });
-    const posa = (geo: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number, rx = 0, rz = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.rotation.set(rx, 0, rz); o.castShadow = true; g.add(o); return o; };
-    posa(new THREE.SphereGeometry(1, 40, 26), verd, 0, 0, 0).scale.set(1.75, 0.95, 0.75); posa(new THREE.TorusGeometry(1, 0.05, 10, 56), fosc, 0, 0, 0).scale.set(1.76, 0.96, 1); posa(new THREE.BoxGeometry(0.9, 0.3, 0.5), fosc, 0, -0.95, 0); posa(new THREE.BoxGeometry(0.75, 0.55, 0.1), fosc, -2.0, 0.12, 0, 0, 0.35);
-    posa(new THREE.CylinderGeometry(0.24, 0.34, 0.4, 24), fosc, 0.55, 0.98, 0, 0, -0.2); posa(new THREE.CylinderGeometry(0.31, 0.31, 0.2, 24), llauto, 0.6, 1.22, 0, 0, -0.2);
-    for (const [x, z] of [[-0.75, 0.66], [-0.25, 0.73], [0.25, 0.73]]) { posa(new THREE.CylinderGeometry(0.17, 0.17, 0.1, 24), fosc, x, 0.12, z, Math.PI / 2); posa(new THREE.CircleGeometry(0.11, 24), vidre, x, 0.12, z + 0.06); }
-    posa(new THREE.SphereGeometry(0.42, 24, 16), vidre, 1.22, 0.16, 0.3).scale.set(1, 0.75, 0.9);      // (la cabina, al morro)
-    for (const s of [-1, 1]) { posa(new THREE.CylinderGeometry(0.2, 0.28, 0.5, 20), fosc, s * 1.25, -0.72, 0, 0, s * 0.2); const b = brilla('#9fe8ff', 1.1, 0.7, 0, 0, 0); g.add(b); b.position.set(s * 1.3, -1.05, 0.1); posa(new THREE.BoxGeometry(0.06, 0.5, 0.06), fosc, s * 0.5, -1.2, 0, 0, s * 0.2); }
+  /** La Cantimplora, la de Vesper (models/cantimplora.glb, fet amb Blender): el morro cap a la dreta, a tocar del moll, i les potes on les tenia la d'abans. Només ve al final. */
+  private feNau(brilla: (c: string, mida: number, op: number, x: number, y: number, z: number) => THREE.Sprite): void {
+    // (la mida, la del model d'Aigua Verne: 5,6 persones d'eslora. Per dins és més gran (hi ha dos pisos), però per fora fa això.
+    // Al model, el buc fa 36; aquí, una persona fa 0,93 caselles)
+    const g = this.nau, S = (5.57 * 0.93) / 36;
+    void new GLTFLoader().loadAsync('models/cantimplora.glb').then(({ scene: m }) => {
+      m.traverse((o) => { if (/^flama_/.test(o.name)) o.visible = false; else if ((o as THREE.Mesh).isMesh) { o.castShadow = true; o.receiveShadow = true; } });      // (sura: els motors del darrere, apagats)
+      m.scale.setScalar(S); m.rotation.y = -Math.PI / 2; m.position.set(1.75 - 18 * S, -1.45 + 7.2 * S, 0); g.add(m);      // (el morro, a z = −18 del model)
+    });
+    for (const s of [-1, 1]) { const b = brilla('#9fe8ff', 1.1, 0.7, 0, 0, 0); g.add(b); b.position.set(s * 1.3, -1.05, 0.1); }
     const l = new THREE.PointLight('#ffd9a0', 5, 7, 1.6); l.position.set(2.2, -0.6, 1.2); g.add(l); g.visible = false; this.escena.add(g); this.mous.push((t) => { const a = this.aMa; if (a) { g.position.set(a[0], a[1], a[3]); g.rotation.z = a[2]; } else { g.position.set(7.7, 8.9 + Math.sin(t * 0.9) * 0.08, -1.6); g.rotation.z = Math.sin(t * 0.7) * 0.02; } });
   }
   /** Com sempre: la presa plena, de vespre, i sense la Cantimplora. */

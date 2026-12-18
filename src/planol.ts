@@ -1,5 +1,5 @@
 /**
- * Del capítol 5 al 6: a la sala de les màquines, la taula dibuixa sola el plànol de la Draga. La Vet l'espera, l'agafa i se'l mira. En
+ * Del capítol 5 al 6: a la sala de les màquines, la taula dibuixa sola el plànol de l'Eruga. La Vet l'espera, l'agafa i se'l mira. En
  * aquell moment tot s'atura: els llumets, el llum, el brunzit. Després, l'alarma, i una reixa que cau per davant de tota la sala. La Vet
  * s'hi agafa, com l'Iri a la reixa de la claveguera. L'alarma calla. Ningú no ve.
  */
@@ -12,7 +12,7 @@ const DIBUIXA = 0.3, ACABA = 6.0, AGAFA = 6.8, ALCA = 7.4, PARA = 10.2, PLEGA = 
 const SALA = -2.4, SOSTRE = -0.3, TAULA = [15.15, -1.556, -1.7], PW = 0.9, PH = 0.6, XV = 14.42, ZV = -1.0, ZR = 0.72;
 const { sin, exp, max, PI } = Math;
 
-/** El plànol, com el dibuixa la màquina: la Draga de costat, el fons que ha de rebaixar, amb el poble a sota, i cotes. Sense paraules. */
+/** El plànol, com el dibuixa la màquina: l'Eruga de costat, el fons que ha de rebaixar, amb el poble a sota, i cotes. Sense paraules. */
 function dibuix(): HTMLCanvasElement {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 683; const x = c.getContext('2d')!, tinta = '#1f3556', S = 58, O = [430, 430], P = (a: number, b: number): [number, number] => [O[0] + a * S, O[1] - b * S];
   x.strokeStyle = tinta; x.fillStyle = tinta; x.lineJoin = 'round';
@@ -21,13 +21,13 @@ function dibuix(): HTMLCanvasElement {
   // (la quadrícula, el marc i el caixetí)
   x.globalAlpha = 0.18; x.lineWidth = 1; for (let i = 40; i < 1024; i += 32) { x.beginPath(); x.moveTo(i, 24); x.lineTo(i, 659); x.stroke(); } for (let j = 40; j < 683; j += 32) { x.beginPath(); x.moveTo(24, j); x.lineTo(1000, j); x.stroke(); } x.globalAlpha = 1;
   x.lineWidth = 4; x.strokeRect(22, 22, 980, 639); x.lineWidth = 2; x.strokeRect(760, 560, 236, 95); for (const j of [592, 624]) { x.beginPath(); x.moveTo(760, j); x.lineTo(996, j); x.stroke(); } x.beginPath(); x.moveTo(860, 592); x.lineTo(860, 655); x.stroke();
-  x.font = '30px "Saira Stencil One"'; x.textAlign = 'center'; x.fillText('DRAGA 1', 878, 586); x.font = '600 22px "Saira Condensed"'; x.fillText('1:50', 810, 616); x.fillText('90', 810, 648); x.fillText('Δ −20 m', 928, 632);
+  x.font = '30px "Saira Stencil One"'; x.textAlign = 'center'; x.fillText('ERUGA 1', 878, 586); x.font = '600 22px "Saira Condensed"'; x.fillText('1:50', 810, 616); x.fillText('90', 810, 648); x.fillText('Δ −20 m', 928, 632);
   // (el fons d'ara, el que hi haurà, i el poble que hi queda a sota, ratllat)
   linia([[-7.2, 0], [9.6, 0]], false, 3); linia([[-7.2, -3.4], [9.6, -3.4]], false, 3, [14, 10]);
   for (const [a, w, h] of [[-6.4, 1.1, 0.9], [-4.9, 1.0, 1.15], [-3.6, 1.2, 0.85]]) { linia([[a, -3.4], [a, -3.4 + h], [a + w / 2, -3.4 + h + 0.45], [a + w, -3.4 + h], [a + w, -3.4]], false, 2, [6, 6]); }
   x.lineWidth = 2; x.beginPath(); const [u0, v0] = P(8.6, 0), [, v1] = P(8.6, -3.4); x.moveTo(u0, v0); x.lineTo(u0, v1); x.stroke(); for (const v of [v0, v1]) { x.beginPath(); x.moveTo(u0 - 10, v + (v === v0 ? 14 : -14)); x.lineTo(u0, v); x.lineTo(u0 + 10, v + (v === v0 ? 14 : -14)); x.stroke(); }
   x.font = '600 26px "Saira Condensed"'; x.textAlign = 'left'; x.fillText('−20 m', u0 + 14, (v0 + v1) / 2 + 9);
-  // (la Draga: el buc, la cabina, l'eruga, les rodes, el braç i el cap que talla)
+  // (l'Eruga: el buc, la cabina, la cadena, les rodes, el braç i el cap que talla)
   linia([[-2.5, 0.72], [-2.65, 1.5], [-2.2, 2.1], [0.9, 2.2], [1.75, 1.95], [2.2, 1.25], [1.95, 0.72]], true, 4); linia([[-1.75, 2.15], [-1.6, 2.95], [-0.2, 3.05], [0.35, 2.15]], false, 4);
   { const [a, b] = P(-2.36, 0.8), [c2, d] = P(1.86, 0), r = 0.4 * S; x.lineWidth = 4; x.beginPath(); x.roundRect(a, b, c2 - a, d - b, r); x.stroke(); } for (let k = 0; k < 6; k++) roda(-2.0 + k * 0.7, 0.4, k % 5 ? 0.21 : 0.27, 3);
   const ang = -0.3, [ex, ey] = [1.95, 1.78], [fx, fy] = [ex + Math.cos(ang) * 2.4, ey + Math.sin(ang) * 2.4]; linia([[ex, ey + 0.16], [fx, fy + 0.16]], false, 3); linia([[ex, ey - 0.16], [fx, fy - 0.16]], false, 3); roda(ex, ey, 0.26, 3); roda(fx + 0.2, fy, 0.5, 4); for (let k = 0; k < 7; k++) { const a = (k / 7) * PI * 2; linia([[fx + 0.2 + Math.cos(a) * 0.5, fy + Math.sin(a) * 0.5], [fx + 0.2 + Math.cos(a) * 0.68, fy + Math.sin(a) * 0.68]], false, 3); }

@@ -14,8 +14,8 @@ li obre la sortida. S'acaben trobant, i fugen juntes amb la Cantimplora.
 La Resclosa 90 és un embassament de la Kessel fet a sobre d'un poble. El poble es veu per les finestres tota l'estona, sota
 l'aigua. La Kessel hi guarda aigua que diu que no té, per vendre-la més cara. Passa entre Aigua Verne i Vesper.
 
-Hi entren a **endur-se els plànols de la Draga**. Pel camí entenen per a què és: no és per netejar el fons, és per
-enfonsar-lo més i tapar el poble per sempre. I al poble hi ha algú: **la Juana** (vegeu «La finestra encesa»). Llavors canvien
+Hi entren a **endur-se els plànols de la Draga** (la nau de Vesper). Pel camí troben l'Eruga, la màquina del fons, i entenen per a
+què és: no és per netejar el fons, és per enfonsar-lo més i tapar el poble per sempre. I al poble hi ha algú: **la Juana** (vegeu «La finestra encesa»). Llavors canvien
 de pla: **obrir les comportes**. Aquest és el punt transformador: entren com a lladres i en surten havent tornat un poble.
 
 Gairebé no es parla. La història s'explica amb el que es veu (les finestres, els rètols, el que hi ha a cada casa) i amb
@@ -27,7 +27,7 @@ Decidit per en Jordi el 2026-12-14: la llum del poble és de **la Juana**, la ci
 **segrestada**. L'Iri i la Vet no ho saben fins al **capítol 4**: hi entren pels plànols, com a lladres.
 
 - **Per què hi és.** Va anar a mesurar un embassament que la Kessel jura que és buit. La Kessel no en diu segrest, en diu
-  «contracte de recerca». Li fan calcular fins on s'ha d'enfonsar el fons: és la feina que necessita la Draga.
+  «contracte de recerca». Li fan calcular fins on s'ha d'enfonsar el fons: és la feina que necessita l'Eruga.
 - **On és.** En una casa del poble, sota l'aigua, amb aire bombat des de la presa. La porta no es pot obrir mentre hi hagi aigua a
   fora. Per això no la poden treure fins que obren les comportes.
 - **Com surt.** Sempre darrere d'un vidre fins al capítol 8. No es porta mai i no demana cap regla nova, però sí un model 3D propi.
@@ -37,7 +37,7 @@ Decidit per en Jordi el 2026-12-14: la llum del poble és de **la Juana**, la ci
 | 1 i 2 | Només es veu la finestra encesa, des de la portada. Ningú no en diu res |
 | 3 | Al final, la llum fa pampallugues. «Aquella bombeta falla.» «Falla molt bé.» L'Iri hi ha de passar per davant: ja s'ho mirarà |
 | 4 | L'Iri arriba a la casa i la troba a l'altra banda del vidre, amb la taula parada. Parlen, però no la pot treure |
-| 5 | La Vet troba els plànols de la Draga: els números són amb la lletra de la Juana, i alguns són mal fets expressament |
+| 5 | La Vet troba els plànols de l'Eruga: els números són amb la lletra de la Juana, i alguns són mal fets expressament |
 | 7 | Obrir les comportes ja no és només tornar el poble: és l'única manera d'obrir aquella porta |
 | 8 | Amb la quarta comporta, l'aigua baixa i la Juana obre la porta ella mateixa |
 | 9 | Pugen totes tres cap a la Cantimplora |
@@ -48,7 +48,7 @@ Decidit per en Jordi el 2026-12-14: la llum del poble és de **la Juana**, la ci
   (tecla E, com una roda), ella la gira i el nivell canvia. Ella és qui sap fins on baixa cada comporta: fa anys que ho mesura.
 - **L'última comporta l'obre ella.** Li falta una cosa que les altres dues li han de fer arribar: el fusible, per la bústia de la porta.
 - **Capítol 9, pujant la torre.** Camina amb elles, i en una o dues sales fa de tercer pes: es posa on li diuen i s'hi espera.
-- **El punt que tanca la història.** Els números mal fets expressament dels plànols són el que fa que la Draga s'encalli. Ho va
+- **El punt que tanca la història.** Els números mal fets expressament dels plànols són el que fa que l'Eruga s'encalli. Ho va
   preparar ella abans que arribessin: no l'han salvat del tot, ja havia començat sola.
 
 **Compte fins al capítol 4:** cap frase, rètol ni pista no pot dir que hi ha algú, ni que la Juana ha desaparegut. Quadra amb
@@ -66,7 +66,7 @@ i al 9 ja no n'hi ha.
 | 2 | 11–20 | **Les bombes** | alternes | `bombes` / `maquines` | Aprofundeixen. Per la finestra passa una cosa molt grossa | El que sap fer cadascuna (barres i fusibles), gravetat girada, vagonetes, miralls, ascensors, plataformes que van soles |
 | 3 | 21–30 | **Les parets senten** | separades, totes dues a la pantalla | `bombes` / `servei` | Es troben l'una a cada banda d'una paret, i descobreixen que el que fa una ho nota l'altra. La finestra del poble fa pampallugues | Canviar d'una a l'altra; plaques i aigua compartides |
 | 4 | 31–40 | **El poble** | Iri sola; la Vet, de tant en tant | `poble` / `maquines` | L'Iri baixa a les cases inundades. Darrere la finestra encesa hi ha la Juana, i no la pot treure | Vasos comunicants: claus de pas que igualen l'aigua de dos cellers |
-| 5 | 41–50 | **El nucli** | Vet sola; l'Iri, de tant en tant | `nucli` / `poble` | La Vet troba els plànols, fets amb la lletra de la Juana. La Draga és per enterrar el poble | Pantògrafs: un terra que copia els teus passos i els fa fer a un carro (proposta) |
+| 5 | 41–50 | **El nucli** | Vet sola; l'Iri, de tant en tant | `nucli` / `poble` | La Vet troba els plànols, fets amb la lletra de la Juana. L'Eruga és per enterrar el poble | Pantògrafs: un terra que copia els teus passos i els fa fer a un carro (proposta) |
 | 6 | 51–60 | **Tancada** | una de tancada, l'altra lliure; separades | `nucli` / `servei`, `maquines` | Salta l'alarma, cau una reixa i la Vet queda a dins. L'Iri l'hi va obrint, cada cop més a prop. Al final es troben (sala 60, sense cap puzle) | La tancada té molt poca cosa a mà. A mig capítol la cel·la es torna una gàbia que es mou: la Vet hi posa les mans, i l'Iri, les cames |
 | 7 | 61–70 | **Juntes** | juntes | `bombes`, `nucli` | Decideixen obrir les comportes, que és com es treu la Juana. Ara ja no han de sortir: han de tornar a baixar | Fer-se d'escala, aguantar-se la porta, portar-se amunt |
 | 8 | 71–80 | **Les quatre comportes** | juntes | `poble`, sense aigua | Cada comporta que obren buida una part del poble. Amb l'última, la Juana surt | Volants que s'han d'aguantar, comportes que s'obren un sol cop i la Juana, que gira la clau des de dins. Només es torna a una sala coneguda (la 38), ara seca |
@@ -114,7 +114,7 @@ Parlen pels comunicadors de canell, com a Aigua Verne. Les frases són a cada sa
 - **Obertura.** La Vet al moll i l'Iri a la claveguera. Entraran, agafaran els plànols i sortiran. «Dit així sembla fàcil.»
 - **1 i 2.** Enfilar-se i empènyer; una placa i una reixa. Es discuteixen per qui ha triat porta.
 - **3 a 5.** L'aigua, el corrent i la càmera, d'una en una. L'Iri veu el poble sota l'aigua: la Kessel jura que l'embassament és buit.
-- **6 a 8.** Dues coses alhora. La Draga surt a tots els quadres, i al final la Vet en veu passar el llum.
+- **6 a 8.** Dues coses alhora. L'Eruga surt a tots els quadres, i al final la Vet en veu passar el llum.
 - **9. La cisterna.** Tot es prepara en sec, i després s'omple.
 - **10. La reixa.** L'aigua porta el corrent a la reixa i a la càmera alhora.
 - **Final.** Cauen les reixes per on han entrat. «I ara per on sortim?» «De moment, cap avall.» Al fons, una finestra del poble
@@ -132,7 +132,7 @@ Surten al capítol 2, cadascuna en una sala seva; a partir del capítol 6 es nec
 - **11. La canonada** (Iri). Dos fossats i dues barres. Ensenya a penjar-se; si cau, surt pels esglaons i hi torna.
 - **12. El fusible** (Vet). Un sol fusible per a dues reixes, i una caixa per aguantar la que es tancarà. Ensenya a portar-lo.
 - **13. De cap per avall** (Iri). La palanca lila. «No la toquis.» «D'acord.»
-- **14. La vagoneta** (Vet). D'un embassament buit en treuen tones de fang: primera pista del que fa la Draga.
+- **14. La vagoneta** (Vet). D'un embassament buit en treuen tones de fang: primera pista del que fa l'Eruga.
 - **15. Peus al sostre** (Iri). La palanca lila, ara sí. La pedra va a la placa del sostre, i la fusta encalla la reixa i fa d'esglaó.
 - **16. El vaivé** (Vet). Una plataforma que va i ve tota sola, sense ningú. Ensenya que es pot anar a buscar una cosa a l'altra banda.
 - **17. Per dalt** (Iri). La pedra no arriba a la placa per terra: hi arriba fent un tomb pel sostre.
@@ -140,7 +140,7 @@ Surten al capítol 2, cadascuna en una sala seva; a partir del capítol 6 es nec
 - **19. De mà en mà** (Iri). L'Iri va per la barra, per sobre de la càmera, i la caixa creua sola per sota. Tot tremola: no és la Vet.
 - **20. El quadre elèctric** (Vet). La reixa vol corrent i pes. Si s'emporta el fusible, la plataforma s'atura; cal trobar què més
   deixa passar el corrent.
-- **Final.** La Draga passa a tocar de la presa. «L'has vista?» «No. L'he sentida.» Després, uns cops a la paret: és la Vet, a l'altra
+- **Final.** L'Eruga passa a tocar de la presa. «L'has vista?» «No. L'he sentida.» Després, uns cops a la paret: és la Vet, a l'altra
   banda. Porta al capítol 3.
 
 ## El capítol 3, sala a sala (proposta)
@@ -202,7 +202,7 @@ els mateixos passos en un altre lloc. Els salts no els copia, i si el carro topa
   la 38, que a l'usuari li va agradar.
 - **49. Fes de topall** (totes dues). El carro va on camina la Vet, però ha d'arribar més lluny: l'Iri s'hi posa al darrere, i fa de paret.
 - **50. L'original.** El carro va de costat amb un tauler i amunt i avall amb l'altre, i deixa dibuixat el camí. A l'altra banda hi ha els plànols.
-- **Final.** La Draga no neteja el fons: l'ha d'enfonsar vint metres, amb el poble a sota. Els números són amb la lletra de la Juana, i tres són mal
+- **Final.** L'Eruga no neteja el fons: l'ha d'enfonsar vint metres, amb el poble a sota. Els números són amb la lletra de la Juana, i tres són mal
   fets. «La Juana no s'equivoca.» «No. Per això.» I sona una alarma: porta al capítol 6.
 
 ## El capítol 6, sala a sala (proposta)

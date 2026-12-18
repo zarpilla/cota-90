@@ -69,7 +69,7 @@ const COSES: Record<string, (l: Lloc, sona: Sona) => Viu | null> = {
     const n = 46, b = nuvol(l.pare, n, 0.15, '#c9fff4', 0.55), q = [...Array(n)].map((_, i) => ({ c: i % Math.min(3, l.finestres.length), f: l.r(), dx: (l.r() - 0.5) * 0.5, v: 0.1 + l.r() * 0.09 }));
     return (t) => { q.forEach((v, i) => { const f = l.finestres[v.c], k = (t * v.v + v.f) % 1; b.p.set([f.x + f.w * 0.3 + v.dx + Math.sin(t * 2.4 + i) * 0.07, f.y - f.h - 0.4 + k * (f.h * 2 + 0.9), -3.4 - (i % 4) * 0.2], i * 3); }); b.nou(); };
   },
-  ombra(l) {                                // una cosa molt grossa que passa per fora (la Draga), amb un far
+  ombra(l) {                                // una cosa molt grossa que passa per fora (l'Eruga), amb un far
     if (!l.finestres.length) return null;
     const g = new THREE.Group(), mat = pla('#061517', 0.8); g.add(new THREE.Mesh(poli([[-4, 0], [-3.4, 0.9], [-1, 1.1], [-0.7, 2], [0.8, 2], [1.1, 1.1], [3, 0.8], [4, 0.1], [3.2, -0.8], [1, -1.1], [0.4, -2.6], [-0.1, -2.6], [-0.4, -1.1], [-3.2, -0.8]]), mat));
     const far = feix(10, 2, '#bfffe6', 0.3); far.position.set(3.8, 0.1, 0.1); g.add(far); l.pare.add(g); const f = l.finestres[0];

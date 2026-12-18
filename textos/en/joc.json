@@ -91,7 +91,7 @@
       },
       "cop": {
         "nom": "From chapter 2 to 3",
-        "que": "The Dredge hits the dam",
+        "que": "The Crawler hits the dam",
         "frases": [
           {
             "qui": "iri",
@@ -119,7 +119,7 @@
       },
       "teulada": {
         "nom": "From chapter 4 to 5",
-        "que": "The Draga tears a roof off in the village",
+        "que": "The Crawler tears a roof off in the village",
         "frases": [
           {
             "qui": "iri",
@@ -175,7 +175,7 @@
       },
       "encalla": {
         "nom": "From chapter 8 to 9",
-        "que": "The water drops and the Draga gets stuck",
+        "que": "The water drops and the Crawler gets stuck",
         "frases": [
           {
             "qui": "iri",

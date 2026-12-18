@@ -91,7 +91,7 @@
       },
       "cop": {
         "nom": "Del capítol 2 al 3",
-        "que": "La Draga topa amb la presa",
+        "que": "L'Eruga topa amb la presa",
         "frases": [
           {
             "qui": "iri",
@@ -119,7 +119,7 @@
       },
       "teulada": {
         "nom": "Del capítol 4 al 5",
-        "que": "La Draga arrenca una teulada del poble",
+        "que": "L'Eruga arrenca una teulada del poble",
         "frases": [
           {
             "qui": "iri",
@@ -175,7 +175,7 @@
       },
       "encalla": {
         "nom": "Del capítol 8 al 9",
-        "que": "L'aigua baixa i la Draga s'encalla",
+        "que": "L'aigua baixa i l'Eruga s'encalla",
         "frases": [
           {
             "qui": "iri",

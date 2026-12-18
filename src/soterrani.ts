@@ -1,7 +1,7 @@
 /**
  * El que hi ha sota el poble, per a les escenes que hi passen (src/celler.ts, src/teulada.ts): el terra tallat amb un túnel que ve de la
  * presa i un celler sota la casa de la Juana, amb bótes, un prestatge, l'escala de la trapa i un sostre de taulons. Per les escletxes hi
- * entra la llum de dalt: la càlida, la de la finestra; la freda, la de la Draga.
+ * entra la llum de dalt: la càlida, la de la finestra; la freda, la de l'Eruga.
  */
 import * as THREE from 'three';
 import { ajunta, atzar } from './acte.ts';
@@ -47,7 +47,7 @@ export class Soterrani {
 
   /** Es veu, en lloc del terra de sempre (i la cara de l'aigua no tenyeix el tall), o torna a ser com era. */
   mostra(si: boolean): void { const { e } = this; this.grup.visible = this.sol.visible = si; e.sol.visible = !si; if (si) e.sec.set(-60, 12.45, -0.02); else e.sec.set(0, 0, -99); this.llum(0, 0); }
-  /** Quanta llum entra per les escletxes: la càlida, de la finestra, i la freda, de la Draga. */
+  /** Quanta llum entra per les escletxes: la càlida, de la finestra, i la freda, de l'Eruga. */
   llum(calida: number, freda: number): void {
     const c = this.color.value.copy(CALIDA).multiplyScalar(calida).add(FREDA.clone().multiplyScalar(freda)), k = Math.max(calida, freda);
     this.sostre.emissive.copy(c); this.sostre.emissiveIntensity = 3.2; this.llumC.color.copy(c).multiplyScalar(1 / Math.max(k, 0.001)); this.llumC.intensity = 9 * k;

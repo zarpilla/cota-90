@@ -1,11 +1,11 @@
 /**
  * Del capítol 4 al 5: l'Iri és al celler de sota la casa de la Juana, i per les escletxes entra la llum dels senyals. Se sent un retruny:
- * la Juana apaga el llum. Arriba la Draga pel carrer, sota l'aigua, clava el cap a la teulada de la casa del costat i l'arrenca; en surt
+ * la Juana apaga el llum. Arriba l'Eruga pel carrer, sota l'aigua, clava el cap a la teulada de la casa del costat i l'arrenca; en surt
  * tot l'aire que hi quedava. Després el projector busca per les finestres, s'atura a la de la Juana (la llum freda baixa fins al celler,
- * on l'Iri s'amaga) i la Draga se'n va. Al cap d'una estona, la finestra fa una sola pampallugua.
+ * on l'Iri s'amaga) i l'Eruga se'n va. Al cap d'una estona, la finestra fa una sola pampallugua.
  */
 import * as THREE from 'three';
-import { Draga } from './draga.ts';
+import { Eruga } from './eruga.ts';
 import { Acte, ajunta, atzar, clamp, corba, entre, type Eines } from './acte.ts';
 import { senyal } from './portada.ts';
 import { FONS, SOSTRE_C } from './soterrani.ts';
@@ -13,13 +13,13 @@ import type { Gest } from './persona.ts';
 
 /** Els moments. */
 const RETRUNY = 2.0, APAGA = 4.6, VE = 2.0, ARRIBA = 8.0, ALCA = 8.0, MOSSEGA = 8.9, ARRENCA = 9.9, BUSCA = 11.2, SEN_VA = 14.0, PAMPALLUGA = 16.4, FI = 21;
-/** La casa del costat: on és, i quant fa. La Draga s'atura on el cap arriba a la teulada. */
+/** La casa del costat: on és, i quant fa. L'Eruga s'atura on el cap arriba a la teulada. */
 const CX = 1.9, CZ = -1.4, CW = 2.2, CH = 2.4, CD = 1.7, BASE = 0.1, PUNTA = 0.7, XD = -2.82, YD = 0.16, ZD = -0.15, Z_I = -0.8;
 const { sin, exp, max, min, PI } = Math;
 
 export class Teulada extends Acte {
   readonly dura = FI; protected frases: [number, number][] = [[17.0, 18.8], [19.1, 20.9]]; protected fondaria: [number, number] = [Z_I, -1];
-  private g = new THREE.Group(); private draga: Draga; private teulada = new THREE.Group(); private gira = 0;
+  private g = new THREE.Group(); private eruga: Eruga; private teulada = new THREE.Group(); private gira = 0;
   private teules: { o: THREE.Mesh; x: number; y: number; vx: number; vy: number; d: number; w: number }[] = []; private bombolles!: THREE.Points; private bomDe: number[][] = [];
   private fang: { o: THREE.Sprite; x: number; s: number; pas: number }[] = []; private pols!: THREE.Points; private polsDe: number[][] = [];
 
@@ -35,19 +35,19 @@ export class Teulada extends Acte {
     this.teulada.position.set(CX, BASE + CH + PUNTA, CZ); this.teulada.rotation.y = 0.06; g.add(this.teulada); const l = Math.hypot(CD / 2, PUNTA) + 0.18, a = Math.atan2(PUNTA, CD / 2);
     for (const s of [-1, 1]) { const v = new THREE.Group(); v.position.set(0, -PUNTA / 2 + 0.04, (s * CD) / 4 + s * 0.03); v.rotation.x = s * a; this.teulada.add(v); caixa(CW + 0.3, 0.07, l, teula, 0, 0, 0, v); for (let k = 0; k < 9; k++) caixa(0.1, 0.05, l, teula, -CW / 2 - 0.05 + k * 0.29, 0.05, 0, v); }
     caixa(CW + 0.3, 0.1, 0.14, teula, 0, 0.02, 0, this.teulada);
-    // --- Les teules que salten, les bombolles de l'aire que hi quedava, el fang de les erugues i la pols del celler ---
+    // --- Les teules que salten, les bombolles de l'aire que hi quedava, el fang de les cadenes i la pols del celler ---
     for (let i = 0; i < 16; i++) { const o = new THREE.Mesh(new THREE.BoxGeometry(0.1 + r() * 0.12, 0.03, 0.08 + r() * 0.1), teula); o.castShadow = true; g.add(o); this.teules.push({ o, x: CX - 0.8 + r() * 1.2, y: BASE + CH + 0.1 + r() * 0.5, vx: -1.6 + r() * 2.4, vy: 0.4 + r() * 1.6, d: MOSSEGA + r() * (ARRENCA + 0.4 - MOSSEGA), w: 2 + r() * 6 }); }
     const punts = (n: number, size: number, color: string, op: number) => { const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); const o = new THREE.Points(q, new THREE.PointsMaterial({ size, map: e.taca, color, transparent: true, opacity: op, depthWrite: false })); o.frustumCulled = false; o.renderOrder = 8; g.add(o); return o; };
     this.bombolles = punts(90, 0.13, '#d8fff6', 0.75); for (let i = 0; i < 90; i++) this.bomDe.push([CX - CW / 2 + 0.2 + r() * (CW - 0.4), CZ - 0.6 + r() * 1.2, ARRENCA + 0.05 + (i < 40 ? r() * 0.5 : r() * 3.5), 1.1 + r() * 1.6, r() * 6]);
     for (let i = 0; i < 14; i++) { const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: e.taca, color: i % 2 ? '#4f6a62' : '#6c7f70', transparent: true, opacity: 0, depthWrite: false })); o.renderOrder = 2; g.add(o); this.fang.push({ o, x: -11.5 + i * 0.62, s: 0.7 + r() * 0.8, pas: 0 }); } for (const f of this.fang) f.pas = this.passa(f.x);
     this.pols = punts(80, 0.045, '#cfc4ac', 0.8); for (let i = 0; i < 80; i++) this.polsDe.push([4.5 + r() * 3.4, -1.4 + r() * 1.9, i % 3 ? ARRENCA + r() * 0.8 : RETRUNY + r() * 2.2, 0.4 + r() * 1.1]);
-    this.draga = new Draga(e.ferro, e.taca); g.add(this.draga.grup); ajunta(g, [this.draga.grup, this.teulada, ...this.teules.map((q) => q.o)]); g.visible = false; e.escena.add(g);
+    this.eruga = new Eruga(e.ferro, e.taca); g.add(this.eruga.grup); ajunta(g, [this.eruga.grup, this.teulada, ...this.teules.map((q) => q.o)]); g.visible = false; e.escena.add(g);
   }
 
-  protected munta(): void { const { e } = this; this.gira = 0; this.g.visible = true; e.soterrani.mostra(true); this.draga.posa(-14, YD, ZD); this.teulada.position.set(CX, BASE + CH + PUNTA, CZ); this.teulada.rotation.set(0, 0.06, 0); }
+  protected munta(): void { const { e } = this; this.gira = 0; this.g.visible = true; e.soterrani.mostra(true); this.eruga.posa(-14, YD, ZD); this.teulada.position.set(CX, BASE + CH + PUNTA, CZ); this.teulada.rotation.set(0, 0.06, 0); }
   protected desmunta(): void { const { e } = this; this.g.visible = false; e.soterrani.mostra(false); e.finestra(null); }
 
-  /** On és la Draga. */
+  /** On és l'Eruga. */
   private x(t = this.t): number { return corba(t, [[VE, -14], [ARRIBA, XD]]) - 0.35 * entre(t, ARRENCA, ARRENCA + 0.5) - 12 * clamp((t - SEN_VA) / 5.5, 0, 1) ** 1.6; }
 
   camera(): [number, number, number] {
@@ -58,8 +58,8 @@ export class Teulada extends Acte {
 
   protected fa(dt: number): void {
     const { t, e } = this, so = this.veu.so, un = this.un.bind(this), x = this.x(), q = t - ARRENCA;
-    // --- La Draga: ve, alça el braç fins a la teulada, mossega, estira, busca amb el projector i se'n va ---
-    const D = this.draga, va = t > VE && t < ARRIBA ? 1 : t > SEN_VA ? 1 : 0; D.grup.position.x = x; D.grup.position.y = YD + va * 0.02 * sin(t * 17); D.grup.rotation.z = va * 0.006 * sin(t * 9);
+    // --- L'Eruga: ve, alça el braç fins a la teulada, mossega, estira, busca amb el projector i se'n va ---
+    const D = this.eruga, va = t > VE && t < ARRIBA ? 1 : t > SEN_VA ? 1 : 0; D.grup.position.x = x; D.grup.position.y = YD + va * 0.02 * sin(t * 17); D.grup.rotation.z = va * 0.006 * sin(t * 9);
     const mossega = t > MOSSEGA && t < ARRENCA ? 0.03 * sin(t * 47) : 0, brac = 0.1 + 0.34 * entre(t, ALCA, MOSSEGA) + mossega + 0.55 * entre(t, ARRENCA, ARRENCA + 0.5) - 0.8 * entre(t, BUSCA - 0.4, BUSCA + 0.8) + 0.2 * entre(t, SEN_VA, SEN_VA + 1);
     this.gira += dt * (t < ALCA ? 3 : t < ARRENCA ? 18 : 18 * exp(-q * 1.2));
     const mira = corba(t, [[VE, -0.3], [ARRIBA, -0.12], [BUSCA, -0.02], [BUSCA + 1.1, -0.25], [SEN_VA - 0.3, -0.25], [SEN_VA + 0.8, -0.5]]); D.mou(brac, this.gira, t > SEN_VA + 4 ? 1 - entre(t, SEN_VA + 4, SEN_VA + 5) : 1, mira);
@@ -81,7 +81,7 @@ export class Teulada extends Acte {
     un('busca', BUSCA + 0.8, () => so('brunzit', 0.25, 0.5, 5)); un('pampalluga', PAMPALLUGA, () => so('palanca', 0.15, 1.5, 6));
     e.vet.grup.visible = false;
   }
-  /** Quan passa la Draga (la part del darrere) per aquest punt del carrer, en anar o en tornar. */
+  /** Quan passa l'Eruga (la part del darrere) per aquest punt del carrer, en anar o en tornar. */
   private passa(px: number): number { for (let t = VE; t < FI; t += 0.1) if (this.x(t) - 2.4 > px) return t; return -1; }
 
   /** L'Iri: mira la llum dels senyals; amb el retruny es gira; s'ajup al costat de les bótes quan baixa la llum freda, i al final mira amunt. */

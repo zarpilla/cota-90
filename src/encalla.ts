@@ -1,10 +1,10 @@
 /**
- * Del capítol 8 al 9: totes tres al celler, per primer cop amb la Juana. L'aigua del pantà baixa. La Draga torna pel carrer, amb el
- * projector, i quan passa per on la Juana va falsejar els números, el terra cedeix: s'enfonsa de morro en el fang, les erugues giren
+ * Del capítol 8 al 9: totes tres al celler, per primer cop amb la Juana. L'aigua del pantà baixa. L'Eruga torna pel carrer, amb el
+ * projector, i quan passa per on la Juana va falsejar els números, el terra cedeix: s'enfonsa de morro en el fang, les cadenes giren
  * en va, el braç s'agita, el motor s'ofega i el llum s'apaga. «S'ha encallat.» «Al lloc on havia de ser.»
  */
 import * as THREE from 'three';
-import { Draga } from './draga.ts';
+import { Eruga } from './eruga.ts';
 import { Acte, atzar, clamp, corba, entre, type Eines } from './acte.ts';
 import { FONS } from './soterrani.ts';
 import type { Gest } from './persona.ts';
@@ -16,16 +16,16 @@ const { sin, exp, max, min, abs } = Math;
 
 export class Encalla extends Acte {
   readonly dura = FI; protected frases: [number, number][] = [[15.0, 16.6], [17.0, 19.0]]; protected fondaria: [number, number] = [-0.8, -1.15];
-  private g = new THREE.Group(); private draga: Draga; private gira = 0; private fang: { o: THREE.Sprite; x: number; d: number; v: number; s: number }[] = [];
+  private g = new THREE.Group(); private eruga: Eruga; private gira = 0; private fang: { o: THREE.Sprite; x: number; d: number; v: number; s: number }[] = [];
 
   constructor(e: Eines) {
     super(e); const g = this.g, r = atzar(29);
     for (let i = 0; i < 24; i++) { const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: e.taca, color: i % 3 ? '#7d7658' : '#a09878', transparent: true, opacity: 0, depthWrite: false })); o.renderOrder = 6; g.add(o); this.fang.push({ o, x: -1.9 + r() * 3.6, d: r() * 1.6, v: 0.6 + r() * 1.2, s: 1.0 + r() * 1.4 }); }
-    this.draga = new Draga(e.ferro, e.taca); g.add(this.draga.grup); g.visible = false; e.escena.add(g);
+    this.eruga = new Eruga(e.ferro, e.taca); g.add(this.eruga.grup); g.visible = false; e.escena.add(g);
   }
 
   protected munta(): void {
-    const { e } = this, j = e.juana; this.gira = 0; this.g.visible = true; e.soterrani.mostra(true); this.draga.posa(-14, YD, ZD); this.draga.grup.rotation.set(0, 0, 0);
+    const { e } = this, j = e.juana; this.gira = 0; this.g.visible = true; e.soterrani.mostra(true); this.eruga.posa(-14, YD, ZD); this.eruga.grup.rotation.set(0, 0, 0);
     e.escena.add(j.grup); j.grup.visible = true; j.trepitja = j.sona = j.calla = () => {}; j.teletransporta(this.juana());
   }
   protected desmunta(): void { const { e } = this; this.g.visible = false; e.soterrani.mostra(false); e.finestra(null); e.nivell(null); e.juana.grup.removeFromParent(); }
@@ -38,10 +38,10 @@ export class Encalla extends Acte {
   }
 
   protected fa(dt: number): void {
-    const { t, e } = this, so = this.veu.so, un = this.un.bind(this), c = t - CEDEIX, D = this.draga, viva = t < OFEGA;
+    const { t, e } = this, so = this.veu.so, un = this.un.bind(this), c = t - CEDEIX, D = this.eruga, viva = t < OFEGA;
     // --- L'aigua se'n va, a poc a poc ---
     e.nivell(NIVELL - (NIVELL - BAIX) * entre(t, 0.3, ARRIBA - 0.5));
-    // --- La Draga: ve pel carrer; el terra cedeix i s'enfonsa de morro; les erugues giren en va; el braç s'agita; s'ofega ---
+    // --- L'Eruga: ve pel carrer; el terra cedeix i s'enfonsa de morro; les cadenes giren en va; el braç s'agita; s'ofega ---
     const x = corba(t, [[VE, -14], [ARRIBA, XD]]) + (c > 0 && viva ? 0.04 * sin(t * 23) : 0), enfonsa = entre(c, 0, 1.6) * 0.75 + (c > 0 ? 0.12 * entre(c, 1.6, 4.5) : 0);
     D.grup.position.set(x, YD - enfonsa, ZD); D.grup.rotation.z = -0.2 * entre(c, 0, 1.4) + (c > 0 && viva ? 0.02 * sin(t * 13) : 0);
     if (c > 0 && viva) D.rodola(dt * (2.6 + 1.2 * sin(t * 3)) * (t < ESTIRA ? 0.5 : 1));
@@ -49,7 +49,7 @@ export class Encalla extends Acte {
     this.gira += dt * (viva ? 14 : 14 * exp(-(t - OFEGA) * 2)); const llum = viva ? (c > 2.5 && sin(t * 37) * sin(t * 11) > 0.6 ? 0.4 : 1) : t < OFEGA + 0.6 ? (sin(t * 60) > 0 ? 0.6 : 0.05) : 0;
     D.mou(brac, this.gira, llum, corba(t, [[VE, -0.25], [ARRIBA, -0.1], [CEDEIX + 1, 0.35], [OFEGA, 0.45]]));
     for (const f of this.fang) { const s = c > 0 ? (((c - f.d) % 1.6) + 1.6) % 1.6 : -1, m = f.o.material as THREE.SpriteMaterial; f.o.visible = c > f.d && (viva || c - f.d < (OFEGA - CEDEIX) + 1.6); if (!f.o.visible) continue; const q = 1 - exp(-s * 1.8); f.o.position.set(x + f.x - 0.6 * q, YD - enfonsa + 0.15 + f.v * q, 0.9); f.o.scale.setScalar(f.s * (0.4 + 0.9 * q)); m.opacity = 0.55 * min(1, s * 6) * exp(-s * 1.1) * (viva ? 1 : max(0, 1 - (t - OFEGA) / 1.5)); }
-    // --- La llum: la finestra, apagada (la Juana és aquí); el projector de la Draga entra per les escletxes quan hi passa ---
+    // --- La llum: la finestra, apagada (la Juana és aquí); el projector de l'Eruga entra per les escletxes quan hi passa ---
     const freda = 0.45 * entre(t, ARRIBA - 2.5, ARRIBA - 1.2) * (1 - entre(t, CEDEIX + 0.8, CEDEIX + 1.6)); e.finestra(0); e.soterrani.llum(0, freda); e.soterrani.goteja(t, true, c > 0 && viva ? 2 : 1);
     // --- El que se sent ---
     const prop = clamp((x + 15) / 15, 0, 1); this.veu.dura('motor_bucle', viva ? 0.4 * prop : max(0, 0.4 * (1 - (t - OFEGA) / 1.2)), viva ? 0.42 + (c > 0 ? 0.35 + 0.1 * sin(t * 3) : 0) : 0.3);
@@ -60,7 +60,7 @@ export class Encalla extends Acte {
     const j = e.juana; j.anima(this.juana(), dt); j.grup.position.z = ZJ;
   }
 
-  /** La Juana, a la vora de les bótes: escolta, i quan la Draga s'encalla, somriu (gairebé) i és la primera de girar-se cap al túnel. */
+  /** La Juana, a la vora de les bótes: escolta, i quan l'Eruga s'encalla, somriu (gairebé) i és la primera de girar-se cap al túnel. */
   private juana(): Gest {
     const t = this.t, x = corba(t, [[MARXEN - 0.6, 5.35], [FI, 7.4]]), g = (m: Partial<Gest>, cara: 1 | -1 = t < MARXEN - 0.6 ? 1 : 1) => this.gest(x, FONS, cara, m);
     if (t < CEDEIX) return g({ actua: { cap: [0.35, 0.3 * sin(t * 0.4)], E: [0.42, 1.62, 0.04, 1.25], D: [0.62, 1.5, 0.04, 1.25], tronc: [0.08, 0] } });

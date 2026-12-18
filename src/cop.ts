@@ -1,11 +1,11 @@
 /**
- * Del capítol 2 al 3: la Draga topa amb el peu de la presa i puja la primera esquerda. Tot en un sol pla i gairebé mut: a fora, la
+ * Del capítol 2 al 3: l'Eruga topa amb el peu de la presa i puja la primera esquerda. Tot en un sol pla i gairebé mut: a fora, la
  * màquina; a dins, l'Iri a la galeria i la Vet a la de sota, a un pam del cop. Les uneix un tub, i és com es troben.
  *
  * Tot surt del rellotge `t`, en segons. Qui hi surt fa el que li toca a cada moment (`actua`), i no cap gest a l'atzar.
  */
 import * as THREE from 'three';
-import { Draga } from './draga.ts';
+import { Eruga } from './eruga.ts';
 import { Acte, ajunta, atzar, clamp, corba, entre, type Eines, type Std } from './acte.ts';
 import type { Gest } from './persona.ts';
 
@@ -26,7 +26,7 @@ function esquerda(pts: number[][], ample: number, z: number, r: () => number, de
 }
 
 export class Cop extends Acte {
-  readonly dura = FI; protected frases: [number, number][] = [[14.9, 16.8], [17.2, 19.1]]; protected fondaria: [number, number] = [Z_I, Z_V]; private g = new THREE.Group(); private draga: Draga; private presa: THREE.Mesh; private gira = 0;
+  readonly dura = FI; protected frases: [number, number][] = [[14.9, 16.8], [17.2, 19.1]]; protected fondaria: [number, number] = [Z_I, Z_V]; private g = new THREE.Group(); private eruga: Eruga; private presa: THREE.Mesh; private gira = 0;
   private uE = { k: { value: 0 }, obre: { value: 1 } }; private raigs: { k: { value: number }; t: { value: number }; de: number; esquitx: THREE.Points; on: number[] }[] = [];
   private fang: { o: THREE.Sprite; a: number; v: number; m: number; d: number; y: number }[] = []; private rocs: { o: THREE.Mesh; vx: number; vy: number; y: number; z: number; w: number }[] = []; private pols!: THREE.Points; private polsDe: number[][] = [];
   private bassa!: THREE.Mesh; private llumV!: THREE.PointLight; private tubV!: Std; private emergencia!: Std; private llumE: THREE.PointLight[] = []; private canonada!: THREE.Group;
@@ -80,10 +80,10 @@ export class Cop extends Acte {
     for (let i = 0; i < 13; i++) { const o = new THREE.Mesh(new THREE.DodecahedronGeometry(0.05 + r() * 0.13, 0), e.pedra); o.castShadow = true; g.add(o); this.rocs.push({ o, vx: -0.4 - r() * 1.7, vy: 0.4 + r() * 1.5, y: 1.5 + r() * 0.8, z: -0.5 + r() * 1.1, w: r() * 5 }); }
     { const N = 130, q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3)); for (let i = 0; i < N; i++) { const b = i % 2; this.polsDe.push([12.9 + r() * (b ? 2.35 : 1.85), b ? SOSTRE_V : 5.5, -1.3 + r() * 1.9, b ? PIS_V : PIS_I, r() * 1.6, 0.5 + r() * 0.9]); } this.pols = new THREE.Points(q, new THREE.PointsMaterial({ size: 0.05, map: e.taca, color: '#cfc4ac', transparent: true, opacity: 0.75, depthWrite: false })); this.pols.frustumCulled = false; g.add(this.pols); }
 
-    this.draga = new Draga(e.ferro, e.taca); g.add(this.draga.grup); ajunta(g, [this.draga.grup, this.canonada, this.bassa, ...this.rocs.map((q) => q.o)]); g.visible = false; e.escena.add(g);
+    this.eruga = new Eruga(e.ferro, e.taca); g.add(this.eruga.grup); ajunta(g, [this.eruga.grup, this.canonada, this.bassa, ...this.rocs.map((q) => q.o)]); g.visible = false; e.escena.add(g);
   }
 
-  protected munta(): void { const { e } = this; this.gira = 0; this.g.visible = this.presa.visible = e.alarma.grup.visible = true; e.presa.visible = false; e.rierol.value = 15.76; e.alarma.posaXifres([0, 0, 0]); this.draga.posa(-6.5, 0.12, -0.12); }
+  protected munta(): void { const { e } = this; this.gira = 0; this.g.visible = this.presa.visible = e.alarma.grup.visible = true; e.presa.visible = false; e.rierol.value = 15.76; e.alarma.posaXifres([0, 0, 0]); this.eruga.posa(-6.5, 0.12, -0.12); }
   protected desmunta(): void { const { e } = this; this.g.visible = this.presa.visible = e.alarma.grup.visible = false; e.presa.visible = true; e.rierol.value = -99; }
 
   /** On mira la càmera: [x, y, quantes caselles d'alçada]. */
@@ -95,9 +95,9 @@ export class Cop extends Acte {
 
   protected fa(dt: number): void {
     const { t, e } = this, c = t - COP, un = this.un.bind(this);
-    // --- La Draga: ve, alça el braç, pica i recula ---
+    // --- L'Eruga: ve, alça el braç, pica i recula ---
     const x = corba(t, [[VE, -6.5], [ARRIBA, 6.9]]) - 0.35 * entre(t, ALCA, ALCA + 0.8) * (1 - entre(t, COP - 0.28, COP)) + 0.42 * clamp((t - COP + 0.28) / 0.28, 0, 1) ** 2 - 0.16 * entre(c, 0.02, 0.4) - 7.5 * clamp((t - SEN_VA) / 5, 0, 1) ** 1.7;
-    const va = t < VE ? 0 : t < ARRIBA ? sin(PI * clamp((t - VE) / (ARRIBA - VE), 0, 1)) : 0, D = this.draga; D.grup.position.x = x; D.grup.position.y = 0.12 + va * 0.02 * sin(t * 17); D.grup.rotation.z = va * 0.008 * sin(t * 9) + 0.045 * entre(t, COP - 0.3, COP) * exp(-max(0, c) * 2.2);
+    const va = t < VE ? 0 : t < ARRIBA ? sin(PI * clamp((t - VE) / (ARRIBA - VE), 0, 1)) : 0, D = this.eruga; D.grup.position.x = x; D.grup.position.y = 0.12 + va * 0.02 * sin(t * 17); D.grup.rotation.z = va * 0.008 * sin(t * 9) + 0.045 * entre(t, COP - 0.3, COP) * exp(-max(0, c) * 2.2);
     const puja = entre(t, ALCA, ALCA + 0.85), cau = clamp((t - COP + 0.28) / 0.28, 0, 1) ** 2, brac = 0.16 + 0.72 * puja - 0.88 * cau + (c > 0 ? 0.1 * exp(-c * 5) * sin(c * 26) : 0) + 0.45 * entre(t, SEN_VA - 1, SEN_VA + 0.6);
     const vel = 3 * entre(t, 4, 6) + 16 * entre(t, ALCA, COP - 0.2); this.gira += dt * (c < 0 ? vel : 19 * exp(-c * 1.5)); D.mou(brac, this.gira, c > 0 && c < 0.5 ? 0.5 + 0.5 * sin(c * 70) : 1, corba(t, [[VE, -0.3], [4, -0.06], [COP, -0.16], [SEN_VA, -0.16], [SEN_VA + 1, 0.12]]));
     // --- El que se sent ---
