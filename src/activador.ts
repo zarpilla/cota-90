@@ -11,7 +11,7 @@ const LLUM = 1.6;
 export interface Activador { o: THREE.Group; fletxa: THREE.Object3D; llum: THREE.MeshStandardMaterial; a: number; /** quant està encès (0..1), a poc a poc */ k: number; base: THREE.Color; pols: THREE.Color }
 
 /** `marques`: els angles (radiants, 0 = avall) cap on pot girar la gravetat; `pols`: el color cap on batega quan s'encén. */
-export function fesActivador(marques: number[], color = '#8fd8ff', pols = '#9457ff'): Activador {
+export function fesActivador(marques: number[], color = '#8fd8ff', pols = '#6a2fd6'): Activador {
   const llum = new THREE.MeshStandardMaterial({ color: '#000', emissive: color, emissiveIntensity: LLUM }), o = new THREE.Group();
   const base = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.4, 0.1, 28), new THREE.MeshStandardMaterial({ color: '#39434d', roughness: 0.45, metalness: 0.8 })); base.rotation.x = Math.PI / 2;
   const an = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.025, 8, 36), llum); an.position.z = 0.06;
@@ -27,6 +27,6 @@ export function fesActivador(marques: number[], color = '#8fd8ff', pols = '#9457
 export function animaActivador(p: Activador, angle: number, aMa: boolean, t: number, dt: number): void {
   let q = (angle - p.a) % (2 * Math.PI); if (q > Math.PI) q -= 2 * Math.PI; if (q < -Math.PI) q += 2 * Math.PI;
   p.a += q * (1 - Math.exp(-dt * 9)); p.fletxa.rotation.z = p.a;
-  p.k += ((aMa ? 1 : 0) - p.k) * (1 - Math.exp(-dt * (aMa ? 5 : 3))); const b = 0.5 - Math.cos(t * 4) * 0.5;      // (b: el batec, 0..1; comença pel color de sempre)
+  p.k += ((aMa ? 1 : 0) - p.k) * (1 - Math.exp(-dt * (aMa ? 3 : 2))); const b = 0.5 - Math.cos(t * 2.6) * 0.5;      // (b: el batec, 0..1; comença pel color de sempre)
   p.llum.emissive.copy(p.base).lerp(p.pols, p.k * (0.3 + b * 0.7)); p.llum.emissiveIntensity = LLUM + p.k * (0.5 + b * 0.5);      // (poca llum de més: si no, la claror ho torna tot blanc)
 }
