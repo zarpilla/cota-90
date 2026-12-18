@@ -21,6 +21,30 @@
     "Una placa a terra, i una porta que no s'obre."
   ],
   "nota": "La caixa s'ha de fer caure del lleixó i dur-la a la placa: s'hi arriba per darrere baixant pel forat i passant per sota.",
+  "davant": [
+    {
+      "que": "biga",
+      "de": [
+        0.4,
+        -1
+      ],
+      "a": [
+        0.4,
+        6.4
+      ],
+      "gruix": 0.8,
+      "z": 4.5
+    },
+    {
+      "que": "cadena",
+      "de": [
+        12.8,
+        0.2
+      ],
+      "llarg": 2.4,
+      "z": 3.8
+    }
+  ],
   "mapa": [
     "#################",
     "#..D............#",

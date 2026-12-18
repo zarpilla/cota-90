@@ -46,6 +46,48 @@
     "Cinc parets. La caixa ha de fer tot el camí."
   ],
   "nota": "Com «La ziga-zaga», però més llarg: per sota les parets del sostre i per sobre les de terra, girant la gravetat a cada pas, fins a la placa, que és lluny de la porta (si hi fos tocant, s'hi passaria sense caixa).",
+  "davant": [
+    {
+      "que": "tub",
+      "de": [
+        13.5,
+        -1
+      ],
+      "a": [
+        13.5,
+        8.4
+      ],
+      "gruix": 0.4,
+      "z": 3.8
+    },
+    {
+      "que": "cable",
+      "de": [
+        -1,
+        0.4
+      ],
+      "a": [
+        8.5,
+        0.4
+      ],
+      "cau": 1.1,
+      "gruix": 0.07,
+      "z": 3.4
+    },
+    {
+      "que": "biga",
+      "de": [
+        21.5,
+        -1
+      ],
+      "a": [
+        21.5,
+        8.3
+      ],
+      "gruix": 0.8,
+      "z": 4.5
+    }
+  ],
   "mapa": [
     "############################",
     "#......g.#.....g.#......g.D#",

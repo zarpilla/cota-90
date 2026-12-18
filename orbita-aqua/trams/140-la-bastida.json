@@ -24,6 +24,30 @@
     "Aquesta plataforma només cau un cop. Que caigui on toca."
   ],
   "nota": "La caixa sota la primera placa del sostre; per l'escala, a la plataforma que cau, i girar la gravetat des de dalt: la plataforma cau amunt, a la segona placa. Es passa la porta pel sostre.",
+  "davant": [
+    {
+      "que": "tub",
+      "de": [
+        16.6,
+        -1
+      ],
+      "a": [
+        16.6,
+        7.4
+      ],
+      "gruix": 0.42,
+      "z": 4
+    },
+    {
+      "que": "cadena",
+      "de": [
+        5.4,
+        0.2
+      ],
+      "llarg": 1.9,
+      "z": 3.6
+    }
+  ],
   "mapa": [
     "#################",
     "#.gD...p...p....#",

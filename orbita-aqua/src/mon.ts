@@ -9,6 +9,7 @@
  * x: cap a la dreta; y: amunt. Una casella = 1. La gravetat és 0 avall, 1 dreta, 2 amunt, 3 esquerra, i -1 si no n'hi ha.
  * Ella es mou en els seus eixos: `R` és el seu costat dret i `U` és amunt per a ella. Així les quatre direccions són el mateix codi.
  */
+import type { Silueta } from '@resclosa/comu.ts';
 export type G = -1 | 0 | 1 | 2 | 3;
 export type NomG = 'avall' | 'dreta' | 'amunt' | 'esquerra' | 'cap';
 const DE_NOM: Record<NomG, G> = { cap: -1, avall: 0, dreta: 1, amunt: 2, esquerra: 3 };
@@ -22,6 +23,7 @@ export interface Dades {
   /** De dalt a baix i d'esquerra a dreta, com al mapa: entre quines dues gravetats canvia cada palanca (`g`). */ palanques: [NomG, NomG][];
   /** Finestres a la paret del fons: [columna, fila, amplada, alçada]. */ finestres?: [number, number, number, number][];
   aigua?: { de: [number, number]; a: [number, number]; gruix: number };
+  /** El primer pla, com a la 90 (src/davant.ts): siluetes fosques entre la càmera i el tram, amb els punts en [columna, fila] del mapa (es poden passar de la vora). */ davant?: Silueta[];
   mapa: string[];
 }
 export interface Palanca { x: number; y: number; entre: [G, G] }

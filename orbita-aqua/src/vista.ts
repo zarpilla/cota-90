@@ -13,7 +13,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { Persona, animaActivador, fesActivador, type Activador, type Gest } from '@resclosa/comu.ts';
+import { Davant, Persona, animaActivador, fesActivador, type Activador, type Gest, type Silueta } from '@resclosa/comu.ts';
 import { AVALL, COSTAT, Mon, RY, type Fet, type G, type Palanca } from './mon.ts';
 import type { Pla } from './estacio/pla.ts';
 import { T as TX } from './text.ts';
@@ -54,9 +54,9 @@ export class Vista {
   private m!: Mon; private jo!: Persona; private suport = new THREE.Group(); private angle = 0; private s = 0; private ant = { x: 0, y: 0 }; private t = 0; private mapaK = 0; private tremola = 0;
   private ull = { x: 0, y: 0, alt: 10, ix: -0.16, iy: 0.16 }; private cel = new THREE.Group();
   private u = { uU: { value: new THREE.Vector2(0, 1) }, uRect: { value: new THREE.Vector4() }, uK: { value: 1 }, t: { value: 0 } };
-  private pal: (Activador & { i: number; p: Palanca })[] = []; private llums: { o: THREE.Group; i: number; a: number; v: number; x: number; y: number }[] = []; private focus: THREE.PointLight[] = []; private sol!: THREE.DirectionalLight;
+  private pal: (Activador & { i: number; p: Palanca })[] = []; private llums: { o: THREE.Group; i: number; a: number; v: number; x: number; y: number }[] = []; private focus: THREE.PointLight[] = []; private llindar = new THREE.PointLight('#ffd6a0', 0, 4, 1.4); private sol!: THREE.DirectionalLight;
   private fragils = new Map<number, THREE.Object3D>(); private blocs = new Map<number, THREE.Object3D>(); private portes: { o: THREE.Object3D; i: number }[] = []; private plaques: { m: Std; i: number; tapa: THREE.Object3D | null; x: number; y: number; fil: Std; halos: THREE.Sprite[]; pols: THREE.Sprite[]; xa: number; xb: number; k: number }[] = []; private aigues: { i: number; peces: THREE.Mesh[]; u: Record<string, { value: number }> }[] = [];
-  private etiquetes: { o: THREE.Mesh; i: number }[] = []; private cami!: THREE.InstancedMesh; private gotes!: Gotes; private pols!: Gotes; private espurnes!: Gotes; private bufs: { o: THREE.Sprite; vx: number; vy: number; k: number; dura: number; mida: number; op: number }[] = []; private motes!: THREE.Points; private motesTram = -1;
+  private etiquetes: { o: THREE.Mesh; i: number }[] = []; private cami!: THREE.InstancedMesh; private gotes!: Gotes; private pols!: Gotes; private espurnes!: Gotes; private davant = new Davant(); private davants: THREE.MeshBasicMaterial[] = []; private bufs: { o: THREE.Sprite; vx: number; vy: number; k: number; dura: number; mida: number; op: number }[] = []; private motes!: THREE.Points; private motesTram = -1;
   private mats!: Record<'ferro' | 'caixa' | 'fragil' | 'viu' | 'ferroC' | 'porta' | 'llumP', Std>;
   private ascs: { i: number; o: THREE.Group; cables: THREE.Mesh[]; dalt: number; hor: number }[] = []; private portesT: { o: THREE.Object3D; l: THREE.Mesh; i: number; x: number; y: number; vert: boolean; k: number }[] = []; private fantasma: THREE.Object3D[] = []; private caixaN: () => THREE.Group = () => new THREE.Group(); private fragilN: () => THREE.Group = () => new THREE.Group();
 
@@ -263,10 +263,17 @@ export class Vista {
     // --- Els llums ---
     E.add(new THREE.HemisphereLight('#a9cbe6', '#4a4a58', 1.5)); const sol = (this.sol = new THREE.DirectionalLight('#fff0dc', 1.5)); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); sol.shadow.bias = -0.0005; sol.shadow.normalBias = 0.03; Object.assign(sol.shadow.camera, { left: -14, right: 14, top: 12, bottom: -12, near: 1, far: 60 }); E.add(sol, sol.target);
     for (let i = 0; i < 4; i++) { const l = new THREE.PointLight('#ffb86c', 15, 9, 1.5); E.add(l); this.focus.push(l); }
+    E.add(this.llindar);      // (el llum del llindar: la comporta oberta deixava veure, a l'altra banda, el terra a l'ombra de la roca de sobre, gris)
     this.prop = new THREE.PointLight('#dff0ff', 5, 4.5, 1.4); E.add(this.prop);
     // --- Pols que cau cap on cau tot, gotes, espurnes i el camí fet ---
     { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(220 * 3), 3)); this.motes = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.06, map: halo, color: '#a8dcff', transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending })); this.motes.frustumCulled = false; E.add(this.motes); }
     this.gotes = new Gotes(500, '#bfe6ee', halo); this.pols = new Gotes(160, '#9aa2a6', halo); this.espurnes = new Gotes(120, '#ffc46a', halo, true); E.add(this.gotes.punts, this.pols.punts, this.espurnes.punts);
+    // (el primer pla, com a la 90: siluetes fosques i desenfocades entre la càmera i el tram; aquí, amb el pla continu, es mouen soles en seguir-la)
+    for (const T of m.trams) for (const s of T.d.davant ?? []) {
+      const mir = !!T.d.mirall, on = ([c, f]: [number, number]): [number, number] => [T.ox + (mir ? T.W - c : c), T.oy + T.H - f], q = { ...s } as Silueta & { a?: [number, number]; cap?: number };
+      q.de = on(s.de); if (q.a) q.a = on(q.a); if (mir && q.cap) q.cap = -q.cap as 1 | -1;
+      this.davants.push(this.davant.posa(q, E, '#7d8c96', 1e6, (p) => p));
+    }
     this.bufs = []; for (let i = 0; i < 24; i++) { const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: halo, color: '#ddd5c6', transparent: true, opacity: 0, depthWrite: false })); o.visible = false; o.renderOrder = 7; E.add(o); this.bufs.push({ o, vx: 0, vy: 0, k: 1, dura: 1, mida: 0.3, op: 0.2 }); }      // (la pols que aixequen els peus, com a la 90)
     this.cami = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshBasicMaterial({ color: '#ffb04a', toneMapped: false, depthTest: false, transparent: true }), 6000); this.cami.count = 0; this.cami.frustumCulled = false; this.cami.renderOrder = 11; E.add(this.cami);
     this.ajunta(marc); this.jo = persona; persona.realca(0.9); persona.trepitja = (k) => this.trepitja(k); this.suport.add(persona.grup); E.add(this.suport);
@@ -335,7 +342,8 @@ export class Vista {
       p.pols.forEach((h, n) => { const f = (t * 0.9 + n / 3) % 1; h.position.x = p.xa + (p.xb - p.xa) * f; h.material.opacity = (pes ? p.k : 0) * sin(f * PI) * 0.9; }); } for (const p of this.portes) { const k = (p.o.userData.k = (p.o.userData.k ?? 0) + ((m.oberta(p.i) ? 1 : 0) - (p.o.userData.k ?? 0)) * pas(8)); for (const c of p.o.children) c.position.y = c.userData.y + k * c.userData.d; }
     // ascensors i portes
     for (const a of this.ascs) { const y = e.asc[a.i].y; if (a.hor) { a.o.position.x = y + a.hor / 2; continue; } a.o.position.y = y; for (const c of a.cables) { const l = max(0.1, a.dalt - y); c.scale.y = l; c.position.y = l / 2; } }
-    for (const p of this.portesT) { const obre = p.i === e.t && abs(j.x - p.x) < 1.7 && abs(j.y - p.y) < 1.3; p.k += ((obre ? 1 : 0) - p.k) * pas(obre ? 9 : 6); const om = p.k < 0.02; /* (oberta, sense ombra: les meitats, ficades dins la roca, hi deixaven una ombra grisa al passadís) */ for (const c of p.o.children) for (const mt of c.children) { mt.position.y = mt.userData.y + mt.userData.s * p.k * (c.userData.h - 0.02); mt.traverse((x) => { x.castShadow = om; }); } (p.l.material as Std).emissive.set(p.k > 0.5 ? '#5dffa0' : '#ff8a3c'); }
+    { let q: (typeof this.portesT)[number] | null = null; for (const p of this.portesT) if (!q || p.k > q.k) q = p; const L = this.llindar; L.intensity = q ? q.k * 9 : 0; if (q) L.position.set(q.x, q.y, -0.2); }
+    for (const p of this.portesT) { const obre = p.i === e.t && abs(j.x - p.x) < 1.7 && abs(j.y - p.y) < 1.3; p.k += ((obre ? 1 : 0) - p.k) * pas(obre ? 9 : 6); const om = p.k < 0.02; /* (oberta, sense ombra: les meitats, ficades dins la roca, hi deixaven una ombra grisa al passadís) */ for (const c of p.o.children) for (const mt of c.children) { const h = c.userData.h, L = max(0.02, h * (1 - p.k)); mt.scale.y = L / h; mt.visible = p.k < 0.97; mt.position.y = mt.userData.y + (mt.userData.s * (h - L)) / 2;      /* (s'arronsa cap a la vora, no hi llisca: lliscant, la planxa quedava sobre el terra del costat, una taca grisa) */ mt.traverse((x) => { x.castShadow = om; }); } (p.l.material as Std).emissive.set(p.k > 0.5 ? '#5dffa0' : '#ff8a3c'); }
     // plataformes i blocs
     for (const [k, o] of this.fragils) { const t = j.trepitja.includes(k); o.visible = !e.fora.includes(k); o.position.y = Math.floor(k % 1000) - 500 + 0.5 - (t ? 0.03 + a() * 0.02 : 0); o.userData.led.emissiveIntensity = t ? (sin(this.t * 14) > 0 ? 4 : 0.3) : 0.5; }
     const hi = new Set<number>(); for (const b of e.blocs) { hi.add(b.id); let o = this.blocs.get(b.id); if (!o) { o = b.o ? this.fragilN() : this.caixaN(); if (b.o) o.userData.led.emissiveIntensity = 0; this.escena.add(o); this.blocs.set(b.id, o); } o.position.set(b.x, b.y, -0.05); } for (const [id, o] of this.blocs) if (!hi.has(id)) { o.removeFromParent(); this.blocs.delete(id); }
@@ -344,6 +352,7 @@ export class Vista {
     // la pols, cap on cau tot
     { const p = this.motes.geometry.attributes.position, D = g < 0 ? [0, 0] : AVALL[g], nou = this.motesTram !== e.t; this.motesTram = e.t; for (let i = 0; i < p.count; i++) { let x = p.getX(i), y = p.getY(i); if (nou) { x = T.ox + 1 + a() * (T.W - 2); y = T.oy + 1 + a() * (T.H - 2); p.setZ(i, FONS + a() * 2.8); } const v = 0.5 + (i % 7) * 0.16; x += (D[0] * v + sin(t + i) * 0.08) * dt; y += (D[1] * v + cos(t * 0.8 + i) * 0.08) * dt; const w = T.W - 2, h = T.H - 2; x = T.ox + 1 + ((((x - T.ox - 1) % w) + w) % w); y = T.oy + 1 + ((((y - T.oy - 1) % h) + h) % h); p.setX(i, x); p.setY(i, y); } p.needsUpdate = true; }
     const ph = innerHeight * this.renderer.getPixelRatio() * 2.15; this.gotes.pinta(dt, ph); this.pols.pinta(dt, ph);
+    this.davant.pinta(t); { const v = (1 - this.mapaK) * (1 - this.portK); for (const d of this.davants) { d.opacity = v; d.visible = v > 0.01; } }
     for (const b of this.bufs) { if (b.k >= 1) { b.o.visible = false; continue; } b.k += dt / b.dura; b.vx *= 1 - dt * 3; b.vy *= 1 - dt * 3; b.o.position.x += b.vx * dt; b.o.position.y += b.vy * dt; b.o.scale.setScalar(b.mida * (0.5 + b.k * 1.6)); b.o.material.opacity = b.op * sin(min(1, b.k) ** 0.6 * PI); } this.espurnes.pinta(dt, ph);
 
     // --- La càmera ---

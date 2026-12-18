@@ -21,6 +21,30 @@
     "Dues plaques: totes dues han de tenir pes alhora."
   ],
   "nota": "La caixa a la primera placa; per l'escala vertical, a la plataforma que cau a la segona.",
+  "davant": [
+    {
+      "que": "tub",
+      "de": [
+        18.5,
+        -1
+      ],
+      "a": [
+        18.5,
+        7.3
+      ],
+      "gruix": 0.45,
+      "z": 4.5
+    },
+    {
+      "que": "llum",
+      "de": [
+        8.2,
+        0.1
+      ],
+      "llarg": 1.4,
+      "z": 3.4
+    }
+  ],
   "mapa": [
     "###################",
     "#..............D..#",
