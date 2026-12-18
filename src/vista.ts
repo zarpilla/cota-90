@@ -101,7 +101,7 @@ export class Vista {
     this.caixaN = () => { const g = new THREE.Group(), Z = 0.53, w = 0.445;
       caixaA(0.9, 0.9, 1.06, pintura, 0, 0, 0, g);
       for (const a of [-1, 1]) for (const z of [-Z, Z]) { caixaA(0.98, 0.09, 0.09, bastiment, 0, a * w, z, g); caixaA(0.09, 0.9, 0.09, bastiment, a * w, 0, z, g); }
-      for (const a of [-1, 1]) for (const b of [-1, 1]) { caixaA(0.09, 0.09, 1.06, bastiment, a * w, b * w, 0, g); for (const z of [-Z, Z]) caixaA(0.1, 0.1, 0.14, this.mats.ferroC, a * 0.44, b * 0.44, z, g); }      // (les cantoneres no sobresurten: s'hi recolza les mans)
+      for (const a of [-1, 1]) for (const b of [-1, 1]) { caixaA(0.09, 0.09, 1.06, bastiment, a * w, b * w, 0, g); for (const z of [-Z, Z]) caixaA(0.112, 0.112, 0.15, this.mats.ferroC, a * 0.44, b * 0.44, z, g); }      // (les cantoneres gairebé no sobresurten, perquè hi recolza les mans; però una mica sí, o parpellegen amb el bastiment)
       for (const x of [-0.2, 0, 0.2]) caixaA(0.06, 0.8, 0.03, pinturaF, x, 0, Z + 0.005, g);
       for (const y of [-0.2, 0.2]) caixaA(0.98, 0.05, 0.95, pinturaF, 0, y, 0, g);
       caixaA(0.3, 0.16, 0.02, placa, 0, 0.2, Z + 0.03, g); for (const x of [-0.08, 0.04]) caixaA(x < 0 ? 0.08 : 0.12, 0.04, 0.01, fosc, x, 0.2, Z + 0.045, g);
@@ -110,7 +110,7 @@ export class Vista {
     this.fragilN = () => { const g = new THREE.Group(), Z = 0.5, w = 0.44, led = this.mats.llumP.clone(); led.emissive.set('#ffb13d'); led.emissiveIntensity = 0.5;
       caixaA(0.84, 0.84, 0.98, ferro, 0, 0, 0, g);
       for (const a of [-1, 1]) for (const z of [-Z, Z]) { caixaA(0.96, 0.08, 0.08, fragil, 0, a * w, z, g); caixaA(0.08, 0.96, 0.08, fragil, a * w, 0, z, g); }
-      for (const a of [-1, 1]) for (const b of [-1, 1]) caixaA(0.08, 0.08, 1.08, fragil, a * w, b * w, 0, g);
+      for (const a of [-1, 1]) for (const b of [-1, 1]) caixaA(0.088, 0.088, 1.08, fragil, a * w, b * w, 0, g);      // (un pèl més gruixudes que les de les cares: si no, parpellegen)
       for (const z of [-Z, Z]) for (const r of [PI / 4, -PI / 4]) caixaA(1.12, 0.05, 0.04, fragil, 0, 0, z + Math.sign(z) * 0.01, g).rotation.z = r;
       for (const a of [-1, 1]) for (const r of [PI / 4, -PI / 4]) { const o = caixaA(0.04, 1.12, 0.05, fragil, a * 0.43, 0, 0, g); o.rotation.x = r; }      // (creus també de dalt a baix: la gravetat gira)
       const l = caixaA(0.13, 0.13, 0.04, led, 0, 0, Z + 0.05, g); l.castShadow = false; g.userData.led = led; return g; };
