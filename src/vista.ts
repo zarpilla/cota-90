@@ -46,7 +46,7 @@ export class Vista {
   private ull = { x: 0, y: 0, alt: 10, ix: -0.16, iy: 0.16 }; private cel = new THREE.Group();
   private u = { uU: { value: new THREE.Vector2(0, 1) }, uRect: { value: new THREE.Vector4() }, uK: { value: 1 }, t: { value: 0 } };
   private pal: { o: THREE.Group; fletxa: THREE.Object3D; i: number; a: number }[] = []; private llums: { o: THREE.Group; i: number; a: number; v: number; x: number; y: number }[] = []; private focus: THREE.PointLight[] = []; private sol!: THREE.DirectionalLight;
-  private fragils = new Map<number, THREE.Object3D>(); private blocs = new Map<number, THREE.Object3D>(); private portes: { o: THREE.Object3D; i: number }[] = []; private plaques: { m: Std; i: number }[] = []; private aigues: { i: number; peces: THREE.Mesh[]; u: Record<string, { value: number }> }[] = [];
+  private fragils = new Map<number, THREE.Object3D>(); private blocs = new Map<number, THREE.Object3D>(); private portes: { o: THREE.Object3D; i: number }[] = []; private plaques: { m: Std; i: number; tapa: THREE.Object3D | null; x: number; y: number }[] = []; private aigues: { i: number; peces: THREE.Mesh[]; u: Record<string, { value: number }> }[] = [];
   private etiquetes: { o: THREE.Mesh; i: number }[] = []; private cami!: THREE.InstancedMesh; private gotes!: Gotes; private pols!: Gotes; private espurnes!: Gotes; private motes!: THREE.Points; private motesTram = -1;
   private mats!: Record<'ferro' | 'caixa' | 'fragil' | 'graó' | 'viu' | 'ferroC' | 'porta' | 'llumP', Std>;
   private ascs: { i: number; o: THREE.Group; cables: THREE.Mesh[]; dalt: number }[] = []; private portesT: { o: THREE.Object3D; l: THREE.Mesh; i: number; x: number; y: number; vert: boolean; k: number }[] = []; private fantasma: THREE.Object3D[] = []; private caixaN: () => THREE.Group = () => new THREE.Group(); private fragilN: () => THREE.Group = () => new THREE.Group();
@@ -97,7 +97,7 @@ export class Vista {
     // --- El que porta cada tram ---
     // (la caixa: un contenidor de càrrega de l'estació, pintat, amb el bastiment de ferro i cantoneres; com les de Resclosa 90, més fondo que ample)
     const pintura = new THREE.MeshStandardMaterial({ color: '#e3a43c', map: tall.map, roughnessMap: fragil.roughnessMap, roughness: 0.9, metalness: 0.3, normalMap: caixa.normalMap, normalScale: new THREE.Vector2(0.6, 0.6) }), pinturaF = pintura.clone(); pinturaF.color.set('#b07a2a');
-    const placa = llis('#d8d2c0', 0.8, 0.1), bastiment = llis('#2b3137', 0.5, 0.8);
+    const placaGroga = llis('#d9a52c', 0.55, 0.3), placa = llis('#d8d2c0', 0.8, 0.1), bastiment = llis('#2b3137', 0.5, 0.8);
     this.caixaN = () => { const g = new THREE.Group(), Z = 0.53, w = 0.445;
       caixaA(0.9, 0.9, 1.06, pintura, 0, 0, 0, g);
       for (const a of [-1, 1]) for (const z of [-Z, Z]) { caixaA(0.98, 0.09, 0.09, bastiment, 0, a * w, z, g); caixaA(0.09, 0.9, 0.09, bastiment, a * w, 0, z, g); }
@@ -142,7 +142,17 @@ export class Vista {
       }
       for (const [x, y] of T.fragils) { const o = this.fragilN(); o.position.set(x + 0.5, y + 0.5, -0.05); E.add(o); this.fragils.set(m.clau(x, y), o); }
       if (T.portes.length) { const ys = T.portes.map((p) => p[1]), y0 = min(...ys), y1 = max(...ys) + 1, x = T.portes[0][0]; const o = new THREE.Group(); o.position.set(x + 0.5, 0, 0); for (let y = y0; y < y1; y++) { const c = reixa(y === y0); c.position.y = y + 0.5; c.userData = { y: y + 0.5, d: y1 - y }; o.add(c); } motor(x + 0.5, y1 + 0.72, 0); E.add(o); this.portes.push({ o, i }); }      // (oberta, es plega com un telescopi dins la casella de paret de dalt)
-      for (const [x, y] of T.plaques) { const pl = llum('#ff8a3c', 2); for (const [a, b] of AVALL) if (m.lletra(x + a, y + b) === '#') caixaA(a ? 0.05 : 0.9, b ? 0.05 : 0.9, 1, pl, x + 0.5 + a * 0.48, y + 0.5 + b * 0.48, -0.05).castShadow = false; const [px, py] = T.portes[0]; caixaA(abs(px - x), 0.05, 0.05, pl, (x + px) / 2 + 0.5, y + 0.5, FONS + 0.06).castShadow = false; void py; this.plaques.push({ m: pl, i }); }
+      for (const [x, y] of T.plaques) {
+        // (com a la 90: una placa groga amb volum, sobre un marc fosc, que s'enfonsa quan hi ha pes; el llum del cantell diu si la porta és oberta)
+        const pl = llum('#ff8a3c', 2); let tapa: THREE.Object3D | null = null;
+        for (const [a, b] of AVALL) if (m.lletra(x + a, y + b) === '#') {
+          const o = new THREE.Group(); o.position.set(x + 0.5, y + 0.5, -0.05); o.rotation.z = Math.atan2(a, -b); E.add(o);
+          caixaA(0.96, 0.03, 0.98, bastiment, 0, -0.485, 0, o); const t = new THREE.Group(); t.position.y = -0.44; o.add(t); tapa = t;
+          caixaA(0.84, 0.06, 0.86, placaGroga, 0, 0, 0, t); for (const z of [-0.2, 0, 0.2]) caixaA(0.7, 0.012, 0.05, bastiment, 0, 0.032, z, t);
+          caixaA(0.56, 0.026, 0.02, pl, 0, 0, 0.435, t).castShadow = false;
+        }
+        const [px] = T.portes[0]; caixaA(abs(px - x), 0.05, 0.05, pl, (x + px) / 2 + 0.5, y + 0.5, FONS + 0.06).castShadow = false; this.plaques.push({ m: pl, i, tapa, x, y });
+      }
       // (escales: graons de ferro, només al fons; escales verticals; l'ascensor)
       for (let f = 0; f < T.H; f++) for (let k = 0; k < T.W; k++) { const c = T.mapa[f][k], x = T.ox + k + 0.5, y = fila(f) - 0.5, fons = -0.1 - FONS;
         // (cada graó són quatre esglaons, a l'alçada de la rampa per on camina; al costat del terra, els primers)
@@ -251,7 +261,7 @@ export class Vista {
     for (const p of this.pal) { const d = cap(p.i); let q = ((d < 0 ? 0 : d) * (PI / 2) - p.a) % (2 * PI); if (q > PI) q -= 2 * PI; if (q < -PI) q += 2 * PI; p.a += q * pas(9); p.fletxa.rotation.z = p.a; }
     for (const l of this.llums) { const d = cap(l.i); if (d < 0) { l.v += sin(t * 0.6 + l.x) * dt * 0.4; l.v *= 1 - dt * 0.3; } else l.v += (-sin(l.a - d * (PI / 2)) * 26 - l.v * 1.7) * dt; l.a += l.v * dt; l.o.rotation.z = l.a; }
     const prop = [...this.llums].sort((p, q) => Math.hypot(p.x - j.x, p.y - j.y) - Math.hypot(q.x - j.x, q.y - j.y)); this.focus.forEach((f, k) => { const l = prop[k]; if (l) f.position.set(l.x + sin(l.a) * 0.95, l.y - cos(l.a) * 0.95, -1.1); });
-    for (const p of this.plaques) { const on = m.oberta(p.i); p.m.emissive.set(on ? '#5dffa0' : '#ff8a3c'); } for (const p of this.portes) { const k = (p.o.userData.k = (p.o.userData.k ?? 0) + ((m.oberta(p.i) ? 1 : 0) - (p.o.userData.k ?? 0)) * pas(8)); for (const c of p.o.children) c.position.y = c.userData.y + k * c.userData.d; }
+    for (const p of this.plaques) { const on = m.oberta(p.i), pes = m.trepitjada(p.x, p.y); p.m.emissive.set(on ? '#5dffa0' : pes ? '#ffd25a' : '#ff8a3c'); if (p.tapa) p.tapa.position.y += ((pes ? -0.475 : -0.44) - p.tapa.position.y) * pas(14); } for (const p of this.portes) { const k = (p.o.userData.k = (p.o.userData.k ?? 0) + ((m.oberta(p.i) ? 1 : 0) - (p.o.userData.k ?? 0)) * pas(8)); for (const c of p.o.children) c.position.y = c.userData.y + k * c.userData.d; }
     // ascensors i portes
     for (const a of this.ascs) { const y = e.asc[a.i].y; a.o.position.y = y; for (const c of a.cables) { const l = max(0.1, a.dalt - y); c.scale.y = l; c.position.y = l / 2; } }
     for (const p of this.portesT) { const obre = p.i === e.t && abs(j.x - p.x) < 1.7 && abs(j.y - p.y) < 1.3; p.k += ((obre ? 1 : 0) - p.k) * pas(obre ? 9 : 6); if (p.vert) p.o.position.y = p.y + p.k * 0.97; else p.o.position.x = p.x + p.k * 0.97; (p.l.material as Std).emissive.set(p.k > 0.5 ? '#5dffa0' : '#ff8a3c'); }

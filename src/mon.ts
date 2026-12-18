@@ -90,7 +90,7 @@ export class Mon {
   lletra(x: number, y: number): string { return this.celles.get(this.clau(x, y))?.c ?? ' '; }
   private metaAigua(i: number, g: G): number { const q = this.trams[i].tanc!; return g === 2 ? q.y1 - q.gruix / 2 : q.y0 + q.gruix / 2; }
   /** La placa d'un tram té alguna cosa a sobre? (totes) */
-  private premuda(i: number): boolean { const T = this.trams[i], j = this.e.jo; return T.plaques.length > 0 && T.plaques.every(([x, y]) => this.e.blocs.some((b) => b.c[0] === x && b.c[1] === y && Math.abs(b.x - x - 0.5) + Math.abs(b.y - y - 0.5) < 0.1) || (j.x > x && j.x < x + 1 && j.y > y && j.y < y + 1)); }
+  private premuda(i: number): boolean { const T = this.trams[i]; return T.plaques.length > 0 && T.plaques.every(([x, y]) => this.trepitjada(x, y)); }
   oberta(i: number): boolean { return this.portaOberta[i]; }
   /** No es mou res (ni hi ha un ascensor a punt de sortir). */
   quiet(): boolean { return this.e.blocs.every((b) => !b.v && !b.emp) && this.e.aigua.every((a) => !a.v) && this.e.asc.every((a) => !a.v && !(a.k > 0 && !a.fet)); }
@@ -109,6 +109,13 @@ export class Mon {
     if (c === 'e') { const r: number[] = []; if (e(i + s, k + 1)) r.push(k + 1 + a); if (e(i + s, k - 1) || (buit(i + s, k) && this.ple(i + s, k - 1))) r.push(k + 1 - a); return r.length ? r : [k + 1]; }
     return buit(i, k) && this.ple(i, k - 1) && e(i + s, k) ? [k + a] : [];
   }
+  /** És dreta enmig d'una escala de graons (no al graó de dalt de tot, que és on se'n surt). */
+  private aLEscala(j: Jo, g: 0 | 1 | 2 | 3): boolean {
+    if (g !== 0 || j.manera !== 'terra') return false; const i = Math.floor(j.x), k = Math.floor(j.y - RY - 0.01);
+    const e = (p: number, q: number) => this.lletra(p, q) === 'e'; return [k, k - 1].some((q) => e(i, q) && (e(i - 1, q + 1) || e(i + 1, q + 1))) || (j.y - RY - k > 0.04 && (e(i - 1, k) || e(i + 1, k)));          // (o al primer esglaó, al peu)
+  }
+  /** Una placa té pes a sobre: una caixa ben posada, o ella. */
+  trepitjada(x: number, y: number): boolean { const j = this.e.jo; return this.e.blocs.some((b) => b.c[0] === x && b.c[1] === y && Math.abs(b.x - x - 0.5) + Math.abs(b.y - y - 0.5) < 0.1) || (j.x > x && j.x < x + 1 && j.y > y && j.y < y + 1); }
   /** On té els peus l'escala sota x: la rampa més alta que no passa de `fins` (null, si no n'hi ha). */
   private rampa(x: number, fins: number): number | null {
     if (this.g !== 0) return null; let r: number | null = null;
@@ -218,7 +225,7 @@ export class Mon {
   private camina(dt: number, ent: Entrada, g: 0 | 1 | 2 | 3): void {
     const e = this.e, j = e.jo, R = COSTAT[g], D = AVALL[g], [hx, hy] = this.mides(g), d = Math.max(-1, Math.min(1, ent.dx * R[0] + ent.dy * R[1]));
     const w = this.aigua(g), neda = !!w && w.fons > DINS - 0.08; j.empeny = false;
-    if (ent.salta) j.demanat = ABANS; j.demanat = Math.max(0, j.demanat - dt);
+    if (ent.salta && !this.aLEscala(j, g)) j.demanat = ABANS; j.demanat = Math.max(0, j.demanat - dt);          // (enmig d'una escala de graons no salta: si no, cau al tram de sota)
     if (Math.abs(d) > 0.1) j.cara = d > 0 ? 1 : -1;
     const u = -(ent.dx * D[0] + ent.dy * D[1]); if (!neda && (u > 0.5 || (u < -0.5 && j.manera === 'aire')) && this.escala(j.x, j.y)) { j.manera = 'escala'; j.vt = j.vn = 0; j.empeny = false; j.duu = -1; j.trepitja = this.deixaTot(j.trepitja); return; }
     if (neda && j.manera !== 'neda') { if (j.manera === 'aire') this.fets.push({ que: 'xap', x: j.x, y: j.y, f: Math.abs(j.vn) }); j.manera = 'neda'; } else if (!neda && j.manera === 'neda') j.manera = 'aire';
