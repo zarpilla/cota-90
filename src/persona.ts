@@ -201,8 +201,8 @@ export class Persona {
     // --- Maluc: puja i baixa amb el pas, s'ajup en caure a terra ---
     const baixa = corre * (0.032 + 0.022 * Math.cos(f * 2 + 0.6)) + push * 0.055 + this.ajup * 0.13 + aire * 0.01 + repos * (0.006 + 0.003 * respira) + vora * (0.008 + 0.022 * nervis) + alto * 0.02
       + prep * 0.10 + esforc * push * 0.035 + seu * 0.405 - puntes * 0.035 + puja * this.enPuja(0.62, 1) * 0.12 * (1 - seu) + this.cedeix * penja + agen * 0.235;
-    const inclina = corre * 0.2 + push * 0.28 + tomba2 + this.ajup * 0.4 + aire * (0.12 - cau * 0.2) - alto * 0.08 + ma * 0.12
-      + THREE.MathUtils.clamp(this.acc * 0.013, -0.2, 0.2) * (1 - push) + prep * 0.5 + esforc * push * 0.14 + puja * (0.25 + 0.75 * this.enPuja(0.3, 0.8)) + seu * 0.1 - gg * (P.tronc?.[0] ?? 0) + agen * 1.12 - tira * 0.8 + abocada * 0.3;
+    const inclina = corre * 0.2 + push * 0.34 + tomba2 + this.ajup * 0.4 + aire * (0.12 - cau * 0.2) - alto * 0.08 + ma * 0.12
+      + THREE.MathUtils.clamp(this.acc * 0.013, -0.2, 0.2) * (1 - push) + prep * 0.5 + esforc * push * 0.17 + puja * (0.25 + 0.75 * this.enPuja(0.3, 0.8)) + seu * 0.1 - gg * (P.tronc?.[0] ?? 0) + agen * 1.12 - tira * 0.8 + abocada * 0.3;
     this.grup.position.set(g.x, g.y, 0);
     // (penjada, tot el cos fa de pèndol, agafat per les mans)
     const ang = this.pendol * penja, H = this.barra; this.cos.rotation.x = ang;
