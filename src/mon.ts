@@ -298,8 +298,9 @@ export class Mon {
   private arrenca(b: Bloc, s: number, g: 0 | 1 | 2 | 3): void { const R = COSTAT[g]; b.c = [b.c[0] + R[0] * s, b.c[1] + R[1] * s]; b.emp = s; this.fets.push({ que: 'empeny', x: b.x, y: b.y, f: s }); }
   /** Empenyent (com a Resclosa 90): hi va enganxada fins al final de la casella; si encara empeny i la caixa hi cap, una altra. Torna fals si la deixa. */
   private segueix(d: number, g: 0 | 1 | 2 | 3, hx: number, hy: number, ja: Set<Bloc>, dt: number): boolean {
-    const j = this.e.jo, b = this.e.blocs.find((q) => q.id === j.duu), R = COSTAT[g], s = j.cara;
+    const j = this.e.jo, b = this.e.blocs.find((q) => q.id === j.duu), R = COSTAT[g], s: 1 | -1 = !b ? j.cara : (b.x - j.x) * R[0] + (b.y - j.y) * R[1] > 0 ? 1 : -1;          // (cap on és la caixa, no cap on mira: si es girava, se n'anava a l'altre costat de la caixa, o l'empenyia cap a ella, i hi quedava a dins; en sortia per sobre, travessant el sostre)
     const deixa = () => { j.duu = -1; j.vt = 0; if (b) b.vp = 0; return false; };
+    if (d * s < -0.1) return deixa();          // (fletxa a l'altre costat: la deixa anar)
     if (!b || (j.manera !== 'terra' && !(j.manera === 'aire' && j.aire < 0.12 && Math.abs(j.vn) < 1.5)) || b.v) return deixa();          // (un salt de no res, com el d'una caixa dins un forat, no la fa deixar)
     if (!b.emp) { if (d * s < 0.5 || !this.potAnar(b, s, g)) return deixa(); this.arrenca(b, s, g); }
     const ara = j.x * R[0] + j.y * R[1], meta = b.x * R[0] + b.y * R[1] - s * (B + EMPENY_D), lim = (b.vp + 0.6) * dt, on = ara + Math.max(-lim, Math.min(lim, meta - ara)), nx = j.x + R[0] * (on - ara), ny = j.y + R[1] * (on - ara);      // (s'hi posa a poc a poc, sense saltar)
@@ -324,15 +325,19 @@ export class Mon {
     const prova = (x: number, y: number) => !this.caixes(x, y, hx, hy).length;
     // sortir-ne cap a un costat on hi ha terra arran dels peus (a dalt de tot, o a baix): amb la fletxa d'aquell costat, o amb Espai (primer cap on mira); si no hi ha on sortir, Espai no fa res
     const surt = (s: 1 | -1): boolean => {
-      const a: [number, number] = [j.x + R[0] * s * 0.75, j.y + R[1] * s * 0.75];
-      if (!prova(a[0], a[1]) || !prova(j.x + R[0] * s * 0.4, j.y + R[1] * s * 0.4) || prova(a[0] + D[0] * 0.05, a[1] + D[1] * 0.05)) return false;
+      // (amb una mica de marge: si li falta un pèl per arribar arran del terra, el puja aquest pèl)
+      let a: [number, number] | null = null; for (const h of [0, 0.02, 0.04, 0.06, 0.08]) { const b: [number, number] = [j.x + R[0] * s * 0.75 - D[0] * h, j.y + R[1] * s * 0.75 - D[1] * h]; if (prova(b[0], b[1]) && prova(j.x + R[0] * s * 0.4 - D[0] * h, j.y + R[1] * s * 0.4 - D[1] * h)) { a = b; break; } }
+      if (!a || prova(a[0] + D[0] * 0.05, a[1] + D[1] * 0.05)) return false;
       j.cara = s; j.enf = { k: 0, dura: 0.3, de: [j.x, j.y], a, cantell: 0.3, alt: 0 }; j.manera = 'enfila'; j.vt = 0; j.vn = 0; return true;
     };
     if (ent.salta && (surt(j.cara) || surt(-j.cara as 1 | -1))) return;
     if (Math.abs(d) > 0.5 && surt(d > 0 ? 1 : -1)) return;
     if (Math.abs(d) > 0.1) j.cara = d > 0 ? 1 : -1; j.vt = Math.abs(d) > 0.1 ? d * 1.6 : 0; j.vn = Math.abs(u) > 0.1 ? u * VEL_ESC : 0;
     // amunt i avall, sense passar de dalt de tot
-    const pn = j.vn * dt, ny = [j.x - D[0] * pn, j.y - D[1] * pn] as const; if (pn && prova(ny[0], ny[1]) && (pn < 0 || this.escala(ny[0] - D[0] * (0.999 - RY), ny[1] - D[1] * (0.999 - RY)))) { j.x = ny[0]; j.y = ny[1]; }
+    // (si el pas se'n passaria, puja just fins al límit: si no, es quedava un pèl per sota de la sortida i no en podia sortir)
+    const pot = (q: number) => { const x = j.x - D[0] * q, y = j.y - D[1] * q; return prova(x, y) && (q < 0 || this.escala(x - D[0] * (0.999 - RY), y - D[1] * (0.999 - RY))); };
+    let pn = j.vn * dt; if (pn && !pot(pn)) { let a = 0, b = pn; for (let i = 0; i < 12; i++) { const m = (a + b) / 2; if (pot(m)) a = m; else b = m; } pn = a; }
+    if (pn) { j.x -= D[0] * pn; j.y -= D[1] * pn; }
     // de costat, només per baixar-ne on hi ha terra (a dalt, a la sortida; o a baix); si no, es queda al mig de l'escala
     const pt = j.vt * dt, sx = j.x + R[0] * pt, sy = j.y + R[1] * pt; if (pt && prova(sx, sy) && !prova(sx + D[0] * 0.05, sy + D[1] * 0.05)) { j.x = sx; j.y = sy; } else j.vt = 0;
     if (!j.vt) { if (R[0]) j.x += (Math.floor(j.x) + 0.5 - j.x) * Math.min(1, dt * 10); else j.y += (Math.floor(j.y) + 0.5 - j.y) * Math.min(1, dt * 10); }
