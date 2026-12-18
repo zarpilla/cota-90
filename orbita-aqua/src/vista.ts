@@ -300,7 +300,8 @@ export class Vista {
     this.jo.anima(this.gest(), dt); this.jo.grup.position.set(0, -RY, 0); this.suport.position.set(j.x, j.y, 0); this.prop.position.set(j.x - 0.5, j.y + 0.4, 1.5); const neda = j.manera === 'neda'; this.inclina += ((neda ? min(1, abs(j.vt) / 1.3) * 0.95 * -j.cara : 0) - this.inclina) * pas(8); this.suport.rotation.z = this.angle + this.inclina;
     // palanques, llums, plaques, portes
     const cap = (i: number) => e.g[i];
-    const ma = m.potUsar(); for (const p of this.pal) { const d = cap(p.i); animaActivador(p, (d < 0 ? 0 : d) * (PI / 2), p.p === ma, t, dt); }      // (s'encén quan el pot fer servir, com a la 90)
+    const ma = abs(j.vt) < 0.4 && abs(j.vn) < 0.4 ? m.potUsar() : null;      // (només si s'hi atura: passant-hi corrent, no)
+    for (const p of this.pal) { const d = cap(p.i); animaActivador(p, (d < 0 ? 0 : d) * (PI / 2), p.p === ma, t, dt); }      // (s'encén quan el pot fer servir, com a la 90)
     for (const l of this.llums) { const d = cap(l.i); if (d < 0) { l.v += sin(t * 0.6 + l.x) * dt * 0.4; l.v *= 1 - dt * 0.3; } else l.v += (-sin(l.a - d * (PI / 2)) * 26 - l.v * 1.7) * dt; l.a += l.v * dt; l.o.rotation.z = l.a; }
     const prop = [...this.llums].sort((p, q) => Math.hypot(p.x - j.x, p.y - j.y) - Math.hypot(q.x - j.x, q.y - j.y)); this.focus.forEach((f, k) => { const l = prop[k]; if (l) f.position.set(l.x + sin(l.a) * 0.95, l.y - cos(l.a) * 0.95, -1.1); });
     for (const p of this.plaques) { const on = m.oberta(p.i), pes = m.trepitjada(p.x, p.y); p.m.emissive.set(on ? '#5dffa0' : pes ? '#ffd25a' : '#ff8a3c'); if (p.tapa) p.tapa.position.y += ((pes ? -0.475 : -0.44) - p.tapa.position.y) * pas(14); } for (const p of this.portes) { const k = (p.o.userData.k = (p.o.userData.k ?? 0) + ((m.oberta(p.i) ? 1 : 0) - (p.o.userData.k ?? 0)) * pas(8)); for (const c of p.o.children) c.position.y = c.userData.y + k * c.userData.d; }

@@ -630,8 +630,8 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
         this.cilindre(0.05, 1.9, M.cantell, x, y + 0.1, -1.6, 'z'); this.cilindre(0.2, 0.2, M.ferro, x, y + 0.1, -FONS + 0.15, 'z');
         this.rodes.push({ o: g, lletra: f.lletra, mat: v, tipus: 'roda', x, y });
       } else if (p.tipus === 'volant' || p.tipus === 'comporta') this.feComporta(m, f, p.tipus);
-      else if (p.tipus === 'palanca' && p.gravetat) {      // (l'activador de la gravetat: el de l'Orbital Aqua, del mòdul comú; lila, com sempre a la 90)
-        const ac = fesActivador([0, Math.PI], '#a46bff'); ac.o.position.set(x, y, -0.7); this.caixa(0.06, 0.06, 1.6, M.fosc, 0, 0, -0.85, ac.o); this.sala.add(ac.o); this.activadors.push({ ...ac, x, y });
+      else if (p.tipus === 'palanca' && p.gravetat) {      // (l'activador de la gravetat: el de l'Orbital Aqua, del mòdul comú; lila, com sempre a la 90, i encès batega cap al blanc)
+        const ac = fesActivador([0, Math.PI], '#a46bff', '#f4ecff'); ac.o.position.set(x, y, -0.7); this.caixa(0.06, 0.06, 1.6, M.fosc, 0, 0, -0.85, ac.o); this.sala.add(ac.o); this.activadors.push({ ...ac, x, y });
       } else if (p.tipus === 'palanca') {
         const c = p.gravetat ? '#a46bff' : p.mou ? '#ffb13d' : '#ff5640', v = led(c), dalt = p.gravetat && m.tiles[f.y - 1]?.[f.x] === '' && m.tiles[f.y + 1]?.[f.x] !== '' ? -1 : 1;
         const g = new THREE.Group(); g.position.set(x, y - 0.12 * dalt, -0.78); g.scale.y = dalt;
