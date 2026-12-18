@@ -156,7 +156,11 @@ export class Vista {
           o.position.set(x, y, 0); if (!vert) o.rotation.z = -PI / 2; for (let k = 0; k < alt; k++) { const c = reixa(k === 0); c.position.y = k; o.add(c); } E.add(o);
           const l = motor(x + (vert ? 0 : alt - 0.28), y + (vert ? alt - 0.28 : 0), vert ? 0 : -PI / 2); this.portesT.push({ o, l, i: i2, x, y, vert, k: 0 }); };
         const [sx, sy] = T.sortida, [cx3, cy3] = T.cap; porta(sx + 0.5 + cx3 * 0.5, sy + 0.5 + cy3 * 0.5, !!cx3, i);
-        if (i === 0 && pla) { const [ex, ey] = T.entrada; porta(ex + 0.5 - cx3 * 0.5 + 0.35, ey + 0.5, true, -1, 2); } }      // (la de l'entrada: més alta, de dues caselles, i una mica endins perquè no sobresurti cap a l'espai)
+        if (i === 0 && pla) { const [ex, ey] = T.entrada; porta(ex + 0.5 - cx3 * 0.5 + 0.35, ey + 0.5, true, -1, 2);
+          // (i un llum de servei a la paret del fons, al costat de la reixa: si no, aquell racó sota el sostre queda negre)
+          const lx = ex + 0.5 - cx3 * 0.5 + 1.6, ly = ey + 1.72, lz = FONS + 0.06; caixaA(0.34, 0.2, 0.1, bastiment, lx, ly, lz, E); caixaA(0.26, 0.12, 0.04, llum('#ffd59a', 3), lx, ly, lz + 0.06, E).castShadow = false;
+          for (const d of [-0.04, 0.04]) caixaA(0.3, 0.02, 0.03, bastiment, lx, ly + d, lz + 0.09, E);
+          const b = brilla('#ffcf8a', 1.1, 0.5); b.position.set(lx, ly, lz + 0.15); E.add(b); const pl = new THREE.PointLight('#ffcf8a', 3, 3, 1.4); pl.position.set(lx, ly - 0.1, lz + 0.6); E.add(pl); } }      // (la de l'entrada: més alta, de dues caselles, i una mica endins perquè no sobresurti cap a l'espai)
       // (els llums que pengen)
       for (let k = 2; k < T.W - 2; k += 5) { let millor = -1; for (let f = 2; f < T.H - 2; f++) { const net = [-1, 0, 1].every((a) => [-1, 0, 1].every((b) => T.mapa[f + b][k + a] === '.')); if (net && (millor < 0 || abs(f - T.H / 2) < abs(millor - T.H / 2))) millor = f; } if (millor < 0) continue;
         const o = new THREE.Group(), x = T.ox + k + 0.5, y = fila(millor) - 0.5; caixaA(0.025, 0.8, 0.025, fosc, 0, -0.4, 0, o).castShadow = false; const p = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.16, 18, 1, true), llis('#2b343b')); p.position.y = -0.82; const b = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 8), llum('#ffc98a', 5)); b.position.y = -0.9; const h = brilla('#ffb668', 1.3, 0.45); h.position.y = -0.9; o.add(p, b, h); caixaA(0.09, 0.09, -FONS - 1.6, fosc, 0, 0, (FONS + 1.6) / 2, o).castShadow = false; o.position.set(x, y, -1.6); E.add(o); this.llums.push({ o, i, a: 0, v: 0, x, y }); }
