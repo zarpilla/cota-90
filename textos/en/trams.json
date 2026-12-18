@@ -49,7 +49,7 @@
     "El passadís és just per a una.": "The passage only fits one."
   },
   "105-escala": {
-    "Escala": "Stairs"
+    "Ascensor": "Lift"
   },
   "110-pel-sostre": {
     "Pel sostre": "Across the ceiling",
@@ -93,23 +93,23 @@
   "165-plataforma": {
     "Plataforma": "Platform"
   },
-  "170-el-pou": {
-    "El pou": "The pit",
-    "Un pou massa ample per saltar-lo. I una caixa que no és on hauria de ser.": "A pit too wide to jump. And a crate that isn't where it should be."
+  "170-els-graons": {
+    "Els graons": "The steps",
+    "Quatre d'alçada. D'un en un, s'hi arriba.": "Four high. One at a time, you get there."
   },
   "175-escala": {
     "Escala": "Stairs"
   },
-  "180-la-trapa": {
-    "La trapa": "The hatch",
-    "Una trapa al sostre. S'obre amb una placa, però s'hi ha d'arribar.": "A hatch in the ceiling. A plate opens it, but you have to reach it."
+  "180-un-grao-al-sostre": {
+    "Un graó al sostre": "A step on the ceiling",
+    "Una placa a terra i una al sostre. I al sostre, una paret.": "One plate on the floor and one on the ceiling. And on the ceiling, a wall."
   },
   "185-escala-vertical": {
     "Escala vertical": "Ladder"
   },
-  "190-grao-amunt": {
-    "Graó amunt": "Step up",
-    "Si girés la gravetat, el sostre seria terra. Però aquell tros és massa alt.": "Flip the gravity and the ceiling becomes the floor. But that bit is too high."
+  "190-el-tunel": {
+    "El túnel": "The tunnel",
+    "Les caixes passen pel túnel. Però només d'una en una, i només cap on les empenys.": "The crates go through the tunnel. But only one at a time, and only the way you push them."
   },
   "195-escala": {
     "Escala": "Stairs"

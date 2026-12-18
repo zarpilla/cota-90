@@ -45,7 +45,7 @@
   "frases": [
     "Cinc parets. La caixa ha de fer tot el camí."
   ],
-  "nota": "Com «La ziga-zaga», però més llarg: per sota les parets del sostre i per sobre les de terra, girant la gravetat a cada pas, fins a la placa de la porta.",
+  "nota": "Com «La ziga-zaga», però més llarg: per sota les parets del sostre i per sobre les de terra, girant la gravetat a cada pas, fins a la placa, que és lluny de la porta (si hi fos tocant, s'hi passaria sense caixa).",
   "mapa": [
     "############################",
     "#......g.#.....g.#......g.D#",
@@ -56,7 +56,10 @@
     "#....#...#...#...#...#....D#",
     "#....#...#...#...#...#....D#",
     "#....#...#...#...#...#....D#",
-    "S.bg.#.....g.#.....g.#...pDX",
+    "S.bg.#.....g.#..g....#p...DX",
     "############################"
-  ]
+  ],
+  "valoracio": {
+    "dificultat": 3
+  }
 }

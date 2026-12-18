@@ -42,5 +42,8 @@
     "X.Dp.....##...b.g.S",
     "###################"
   ],
-  "nota": "La caixa s'ha de dur a l'altra banda de la paret pel sostre: es gira la gravetat, s'empeny la caixa per dalt i, de l'altra banda, es torna a girar perquè caigui a la placa."
+  "nota": "La caixa s'ha de dur a l'altra banda de la paret pel sostre: es gira la gravetat, s'empeny la caixa per dalt i, de l'altra banda, es torna a girar perquè caigui a la placa.",
+  "valoracio": {
+    "dificultat": 2
+  }
 }

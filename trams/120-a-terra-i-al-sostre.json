@@ -42,5 +42,8 @@
     "X..D..p..b...b.g.S",
     "##################"
   ],
-  "nota": "Una caixa a la placa de sota el voladís, que la hi aguanta quan la gravetat va amunt, i l'altra sota la placa del sostre. Es passa la porta pel sostre."
+  "nota": "Una caixa a la placa de sota el voladís, que la hi aguanta quan la gravetat va amunt, i l'altra sota la placa del sostre. Es passa la porta pel sostre.",
+  "valoracio": {
+    "dificultat": 3
+  }
 }

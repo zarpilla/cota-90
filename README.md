@@ -11,7 +11,8 @@ prototip (sis trencaclosques i dos pous) és a `trams/prototip/`: `?prototip` pe
 ```
 npm install
 npm run dev        # http://localhost:5189  (la portada; ?tram=3 comença pel tercer, sense portada; ?qui=iri)
-npm run comprova   # tots els trams es poden fer? i sense dreceres?  (-- cami: escriu les solucions; -- des=150: només d'aquest tram endavant)
+npm run comprova   # tots els trams es poden fer? i sense dreceres?  (-- cami: escriu les solucions; -- des=150: d'aquest tram endavant;
+                   #  -- nomes=150: només aquest; -- max=N: estats; -- dir=…: una altra carpeta; -- rapid: sense dreceres)
 npm run estacio    # el plànol quadra? i els trams jugables són on diu el plànol?
 npm run textos     # tot és en català i en anglès?
 npm run build
@@ -40,7 +41,9 @@ mira que cada tram jugable sigui exactament on diu el plànol. Encara no hi ha p
 
 ## Un tram
 
-Un fitxer a `trams/`, en l'ordre del número. Es comprova amb `npm run comprova`, que també dibuixa el plànol.
+Un fitxer a `trams/`, en l'ordre del número. Es comprova amb `npm run comprova`, que també dibuixa el plànol. Cada sala porta
+`valoracio.dificultat` (1–5): ha d'anar pujant, amb poques de 1 i 2. L'avís «sense moure la caixa» no ho veu tot (la gravetat
+ja la mou): per saber si una caixa cal, cal treure-la i provar-ho. Una placa tocant a la porta, s'hi passa sense caixa.
 
 | Lletra | Què és |
 |---|---|

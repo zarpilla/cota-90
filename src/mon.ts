@@ -18,6 +18,7 @@ export const AVALL: readonly Parell[] = [[0, -1], [1, 0], [0, 1], [-1, 0]];     
 
 export interface Dades {
   nom: string; /** No és un puzle: un pou o un passadís que lliga dos trams. */ pas?: boolean; /** Girat com en un mirall: s'hi va cap a l'esquerra. */ mirall?: boolean; g: NomG; musica: string; frases?: string[]; nota?: string;
+  /** Com és de difícil, de 1 a 5 (només per fer-les anar pujant; el joc no ho fa servir). */ valoracio?: { dificultat: number };
   /** De dalt a baix i d'esquerra a dreta, com al mapa: entre quines dues gravetats canvia cada palanca (`g`). */ palanques: [NomG, NomG][];
   /** Finestres a la paret del fons: [columna, fila, amplada, alçada]. */ finestres?: [number, number, number, number][];
   aigua?: { de: [number, number]; a: [number, number]; gruix: number };

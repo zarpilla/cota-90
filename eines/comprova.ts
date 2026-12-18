@@ -3,13 +3,15 @@
  * ha acabat l'anterior, al mateix mapa. Es pot fer? quantes accions vol? i es pot fer sense el que se suposa que cal?
  * També comprova que el mapa és real: que cap tram en trepitja un altre. I n'escriu el plànol.
  * `npm run comprova` (-- cami: escriu també les solucions; -- prototip: els sis trams del primer prototip; -- des=150: comença per aquest
- * tram, tal com s'hi entra, i se salta els d'abans).
+ * tram, tal com s'hi entra, i se salta els d'abans; -- nomes=150: només aquest; -- max=200000: quants estats prova com a molt;
+ * -- dir=/un/altre/lloc: els trams d'una altra carpeta; -- rapid: sense buscar dreceres).
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { AVALL, COSTAT, Mon, type Dades, type Estat } from '../src/mon.ts';
 
-const dir = new URL(process.argv.includes('prototip') ? '../trams/prototip/' : '../trams/', import.meta.url), fitxers = readdirSync(dir).filter((f) => f.endsWith('.json')).sort(), escriu = process.argv.includes('cami');
-const DT = 1 / 60;
+const arg = (k: string) => process.argv.find((a) => a.startsWith(k + '='))?.slice(k.length + 1), altre = arg('dir');
+const dir = altre ? new URL(`file://${altre.replace(/\/?$/, '/')}`) : new URL(process.argv.includes('prototip') ? '../trams/prototip/' : '../trams/', import.meta.url), fitxers = readdirSync(dir).filter((f) => f.endsWith('.json')).sort(), escriu = process.argv.includes('cami');
+const DT = 1 / 60, MAX = Number(process.argv.find((a) => a.startsWith('max='))?.slice(4) ?? 60000);
 interface Accio { nom: string; d: number; v?: number; salta?: boolean; usa?: boolean; aguanta: number }
 const ACCIONS: Accio[] = [
   { nom: 'E', d: 0, usa: true, aguanta: 0.05 },
@@ -28,7 +30,7 @@ function resol(inici: Estat, no: Prohibit = {}): { cami: string[] | null; e: Est
   while (cua.length) {
     const seg: typeof cua = [];
     for (const n of cua) {
-      estats++; if (estats > 60000) return { cami: null, e: inici, estats };
+      estats++; if (estats > MAX) return { cami: null, e: inici, estats };
       for (const a of n.e.g[T] < 0 ? SURA : accions) {
         m.posa(n.e); if (a.usa && (no.palanca || !m.aMa())) continue; let guanya = false, malament = false;
         for (let t = 0; t < 9; t += DT) {
@@ -49,18 +51,20 @@ function resol(inici: Estat, no: Prohibit = {}): { cami: string[] | null; e: Est
   return { cami: null, e: inici, estats };
 }
 
-let mal = 0, e = m.copia(); const des = process.argv.find((a) => a.startsWith('des='))?.slice(4), primer = des ? Math.max(0, fitxers.findIndex((f) => f.startsWith(des))) : 0;
+let mal = 0, e = m.copia(); const nomes = process.argv.find((a) => a.startsWith('nomes='))?.slice(6), des = nomes ?? process.argv.find((a) => a.startsWith('des='))?.slice(4), primer = des ? Math.max(0, fitxers.findIndex((f) => f.startsWith(des))) : 0;
 m.trams.forEach((T, i) => {
-  if (i < primer) return;
+  if (i < primer || (nomes && i > primer)) return;
   if (e.t !== i) { m.comenca(i); e = m.copia(); }
   const t0 = Date.now(), r = resol(e), tot = T.mapa.join(''), nom = `${fitxers[i].slice(0, 3)} «${T.d.nom}»${T.num ? '' : ' (pas)'}`;
   if (!r.cami) { mal++; console.log(`✗ ${nom}: NO es pot fer (${r.estats} estats)`); return; }
-  console.log(`✓ ${nom}: ${r.cami.length} accions, ${r.cami.filter((a) => a === 'E').length} palanques, ${r.estats} estats, ${Date.now() - t0} ms`); if (escriu) console.log('   ' + r.cami.join(' '));
+  console.log(`✓ ${nom}: ${r.cami.length} accions, ${r.cami.filter((a) => a === 'E').length} palanques, ${r.estats} estats, ${Date.now() - t0} ms${T.d.valoracio ? ` · dificultat ${T.d.valoracio.dificultat}` : ''}`); if (escriu) console.log('   ' + r.cami.join(' '));
   const prova = (si: boolean, no: Prohibit, que: string) => { const q = si ? resol(e, no).cami : null; if (q) { mal++; console.log(`   ⚠ es pot fer sense ${que}`); if (escriu) console.log('     ' + q.join(' ')); } };
-  prova(tot.includes('g'), { palanca: true }, 'tocar cap palanca'); prova(tot.includes('o'), { despren: true }, 'que es desprengui res'); prova(tot.includes('b'), { caixa: true }, 'moure la caixa');
+  if (!process.argv.includes('rapid')) {
+  prova(tot.includes('g'), { palanca: true }, 'tocar cap palanca'); prova(tot.includes('o'), { despren: true }, 'que es desprengui res'); prova(tot.includes('b'), { caixa: true }, 'moure la caixa'); }
   e = r.e;
 });
 
+if (nomes) process.exit(mal ? 1 : 0);
 // el plànol, a escala (una lletra per casella)
 const x0 = Math.min(...m.trams.map((T) => T.ox)), x1 = Math.max(...m.trams.map((T) => T.ox + T.W)), y0 = Math.min(...m.trams.map((T) => T.oy)), y1 = Math.max(...m.trams.map((T) => T.oy + T.H));
 console.log(`\nL'estació, a escala: ${x1 - x0} × ${y1 - y0} caselles, ${m.trams.filter((T) => T.num).length} puzles i ${m.trams.filter((T) => !T.num).length} passos. Cap tram no en trepitja cap altre.\n`);
