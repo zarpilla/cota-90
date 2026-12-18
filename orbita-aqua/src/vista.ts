@@ -56,7 +56,7 @@ export class Vista {
   private pal: (Activador & { i: number; p: Palanca })[] = []; private llums: { o: THREE.Group; i: number; a: number; v: number; x: number; y: number }[] = []; private focus: THREE.PointLight[] = []; private sol!: THREE.DirectionalLight;
   private fragils = new Map<number, THREE.Object3D>(); private blocs = new Map<number, THREE.Object3D>(); private portes: { o: THREE.Object3D; i: number }[] = []; private plaques: { m: Std; i: number; tapa: THREE.Object3D | null; x: number; y: number }[] = []; private aigues: { i: number; peces: THREE.Mesh[]; u: Record<string, { value: number }> }[] = [];
   private etiquetes: { o: THREE.Mesh; i: number }[] = []; private cami!: THREE.InstancedMesh; private gotes!: Gotes; private pols!: Gotes; private espurnes!: Gotes; private motes!: THREE.Points; private motesTram = -1;
-  private mats!: Record<'ferro' | 'caixa' | 'fragil' | 'graó' | 'viu' | 'ferroC' | 'porta' | 'llumP', Std>;
+  private mats!: Record<'ferro' | 'caixa' | 'fragil' | 'viu' | 'ferroC' | 'porta' | 'llumP', Std>;
   private ascs: { i: number; o: THREE.Group; cables: THREE.Mesh[]; dalt: number; hor: number }[] = []; private portesT: { o: THREE.Object3D; l: THREE.Mesh; i: number; x: number; y: number; vert: boolean; k: number }[] = []; private fantasma: THREE.Object3D[] = []; private caixaN: () => THREE.Group = () => new THREE.Group(); private fragilN: () => THREE.Group = () => new THREE.Group();
 
   constructor() {
@@ -73,7 +73,7 @@ export class Vista {
     const pbr = async (f: string, color: string, met = 0, n = 1): Promise<Std> => { const [map, normalMap, arm] = await Promise.all([tex(f + '-color', true), tex(f + '-normal'), tex(f + '-arm')]); return new THREE.MeshStandardMaterial({ map, normalMap, normalScale: new THREE.Vector2(n, n), roughnessMap: arm, metalnessMap: met ? arm : null, metalness: met, color }); };
     const [paret, tall, fons, ferro, caixa, fragil, persona] = await Promise.all([pbr('concrete_wall_006', '#b9cad8', 0.1), pbr('dirty_concrete', '#7f93a8'), pbr('concrete_wall_006', '#7f9cb4', 0.15), pbr('rusty_metal_04', '#a9a9a6', 1), pbr('blue_metal_plate', '#d4dde6', 0.4), pbr('rusty_metal_04', '#f0b27c', 0.5), Persona.carrega(qui)]);
     const llis0 = (color: string, roughness = 0.7, metalness = 0.4) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
-    this.mats = { ferro, caixa, fragil, graó: llis0('#56616b', 0.55, 0.7), viu: llis0('#d9e3e8', 0.4, 0.6), ferroC: llis0('#8a969e', 0.45, 0.8), porta: llis0('#8a5a2c', 0.55, 0.6), llumP: new THREE.MeshStandardMaterial({ color: '#000', emissive: '#ff8a3c', emissiveIntensity: 2 }) }; fragil.emissive = new THREE.Color('#6a3208'); fragil.emissiveIntensity = 0.35;
+    this.mats = { ferro, caixa, fragil, viu: llis0('#d9e3e8', 0.4, 0.6), ferroC: llis0('#8a969e', 0.45, 0.8), porta: llis0('#8a5a2c', 0.55, 0.6), llumP: new THREE.MeshStandardMaterial({ color: '#000', emissive: '#ff8a3c', emissiveIntensity: 2 }) }; fragil.emissive = new THREE.Color('#6a3208'); fragil.emissiveIntensity = 0.35;
     const llis = (color: string, roughness = 0.7, metalness = 0.4) => new THREE.MeshStandardMaterial({ color, roughness, metalness }), llum = (c: string, e: number) => new THREE.MeshStandardMaterial({ color: '#000', emissive: c, emissiveIntensity: e }), fosc = llis('#1b2126');
     // (la ratlla de llum de les cares que ara fan de terra)
     paret.onBeforeCompile = (s) => { Object.assign(s.uniforms, this.u); s.vertexShader = 'varying vec3 vP, vN;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vP = (modelMatrix * vec4(transformed, 1.)).xyz; vN = objectNormal;');
@@ -168,13 +168,8 @@ export class Vista {
         }
         const [px] = T.portes[0]; caixaA(abs(px - x), 0.05, 0.05, pl, (x + px) / 2 + 0.5, y + 0.5, FONS + 0.06).castShadow = false; this.plaques.push({ m: pl, i, tapa, x, y });
       }
-      // (escales: graons de ferro, només al fons; escales verticals; l'ascensor)
-      for (let f = 0; f < T.H; f++) for (let k = 0; k < T.W; k++) { const c = T.mapa[f][k], x = T.ox + k + 0.5, y = fila(f) - 0.5, fons = -0.1 - FONS;
-        // (cada graó són quatre esglaons, a l'alçada de la rampa per on camina; al costat del terra, els primers; el cantell clar va a sobre del bloc, sense tocar-ne les cares, que si no parpellegen)
-        if (c !== '#') for (let q = 0; q < 4; q++) { const sx = x - 0.5 + 0.125 + q * 0.25, kf = Math.floor(y); for (const h of m.rampes(sx, kf)) { const b = c === 'e' && !m.ple(Math.floor(sx), kf - 1) ? h - 0.42 : kf, a2 = h - b;          /* (al peu, on el graó toca a terra, l'esglaó és massís fins a terra: no sura) */ if (a2 < 0.02) continue; if (a2 > 0.06) caixaA(0.25, a2 - 0.05, fons, this.mats.graó, sx, b + (a2 - 0.05) / 2, FONS + fons / 2, marc); caixaA(0.25, 0.05, fons + 0.02, this.mats.viu, sx, h - 0.025, FONS + fons / 2, marc).castShadow = false; } }
-        if (c === 'e') for (const [bx, by, s] of m.baranes) if ((s > 0 ? bx - 1 : bx) === T.ox + k && by - 1 === Math.floor(y)) {          // (la barana del replà: dos pals i dues barres, de ferro com l'escala vertical)
-          const px = bx - s * 0.04; for (const z of [FONS + 0.06, FONS + fons - 0.06]) caixaA(0.05, 1, 0.05, this.mats.ferroC, px, by + 0.5, z, marc);
-          for (const h of [0.5, 0.98]) caixaA(0.05, 0.05, fons - 0.04, this.mats.ferroC, px, by + h, FONS + fons / 2, marc); }
+      // (escales verticals; l'ascensor)
+      for (let f = 0; f < T.H; f++) for (let k = 0; k < T.W; k++) { const c = T.mapa[f][k], x = T.ox + k + 0.5, y = fila(f) - 0.5;
         if (c === 'H') { for (const s of [-0.21, 0.21]) caixaA(0.06, 1, 0.06, this.mats.ferroC, x + s, y, -0.42, marc); for (const v of [-0.375, -0.125, 0.125, 0.375]) caixaA(0.42, 0.035, 0.035, this.mats.ferroC, x, y + v, -0.42, marc); } }      // (l'escala vertical, estreta: hi cap just ella)
       if (T.ascensor?.hor) { const q = T.ascensor, h = q.hor!, w = h.w, o = new THREE.Group();      // (la plataforma de costat: una llosa amb baranes i un llum a sota, sense cables)
         caixaA(w - 0.06, 0.3, DAVANT - FONS - 0.1, this.mats.ferroC, 0, -0.15, (DAVANT + FONS) / 2, o); caixaA(w - 0.06, 0.05, DAVANT - FONS - 0.08, this.mats.viu, 0, 0.01, (DAVANT + FONS) / 2, o).castShadow = false;

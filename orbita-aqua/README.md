@@ -53,7 +53,6 @@ ja la mou): per saber si una caixa cal, cal treure-la i provar-ho. Una placa toc
 | `o` | plataforma que es desprèn quan la deixes |
 | `b` `p` `D` | caixa, placa, porta (oberta si totes les plaques del tram tenen pes) |
 | `H` | escala vertical: s'hi puja i s'hi baixa; a dalt s'atura arran de la casella més alta |
-| `e` | graó d'escala: quatre esglaons, i s'hi camina com per una rampa fins al graó del costat (o el terra); només aguanta des de dalt (el cap hi passa per sota) |
 | `a` `A` | l'ascensor: on té el terra a baix (`a`) i a dalt (`A`); arrenca si t'hi estàs quieta. Si `a` i `A` són a la mateixa fila, és una plataforma que va de costat |
 
 `g` és la gravetat del principi: `avall`, `amunt`, `esquerra`, `dreta` o `cap`. `mirall` gira el tram, per anar cap a l'esquerra.

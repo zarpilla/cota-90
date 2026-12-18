@@ -39,7 +39,7 @@ export interface Estat {
   jo: Jo;
 }
 export type Manera = 'terra' | 'aire' | 'neda' | 'enfila' | 'flota' | 'escala' | 'fora';
-export interface Jo { x: number; y: number; vt: number; vn: number; manera: Manera; cara: 1 | -1; aire: number; demanat: number; forca: number; empeny: boolean; /** La caixa que empeny (id), o -1. */ duu: number; trepitja: number[]; /** Per l'escala de graons, si puja (1) o baixa (-1): al replà d'un tomb segueix igual. */ sentit?: 1 | -1; enf: { k: number; dura: number; de: [number, number]; a: [number, number]; cantell: number; alt: number } | null }
+export interface Jo { x: number; y: number; vt: number; vn: number; manera: Manera; cara: 1 | -1; aire: number; demanat: number; forca: number; empeny: boolean; /** La caixa que empeny (id), o -1. */ duu: number; trepitja: number[]; enf: { k: number; dura: number; de: [number, number]; a: [number, number]; cantell: number; alt: number } | null }
 export interface Entrada { dx: number; dy: number; salta: boolean; usa: boolean }
 export interface Fet { que: 'ascensor' | 'palanca' | 'salt' | 'terra' | 'terraFort' | 'enfila' | 'xap' | 'cop' | 'despren' | 'empeny' | 'porta' | 'tram' | 'fora' | 'caixa' | 'fi' | 'aigua'; x: number; y: number; f: number }
 
@@ -106,42 +106,8 @@ export class Mon {
     const q = this.celles.get(this.clau(x, y)); if (!q) { const T = this.trams[0]; return x === T.entrada[0] - T.cap[0] && (y === T.entrada[1] - T.cap[1] || y === T.entrada[1] + 1 - T.cap[1]); } const { c, t } = q;      // (per on ha entrat, ja és tancat: l'entrada fa dues caselles d'alt)
     return c === '#' || (c === 'X' && t < this.e.t) || (c === 'D' && !this.portaOberta[t]) || (c === 'o' && !this.e.fora.includes(this.clau(x, y)));
   }
-  /** L'escala: cada graó (`e`) és un tram de quatre esglaons, i s'hi camina com per una rampa que puja (o baixa) fins al graó del
-   *  costat, o fins al terra. Al replà d'un tomb hi ha dues rampes: la que puja i la que baixa. Torna les alçades (dels peus) que hi
-   *  ha a `x`, a la casella de la fila `k`. Només aguanten des de dalt: el cap hi passa. */
-  rampes(x: number, k: number): number[] {
-    const i = Math.floor(x), t = x - i - 0.5, s = t < 0 ? -1 : 1, a = Math.abs(t), c = this.lletra(i, k), e = (p: number, q: number) => this.lletra(p, q) === 'e', buit = (p: number, q: number) => { const l = this.lletra(p, q); return l !== 'e' && l !== ' ' && !this.ple(p, q); };
-    // (al peu, si el terra del costat té sostre, com una porta, la rampa comença on el cap ja hi passa, i és més dreta)
-    if (c === 'e') { const r: number[] = []; if (e(i + s, k + 1)) r.push(k + 1 + a); if (e(i + s, k - 1)) r.push(k + 1 - a); else if (!e(i + s, k + 1) && buit(i + s, k) && this.ple(i + s, k - 1)) r.push(this.ple(i + s, k + 1) ? k + Math.max(0, 1 - a / 0.29) : k + 1 - a); return r.length ? r : [k + 1]; }
-    return buit(i, k) && this.ple(i, k - 1) && e(i + s, k) && !this.ple(i, k + 1) && !e(i, k + 1) ? [k + a] : [];          // (sota el tram que puja no n'hi ha: no es veu un tram girat a sota)
-  }
-  /** Les baranes: al replà d'un tomb, pel costat que no té cap tram ni paret ni terra al costat, perquè no en caigui. [x de la
-   *  vora, terra del replà, cap a on (1: dreta, -1: esquerra)]. */
-  get baranes(): [number, number, 1 | -1][] {
-    if (this._baranes) return this._baranes; const r: [number, number, 1 | -1][] = [], e = (p: number, q: number) => this.lletra(p, q) === 'e';
-    for (const [k, { c }] of this.celles) { if (c !== 'e') continue; const [x, y] = this.deClau(k);
-      for (const s of [1, -1] as const) { const n = this.lletra(x + s, y); if (e(x + s, y + 1) || e(x + s, y - 1) || n === 'e' || n === ' ' || this.ple(x + s, y) || this.ple(x + s, y - 1)) continue; r.push([s > 0 ? x + 1 : x, y + 1, s]); } }
-    return (this._baranes = r);
-  }
-  private _baranes?: [number, number, 1 | -1][];
-  /** És dreta enmig d'una escala de graons (no al graó de dalt de tot, que és on se'n surt). */
-  private aLEscala(j: Jo, g: 0 | 1 | 2 | 3): boolean {
-    if (g !== 0 || j.manera !== 'terra') return false; const i = Math.floor(j.x), k = Math.floor(j.y - RY - 0.01);
-    const e = (p: number, q: number) => this.lletra(p, q) === 'e'; return [k, k - 1].some((q) => e(i, q) && (e(i - 1, q + 1) || e(i + 1, q + 1))) || (j.y - RY - k > 0.04 && (e(i - 1, k) || e(i + 1, k)));          // (o al primer esglaó, al peu)
-  }
   /** Una placa té pes a sobre: una caixa ben posada, o ella. */
   trepitjada(x: number, y: number): boolean { const j = this.e.jo; return this.e.blocs.some((b) => b.c[0] === x && b.c[1] === y && Math.abs(b.x - x - 0.5) + Math.abs(b.y - y - 0.5) < 0.1) || (j.x > x && j.x < x + 1 && j.y > y && j.y < y + 1); }
-  /** On té els peus l'escala sota x: la rampa més alta que no passa de `fins` (null, si no n'hi ha). Si hi camina (`peus`, i fins on
-   *  pot baixar, `baix`), la que li queda més a prop dels peus, que és la que seguia; i al replà d'un tomb, on dues rampes surten
-   *  igual de lluny, la que va cap on anava (`sentit`: amunt o avall). */
-  private rampa(x: number, fins: number, peus?: number, baix = 0, sentit = 1): number | null {
-    if (this.g !== 0) return null; let r: number | null = null, b: number | null = null, nota = Infinity;
-    for (let k = Math.floor(fins) - 2; k <= Math.floor(fins); k++) for (const h of this.rampes(x, k)) if (h <= fins) {
-      if (r === null || h > r) r = h;
-      if (peus !== undefined && h > baix) { const n = Math.abs(h - peus) - sentit * (h - peus) * 0.5; if (n < nota) { nota = n; b = h; } }
-    }
-    return b ?? r;
-  }
   /** Per on no passa cap caixa: el que és ple i les portes d'entrada i sortida. */
   private tapat(x: number, y: number): boolean { const c = this.lletra(x, y); return this.ple(x, y) || c === 'X' || c === 'S' || c === ' '; }
   clau(x: number, y: number): number { return (x + 500) * 1000 + y + 500; }
@@ -151,7 +117,6 @@ export class Mon {
   private caixes(x: number, y: number, hx: number, hy: number, ignora?: Set<Bloc>): Caixa[] {
     const r: Caixa[] = [];
     for (let i = Math.floor(x - hx + E); i <= Math.floor(x + hx - E); i++) for (let k = Math.floor(y - hy + E); k <= Math.floor(y + hy - E); k++) if (this.ple(i, k)) r.push([i, i + 1, k, k + 1]);
-    for (const [bx, by, s] of this.baranes) { const a = s > 0 ? bx - 0.04 : bx, b = a + 0.04; if (x + hx > a + E && x - hx < b - E && y + hy > by + E && y - hy < by + 1.3 - E) r.push([a, b, by, by + 1.3]); }          // (la barana no es deixa saltar ni enfilar: per dalt, invisible, va més amunt)
     this.trams.forEach((T, i) => { const q = T.ascensor; if (!q) return; const [a, b, py] = this.terraAsc(q, this.e.asc[i].y); if (x + hx > a + E && x - hx < b - E && y + hy > py - 0.3 + E && y - hy < py - E) r.push([a, b, py - 0.3, py]); });      // (el terra de l'ascensor)
     for (const b of this.e.blocs) if (!ignora?.has(b) && Math.abs(b.x - x) < B + hx - E && Math.abs(b.y - y) < B + hy - E) r.push([b.x - B, b.x + B, b.y - B, b.y + B, b]);
     return r;
@@ -251,7 +216,7 @@ export class Mon {
   private camina(dt: number, ent: Entrada, g: 0 | 1 | 2 | 3): void {
     const e = this.e, j = e.jo, R = COSTAT[g], D = AVALL[g], [hx, hy] = this.mides(g), d = Math.max(-1, Math.min(1, ent.dx * R[0] + ent.dy * R[1]));
     const w = this.aigua(g), neda = !!w && w.fons > DINS - 0.08; j.empeny = false;
-    if (ent.salta && !this.aLEscala(j, g)) j.demanat = ABANS; j.demanat = Math.max(0, j.demanat - dt);          // (enmig d'una escala de graons no salta: si no, cau al tram de sota)
+    if (ent.salta) j.demanat = ABANS; j.demanat = Math.max(0, j.demanat - dt);
     if (Math.abs(d) > 0.1) j.cara = d > 0 ? 1 : -1;
     const u = -(ent.dx * D[0] + ent.dy * D[1]); if (!neda && (u > 0.5 || (u < -0.5 && j.manera === 'aire')) && this.escala(j.x, j.y)) { j.manera = 'escala'; j.vt = j.vn = 0; j.empeny = false; j.duu = -1; j.trepitja = this.deixaTot(j.trepitja); return; }
     if (neda && j.manera !== 'neda') { if (j.manera === 'aire') this.fets.push({ que: 'xap', x: j.x, y: j.y, f: Math.abs(j.vn) }); j.manera = 'neda'; } else if (!neda && j.manera === 'neda') j.manera = 'aire';
@@ -274,14 +239,8 @@ export class Mon {
       }
     }
     // amunt i avall
-    const pn = -j.vn * dt, ty = this.caixes(j.x + D[0] * pn, j.y + D[1] * pn, hx, hy, ja), sota = j.y - RY;
-    // (l'escala: dreta, s'hi enganxa, amunt o avall, com si fos una rampa; caient, hi aterra)
-    if (u > 0.5) j.sentit = 1; else if (u < -0.5) j.sentit = -1;          // (amunt o avall tria el tram, al replà)
-    const rp = pn >= 0 && !neda ? (j.manera === 'terra' ? this.rampa(j.x, sota + 0.16, sota, sota - Math.max(pn, 0.16) - E, j.sentit ?? 1) : this.rampa(j.x, sota + 0.02)) : null, sostre = ty.length ? Math.max(...ty.map((c) => c[3])) : -Infinity;
-    if (rp !== null && rp > sota - Math.max(pn, j.manera === 'terra' ? 0.16 : 0) - E && rp >= sostre && !this.caixes(j.x, rp + RY + E, hx, hy, ja).length) {
-      if (j.manera === 'aire') { const f = -j.vn; if (f > 1) this.fets.push({ que: f > 10 ? 'terraFort' : 'terra', x: j.x, y: j.y, f }); }
-      if (j.manera === 'terra' && Math.abs(rp - sota) > 0.002) j.sentit = rp > sota ? 1 : -1; j.y = rp + RY + E; j.vn = 0; j.manera = 'terra';
-    } else if (ty.length) {
+    const pn = -j.vn * dt, ty = this.caixes(j.x + D[0] * pn, j.y + D[1] * pn, hx, hy, ja);
+    if (ty.length) {
       if (pn > 0) {
         const [x0, x1, y0, y1] = ty.reduce((a, c) => (cara(c, D) < cara(a, D) ? c : a)); if (D[0] > 0) j.x = x0 - hx; else if (D[0] < 0) j.x = x1 + hx; else if (D[1] > 0) j.y = y0 - hy; else j.y = y1 + hy;
         if (j.manera === 'aire') { const f = -j.vn; if (f > 1) this.fets.push({ que: f > 10 ? 'terraFort' : 'terra', x: j.x, y: j.y, f }); } if (!neda) j.manera = 'terra';
