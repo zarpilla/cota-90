@@ -33,7 +33,8 @@ addEventListener('keydown', (ev) => {
   if (enPortada) { if (k === 'Escape' && !$('sales').hidden) tancaSales(); return; }
   if (k === 'Escape') { mostraPortada(); return; }
   if (k.startsWith('Arrow')) { ev.preventDefault(); premudes.add(k); }
-  else if (k === ' ' || k === 'Enter') { ev.preventDefault(); if (!ev.repeat) salta = true; }
+  else if (k === ' ') { ev.preventDefault(); if (!ev.repeat) salta = true; }
+  else if (k === 'Enter') { ev.preventDefault(); if (!ev.repeat) usa = true; }
   else if (ev.repeat && k !== 'z') return;
   else if (k === 'e') usa = true;
   else if (k === 'z' || k === 'Backspace') desfes();
