@@ -1,5 +1,5 @@
 /** El so: sons solts de public/so (els mateixos de Resclosa 90). Fins que no es toca una tecla, el navegador no en deixa sonar cap. */
-const NOMS = ['pas_ferro_0', 'pas_ferro_1', 'pas_ferro_2', 'pas_ferro_3', 'salt', 'enfila', 'terra', 'terra_fort', 'palanca', 'gravetat', 'cop_metall', 'cop_pedra', 'surt', 'xap', 'reixa', 'aigua_bucle'];
+const NOMS = ['pas_ferro_0', 'pas_ferro_1', 'pas_ferro_2', 'pas_ferro_3', 'salt', 'enfila', 'terra', 'terra_fort', 'palanca', 'gravetat', 'cop_metall', 'cop_pedra', 'surt', 'xap', 'reixa', 'aigua_bucle', 'arrossega_metall_bucle'];
 const CLAU = 'orbita.so';
 
 export class So {

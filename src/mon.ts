@@ -28,7 +28,7 @@ export interface Tanc { x0: number; x1: number; y0: number; y1: number; gruix: n
 export interface Ascensor { x0: number; x1: number; /** On té el terra, a baix i a dalt. */ ya: number; yb: number }
 export interface Tram { d: Dades; /** Quin puzle és (0, si és un pas). */ num: number; mapa: string[]; finestres: [number, number, number, number][]; /** Cap on se'n surt. */ cap: [number, number]; ox: number; oy: number; W: number; H: number; g: G; palanques: Palanca[]; plaques: [number, number][]; portes: [number, number][]; fragils: [number, number][]; caixes: [number, number][]; ascensor: Ascensor | null; entrada: [number, number]; sortida: [number, number]; tanc: Tanc | null }
 /** Un bloc solt: la casella on és (o on va) i on es veu ara. `o`: abans era una plataforma. */
-export interface Bloc { id: number; o: boolean; t: number; c: [number, number]; x: number; y: number; v: number; emp: number }
+export interface Bloc { id: number; o: boolean; t: number; c: [number, number]; x: number; y: number; v: number; emp: number; /** Empesa: a quina velocitat va. */ vp: number }
 export interface Estat {
   t: number; g: G[]; blocs: Bloc[]; fora: number[];        // (fora: les plataformes que ja s'han desprès)
   aigua: { y: number; v: number }[];
@@ -37,15 +37,16 @@ export interface Estat {
   jo: Jo;
 }
 export type Manera = 'terra' | 'aire' | 'neda' | 'enfila' | 'flota' | 'escala' | 'fora';
-export interface Jo { x: number; y: number; vt: number; vn: number; manera: Manera; cara: 1 | -1; aire: number; demanat: number; forca: number; empeny: boolean; trepitja: number[]; enf: { k: number; dura: number; de: [number, number]; a: [number, number]; cantell: number; alt: number; /** Un graó d'escala: hi puja caminant. */ grao?: boolean } | null }
+export interface Jo { x: number; y: number; vt: number; vn: number; manera: Manera; cara: 1 | -1; aire: number; demanat: number; forca: number; empeny: boolean; /** La caixa que empeny (id), o -1. */ duu: number; trepitja: number[]; enf: { k: number; dura: number; de: [number, number]; a: [number, number]; cantell: number; alt: number } | null }
 export interface Entrada { dx: number; dy: number; salta: boolean; usa: boolean }
-export interface Fet { que: 'ascensor' | 'palanca' | 'salt' | 'terra' | 'terraFort' | 'enfila' | 'xap' | 'cop' | 'despren' | 'porta' | 'tram' | 'fora' | 'fi' | 'aigua'; x: number; y: number; f: number }
+export interface Fet { que: 'ascensor' | 'palanca' | 'salt' | 'terra' | 'terraFort' | 'enfila' | 'xap' | 'cop' | 'despren' | 'empeny' | 'porta' | 'tram' | 'fora' | 'fi' | 'aigua'; x: number; y: number; f: number }
 
 export const RX = 0.2, RY = 0.465;
 export const VEL = 2.4;
 const ACC = 16, ACC_AIRE = 6, GRAV = 30, SALT = 8.3, MAX_V = 15, COIOT = 0.08, ABANS = 0.14;      // (el salt arriba a 1,15 caselles)
 const ENFILA = 1.1, ENFILA_AIRE = 0.6, ENFILA_AIGUA = 0.85, DINS = 0.62;                        // fins on s'enfila; i quant té a dins de l'aigua
-const B = 0.485, VEL_EMP = 1.7, E = 1e-4, VEL_ESC = 2, GRAO = 1.05, ASC = 3.2;
+const B = 0.485, E = 1e-4, VEL_ESC = 2, ASC = 3.2;
+const EMPENTA = 2.1, ARRENCA = 5, ESPERA = 0.2;     // empènyer (com a Resclosa 90): la velocitat de la caixa, com arrenca, i quanta estona fa força abans
 
 type Caixa = [x0: number, x1: number, y0: number, y1: number, b?: Bloc];
 
@@ -75,9 +76,9 @@ export class Mon {
   /** Tot com al principi d'un tram (els d'abans, com si ja s'hi hagués passat). */
   comenca(t: number): void {
     const T = this.trams[t], [ex, ey] = T.entrada, g = T.g; let id = 0;
-    const blocs: Bloc[] = []; this.trams.forEach((q, i) => q.caixes.forEach((c) => blocs.push({ id: id++, o: false, t: i, c: [...c], x: c[0] + 0.5, y: c[1] + 0.5, v: 0, emp: 0 })));
+    const blocs: Bloc[] = []; this.trams.forEach((q, i) => q.caixes.forEach((c) => blocs.push({ id: id++, o: false, t: i, c: [...c], x: c[0] + 0.5, y: c[1] + 0.5, v: 0, emp: 0, vp: 0 })));
     this.e = { t, g: this.trams.map((q) => q.g), blocs, fora: [], aigua: this.trams.map((q, i) => ({ y: q.tanc ? this.metaAigua(i, q.g) : 0, v: 0 })), asc: this.trams.map((q) => ({ y: q.ascensor?.ya ?? 0, v: 0, k: 0, fet: false })),
-      jo: { x: ex + 0.5 + T.cap[0] * 0.05, y: ey + 0.5, vt: 0, vn: 0, manera: g < 0 ? 'flota' : 'aire', cara: (g === 2) !== !!T.d.mirall ? -1 : 1, aire: 1, demanat: 0, forca: 0, empeny: false, trepitja: [], enf: null } };
+      jo: { x: ex + 0.5 + T.cap[0] * 0.05, y: ey + 0.5, vt: 0, vn: 0, manera: g < 0 ? 'flota' : 'aire', cara: (g === 2) !== !!T.d.mirall ? -1 : 1, aire: 1, demanat: 0, forca: 0, empeny: false, duu: -1, trepitja: [], enf: null } };
     if (g >= 0) { const [dx, dy] = AVALL[g]; this.e.jo.x += dx * (0.5 - RY - 0.001); this.e.jo.y += dy * (0.5 - RY - 0.001); }
     this.portaOberta = this.trams.map(() => false); this.fets = [];
   }
@@ -99,8 +100,20 @@ export class Mon {
     const q = this.celles.get(this.clau(x, y)); if (!q) { const T = this.trams[0]; return x === T.entrada[0] - T.cap[0] && y === T.entrada[1] - T.cap[1]; } const { c, t } = q;      // (per on ha entrat, ja és tancat)
     return c === '#' || (c === 'X' && t < this.e.t) || (c === 'D' && !this.portaOberta[t]) || (c === 'o' && !this.e.fora.includes(this.clau(x, y)));
   }
-  /** Els graons d'escala que hi ha sota uns peus, o al davant, a l'alçada del cos: només aguanten des de dalt. */
-  private graons(x: number, y: number, hx: number, hy: number, peus: number): Caixa[] { const r: Caixa[] = []; if (this.g !== 0) return r; for (let i = Math.floor(x - hx + E); i <= Math.floor(x + hx - E); i++) for (let k = Math.floor(y - hy + E); k <= Math.floor(y + hy - E); k++) if (this.lletra(i, k) === 'e' && k + 1 <= peus + 0.02) r.push([i, i + 1, k, k + 1]); return r; }
+  /** L'escala: cada graó (`e`) és un tram de quatre esglaons, i s'hi camina com per una rampa que puja (o baixa) fins al graó del
+   *  costat, o fins al terra. Al replà d'un tomb hi ha dues rampes: la que puja i la que baixa. Torna les alçades (dels peus) que hi
+   *  ha a `x`, a la casella de la fila `k`. Només aguanten des de dalt: el cap hi passa. */
+  rampes(x: number, k: number): number[] {
+    const i = Math.floor(x), t = x - i - 0.5, s = t < 0 ? -1 : 1, a = Math.abs(t), c = this.lletra(i, k), e = (p: number, q: number) => this.lletra(p, q) === 'e', buit = (p: number, q: number) => { const l = this.lletra(p, q); return l !== 'e' && l !== ' ' && !this.ple(p, q); };
+    if (c === 'e') { const r: number[] = []; if (e(i + s, k + 1)) r.push(k + 1 + a); if (e(i + s, k - 1) || (buit(i + s, k) && this.ple(i + s, k - 1))) r.push(k + 1 - a); return r.length ? r : [k + 1]; }
+    return buit(i, k) && this.ple(i, k - 1) && e(i + s, k) ? [k + a] : [];
+  }
+  /** On té els peus l'escala sota x: la rampa més alta que no passa de `fins` (null, si no n'hi ha). */
+  private rampa(x: number, fins: number): number | null {
+    if (this.g !== 0) return null; let r: number | null = null;
+    for (let k = Math.floor(fins) - 2; k <= Math.floor(fins); k++) for (const h of this.rampes(x, k)) if (h <= fins && (r === null || h > r)) r = h;
+    return r;
+  }
   /** Per on no passa cap caixa: el que és ple i les portes d'entrada i sortida. */
   private tapat(x: number, y: number): boolean { const c = this.lletra(x, y); return this.ple(x, y) || c === 'X' || c === 'S' || c === ' '; }
   clau(x: number, y: number): number { return (x + 500) * 1000 + y + 500; }
@@ -143,7 +156,7 @@ export class Mon {
   }
   /** Ella passa a una altra gravetat: es posa dreta d'una altra manera, i si no hi cap, s'aparta una mica de la paret. */
   private gira(g: G, vx: number, vy: number, abans: G): void {
-    const j = this.e.jo; j.enf = null; j.empeny = false; j.aire = 1; j.trepitja = g === abans ? j.trepitja : this.deixaTot(j.trepitja);
+    const j = this.e.jo; j.enf = null; j.empeny = false; j.duu = -1; j.aire = 1; j.trepitja = g === abans ? j.trepitja : this.deixaTot(j.trepitja);
     if (g < 0) { j.manera = 'flota'; j.vt = vx; j.vn = vy; return; }
     j.vt = vx * COSTAT[g][0] + vy * COSTAT[g][1]; j.vn = -(vx * AVALL[g][0] + vy * AVALL[g][1]); if (g !== abans) j.manera = 'aire';
     const [hx, hy] = this.mides(g);
@@ -160,7 +173,8 @@ export class Mon {
     const pos = (b: Bloc) => { const [dx, dy] = AVALL[max0(e.g[b.t])]; return -(b.c[0] * dx + b.c[1] * dy); };
     for (const b of [...e.blocs].sort((p, q) => pos(p) - pos(q))) {
       const g = e.g[b.t], mx = b.c[0] + 0.5, my = b.c[1] + 0.5, dx = mx - b.x, dy = my - b.y, d = Math.abs(dx) + Math.abs(dy);
-      if (b.emp) { const p = VEL_EMP * dt; if (d <= p) { b.x = mx; b.y = my; b.emp = 0; } else { b.x += Math.sign(dx) * p; b.y += Math.sign(dy) * p; } continue; }
+      if (b.emp) { b.vp = Math.min(EMPENTA, b.vp + ARRENCA * dt); const p = b.vp * dt; if (d <= p) { b.x = mx; b.y = my; b.emp = 0; } else { b.x += Math.sign(dx) * p; b.y += Math.sign(dy) * p; } continue; }
+      if (j.duu !== b.id) b.vp = 0;
       if (g < 0) continue;
       const [gx, gy] = AVALL[g], queda = dx * gx + dy * gy, nx = b.c[0] + gx, ny = b.c[1] + gy;
       const lliure = !this.tapat(nx, ny) && !e.blocs.some((q) => q !== b && q.c[0] === nx && q.c[1] === ny) && !(Math.abs(nx + 0.5 - j.x) < 0.5 + hx - 0.03 && Math.abs(ny + 0.5 - j.y) < 0.5 + hy - 0.03);
@@ -185,7 +199,7 @@ export class Mon {
   private deixaTot(ks: number[]): number[] { for (const k of ks) this.despren(k); return []; }
   private despren(k: number): void {
     if (this.e.fora.includes(k)) return; const [x, y] = this.deClau(k); this.e.fora.push(k);
-    this.e.blocs.push({ id: 1000 + k, o: true, t: this.celles.get(k)!.t, c: [x, y], x: x + 0.5, y: y + 0.5, v: 0, emp: 0 }); this.fets.push({ que: 'despren', x: x + 0.5, y: y + 0.5, f: 1 });
+    this.e.blocs.push({ id: 1000 + k, o: true, t: this.celles.get(k)!.t, c: [x, y], x: x + 0.5, y: y + 0.5, v: 0, emp: 0, vp: 0 }); this.fets.push({ que: 'despren', x: x + 0.5, y: y + 0.5, f: 1 });
   }
 
   // --- Ella ---
@@ -205,9 +219,8 @@ export class Mon {
     const w = this.aigua(g), neda = !!w && w.fons > DINS - 0.08; j.empeny = false;
     if (ent.salta) j.demanat = ABANS; j.demanat = Math.max(0, j.demanat - dt);
     if (Math.abs(d) > 0.1) j.cara = d > 0 ? 1 : -1;
-    const u = -(ent.dx * D[0] + ent.dy * D[1]); if (!neda && (u > 0.5 || (u < -0.5 && j.manera === 'aire')) && this.escala(j.x, j.y)) { j.manera = 'escala'; j.vt = j.vn = 0; j.empeny = false; j.trepitja = this.deixaTot(j.trepitja); return; }
+    const u = -(ent.dx * D[0] + ent.dy * D[1]); if (!neda && (u > 0.5 || (u < -0.5 && j.manera === 'aire')) && this.escala(j.x, j.y)) { j.manera = 'escala'; j.vt = j.vn = 0; j.empeny = false; j.duu = -1; j.trepitja = this.deixaTot(j.trepitja); return; }
     if (neda && j.manera !== 'neda') { if (j.manera === 'aire') this.fets.push({ que: 'xap', x: j.x, y: j.y, f: Math.abs(j.vn) }); j.manera = 'neda'; } else if (!neda && j.manera === 'neda') j.manera = 'aire';
-    if (Math.abs(d) > 0.1 && j.manera === 'terra' && this.provaEnfilar(d > 0 ? 1 : -1, g, false, true)) return;
     if (Math.abs(d) > 0.1 && (j.demanat > 0 || neda || (j.manera === 'aire' && j.vn < 4)) && this.provaEnfilar(d > 0 ? 1 : -1, g, neda)) return;
     const vel = neda ? 1.8 : VEL; j.vt += (d * vel - j.vt) * Math.min(1, dt * (neda ? 5 : j.manera === 'terra' ? ACC : ACC_AIRE));
     j.aire = j.manera === 'terra' ? 0 : j.aire + dt;
@@ -215,18 +228,25 @@ export class Mon {
     if (neda) { const falta = w!.fons - DINS; j.vn += (Math.min(1, falta) * 30 - (j.vn - w!.v * 0.6) * 6) * dt; j.vn = Math.max(-7, Math.min(5, j.vn)); } else j.vn = Math.max(-MAX_V, j.vn - GRAV * dt);
     // de costat: topar i empènyer
     const ja = new Set(this.caixes(j.x, j.y, hx, hy).flatMap((c) => (c[4] ? [c[4]] : [])));          // (un bloc que ja té a sobre no la tanca)
-    const pt = j.vt * dt, tx = this.caixes(j.x + R[0] * pt, j.y + R[1] * pt, hx, hy, ja);
-    const peus = j.x * D[0] + j.y * D[1] + RY, esglao = tx.length ? peus - Math.min(...tx.map((c) => cara(c, D))) : 0;          // (un graonet de no res, com el d'una caixa al seu forat: hi passa per sobre)
-    if (tx.length && esglao > 0 && esglao < 0.06 && !this.caixes(j.x + R[0] * pt - D[0] * esglao, j.y + R[1] * pt - D[1] * esglao, hx, hy, ja).length) { j.x += R[0] * pt - D[0] * esglao; j.y += R[1] * pt - D[1] * esglao; j.forca = 0; }
-    else if (!tx.length) { j.x += R[0] * pt; j.y += R[1] * pt; j.forca = 0; }
-    else {
-      const b = tx.length === 1 ? tx[0][4] : undefined, s = pt > 0 ? 1 : -1;
-      if (b && j.manera === 'terra' && d * s > 0.5) { j.empeny = true; j.forca += dt; if (j.forca > 0.16 && !b.emp && !b.v) { const n: [number, number] = [b.c[0] + R[0] * s, b.c[1] + R[1] * s], sobre = [b.c[0] - D[0], b.c[1] - D[1]]; if (!this.tapat(n[0], n[1]) && !e.blocs.some((q) => (q.c[0] === n[0] && q.c[1] === n[1]) || (q.c[0] === sobre[0] && q.c[1] === sobre[1]))) { b.c = n; b.emp = s; } } j.vt = s * VEL_EMP * (b.emp ? 1 : 0.2); }
-      else { j.vt = 0; j.forca = 0; }
+    const pt = j.vt * dt, tx = j.duu >= 0 && this.segueix(d, g, hx, hy, ja) ? [] : this.caixes(j.x + R[0] * pt, j.y + R[1] * pt, hx, hy, ja);
+    if (j.duu < 0) {
+      const peus = j.x * D[0] + j.y * D[1] + RY, esglao = tx.length ? peus - Math.min(...tx.map((c) => cara(c, D))) : 0;          // (un graonet de no res, com el d'una caixa al seu forat: hi passa per sobre)
+      if (tx.length && esglao > 0 && esglao < 0.06 && !this.caixes(j.x + R[0] * pt - D[0] * esglao, j.y + R[1] * pt - D[1] * esglao, hx, hy, ja).length) { j.x += R[0] * pt - D[0] * esglao; j.y += R[1] * pt - D[1] * esglao; j.forca = 0; }
+      else if (!tx.length) { j.x += R[0] * pt; j.y += R[1] * pt; j.forca = 0; }
+      else {
+        const b = tx.length === 1 ? tx[0][4] : undefined, s = pt > 0 ? 1 : -1;
+        if (b && j.manera === 'terra' && d * s > 0.5) { j.empeny = true; j.forca += dt; j.vt = 0; if (j.forca > ESPERA && !b.emp && !b.v && this.potAnar(b, s, g)) { j.duu = b.id; this.arrenca(b, s, g); this.segueix(d, g, hx, hy, ja); } }
+        else { j.vt = 0; j.forca = 0; }
+      }
     }
     // amunt i avall
-    const pn = -j.vn * dt, ty = [...this.caixes(j.x + D[0] * pn, j.y + D[1] * pn, hx, hy, ja), ...(pn > 0 ? this.graons(j.x + D[0] * pn, j.y + D[1] * pn, hx, hy, j.y - RY) : [])];
-    if (ty.length) {
+    const pn = -j.vn * dt, ty = this.caixes(j.x + D[0] * pn, j.y + D[1] * pn, hx, hy, ja), sota = j.y - RY;
+    // (l'escala: dreta, s'hi enganxa, amunt o avall, com si fos una rampa; caient, hi aterra)
+    const rp = pn >= 0 && !neda ? this.rampa(j.x, sota + (j.manera === 'terra' ? 0.13 : 0.02)) : null, sostre = ty.length ? Math.max(...ty.map((c) => c[3])) : -Infinity;
+    if (rp !== null && rp > sota - Math.max(pn, j.manera === 'terra' ? 0.13 : 0) - E && rp >= sostre && !this.caixes(j.x, rp + RY + E, hx, hy, ja).length) {
+      if (j.manera === 'aire') { const f = -j.vn; if (f > 1) this.fets.push({ que: f > 10 ? 'terraFort' : 'terra', x: j.x, y: j.y, f }); }
+      j.y = rp + RY + E; j.vn = 0; j.manera = 'terra';
+    } else if (ty.length) {
       if (pn > 0) {
         const [x0, x1, y0, y1] = ty.reduce((a, c) => (cara(c, D) < cara(a, D) ? c : a)); if (D[0] > 0) j.x = x0 - hx; else if (D[0] < 0) j.x = x1 + hx; else if (D[1] > 0) j.y = y0 - hy; else j.y = y1 + hy;
         if (j.manera === 'aire') { const f = -j.vn; if (f > 1) this.fets.push({ que: f > 10 ? 'terraFort' : 'terra', x: j.x, y: j.y, f }); } if (!neda) j.manera = 'terra';
@@ -238,14 +258,31 @@ export class Mon {
     for (const k of j.trepitja) if (!ara.includes(k)) { const [x, y] = this.deClau(k).map((v) => v + 0.5); if (j.manera === 'aire' && Math.abs((j.x - x) * R[0] + (j.y - y) * R[1]) < 0.5 + RX) ara.push(k); else this.despren(k); }
     j.trepitja = ara;
   }
-  private provaEnfilar(s: 1 | -1, g: 0 | 1 | 2 | 3, neda: boolean, grao = false): boolean {
-    const j = this.e.jo, R = COSTAT[g], D = AVALL[g], [hx, hy] = this.mides(g), p = s * 0.12; const t = grao ? this.graons(j.x + R[0] * p, j.y + R[1] * p, hx, hy, j.y - RY + 1.1).filter((c) => c[3] > j.y - RY + 0.06) : this.caixes(j.x + R[0] * p, j.y + R[1] * p, hx, hy); if (!t.length) return false;
+  /** Una caixa pot anar a la casella del costat: no hi ha res, ni cap altra caixa a sobre seu. */
+  private potAnar(b: Bloc, s: number, g: 0 | 1 | 2 | 3): boolean {
+    const R = COSTAT[g], D = AVALL[g], n = [b.c[0] + R[0] * s, b.c[1] + R[1] * s], sobre = [b.c[0] - D[0], b.c[1] - D[1]];
+    return !b.v && !this.tapat(n[0], n[1]) && !this.e.blocs.some((q) => (q.c[0] === n[0] && q.c[1] === n[1]) || (q.c[0] === sobre[0] && q.c[1] === sobre[1]));
+  }
+  private arrenca(b: Bloc, s: number, g: 0 | 1 | 2 | 3): void { const R = COSTAT[g]; b.c = [b.c[0] + R[0] * s, b.c[1] + R[1] * s]; b.emp = s; this.fets.push({ que: 'empeny', x: b.x, y: b.y, f: s }); }
+  /** Empenyent (com a Resclosa 90): hi va enganxada fins al final de la casella; si encara empeny i la caixa hi cap, una altra. Torna fals si la deixa. */
+  private segueix(d: number, g: 0 | 1 | 2 | 3, hx: number, hy: number, ja: Set<Bloc>): boolean {
+    const j = this.e.jo, b = this.e.blocs.find((q) => q.id === j.duu), R = COSTAT[g], s = j.cara;
+    const deixa = () => { j.duu = -1; j.vt = 0; if (b) b.vp = 0; return false; };
+    if (!b || j.manera !== 'terra' || b.v) return deixa();
+    if (!b.emp) { if (d * s < 0.5 || !this.potAnar(b, s, g)) return deixa(); this.arrenca(b, s, g); }
+    const ara = j.x * R[0] + j.y * R[1], on = b.x * R[0] + b.y * R[1] - s * (B + hx + 0.002), nx = j.x + R[0] * (on - ara), ny = j.y + R[1] * (on - ara);
+    if (this.caixes(nx, ny, hx, hy, new Set([...ja, b])).length) return deixa();
+    j.x = nx; j.y = ny; j.vt = s * b.vp; j.empeny = true; j.forca = 0;
+    return true;
+  }
+  private provaEnfilar(s: 1 | -1, g: 0 | 1 | 2 | 3, neda: boolean): boolean {
+    const j = this.e.jo, R = COSTAT[g], D = AVALL[g], [hx, hy] = this.mides(g), p = s * 0.12; const t = this.caixes(j.x + R[0] * p, j.y + R[1] * p, hx, hy); if (!t.length) return false;
     if (t.some((c) => c[4] && (c[4].v || c[4].emp))) return false;
-    const peus = j.x * D[0] + j.y * D[1] + RY, puja = peus - Math.min(...t.map((c) => cara(c, D))); if (puja < 0.06 || puja > (grao ? GRAO : neda ? ENFILA_AIGUA : j.manera === 'aire' ? ENFILA_AIRE : ENFILA)) return false;
+    const peus = j.x * D[0] + j.y * D[1] + RY, puja = peus - Math.min(...t.map((c) => cara(c, D))); if (puja < 0.06 || puja > (neda ? ENFILA_AIGUA : j.manera === 'aire' ? ENFILA_AIRE : ENFILA)) return false;
     const lluny = s * (2 * RX + 0.14), dalt = [j.x - D[0] * (puja + 0.004), j.y - D[1] * (puja + 0.004)], a: [number, number] = [dalt[0] + R[0] * lluny, dalt[1] + R[1] * lluny];
     if (this.caixes(a[0], a[1], hx, hy).length || this.caixes(dalt[0], dalt[1], hx, hy).length) return false;
     const cantell = Math.max(0.2, Math.min(...t.map((c) => { const q = R[0] ? (s * R[0] > 0 ? c[0] : c[1]) : s * R[1] > 0 ? c[2] : c[3]; return Math.abs(q - (R[0] ? j.x : j.y)); })));
-    j.enf = { k: 0, dura: grao ? 0.22 : 0.28 + 0.34 * puja, de: [j.x, j.y], a, cantell, alt: puja, grao }; j.manera = 'enfila'; j.demanat = 0; j.vt = grao ? j.vt : 0; j.vn = 0; j.empeny = false; for (const k of j.trepitja) this.despren(k); j.trepitja = []; if (!grao) this.fets.push({ que: 'enfila', x: j.x, y: j.y, f: 1 }); return true;
+    j.enf = { k: 0, dura: 0.28 + 0.34 * puja, de: [j.x, j.y], a, cantell, alt: puja }; j.manera = 'enfila'; j.demanat = 0; j.vt = 0; j.vn = 0; j.empeny = false; j.duu = -1; for (const k of j.trepitja) this.despren(k); j.trepitja = []; this.fets.push({ que: 'enfila', x: j.x, y: j.y, f: 1 }); return true;
   }
   /** A l'escala vertical: amunt i avall, i de costat per sortir-ne. Espai per deixar-la anar. No se'n surt per dalt: s'atura amb els peus arran de la casella més alta, que és on hi ha la sortida. */
   private escalant(dt: number, ent: Entrada, g: 0 | 1 | 2 | 3): void {
@@ -262,7 +299,7 @@ export class Mon {
   }
   private enfilant(dt: number, g: 0 | 1 | 2 | 3): void {
     const j = this.e.jo, q = j.enf!, D = AVALL[g], R = COSTAT[g]; q.k = Math.min(1, q.k + dt / q.dura); const s = (a: number, b: number) => { const k = Math.min(1, Math.max(0, (q.k - a) / (b - a))); return k * k * (3 - 2 * k); }, n = s(0.05, 0.8), h = s(0.5, 1), dx = q.a[0] - q.de[0], dy = q.a[1] - q.de[1];
-    const pn = (dx * D[0] + dy * D[1]) * (q.grao ? s(0, 0.6) : n), pt = (dx * R[0] + dy * R[1]) * (q.grao ? s(0.15, 1) : h); j.x = q.de[0] + D[0] * pn + R[0] * pt; j.y = q.de[1] + D[1] * pn + R[1] * pt; if (q.k >= 1) { j.enf = null; j.manera = 'terra'; j.aire = 0; }
+    const pn = (dx * D[0] + dy * D[1]) * n, pt = (dx * R[0] + dy * R[1]) * h; j.x = q.de[0] + D[0] * pn + R[0] * pt; j.y = q.de[1] + D[1] * pn + R[1] * pt; if (q.k >= 1) { j.enf = null; j.manera = 'terra'; j.aire = 0; }
   }
 }
 /** On és la cara d'una capsa que mira amunt, mesurat cap avall. */

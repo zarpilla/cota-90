@@ -57,6 +57,7 @@ function juga(dt: number): void {
   const j = m.e.jo, quiets = m.quiet() && (j.manera === 'terra' || j.manera === 'neda' || j.manera === 'flota' || j.manera === 'escala'); calma = quiets ? calma + dt : 0;
   if (calma > 0.15 && Math.hypot(j.x - estable.e.jo.x, j.y - estable.e.jo.y) > 0.25) { const abans = estable; estable = desat(); if (JSON.stringify(abans.e.blocs.map((b) => b.c)) !== JSON.stringify(estable.e.blocs.map((b) => b.c))) desa(abans); else if (Math.hypot(j.x - ultim.x, j.y - ultim.y) > 2.2) desa(estable); }
   const c = cami[cami.length - 1]; if (!acabat && j.manera !== 'fora' && (!c || Math.hypot(c.x - j.x, c.y - j.y) > 0.33)) cami.push({ x: j.x, y: j.y });
+  const emp = m.e.blocs.find((b) => b.emp && b.vp > 0.1); so.bucle('arrossega_metall_bucle', emp ? 0.18 + emp.vp * 0.12 : 0);      // (com a Resclosa 90)
   so.bucle('aigua_bucle', j.manera === 'neda' ? 0.3 : m.e.aigua.some((a) => Math.abs(a.v) > 1) ? 0.9 : 0);
   const t = !acabat && !vista.mapa && m.aMa() && j.manera !== 'aire' ? 'E: girar la gravetat' : ''; if ($('pista').textContent !== t) { $('pista').textContent = t; $('pista').classList.toggle('si', !!t); }
   vista.frame(dt, cami);
