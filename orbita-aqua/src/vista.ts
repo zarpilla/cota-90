@@ -346,7 +346,7 @@ export class Vista {
     const cap = (i: number) => e.g[i];
     const ma = abs(j.vt) < 0.4 && abs(j.vn) < 0.4 ? m.potUsar() : null;      // (només si s'hi atura: passant-hi corrent, no)
     for (const p of this.pal) { const d = cap(p.i); animaActivador(p, (d < 0 ? 0 : d) * (PI / 2), p.p === ma, t, dt); }      // (s'encén quan el pot fer servir, com a la 90)
-    for (const l of this.llums) { const d = cap(l.i); if (d < 0) { l.v += sin(t * 0.6 + l.x) * dt * 0.4; l.v *= 1 - dt * 0.3; } else l.v += (-sin(l.a - d * (PI / 2)) * 26 - l.v * 1.7) * dt; l.a += l.v * dt; l.o.rotation.z = l.a; }
+    for (const l of this.llums) { const d = cap(l.i); if (d < 0) { l.v += sin(t * 0.6 + l.x) * dt * 0.4; l.v *= 1 - dt * 0.3; } else { const q = l.a - d * (PI / 2); l.v += (-sin(q) * 26 + (cos(q) < -0.9 ? (l.v < 0 ? -8 : 8) : 0) - l.v * 1.7) * dt; } l.a += l.v * dt; l.o.rotation.z = l.a; }      // (de cap per avall és un equilibri: sense l'empenta, si la gravetat gira mitja volta el llum no es mou)
     const prop = [...this.llums].sort((p, q) => Math.hypot(p.x - j.x, p.y - j.y) - Math.hypot(q.x - j.x, q.y - j.y)); this.focus.forEach((f, k) => { const l = prop[k]; if (l) f.position.set(l.x + sin(l.a) * 0.95, l.y - cos(l.a) * 0.95, -1.1); });
     for (const p of this.plaques) { const on = m.oberta(p.i), pes = m.trepitjada(p.x, p.y); p.m.emissive.set(on ? '#5dffa0' : pes ? '#ffd25a' : '#ff8a3c'); if (p.tapa) p.tapa.position.y += ((pes ? -0.475 : -0.44) - p.tapa.position.y) * pas(14);
       p.k += ((pes || on ? 1 : 0) - p.k) * pas(pes || on ? 10 : 4); const viu = p.k * (0.9 + sin(t * 23 + p.x) * 0.06 + sin(t * 7.3) * 0.04);      // (com a la 90: amb pes, el cable s'encén i tremola una mica)
