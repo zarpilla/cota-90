@@ -58,6 +58,159 @@
     "canvia": "Canvia",
     "ajup": "Ajup-te"
   },
+  "escenes": {
+    "titol": "Escenes",
+    "seguides": "Seguides",
+    "totes": "Totes",
+    "com": "Clic o espai: frase següent. «Salta-ho»: escena següent. Esc: torna aquí.",
+    "obertura": "Obertura",
+    "final": "Final",
+    "noves": "Noves (prova)",
+    "actes": {
+      "inici": {
+        "nom": "L'inici",
+        "que": "Entren, i el rètol diu 214",
+        "frases": [
+          {
+            "qui": "iri",
+            "diu": "Dos-cents catorze dies sense incidents."
+          },
+          {
+            "qui": "vet",
+            "diu": "Fins avui."
+          }
+        ]
+      },
+      "reixes": {
+        "nom": "Del capítol 1 al 2",
+        "que": "La Kessel s'adona que hi ha algú",
+        "frases": [
+          {
+            "qui": "iri",
+            "diu": "Vet. Som un incident."
+          },
+          {
+            "qui": "vet",
+            "diu": "El primer en set mesos."
+          }
+        ]
+      },
+      "cop": {
+        "nom": "Del capítol 2 al 3",
+        "que": "La Draga topa amb la presa",
+        "frases": [
+          {
+            "qui": "iri",
+            "diu": "Això has sigut tu?"
+          },
+          {
+            "qui": "vet",
+            "diu": "L'últim cop, sí."
+          }
+        ]
+      },
+      "celler": {
+        "nom": "Del capítol 3 al 4",
+        "que": "El muntacàrregues cau, i l'Iri arriba al poble",
+        "frases": [
+          {
+            "qui": "vet",
+            "diu": "Iri? Has arribat?"
+          },
+          {
+            "qui": "iri",
+            "diu": "Tot d'un cop."
+          }
+        ]
+      },
+      "teulada": {
+        "nom": "Del capítol 4 al 5",
+        "que": "La Draga arrenca una teulada del poble",
+        "frases": [
+          {
+            "qui": "iri",
+            "diu": "Ha començat pel poble."
+          },
+          {
+            "qui": "vet",
+            "diu": "Doncs jo començaré per ella."
+          }
+        ]
+      },
+      "planol": {
+        "nom": "Del capítol 5 al 6",
+        "que": "La Vet agafa el plànol, i tot s'atura",
+        "frases": [
+          {
+            "qui": "iri",
+            "diu": "Vet, què ha sigut això?"
+          },
+          {
+            "qui": "vet",
+            "diu": "Tinc el plànol. Ells em tenen a mi."
+          }
+        ]
+      },
+      "moll": {
+        "nom": "Del capítol 6 al 7",
+        "que": "Podrien marxar",
+        "frases": [
+          {
+            "qui": "vet",
+            "diu": "Podríem marxar."
+          },
+          {
+            "qui": "iri",
+            "diu": "Podríem."
+          }
+        ]
+      },
+      "espelma": {
+        "nom": "Del capítol 7 al 8",
+        "que": "La Kessel talla l'aire",
+        "frases": [
+          {
+            "qui": "vet",
+            "diu": "Una espelma. Gasta aire."
+          },
+          {
+            "qui": "iri",
+            "diu": "Doncs afanyem-nos."
+          }
+        ]
+      },
+      "encalla": {
+        "nom": "Del capítol 8 al 9",
+        "que": "L'aigua baixa i la Draga s'encalla",
+        "frases": [
+          {
+            "qui": "iri",
+            "diu": "S'ha encallat."
+          },
+          {
+            "qui": "juana",
+            "diu": "Al lloc on havia de ser."
+          }
+        ]
+      },
+      "alba": {
+        "nom": "El final",
+        "que": "Es fa de dia i el pantà es buida",
+        "frases": [
+          {
+            "qui": "juana",
+            "diu": "Mireu. La plaça."
+          },
+          {
+            "qui": "iri",
+            "diu": "Anem."
+          }
+        ]
+      }
+    },
+    "retol": "Dies sense incidents",
+    "retol_sota": "Gràcies a tothom"
+  },
   "sales": {
     "titol": "Sales",
     "torna": "Torna",

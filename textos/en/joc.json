@@ -58,6 +58,159 @@
     "canvia": "Switch",
     "ajup": "Kneel"
   },
+  "escenes": {
+    "titol": "Scenes",
+    "seguides": "In a row",
+    "totes": "All of them",
+    "com": "Click or space: next line. “Skip”: next scene. Esc: back here.",
+    "obertura": "Opening",
+    "final": "Ending",
+    "noves": "New (trial)",
+    "actes": {
+      "inici": {
+        "nom": "The beginning",
+        "que": "They go in, and the sign says 214",
+        "frases": [
+          {
+            "qui": "iri",
+            "diu": "Two hundred and fourteen days without incidents."
+          },
+          {
+            "qui": "vet",
+            "diu": "Until today."
+          }
+        ]
+      },
+      "reixes": {
+        "nom": "From chapter 1 to 2",
+        "que": "Kessel notices there's someone in",
+        "frases": [
+          {
+            "qui": "iri",
+            "diu": "Vet. We're an incident."
+          },
+          {
+            "qui": "vet",
+            "diu": "The first in seven months."
+          }
+        ]
+      },
+      "cop": {
+        "nom": "From chapter 2 to 3",
+        "que": "The Dredge hits the dam",
+        "frases": [
+          {
+            "qui": "iri",
+            "diu": "Was that you?"
+          },
+          {
+            "qui": "vet",
+            "diu": "The last knock, yes."
+          }
+        ]
+      },
+      "celler": {
+        "nom": "From chapter 3 to 4",
+        "que": "The lift falls, and Iri reaches the village",
+        "frases": [
+          {
+            "qui": "vet",
+            "diu": "Iri? Did you get down?"
+          },
+          {
+            "qui": "iri",
+            "diu": "All at once."
+          }
+        ]
+      },
+      "teulada": {
+        "nom": "From chapter 4 to 5",
+        "que": "The Draga tears a roof off in the village",
+        "frases": [
+          {
+            "qui": "iri",
+            "diu": "It's started on the village."
+          },
+          {
+            "qui": "vet",
+            "diu": "Then I'll start on it."
+          }
+        ]
+      },
+      "planol": {
+        "nom": "From chapter 5 to 6",
+        "que": "Vet takes the plans, and everything stops",
+        "frases": [
+          {
+            "qui": "iri",
+            "diu": "Vet, what was that?"
+          },
+          {
+            "qui": "vet",
+            "diu": "I've got the plans. They've got me."
+          }
+        ]
+      },
+      "moll": {
+        "nom": "From chapter 6 to 7",
+        "que": "They could leave",
+        "frases": [
+          {
+            "qui": "vet",
+            "diu": "We could leave."
+          },
+          {
+            "qui": "iri",
+            "diu": "We could."
+          }
+        ]
+      },
+      "espelma": {
+        "nom": "From chapter 7 to 8",
+        "que": "The Kessel cuts off the air",
+        "frases": [
+          {
+            "qui": "vet",
+            "diu": "A candle. It burns air."
+          },
+          {
+            "qui": "iri",
+            "diu": "Then let's hurry."
+          }
+        ]
+      },
+      "encalla": {
+        "nom": "From chapter 8 to 9",
+        "que": "The water drops and the Draga gets stuck",
+        "frases": [
+          {
+            "qui": "iri",
+            "diu": "It's stuck."
+          },
+          {
+            "qui": "juana",
+            "diu": "Right where it was meant to be."
+          }
+        ]
+      },
+      "alba": {
+        "nom": "The ending",
+        "que": "Day breaks and the reservoir drains",
+        "frases": [
+          {
+            "qui": "juana",
+            "diu": "Look. The square."
+          },
+          {
+            "qui": "iri",
+            "diu": "Let's go."
+          }
+        ]
+      }
+    },
+    "retol": "Days without incidents",
+    "retol_sota": "Thank you, everyone"
+  },
   "sales": {
     "titol": "Rooms",
     "torna": "Back",

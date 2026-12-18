@@ -24,10 +24,11 @@ export interface Gest {
   escala?: number;                                                  // pujant una escala de mà: on té els peus, en esglaons (un cada quart de casella; un enter, arran d'un). Ho fa servir l'Orbital Aqua
   ajupida?: 'escala' | 'ma';                                        // agenollada: fa d'esglaó, o allarga la mà cap avall
   fusible?: boolean;                                                // en porta un a la mà
+  actua?: Posat | null;                                             // en una escena: el posat que li toca, o cap (null); així no fa cap gest a l'atzar
   agafa?: { x: number; y: number; k: number; estira: number; tira: boolean };   // enfilant-se amb ajuda: on s'agafen les mans; la de dalt tira enrere
 }
 type Bra = [endavant: number, plega: number, obre: number, endins?: number];
-interface Posat { E?: Bra; D?: Bra; cap?: [amunt: number, gir: number, tomba?: number]; tronc?: [number, number]; puntes?: number; taloneja?: number; seu?: number; peus?: [esquerre: number, dret: number]; boca?: number; clau?: number; trena?: number }
+export interface Posat { E?: Bra; D?: Bra; cap?: [amunt: number, gir: number, tomba?: number]; tronc?: [number, number]; puntes?: number; taloneja?: number; seu?: number; peus?: [esquerre: number, dret: number]; boca?: number; clau?: number; trena?: number }
 interface Gestet { dura: number; so?: string; fa: (s: number, u: number, dura: number) => Posat }
 const { sin, cos, PI, abs, max, min } = Math;
 const MALUCS: Bra = [-0.5, 1.75, 0.62, 1.15], BUTXACA: Bra = [-0.12, 0.42, 0.2, 0.5];
@@ -96,7 +97,7 @@ export class Persona {
   private cos = new THREE.Group();
   private ossos = new Map<string, Os>();
   private fase = 0; private t = 0; private gir = Math.PI / 2; private cap = 0; private quieta = 0;
-  private corre = 0; private push = 0; private aire = 0; private cau = 0; private ajup = 0; private balanc = 0; private ma = 0; private salta = 0; private ofega = 0; private agen = 0; private allarga = 0; private alto = 0; private vora = 0;
+  private corre = 0; private gambada = 0; private push = 0; private aire = 0; private cau = 0; private ajup = 0; private balanc = 0; private ma = 0; private salta = 0; private ofega = 0; private agen = 0; private allarga = 0; private alto = 0; private vora = 0;
   private xAbans = 0; private zAbans = 0; private vel = 0; private terraAbans = true; private vyAbans = 0;
   private prep = 0; private puja = 0; private esforc = 0; private acc = 0; private ultimaPuja: Gest['puja'] = null; private buit = { s: 1, d: 0.14 }; private voraT = 0;
   /** Quant s'ha fet enrere per no caure: el dibuix es mou cap al cantell, i les regles no ho saben. */
@@ -173,8 +174,8 @@ export class Persona {
     if (g.terra && !this.terraAbans) this.ajup = this.puja > 0.3 ? 0.5 : min(1.5, 0.3 + abs(this.vyAbans) * 0.13);
     if (!g.terra && this.terraAbans && g.vy > 2) this.salta = this.salta > 0.5 ? 0 : 1;
     if (g.puja) this.ultimaPuja = g.puja; if (g.escala !== undefined) this.escU = g.escala;
-    const a = (k: 'prep' | 'puja' | 'esforc' | 'g' | 'corre' | 'push' | 'aire' | 'cau' | 'balanc' | 'ma' | 'ofega' | 'alto' | 'vora' | 'penja' | 'agen' | 'allarga' | 'esc', meta: number, r = 16) => { this[k] = suau(this[k], meta, r, dt); return this[k]; };
-    const corre = a('corre', mou && !g.empeny ? Math.min(1, v / 2.6) : 0), push = a('push', g.empeny ? 1 : 0, 13);
+    const a = (k: 'prep' | 'puja' | 'esforc' | 'g' | 'corre' | 'gambada' | 'push' | 'aire' | 'cau' | 'balanc' | 'ma' | 'ofega' | 'alto' | 'vora' | 'penja' | 'agen' | 'allarga' | 'esc', meta: number, r = 16) => { this[k] = suau(this[k], meta, r, dt); return this[k]; };
+    const corre = a('corre', mou && !g.empeny ? Math.min(1, v / 2.6) : 0), gambada = a('gambada', mou && !g.empeny ? Math.sqrt(Math.min(1, v / 2.6)) : 0), push = a('push', g.empeny ? 1 : 0, 13);
     const penja = this.pesa(g, velAbans, dt), esc = a('esc', g.escala !== undefined ? 1 : 0, 14), aire = a('aire', g.terra || g.puja || g.penja || g.escala !== undefined ? 0 : 1, 20), cau = a('cau', !g.terra && !g.puja && !g.penja && g.escala === undefined && g.vy < -1 ? 1 : 0, 9), ofega = a('ofega', g.mal === 'aigua' ? 1 : 0, 6), alto = a('alto', g.mal === 'vista' ? 1 : 0, 14);
     const ma = a('ma', g.toca && g.terra ? 1 : 0, 14), vora = a('vora', g.vora && !g.ajupida ? 1 : 0, 10), agen = a('agen', g.ajupida ? 1 : 0, g.ajupida ? 13 : 10), allarga = a('allarga', g.ajupida === 'ma' ? 1 : 0, 10);
     // A la vora: se'n va cap al buit, es fa enrere fins que torna a tenir els peus a lloc i, al cap d'un parell de segons, es calma
@@ -194,8 +195,8 @@ export class Persona {
     this.triaGest(g, dt);
     const gg = this.g, P = this.p;
     const repos = Math.min(1, this.quieta * 2) * (1 - ma), faseAbans = this.fase;
-    this.fase = (this.fase + (v * dt) / ESCALA / (push > 0.5 ? 0.62 : 1.34)) % 1;
-    if ((corre > 0.3 || push > 0.5) && g.terra && Math.floor(faseAbans * 2) !== Math.floor(this.fase * 2)) this.trepitja(push > 0.5 ? 0.6 : corre);
+    this.fase = (this.fase + (v * dt) / ESCALA / (push > 0.5 ? 0.62 : 1.34 * max(0.3, gambada))) % 1;      // (a poc a poc, passes més curtes: el peu de terra no llisca)
+    if ((gambada > 0.45 || push > 0.5) && g.terra && Math.floor(faseAbans * 2) !== Math.floor(this.fase * 2)) this.trepitja(push > 0.5 ? 0.6 : corre);
     const f = this.fase * Math.PI * 2, respira = Math.sin(this.t * 1.9), seu = gg * (P.seu ?? 0), puntes = gg * (P.puntes ?? 0);
 
     // --- Maluc: puja i baixa amb el pas, s'ajup en caure a terra ---
@@ -217,7 +218,7 @@ export class Persona {
       const davant = (n === 'E') === (this.salta > 0.5);
       const ax = davant ? 0.16 - cau * 0.10 : -0.15 - cau * 0.02, ah = davant ? 0.20 - cau * 0.13 : 0.07;
       const ix = n === 'E' ? 0.03 : -0.035;                        // quieta, un peu una mica avançat
-      let x = ix * (1 - corre) + fx * corre, y = h * corre, r = peu * corre;
+      let x = ix * (1 - gambada) + fx * gambada, y = h * gambada, r = peu * gambada;
       x += (pf - x) * push; y += (ph - y) * push; r += (-0.25 - r) * push;
       x += ((n === 'E' ? peuE : peuD) - x) * vora; y *= 1 - vora; y += passet * (n === 'E' ? 0.05 : 0.02);
       x += (ax - x) * aire; y += (ah - y) * aire; r += (-0.5 - r) * aire;
@@ -252,7 +253,7 @@ export class Persona {
     const inc = inclina * 1.1;
     let mirada = 0, amunt = 0;
     if (g.mira && repos > 0.2) { const mx = (g.mira[0] - g.x) * g.cara, my = g.mira[1] - g.y - 0.8; mirada = mx < -0.2 ? 1.0 : 0; amunt = THREE.MathUtils.clamp(Math.atan2(my, Math.abs(mx) + 0.4), -0.6, 0.6); }
-    if (this.quieta > 2.5) { mirada += Math.sin(this.t * 0.5) * 0.55 + Math.sin(this.t * 1.13) * 0.2; amunt += Math.sin(this.t * 0.33) * 0.15; }
+    if (this.quieta > 2.5 && g.actua === undefined) { mirada += Math.sin(this.t * 0.5) * 0.55 + Math.sin(this.t * 1.13) * 0.2; amunt += Math.sin(this.t * 0.33) * 0.15; }
     if (g.vora && cap > 0) { amunt += (-0.4 - amunt) * nervis; mirada *= 1 - nervis; }                                        // (mira avall)
     const pc = P.cap ?? [0, 0, 0]; mirada += (pc[1] - mirada) * gg; amunt += (pc[0] - amunt) * gg; const tomba = (pc[2] ?? 0) * gg;
     this.cap = suau(this.cap, mirada, 5, dt);
@@ -343,6 +344,7 @@ export class Persona {
   private enPuja(a: number, b: number): number { const k = this.ultimaPuja?.k ?? 0; return k < a || k > b ? 0 : sin(((k - a) / (b - a)) * PI); }
 
   private triaGest(g: Gest, dt: number): void {
+    if (g.actua !== undefined) { this.gest = null; this.g = suau(this.g, g.actua ? 1 : 0, 11, dt); if (g.actua) this.p = g.actua; else if (this.g < 0.02) this.p = {}; return; }
     const altra = [...Persona.fent].find(([qui]) => qui !== this.qui)?.[1];
     if (this.quieta === 0 || g.vora || g.toca) {
       if (this.gest?.so) this.calla();

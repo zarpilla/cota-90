@@ -74,6 +74,7 @@
   #avis.perduda{border-color:#c9a35a}
   #mal{position:fixed;top:22%;left:50%;transform:translateX(-50%);background:#15171bee;border:1px solid #c95a5a;border-radius:10px;padding:10px 18px;text-align:center;pointer-events:none;max-width:min(90vw,560px)}
   #carrega{position:fixed;inset:0;display:grid;place-content:center;background:#0b0c0e;z-index:6}
+  #quina{position:fixed;left:max(16px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));z-index:5;opacity:.8;text-shadow:0 1px 6px #000;pointer-events:none}
   #vel{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .3s;z-index:1}
   #fi{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:radial-gradient(ellipse at center,#0b0c0ed9 0,#0b0c0ed9 28%,#0b0c0e55 75%);text-align:center;padding:20px;z-index:3}
   #fi h1{margin:0;font:400 clamp(34px,7vh,64px)/1.1 "Saira Stencil One",sans-serif}#fi p{margin:0;white-space:pre-line}#fi div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
@@ -130,8 +131,9 @@
   <nav id="menu" data-nom="menu.nom"><button id="m-continua" hidden></button><button id="m-nova"></button><button id="m-sales" data-t="menu.sales"></button><button id="m-so"></button><button id="m-idioma"></button></nav>
   <p id="segell" role="img" data-nom="segell"><svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="#9cc46a" d="M5 4h2v8H5zM2 2h3v2H2zM3 4h2v1H3zM7 0h3v2H7zM7 2h2v1H7z"/><path fill="#5c5670" d="M0 11h4v1H0zM8 11h4v1H8zM3 10h1v1H3zM8 10h1v1H8z"/></svg><b aria-hidden="true">Mala Herba <span>Soft</span></b></p>
 </main>
-<section id="sales" data-nom="sales.titol" hidden><header><h2 data-t="sales.titol"></h2><button id="s-tanca" data-t="sales.torna"></button></header><div id="s-ordre" role="group" data-nom="sales.ordena" hidden></div><div id="s-llista"></div></section>
+<section id="sales" data-nom="sales.titol" hidden><header><h2 id="s-titol" data-t="sales.titol"></h2><button id="s-tanca" data-t="sales.torna"></button></header><div id="s-ordre" role="group" data-nom="sales.ordena" hidden></div><div id="s-llista"></div></section>
 <button id="salta" data-t="menu.salta" hidden></button>
+<div id="quina" hidden></div>
 <div id="frase" aria-live="polite"></div>
 <div id="capitol"><p id="cap-num"></p><h2 id="cap-nom"></h2></div>
 <div id="gira" role="alert"><i></i><h2 data-t="gira.titol"></h2><p class="toca" data-t="gira.toca"></p><p class="ma" data-t="gira.ma"></p></div>

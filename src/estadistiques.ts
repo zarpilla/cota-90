@@ -4,7 +4,7 @@
  * només suma comptadors per dia; no hi ha cap identificador. La mateixa regla que Vesper (vol/src/estadistiques.ts) i les aventures.
  *
  * Res no es desa al dispositiu, i no s'envia res des d'un robot o un navegador automatitzat, ni des de localhost, ni quan el
- * joc es juga sol (?demo) o s'obre una sala solta (?sala). Si el navegador demana no ser seguit (Global Privacy Control o Do
+ * joc es juga sol (?demo) o s'obre una sala solta (?sala) o les escenes (?escenes). Si el navegador demana no ser seguit (Global Privacy Control o Do
  * Not Track), només s'avisa que es comença o es continua una partida. Ho diu l'avís legal (malaherbasoft/app/pages/
  * avis-legal.vue): si canvia una cosa, ha de canviar l'altra.
  * Cada avís diu també d'on es juga (`o`): la web, itch.io o un altre lloc.
@@ -19,7 +19,7 @@ const INACTIU_MS = 2 * 60_000;
 const navegador = navigator as Navigator & { globalPrivacyControl?: boolean };
 const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 const robot = navegador.webdriver === true || /bot\b|crawl|spider|slurp|headless|lighthouse/i.test(navegador.userAgent);
-const prova = ['demo', 'sala'].some((p) => new URLSearchParams(location.search).has(p));
+const prova = ['demo', 'sala', 'escenes'].some((p) => new URLSearchParams(location.search).has(p));
 const desactivat = import.meta.env.DEV || local || robot || prova;
 /** Demana no ser seguit: només es compta la partida (nova o continuada). */
 const nomesPartida = navegador.globalPrivacyControl === true || navegador.doNotTrack === '1';

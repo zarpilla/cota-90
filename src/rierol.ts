@@ -10,6 +10,8 @@ const AIGUA = 0.27, RIBA = 0.46;                 // mig ample de l'aigua, i fins
 
 export class Rierol {
   private cami = new THREE.CatmullRomCurve3(CAMI.map(([x, z]) => new THREE.Vector3(x, 0, z)), false, 'centripetal');
+  /** Des de quina x es veu: en una escena, la claveguera és més curta (src/cop.ts). */
+  des = { value: -99 };
   private mostra = this.cami.getSpacedPoints(160);
 
   constructor(escena: THREE.Scene, terra: number, fanal: THREE.Vector3, pedra: THREE.Material, cel: Cel, u: { t: { value: number }; fosc: { value: number } }, r: () => number) {
@@ -17,13 +19,13 @@ export class Rierol {
     for (let i = 0; i <= n; i++) { const a = this.mostra[i], d = this.cami.getTangentAt(i / n); for (const s of [-1, 1]) { p.push(a.x - d.z * s * RIBA, terra + 0.012, Math.min(0.975, a.z + d.x * s * RIBA)); q.push((i / n) * llarg, s * RIBA); } if (i) { const k = i * 2; ix.push(k - 2, k - 1, k, k, k - 1, k + 1); } }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(q, 2)); g.setIndex(ix);
     const o = new THREE.Mesh(g, new THREE.ShaderMaterial({
-      uniforms: { ...u, fanal: { value: fanal }, dalt: { value: cel.mig }, baix: { value: cel.baix }, munt: { value: cel.prop }, hemi: { value: cel.hemi } }, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+      uniforms: { ...u, des: this.des, fanal: { value: fanal }, dalt: { value: cel.mig }, baix: { value: cel.baix }, munt: { value: cel.prop }, hemi: { value: cel.hemi } }, transparent: true, depthWrite: false, side: THREE.DoubleSide,
       vertexShader: 'varying vec3 p; varying vec2 u; void main(){ u = uv; vec4 w = modelMatrix * vec4(position, 1.); p = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
-      fragmentShader: `uniform float t, fosc; uniform vec3 fanal, dalt, baix, munt, hemi; varying vec3 p; varying vec2 u;
+      fragmentShader: `uniform float t, fosc, des; uniform vec3 fanal, dalt, baix, munt, hemi; varying vec3 p; varying vec2 u;
         float h(vec2 q){ return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }
         float s(vec2 q){ vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + 1.), f.x), f.y); }
         float ona(vec2 q){ return s(vec2(q.x * 3.2 - t * 1.9, q.y * 11.)) * .55 + s(vec2(q.x * 7. - t * 3.1, q.y * 17. + 4.)) * .3 + s(vec2(q.x * 15. - t * 4.6, q.y * 30.)) * .15; }
-        void main(){
+        void main(){ if (p.x < des) discard;
           float fora = smoothstep(15.9, 17.3, p.x), vora = ${AIGUA} + (s(vec2(u.x * 2.3, sign(u.y) * 3. + 5.)) - .5) * .15 + (s(vec2(u.x * 8., sign(u.y) * 5. + 9.)) - .5) * .05;
           float d = vora - abs(u.y), moll = smoothstep(-.19, -.02, d), dins = smoothstep(0., .018, d), fons = smoothstep(0., .2, d);
           float e = .02, o0 = ona(u); vec3 N = normalize(vec3((o0 - ona(u + vec2(e, 0.))) * 1.5, 1., (o0 - ona(u + vec2(0., e * .5))) * 1.1));

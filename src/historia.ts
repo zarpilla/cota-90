@@ -1,6 +1,6 @@
 /** El que es diu i com s'encadena: les frases, el cartell del capítol, i l'obertura i el final, que passen a la portada. */
 import capitols from '../dades/capitols.json' with { type: 'json' };
-import type { Pla, Portada } from './portada.ts';
+import type { NomActe, Pla, Portada } from './portada.ts';
 import { T, capitolEn, omple } from './text.ts';
 
 export interface Frase { qui: string; diu: string }
@@ -29,7 +29,7 @@ export async function diu(fs: Frase[]): Promise<void> {
 /** Una escena a la portada. Amb `seguent()` es passa a la frase següent, i amb `fora()`, al final. */
 export class Escena {
   private prou = false;
-  constructor(private p: Portada, private so: (nom: string, vol: number) => void, private fosc: (si: boolean) => Promise<void>) {}
+  constructor(private p: Portada, private so: (nom: string, vol: number, to?: number, x?: number) => void, private fosc: (si: boolean) => Promise<void>) {}
   async fes(ms: Moment[]): Promise<void> {
     const jo = ++torn; let on: Pla | '' = '', hiHa = '';
     // (si l'escena passa també al poble o a la sala de les màquines, l'Iri o la Vet hi són des del principi)
@@ -54,8 +54,15 @@ export class Escena {
     }
     if (jo === torn) calla();
   }
-  seguent(): void { salta(); }
-  fora(): void { this.prou = true; salta(); }
+  /** Una escena nova, de les que no són una conversa: va sola d'una tirada. */
+  async acte(nom: NomActe, frases: Frase[], dura: (nom: string, vol: number, to?: number) => void): Promise<void> {
+    const jo = ++torn; this.sola = true;
+    await this.p.acte(nom, { so: (nom, vol, to, x) => this.so(nom, vol, to, x), dura, diu: (n) => mostra(n === null ? null : frases[n]) });
+    this.sola = false; if (jo === torn) calla();
+  }
+  private sola = false;
+  seguent(): void { if (!this.sola) salta(); }
+  fora(): void { this.prou = true; if (this.sola) this.p.acabaActe(); else salta(); }
 }
 
 /** El cartell amb el nom del capítol. */

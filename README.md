@@ -8,7 +8,7 @@ obertura i final.
 
 ```bash
 npm install
-npm run dev          # http://localhost:5195  (la portada; ?sala=1-03 obre una sala; ?demo el joc es juga sol; ?ambient=alba la vesteix diferent)
+npm run dev          # http://localhost:5195  (la portada; ?sala=1-03 obre una sala; ?demo el joc es juga sol; ?escenes, la llista de les obertures i els finals de capítol, i ?escenes=4-final, només aquella (?escenes=1-2 … 7-8, les noves); ?ambient=alba la vesteix diferent)
 npm run comprova     # juga les sales que han canviat provant-ho tot: tenen solució? hi ha dreceres? (-- 1-09: només aquesta)
 npm run build
 python3 eines/sons.py; python3 eines/musica.py     # tornen a fer els sons i la música (cal numpy i ffmpeg)
@@ -32,7 +32,8 @@ començar), M (so), Esc (portada).
 - `src/portada.ts`: la portada, que també és l'escenari de l'obertura i del final. `src/peixos.ts`: els peixos del pantà. `src/rierol.ts`: el rierol de la claveguera. `src/cel.ts` i `dades/hores.json`: el cel i els colors de cada hora; si s'hi queda algú mirant, s'hi fa de nit i de dia (per veure'n una, a la consola: `joc.vista.portada.cel.hora = 13`). `src/historia.ts`: les frases i el cartell.
 - `src/persona.ts`: els moviments de l'Iri, la Vet i la Juana, calculats en directe. Els models els fa `models/persones.py` (Blender).
 - `src/vida.ts`: el que es mou sol a cada sala (peixos, vapor, una rata...). Cada sala diu què hi ha, a `vida`.
-- `src/estadistiques.ts`: els avisos anònims al panell de Mala Herba Soft (partides, temps i, de cada sala, qui hi entra, qui demana una pista i qui se'n surt). Ni en local, ni amb `?demo` o `?sala`.
+- Les escenes del joc (`src/main.ts`, `ACTES`): cada capítol comença amb la que hi porta, i el 9 acaba amb el final; totes es veuen també a `?escenes`. Les obertures i els finals antics (`dades/capitols.json`) ja no surten al joc, només a `?escenes`. Fitxers: `src/acte.ts`, el que tenen en comú; `src/inici.ts`, l'inici (`?escenes=inici`: entren, i el rètol diu 214); `src/reixes.ts`, de l'1 al 2 (cauen les reixes i el rètol torna a zero); `src/cop.ts`, del 2 al 3 (la Draga topa amb la presa); `src/celler.ts`, del 3 al 4 (el muntacàrregues cau i l'Iri arriba a un celler del poble); `src/teulada.ts`, del 4 al 5 (la Draga arrenca una teulada); `src/planol.ts`, del 5 al 6 (la Vet agafa el plànol i queda tancada); `src/moll.ts`, del 6 al 7 (podrien marxar, i tornen a entrar); `src/espelma.ts`, del 7 al 8 (la Kessel talla l'aire i la Juana encén una espelma); `src/encalla.ts`, del 8 al 9 (l'aigua baixa i la Draga s'encalla al fang); `src/alba.ts`, el final (`?escenes=fi`: el pantà es buida, se'n van amb la Cantimplora i el rètol es queda a zero). `src/soterrani.ts`: el túnel i el celler de sota el poble. `src/draga.ts`: la Draga en volum. `src/alarma.ts`: el rètol i els focus de la Kessel.
+- `src/estadistiques.ts`: els avisos anònims al panell de Mala Herba Soft (partides, temps i, de cada sala, qui hi entra, qui demana una pista i qui se'n surt). Ni en local, ni amb `?demo`, `?sala` o `?escenes`.
 - `src/so.ts`: el so. Els fitxers són a `public/so`, tots sintetitzats amb `eines/sons.py` i `eines/musica.py`.
 - `src/cerca.ts`: prova tot el que es pot fer. El fan servir el comprovador i l'avís de quan et quedes atrapat.
 
