@@ -289,7 +289,7 @@ export class Persona {
       mescla(ofega, 2.5 + Math.sin(this.t * 10 + s) * 0.4, 0.5, 0.3);
       mescla(alto, 2.2, 1.3, 0.45);
       const q = P[n]; let endins = 0; if (q && gg > 0.001) { mescla(gg, q[0], q[1], q[2]); endins = (q[3] ?? 0) * gg; }
-      this.posa('brac' + n, b, s * o, -s * endins); this.posa('avant' + n, c); this.posa('ma' + n, push * -1.1 + ma * -0.3);
+      this.posa('brac' + n, b, s * o, -s * endins); this.posa('avant' + n, c); this.posa('ma' + n, push * 1.2 + ma * -0.3, 0, s * push * 1.5);      // (empenyent, el palmell pla contra la caixa i els dits amunt: gira l'avantbraç i doblega el canell enrere)
     };
     brac('E'); brac('D');
     // --- Girar-se: per davant, de cara a qui juga ---
