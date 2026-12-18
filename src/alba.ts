@@ -10,7 +10,7 @@ import { Acte, corba, entre, type Eines } from './acte.ts';
 import type { Gest } from './persona.ts';
 
 /** Els moments. */
-const BUIDA = [0.8, 8.6], ACOSTA = 11.2, ATERRA = 13.0, PUGEN = 14.8, ENLAIRA = 18.8, RETOL = 23.0, APAGA = 24.4, FI = 27;
+const BUIDA = [0.8, 8.6], ACOSTA = 11.2, ATERRA = 13.0, PUGEN = 14.8, ENLAIRA = 18.8, RETOL = 23.0, APAGA = 25.0, FI = 27.5;
 const PIS = 7.27, VORA = 10.15, PLE = 3.4, BUIT = -0.3, ZI = 0.35, ZV = -0.05, ZJ = -0.4;
 const { sin, max, min } = Math;
 
@@ -18,8 +18,8 @@ const { sin, max, min } = Math;
 const VET: [number, number][] = [[PUGEN, 10.75], [PUGEN + 0.9, VORA - 0.05]];
 const JUANA: [number, number][] = [[PUGEN + 0.4, 11.35], [PUGEN + 2.4, VORA - 0.05]];
 const IRI: [number, number][] = [[PUGEN + 1.0, 11.95], [PUGEN + 2.1, 10.65], [PUGEN + 3.3, 10.65], [PUGEN + 3.9, VORA - 0.05]];
-/** On és la Cantimplora: [segon, x, y, gir]. Ve de l'esquerra, s'arrima al moll i se'n va per sobre de la presa, cap a la vall. */
-const NAU: [number, number, number, number, number][] = [[0, 7.7, 8.9, 0, -1.6], [ACOSTA, 7.7, 8.9, 0, -1.6], [ATERRA, 8.35, 8.72, 0, -1.6], [ENLAIRA, 8.35, 8.72, 0, -1.6], [ENLAIRA + 1.3, 8.5, 10.1, 0.04, -1.6], [ENLAIRA + 3.0, 12.5, 11.6, -0.1, -4], [RETOL, 16.5, 10.8, -0.1, -14], [FI, 22, 9.6, -0.06, -45]];
+/** On és la Cantimplora: [segon, x, y, gir, z]. S'arrima al moll; per marxar, primer puja ben amunt (els focus de la corona fan fins a y ≈ 11) i després passa per sobre de la presa, cap a la vall. */
+const NAU: [number, number, number, number, number][] = [[0, 7.7, 8.9, 0, -1.6], [ACOSTA, 7.7, 8.9, 0, -1.6], [ATERRA, 8.35, 8.72, 0, -1.6], [ENLAIRA, 8.35, 8.72, 0, -1.6], [ENLAIRA + 1.6, 8.4, 11.2, 0.04, -1.6], [ENLAIRA + 3.2, 11.5, 13.6, -0.08, -3], [RETOL + 0.4, 16.5, 12.6, -0.1, -14], [FI, 22, 9.6, -0.06, -45]];
 
 export class Alba extends Acte {
   readonly dura = FI; protected frases: [number, number][] = [[8.9, 10.7], [PUGEN - 1.3, PUGEN - 0.1]]; protected fondaria: [number, number] = [ZI, ZV];
@@ -40,7 +40,7 @@ export class Alba extends Acte {
   /** De lluny, gairebé de cara; al moll, una mica des de l'esquerra; al rètol, de cara. */
   ull(): number { return corba(this.t, [[0, 0.6], [10.6, 0.6], [12.4, 0.25], [ENLAIRA, 0.25], [RETOL, 0]]); }
   camera(): [number, number, number] {
-    const t = this.t, ps: [number, number, number, number][] = [[0, 3.8, 3.6, 15.2], [BUIDA[1], 4.4, 3.0, 14.6], [10.6, 4.6, 3.0, 14.4], [12.4, 10.5, 7.95, 6.4], [ENLAIRA, 10.2, 8.1, 6.8], [ENLAIRA + 2.2, 12.6, 9.8, 10.0], [RETOL + 0.6, 17.6, 3.6, 5.6], [FI, 17.7, 3.4, 5.0]];
+    const t = this.t, ps: [number, number, number, number][] = [[0, 3.8, 3.6, 15.2], [BUIDA[1], 4.4, 3.0, 14.6], [10.6, 4.6, 3.0, 14.4], [12.4, 10.5, 7.95, 6.4], [ENLAIRA, 10.2, 8.1, 6.8], [ENLAIRA + 2.6, 13.0, 11.3, 11.6], [ENLAIRA + 3.8, 15.0, 11.4, 12.6], [RETOL + 1.2, 17.6, 3.6, 5.6], [FI, 17.7, 3.4, 5.0]];
     return [corba(t, ps, 1), corba(t, ps, 2), corba(t, ps, 3)];
   }
 
