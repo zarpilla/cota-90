@@ -1,0 +1,55 @@
+{
+  "nom": "Un fusible, dues coses",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      11,
+      3,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "Un sol fusible. Aguanta'm la porta."
+  ],
+  "nota": "El fusible obre la porta del mig, però també fa falta a l'altra banda: la caixa del sostre talla el raig de la sortida. L'Iri passa i es queda a la porta, que així no es tanca; la Vet treu el fusible i passa. Amunt, el fusible a la caixa del sostre, i avall.",
+  "valoracio": {
+    "dificultat": 3,
+    "punts": "2 palanques + fusible + l'altra (porta) + el fusible fa falta dos cops = 5"
+  },
+  "mapa": [
+    "###v##############",
+    "#.....qg.D.......#",
+    "#........D.......#",
+    "#........D.......#",
+    "#........D.......#",
+    "#........D.......#",
+    "#........D.......#",
+    "#........D.......#",
+    "#........D.......#",
+    "X....g...D...Q.q.S",
+    "##################"
+  ],
+  "fusibles": [
+    {
+      "apaga": [
+        0
+      ]
+    },
+    {},
+    {
+      "obre": true
+    }
+  ]
+}

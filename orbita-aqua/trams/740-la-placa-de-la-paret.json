@@ -1,0 +1,59 @@
+{
+  "nom": "La placa de la paret",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "dreta"
+    ],
+    [
+      "dreta",
+      "avall"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      6,
+      3,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "La placa és a la paret, i el raig, a terra."
+  ],
+  "nota": "Un raig arran de terra que només va amb el fusible del sostre, i la porta vol algú a la placa de la paret. La Vet, amunt (11,11): treu el fusible, i el raig s'apaga. A la dreta (10,1), cau a la paret, i a la placa: la porta s'obre. L'Iri passa per terra i s'atura a la porta. La Vet avall (11,9), i fora juntes.",
+  "valoracio": {
+    "dificultat": 5,
+    "punts": "3 palanques + fusible + placa (l'altra fa de pes) + truc de la porta + ordre (qui fa què) = 7"
+  },
+  "mapa": [
+    "#############",
+    "#...D...Q.g.#",
+    "#...D.......#",
+    "#...D.......#",
+    "#...D.......#",
+    "#...D.......#",
+    "#...D.......#",
+    "#...D......p#",
+    "#...D.......#",
+    "#...D......g#",
+    "#...D.......#",
+    "#...D......g#",
+    "X...D>.....#S",
+    "#############"
+  ],
+  "dues": true,
+  "fusibles": [
+    {
+      "raigs": [
+        0
+      ]
+    }
+  ]
+}

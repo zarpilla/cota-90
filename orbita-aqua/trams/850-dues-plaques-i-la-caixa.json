@@ -1,0 +1,41 @@
+{
+  "nom": "Dues plaques i la caixa",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "avall"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [],
+  "frases": [
+    "La porta vol les dues plaques."
+  ],
+  "nota": "La porta vol les dues plaques, la de terra i la del sostre, i cadascuna té la seva gravetat. La caixa, a la placa de terra (9,12). La Vet, amunt (2,12), i a la placa del sostre (9,1): la porta s'obre. L'Iri hi entra i s'hi queda, que no es tanqui; la Vet baixa de la placa i passa per dalt. Avall (15,1), i fora juntes.",
+  "valoracio": {
+    "dificultat": 4,
+    "punts": "2 palanques + caixa (a la placa) + placa del sostre (la Vet fa de pes) + truc de la porta (l'Iri) + ordre (l'Iri a la porta abans que la Vet baixi) = 6"
+  },
+  "mapa": [
+    "##################",
+    "#........p..D..g.#",
+    "#...........D....#",
+    "#...........D....#",
+    "#...........D....#",
+    "#...........D....#",
+    "#...........D....#",
+    "#...........D....#",
+    "#...........D....#",
+    "#...........D....#",
+    "#...........D....#",
+    "#...........D....#",
+    "S.g.b....p..D....X",
+    "##################"
+  ],
+  "dues": true
+}

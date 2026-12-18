@@ -1,0 +1,49 @@
+{
+  "nom": "El tub i les dues plaques",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "avall"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      2,
+      4,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "Una placa a cada banda de la porta. I un tub al sostre."
+  ],
+  "nota": "La porta vol les dues plaques: la de terra, arran de la porta, i la del sostre, a l'altra banda. Una va amunt (2,13) i pel tub del sostre passa a l'altra banda: cau al sostre, i a la placa. L'altra, a la placa de terra: la porta s'obre, i hi entra, que així no es tanca. La de l'altra banda torna avall (12,1), i fora juntes.",
+  "valoracio": {
+    "dificultat": 4,
+    "punts": "2 palanques + tub + 2 plaques (l'altra fa de pes) + truc de la porta = 6"
+  },
+  "mapa": [
+    "#####U#########",
+    "#.......D.p.g.#",
+    "#.......D.....#",
+    "#.......D.....#",
+    "#.......D.....#",
+    "#.......D.....u",
+    "#.......D.....#",
+    "#.......D.....#",
+    "#.......D.....#",
+    "#.......D.....#",
+    "#.......D.....#",
+    "#.......D.....#",
+    "#.......D.....#",
+    "S.g....pD.....X",
+    "###############"
+  ],
+  "dues": true
+}

@@ -1,0 +1,56 @@
+{
+  "nom": "L'aigua",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "esquerra",
+      "avall"
+    ],
+    [
+      "avall",
+      "esquerra"
+    ]
+  ],
+  "finestres": [
+    [
+      1,
+      2,
+      2,
+      2
+    ]
+  ],
+  "frases": [
+    "L'aigua és al dipòsit. La resclosa no s'obre si l'aigua la toca."
+  ],
+  "nota": "L'aigua és a dins d'un dipòsit tancat, i cau cap on mana la gravetat; s'hi neda, a la superfície. S'hi entra i se'n surt per les rescloses, que s'obren quan hi ets a tocar, però no si l'aigua les toca. Amb la gravetat avall, l'aigua tapa la resclosa d'entrada; cap a l'esquerra, se'n va a l'altra banda i s'hi cau. Avall altra vegada, nedant, s'arriba a la resclosa de sortida, que és just a flor d'aigua.",
+  "valoracio": {
+    "dificultat": 2,
+    "punts": "2 palanques + aigua = 3"
+  },
+  "aigua": {
+    "de": [
+      5,
+      4
+    ],
+    "a": [
+      11,
+      10
+    ],
+    "gruix": 3
+  },
+  "mapa": [
+    "###############",
+    "#...#########.#",
+    "#...#########.#",
+    "#...#########.#",
+    "#...#.......#.#",
+    "#...#.......#.#",
+    "#...#..g....#.#",
+    "#...R.......#.#",
+    "#...#.......#.#",
+    "#...#.......#.#",
+    "X...#.......RgS",
+    "###############"
+  ]
+}

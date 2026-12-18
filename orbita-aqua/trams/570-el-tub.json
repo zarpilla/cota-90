@@ -1,0 +1,52 @@
+{
+  "nom": "El tub",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "avall"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      2,
+      3,
+      3,
+      3
+    ],
+    [
+      9,
+      4,
+      2,
+      3
+    ]
+  ],
+  "frases": [
+    "Un tub que xucla. Però la boca és al sostre."
+  ],
+  "nota": "Presentació dels tubs: per la boca blava s'hi entra (una persona o una caixa) i se surt per la taronja, empesa enfora. La boca d'entrada és al sostre, arran de la paret: amunt (2,11), i pel sostre fins al tub. Se surt a l'altra banda, de costat, i amb la gravetat amunt es cau al sostre; avall (9,1), i fora.",
+  "valoracio": {
+    "dificultat": 2,
+    "punts": "2 palanques + tub = 3"
+  },
+  "mapa": [
+    "#############",
+    "#.....U#.g..#",
+    "#.....##....#",
+    "#.....##....#",
+    "#.....##....#",
+    "#.....##....#",
+    "#.....##....#",
+    "#.....##....#",
+    "#.....##....#",
+    "#.....##....#",
+    "#.....#u....#",
+    "S.g...##....X",
+    "#############"
+  ]
+}

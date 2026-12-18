@@ -1,0 +1,70 @@
+{
+  "nom": "El fusible i el salt",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "esquerra",
+      "avall"
+    ],
+    [
+      "avall",
+      "esquerra"
+    ]
+  ],
+  "finestres": [
+    [
+      1,
+      3,
+      2,
+      3
+    ]
+  ],
+  "frases": [
+    "La resclosa és massa alta. Però hi ha una caixa."
+  ],
+  "nota": "La resclosa d'entrada és a dalt del pilar, que fa quatre caselles: no se salta. La caixa s'empeny fins al pilar i, des de dalt, amb poc pes, s'hi arriba. A dins, el fusible és al fons i alimenta el raig del sostre (columna 11), que tanca el pas a la resclosa de sortida. A l'esquerra (7,9), nedant avall fins al fusible: la Vet el treu. Amunt fins a (7,4), avall, i nedant fins a la resclosa. A fora, el fusible a la caixa de la porta.",
+  "valoracio": {
+    "dificultat": 4,
+    "punts": "2 palanques + caixa + clau (saltar des de la caixa) + aigua + fusible = 6"
+  },
+  "aigua": {
+    "de": [
+      6,
+      4
+    ],
+    "a": [
+      11,
+      12
+    ],
+    "gruix": 3
+  },
+  "mapa": [
+    "###################",
+    "#...............D.#",
+    "#...............D.#",
+    "#....######v#...D.#",
+    "#....#.g....#...D.#",
+    "#....#......#...D.#",
+    "#....#......#...D.#",
+    "#....#......#...D.#",
+    "#....#......#...D.#",
+    "#....R.g....R...D.#",
+    "#...##......##..D.#",
+    "#...##......#...D.#",
+    "#...##..Q...#...D.#",
+    "S.b.#########.q.D.X",
+    "###################"
+  ],
+  "pes": 0.4,
+  "fusibles": [
+    {
+      "raigs": [
+        0
+      ]
+    },
+    {
+      "obre": true
+    }
+  ]
+}

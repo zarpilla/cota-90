@@ -1,0 +1,45 @@
+{
+  "nom": "La trapa de la cel·la",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "avall"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [],
+  "frases": [
+    "A la cel·la només s'hi entra per la trapa de dalt."
+  ],
+  "nota": "La sortida és a la cel·la de l'Iri, i a la cel·la només s'hi entra per la trapa del sostre, que s'obre amb la placa de dins. Un raig de dalt a baix talla la sala. Cadascuna té la seva gravetat, i l'Iri no té palanca. La Vet treu el fusible (9,9): el raig s'apaga. Amunt (11,9), pel sostre fins a la palanca de l'esquerra (2,1): avall, i cau damunt la cel·la. L'Iri, a la placa (2,9): la trapa s'obre, i la Vet hi cau. Fora juntes.",
+  "valoracio": {
+    "dificultat": 3,
+    "punts": "2 palanques + fusible (el raig) + placa (l'Iri fa de pes) + ordre (l'Iri a la placa quan la Vet és a la trapa) = 5"
+  },
+  "mapa": [
+    "######v#######",
+    "#.g..........#",
+    "#............#",
+    "###D##.......#",
+    "#....#.......#",
+    "#....#.......#",
+    "#....#.......#",
+    "#....#.......#",
+    "#....#.......#",
+    "X.p.I#...Q.g.S",
+    "##############"
+  ],
+  "dues": true,
+  "fusibles": [
+    {
+      "raigs": [
+        0
+      ]
+    }
+  ]
+}

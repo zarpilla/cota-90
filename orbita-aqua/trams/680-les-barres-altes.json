@@ -1,0 +1,48 @@
+{
+  "nom": "Les barres altes",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "avall"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      11,
+      3,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "Les barres són altes. Però aquí dins se salta molt."
+  ],
+  "nota": "Un raig arran de terra, massa llarg per saltar-lo, i a aquesta banda cap palanca. Les barres són a tres caselles: amb poc pes, l'Iri hi arriba saltant, i hi passa penjada. A l'altra banda gira la gravetat amunt (12,12): la Vet cau al sostre i hi passa per dalt. Avall (13,1).",
+  "valoracio": {
+    "dificultat": 3,
+    "punts": "2 palanques + barres + clau (saltar per agafar les barres) + l'altra (l'Iri gira per la Vet) = 5"
+  },
+  "mapa": [
+    "################",
+    "#............g.#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..=======.....#",
+    "#..............#",
+    "#..............#",
+    "S.>.......#.g..X",
+    "################"
+  ],
+  "pes": 0.4
+}

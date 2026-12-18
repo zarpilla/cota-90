@@ -1,0 +1,60 @@
+{
+  "nom": "El fusible de la paret",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "avall"
+    ],
+    [
+      "dreta",
+      "amunt"
+    ],
+    [
+      "avall",
+      "dreta"
+    ]
+  ],
+  "finestres": [
+    [
+      8,
+      4,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "La porta vol el fusible i la placa. Totes dues coses alhora."
+  ],
+  "nota": "La porta vol el fusible a la caixa del sostre i algú a la placa de terra. La Vet, a la dreta (11,14): a la paret, el fusible; amunt (14,3), i pel sostre fins a la caixa. L'Iri, a terra, a la placa: la porta s'obre. La Vet passa pel sostre i s'atura a la porta, que no es tanca; l'Iri hi passa per terra. A l'altra banda, la Vet avall (2,1), i fora juntes.",
+  "valoracio": {
+    "dificultat": 4,
+    "punts": "3 palanques + fusible + placa (l'altra fa de pes) + truc de la porta = 6"
+  },
+  "mapa": [
+    "################",
+    "#.g..D.q.......#",
+    "#....D.........#",
+    "#....D........g#",
+    "#....D.........#",
+    "#....D.........#",
+    "#....D........Q#",
+    "#....D.........#",
+    "#....D.........#",
+    "#....D.........#",
+    "#....D.........#",
+    "#....D.........#",
+    "#....D.........#",
+    "#....D.........#",
+    "X....Dp....g.#.S",
+    "################"
+  ],
+  "dues": true,
+  "fusibles": [
+    {
+      "obre": true
+    },
+    {}
+  ]
+}

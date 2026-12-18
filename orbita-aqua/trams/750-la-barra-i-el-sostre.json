@@ -1,0 +1,49 @@
+{
+  "nom": "La barra i el sostre",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "avall"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      12,
+      3,
+      2,
+      3
+    ]
+  ],
+  "frases": [
+    "Una per les barres, l'altra pel sostre."
+  ],
+  "nota": "Un raig arran de terra, massa llarg per saltar-lo, i al mig, una paret de dues caselles, un forat i una porta penjada fins al sostre. L'Iri passa penjada de les barres, pel forat, i a l'altra banda va a la placa: la porta s'obre. La Vet va amunt (1,13), pel sostre i per la porta fins a l'altra banda, i avall (13,1). Si l'Iri baixa de la placa abans d'hora, la porta es tanca.",
+  "valoracio": {
+    "dificultat": 3,
+    "punts": "2 palanques + barres + placa (l'altra fa de pes) + ordre (l'Iri a la placa fins que la Vet passa) = 5"
+  },
+  "mapa": [
+    "################",
+    "#........D...g.#",
+    "#........D.....#",
+    "#........D.....#",
+    "#........D.....#",
+    "#........D.....#",
+    "#........D.....#",
+    "#........D.....#",
+    "#........D.....#",
+    "#........#.....#",
+    "#........#.....#",
+    "#.=========....#",
+    "#..............#",
+    "Sg>......#..p..X",
+    "################"
+  ],
+  "dues": true
+}

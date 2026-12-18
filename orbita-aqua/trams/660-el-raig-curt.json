@@ -1,0 +1,63 @@
+{
+  "nom": "El raig curt",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "avall"
+    ],
+    [
+      "amunt",
+      "avall"
+    ],
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      9,
+      4,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "El raig de terra és curt. Amb poc pes, se salta."
+  ],
+  "nota": "Dos raigs a la columna del mig, un del sostre i un de terra, i entre els dos blocs, un forat d'una casella. El de terra fa dues caselles: amb poc pes, s'hi salta per sobre fins al bloc, i pel forat a l'altra banda. El fusible és al sostre de la dreta i la caixa de la porta, al de l'esquerra: amunt (10,13), la Vet treu el fusible; avall (12,1); saltar el raig; amunt (3,13), el fusible a la caixa, i avall (5,1).",
+  "valoracio": {
+    "dificultat": 4,
+    "punts": "4 palanques + fusible + clau (saltar el raig curt pel forat) = 6"
+  },
+  "mapa": [
+    "#######v######",
+    "#.D.qg.....Qg#",
+    "#.D..........#",
+    "#.D..........#",
+    "#.D..........#",
+    "#.D..........#",
+    "#.D..........#",
+    "#.D..........#",
+    "#.D..........#",
+    "#.D....#.....#",
+    "#.D..........#",
+    "#.D....#.....#",
+    "#.D..........#",
+    "X.Dg......g..S",
+    "#######^######"
+  ],
+  "pes": 0.4,
+  "fusibles": [
+    {
+      "obre": true
+    },
+    {}
+  ]
+}

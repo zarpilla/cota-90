@@ -23,9 +23,10 @@
   "frases": [
     "Un raig de punta a punta. No el toquis."
   ],
-  "nota": "El raig travessa la sala per sobre de la paret. La caixa, sota la llosa que fa de sostret: en girar la gravetat, puja fins a la llosa i tapa el raig. Però només d'allà endavant: s'ha de caure amunt a la dreta de la caixa, no abans.",
+  "nota": "El raig travessa la sala per sobre de la paret. La llosa fa de sostret, però la caixa és una casella massa a la dreta: si es gira la gravetat així, puja fins al sostre i el raig passa. S'ha de saltar per sobre de la caixa, empènyer-la cap a l'esquerra fins a sota la llosa (si s'empeny cap a la dreta, s'encalla a la paret) i tornar a la palanca. Amunt, la caixa tapa el raig d'allà endavant: s'ha de caure amunt a la dreta de la caixa, no abans.",
   "valoracio": {
-    "dificultat": 2
+    "dificultat": 2,
+    "punts": "2 palanques + caixa (tornar-la a sota la llosa) + clau (caure a la dreta) = 4"
   },
   "mapa": [
     "##################",
@@ -36,7 +37,7 @@
     "#...##...#.......#",
     "#........#.......#",
     "#........#.......#",
-    "S...g.b..#.......X",
+    "S...g..b.#.......X",
     "##################"
   ]
 }

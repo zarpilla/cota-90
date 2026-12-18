@@ -1,0 +1,40 @@
+{
+  "nom": "El paquet",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "avall"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [],
+  "frases": [
+    "La placa de la trapa és a dins, amb l'Iri. El tub també hi arriba."
+  ],
+  "nota": "L'Iri és a la cambra de dalt, amb la placa de la trapa del seu terra; sola, si surt de la placa, la trapa es tanca. La sortida del tub és al sostre de la cambra, i l'entrada, al sostre de fora. La Vet empeny la caixa fins a sota la boca (columna 7), amunt (3,12): la caixa hi cau, i surt a la cambra. Avall (10,1): la caixa cau a terra; l'Iri salta per damunt i l'empeny fins a la placa (16,4). La trapa s'obre, l'Iri hi cau, i fora juntes.",
+  "valoracio": {
+    "dificultat": 4,
+    "punts": "2 palanques + caixa (fins a la boca i a la placa) + tub + l'altra (empeny la caixa a dins) + clau (la columna de la boca) = 6"
+  },
+  "mapa": [
+    "#######U#######u###",
+    "#.........g..#....#",
+    "#............#....#",
+    "#............#....#",
+    "#............#..pI#",
+    "#............##D###",
+    "#.................#",
+    "#.................#",
+    "#.................#",
+    "#.................#",
+    "#.................#",
+    "#.................#",
+    "S..g.......b......X",
+    "###################"
+  ]
+}

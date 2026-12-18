@@ -13,14 +13,27 @@
     "so_si": "Sound: on",
     "so_no": "Sound: off"
   },
-  "sales": { "titol": "Rooms", "torna": "Back", "tancada": "You haven't got this far yet" },
-  "botons": { "so": "Sound", "enrere": "Undo", "torna": "Restart", "portada": "Title screen" },
-  "ajuda": "*Arrows* walk (up and down the walls too) · *Space* jump and climb · *E* or *Enter* turn gravity · *V* see the whole room and the whole station · *Z* back · *R* restart the section · *M* sound · *Esc* title screen",
+  "sales": { "titol": "Rooms", "torna": "Back", "tancada": "You haven't got this far yet", "feta": " · done", "capitols": ["The root", "The left leaf", "The right leaf", "The stem", "The flower, from below", "The tank", "The right of the tank", "The crown", "The seed"] },
+  "botons": { "so": "Sound", "enrere": "Undo", "torna": "Restart", "portada": "Title screen", "pista": "Hint" },
+  "ajuda": "*Arrows* or *WASD* walk (up and down the walls too) · *Space* jump and climb · *E* or *Enter* turn gravity · *V* see the whole room and the whole station · *Z* back · *R* restart the section · *M* sound · *Esc* title screen",
+  "ajuda_canvia": " · *Tab* the other one",
   "tram": "{n} of {m}",
   "pista": "E / Enter: turn gravity",
   "caixa": "A crate on the head.",
   "fora": "Out into space.",
   "raig": "The beam.",
   "fi": "{n} of 91 puzzles. The whole station is still ahead.",
-  "fi_prototip": "{n} puzzles. You've been through all of this."
+  "fi_prototip": "{n} puzzles. You've been through all of this.",
+  "ara": "My turn.",
+  "espera": {
+    "iri": "Iri isn't here yet: we leave together.",
+    "vet": "Vet isn't here yet: we leave together."
+  },
+  "perduda_tecla": "Like this, the room can't be solved any more. Press *Z* to go back, or *R* to start again.",
+  "perduda_dit": "Like this, the room can't be solved any more. Tap *Undo* to go back, or *Restart*.",
+  "pista_posa": "E / Enter: put the fuse in",
+  "pista_treu": "E / Enter: take the fuse out",
+  "tactil": { "esquerra": "Left", "dreta": "Right", "amunt": "Up", "avall": "Down", "usa": "Use", "salta": "Jump", "canvia": "Switch" },
+  "gira": { "titol": "Turn your phone", "toca": "Tap the screen and it will turn sideways.", "ma": "Hold it sideways to play." },
+  "final": { "titol": "The end", "prou": "That's all, for now", "minuts": ["{n} minute", "{n} minutes"], "enreres": ["you went back {n} time", "you went back {n} times"], "credits": "Orbital Aqua · A Vesper story\nMala Herba Soft\nThanks for playing.", "torna": "Back to the title screen" }
 }

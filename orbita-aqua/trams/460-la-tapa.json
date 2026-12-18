@@ -1,0 +1,47 @@
+{
+  "nom": "La tapa",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "avall"
+    ],
+    [
+      "dreta",
+      "amunt"
+    ],
+    [
+      "avall",
+      "dreta"
+    ]
+  ],
+  "finestres": [
+    [
+      12,
+      2,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "Una placa al sostre i una a terra. I la caixa, que no vol quedar-s'hi."
+  ],
+  "nota": "La porta vol les dues plaques. Amb la gravetat cap a la dreta, la caixa corre fins a la placa de terra i la plataforma del carril de dalt hi va al damunt; amb la gravetat amunt, la plataforma fa de tapa i la caixa no se'n mou, i la plataforma del carril dret puja fins a la placa del sostre. La porta s'obre: pel sostre, cap a l'esquerra.",
+  "valoracio": {
+    "dificultat": 5,
+    "punts": "3 palanques + caixa + 2 plataformes de carril + la tapa aguanta la caixa = 7"
+  },
+  "mapa": [
+    "########################",
+    "#..g....D...........p..#",
+    "#.......D...........|..#",
+    "#.......D...........|..#",
+    "#.......D...........|..#",
+    "#.......D...........m..#",
+    "#.......D..........g#..#",
+    "#.......D.m------......#",
+    "X.......D..g..b.p#.....S",
+    "########################"
+  ]
+}

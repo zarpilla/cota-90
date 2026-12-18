@@ -1,0 +1,41 @@
+{
+  "nom": "La gàbia",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "avall"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [],
+  "frases": [
+    "L'Iri ha entrat per l'altra resclosa, i s'ha quedat tancada a la gàbia.",
+    "La palanca és a dins, amb ella."
+  ],
+  "nota": "Separades: l'Iri és a la gàbia, amb la palanca i una caixa; la Vet, a fora, amb la placa del sostre, que obre la gàbia. Al costat de la sortida, una paret de dues que només se salta amb la caixa. L'Iri gira (9,3); la Vet cau al sostre i es posa a la placa (14,1): la porta s'obre. L'Iri empeny la caixa pel sostre, fora de la gàbia, i surt; la Vet no es mou de la placa fins que han passat. La palanca del sostre (16,1), avall; la caixa, a la paret de la sortida, i amunt totes dues.",
+  "valoracio": {
+    "dificultat": 3,
+    "punts": "2 palanques + placa (la Vet fa de pes) + caixa (fora de la gàbia i a la paret) + ordre (la Vet a la placa fins que passen) = 5"
+  },
+  "mapa": [
+    "###################",
+    "#.....#....D..p.g.#",
+    "#.....#....D......#",
+    "#.....#Ibg.D......#",
+    "#.....######......#",
+    "#.................#",
+    "#.................#",
+    "#.................#",
+    "#.................#",
+    "#.................#",
+    "#.................#",
+    "#.#...............#",
+    "X.#...............S",
+    "###################"
+  ]
+}

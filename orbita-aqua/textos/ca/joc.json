@@ -13,14 +13,27 @@
     "so_si": "So: sí",
     "so_no": "So: no"
   },
-  "sales": { "titol": "Sales", "torna": "Torna", "tancada": "Encara no hi has arribat" },
-  "botons": { "so": "So", "enrere": "Enrere", "torna": "Torna a començar", "portada": "Portada" },
-  "ajuda": "*Fletxes* caminar (a les parets, amunt i avall) · *Espai* saltar i enfilar-se · *E* o *Enter* girar la gravetat · *V* veure la sala sencera i tota l'estació · *Z* enrere · *R* tornar a començar el tram · *M* so · *Esc* portada",
+  "sales": { "titol": "Sales", "torna": "Torna", "tancada": "Encara no hi has arribat", "feta": " · feta", "capitols": ["L'arrel", "La fulla esquerra", "La fulla dreta", "La tija", "La flor, per sota", "El dipòsit", "La dreta del dipòsit", "La corona", "La llavor"] },
+  "botons": { "so": "So", "enrere": "Enrere", "torna": "Torna a començar", "portada": "Portada", "pista": "Pista" },
+  "ajuda": "*Fletxes* o *WASD* caminar (a les parets, amunt i avall) · *Espai* saltar i enfilar-se · *E* o *Enter* girar la gravetat · *V* veure la sala sencera i tota l'estació · *Z* enrere · *R* tornar a començar el tram · *M* so · *Esc* portada",
+  "ajuda_canvia": " · *Tab* l'altra",
   "tram": "{n} de {m}",
   "pista": "E / Enter: girar la gravetat",
   "caixa": "Una caixa al cap.",
   "fora": "Cap a fora.",
   "raig": "El raig.",
   "fi": "{n} de 91 trencaclosques. Encara queda tota l'estació.",
-  "fi_prototip": "{n} trencaclosques. Heu passat per tot això."
+  "fi_prototip": "{n} trencaclosques. Heu passat per tot això.",
+  "ara": "Ara jo.",
+  "espera": {
+    "iri": "Falta l'Iri: sortim juntes.",
+    "vet": "Falta la Vet: sortim juntes."
+  },
+  "perduda_tecla": "Així, la sala ja no té solució. Prem *Z* per tornar enrere, o *R* per començar de nou.",
+  "perduda_dit": "Així, la sala ja no té solució. Toca *Enrere* per tornar enrere, o *Torna a començar*.",
+  "pista_posa": "E / Enter: posar el fusible",
+  "pista_treu": "E / Enter: treure el fusible",
+  "tactil": { "esquerra": "Esquerra", "dreta": "Dreta", "amunt": "Amunt", "avall": "Avall", "usa": "Usa", "salta": "Salta", "canvia": "Canvia" },
+  "gira": { "titol": "Gira el mòbil", "toca": "Toca la pantalla i es posarà de costat.", "ma": "Posa'l de costat per jugar." },
+  "final": { "titol": "Fi", "prou": "Fins aquí, de moment", "minuts": ["{n} minut", "{n} minuts"], "enreres": ["has anat enrere {n} vegada", "has anat enrere {n} vegades"], "credits": "Orbital Aqua · Una història de Vesper\nMala Herba Soft\nGràcies per jugar.", "torna": "Torna a la portada" }
 }

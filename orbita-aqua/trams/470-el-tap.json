@@ -1,0 +1,53 @@
+{
+  "nom": "El tap",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "avall"
+    ],
+    [
+      "dreta",
+      "amunt"
+    ],
+    [
+      "avall",
+      "dreta"
+    ]
+  ],
+  "finestres": [
+    [
+      3,
+      3,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "Un raig de dalt a baix. Però al sostre hi ha un carril."
+  ],
+  "nota": "El raig va de dalt a baix: no hi ha manera de passar-lo, ni caient de costat. Amb la gravetat cap a la dreta, la plataforma del carril del sostre corre fins a la boca del raig i el tapa; elles s'aturen a la paret. Amunt, i pel sostre, per sobre de la plataforma. La porta vol el fusible, que és a terra, a l'entrada: si no l'han agafat, han de tornar.",
+  "valoracio": {
+    "dificultat": 3,
+    "punts": "3 palanques + plataforma de carril + fusible = 5"
+  },
+  "mapa": [
+    "##########v##########",
+    "#...m------.....qD.g#",
+    "#.......#........D..#",
+    "#.......#........D..#",
+    "#.......#........D..#",
+    "#.......#........D..#",
+    "#......g#........D..#",
+    "#.......#........D..#",
+    "S.Q..g..#........D..X",
+    "#####################"
+  ],
+  "fusibles": [
+    {
+      "obre": true
+    },
+    {}
+  ]
+}

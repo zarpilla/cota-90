@@ -1,0 +1,44 @@
+{
+  "nom": "Pel sostre, penjada",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      2,
+      3,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "El raig és al sostre. Les barres, just a sota."
+  ],
+  "nota": "Per terra, la porta; pel sostre, un raig. Amb la gravetat amunt, l'Iri puja al sortint del sostre, s'agafa a les barres i hi passa per sota del raig. A l'esquerra torna la gravetat avall i es posa a la placa. La porta té dues plaques: a la dreta, la Vet hi empeny la caixa (abans, o la caixa cau al sostre amb ella). La porta s'obre per a la Vet.",
+  "valoracio": {
+    "dificultat": 3,
+    "punts": "2 palanques + barres + clau (sortint del sostre) + caixa = 5"
+  },
+  "mapa": [
+    "###################",
+    "#.g..>.......#....#",
+    "#.................#",
+    "#....=========....#",
+    "#........D........#",
+    "#........D........#",
+    "#........D........#",
+    "#........D........#",
+    "#........D........#",
+    "X...p....D..p..g.bS",
+    "###################"
+  ]
+}

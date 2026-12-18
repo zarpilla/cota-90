@@ -1,0 +1,43 @@
+{
+  "nom": "La porta oberta",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      10,
+      2,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "Dues plaques, i la porta es tanca si no hi ha ningú."
+  ],
+  "nota": "Dues plaques: una al sostre, sota un sortint on només hi cap una caixa, i una a terra. Amb la gravetat amunt, la caixa cau al sostre i s'empeny fins a sota el sortint, a la placa; avall, el sortint l'aguanta. Una a la placa de terra obre la porta, i l'altra s'hi posa: una porta no es tanca mentre hi ha algú a tocar. La de la placa ja pot passar.",
+  "valoracio": {
+    "dificultat": 3,
+    "punts": "2 palanques + caixa (sota el sortint) + l'altra (aguanta la porta) + truc de la porta = 5"
+  },
+  "mapa": [
+    "###################",
+    "#..D....p.....g...#",
+    "#..D....#.........#",
+    "#..D..............#",
+    "#..D..............#",
+    "#..D..............#",
+    "#..D..............#",
+    "#..D..............#",
+    "X..D..p.......g.b.S",
+    "###################"
+  ]
+}

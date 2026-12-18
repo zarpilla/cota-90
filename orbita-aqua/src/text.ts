@@ -36,7 +36,7 @@ export const omple = (t: string, v: Record<string, string | number>) => t.replac
 export function tramEn(id: string, d: Dades): Dades {
   if (IDIOMA === 'ca') return d;
   const f = (enTrams as Record<string, Record<string, string>>)[id], p = (t: string) => f?.[t] ?? t;
-  return { ...d, nom: p(d.nom), frases: d.frases?.map(p) };
+  return { ...d, nom: p(d.nom), frases: d.frases?.map(p), pistes: d.pistes?.map(p) };
 }
 
 /** Posa un text davant del que l'element ja té a dins (la tecla d'un botó). Entre asteriscos, en negreta. */

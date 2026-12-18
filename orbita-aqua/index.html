@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%2305070c'/><rect x='2' y='2' width='4' height='4' fill='%234f9fd0'/><rect x='1' y='4' width='6' height='1' fill='%23f0a45c'/></svg>">
 <title>Orbital Aqua</title>
 <style>
   @font-face{font-family:"Saira Condensed";font-weight:500;src:url(/src/fonts/saira-condensed-latin-500-normal.woff2) format("woff2")}
@@ -30,11 +30,29 @@
   #ajuda{position:fixed;bottom:12px;left:0;right:0;text-align:center;opacity:.6;font-size:16px;pointer-events:none;text-shadow:0 1px 3px #000}
   #ajuda b{color:#f0a45c;font-weight:700}
   #frase,#avis{position:fixed;left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:4px;background:#0b0f11e0;opacity:0;transition:opacity .4s;pointer-events:none;max-width:80vw;text-align:center}
-  #frase{bottom:56px}#frase b{color:#f0a45c;margin-right:.4em}
+  #frase{bottom:56px}#frase b{margin-right:.4em}      /* (el color de cada nom, comú amb la 90: ../src/comu.css) */
   #avis{top:56px;color:#ffd7a0}
-  #pista{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);padding:4px 12px;border-radius:4px;background:#0b0f11c0;color:#ffcf8a;opacity:0;transition:opacity .2s;pointer-events:none}
+  #ma{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);padding:4px 12px;border-radius:4px;background:#0b0f11c0;color:#ffcf8a;opacity:0;transition:opacity .2s;pointer-events:none}
   .si{opacity:1!important}
-  body:not(.joc) :is(#dalt,#ajuda,#frase,#avis,#pista){display:none!important}
+  /* (#carrega, #vel, #fi, #pista i la barra d'ajuda: ../src/comu.css, comuns amb la 90) */
+  [hidden]{display:none!important}
+  #fi button{background:none;border:0;border-radius:3px;padding:.16em .5em;font-size:clamp(20px,4.1vh,40px);font-weight:700;color:#f3ede2;text-shadow:0 1px 10px #000}#fi button:is(:hover,:focus-visible){background:#f2e6cc;color:#14100b;text-shadow:none;outline:0}
+  #b-pista.cap{visibility:hidden}
+  body:not(.joc) :is(#dalt,#ajuda,#frase,#avis,#pista,#ma,#tactil){display:none!important}
+  /* Al mòbil (l'aspecte dels botons i l'avís de girar-lo, comuns amb la 90: ../src/comu.css): fletxes en T a l'esquerra (↑ i ↓, per
+     les parets i les escales), salta i usa a la dreta, i canvia a la barra de dalt, com a la 90. */
+  @media (pointer:coarse){
+    #ajuda{display:none}
+    #t-esq,#t-dre,#t-amunt,#t-avall{font-size:26px!important}
+    #t-esq{left:var(--e)}#t-avall{left:calc(var(--e) + var(--b) + 6px)}#t-dre{left:calc(var(--e) + 2*var(--b) + 12px)}
+    #tactil #t-amunt{left:calc(var(--e) + var(--b) + 6px);bottom:calc(var(--s) + var(--b) + 6px)}
+    #t-salt{right:var(--d)}#t-usa{right:calc(var(--d) + var(--b) + 6px)}
+    #tactil #t-canvia{top:var(--t);bottom:auto;height:44px;width:84px;border-radius:3px;background:#15171b80;right:calc(max(16px,env(safe-area-inset-right)) + 5*44px + 4*2px + 10px)}
+    body:not(.dues) #t-canvia{display:none}
+    #nom{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:16px}body.dues #nom{margin-right:94px}
+    #frase{bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 50px);font-size:17px}
+    #ma{bottom:calc(var(--s,10px) + 2*var(--b,72px) + 20px)}
+  }
   button{font:inherit;color:inherit;cursor:pointer}
   #portada{position:fixed;inset:0;z-index:2;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
   #portada.hi{opacity:1;visibility:visible;transition:opacity .6s,visibility 0s}
@@ -56,12 +74,15 @@
   #sales ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
   #sales li button{width:100%;text-align:left;display:grid;grid-template-columns:2.1em 1fr;column-gap:.3em;align-items:baseline;background:#121823;border:1px solid #ffffff14;border-radius:5px;padding:8px 12px}
   #sales li button:hover,#sales li button:focus-visible{background:#1f2a3a;outline:0}#sales li b{font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums;color:#d69a5a}
+  #sales h3{margin:1.5em 0 .5em;font-size:22px;font-weight:700;color:#e9dcc2}#sales h3 small{font-weight:500;opacity:.7;font-size:17px;margin-left:.4em}#sales li small{opacity:.72;grid-column:2}
   #sales li.feta b{color:#8fe0a8}#sales li.tancada button{opacity:.38;cursor:default;background:#121823}
 </style>
 </head>
 <body>
+<div id="carrega"></div>
 <div id="dalt"><span id="titol" data-t="titol"></span><span id="nom"></span>
   <button id="b-so"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/><path class="ones" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.3a8 8 0 0 1 0 11.4"/><path class="ratlla" d="m16 9.5 5 5m0-5-5 5"/></svg><span aria-hidden="true"><kbd>M</kbd></span></button>
+  <button id="b-pista" data-nom="botons.pista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5c0-2-3-3.6-3-7.5a6 6 0 0 1 12 0c0 3.9-3 5.5-3 7.5zM9.8 21h4.4"/></svg><span aria-hidden="true" data-t="botons.pista"></span></button>
   <button id="b-enrere" data-nom="botons.enrere"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 4 11l5 5"/><path d="M4 11h10a5.5 5.5 0 0 1 0 11h-3"/></svg><span aria-hidden="true" data-t="botons.enrere"><kbd>Z</kbd></span></button>
   <button id="b-torna" data-nom="botons.torna"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5"/><path d="M5.6 10A7.5 7.5 0 1 1 4.5 14"/></svg><span aria-hidden="true" data-t="botons.torna"><kbd>R</kbd></span></button>
   <button id="b-surt" data-nom="botons.portada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11.5 8-7 8 7M6.5 9.8V19h11V9.8M12 19v-4.5"/></svg><span aria-hidden="true" data-t="botons.portada"><kbd>Esc</kbd></span></button>
@@ -70,9 +91,15 @@
   <nav id="menu" data-nom="menu.nom"><button id="m-continua" hidden></button><button id="m-nova"></button><button id="m-sales" data-t="menu.sales"></button><button id="m-so"></button><button id="m-idioma"></button></nav>
   <p id="segell" role="img" data-nom="segell"><svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="#9cc46a" d="M5 4h2v8H5zM2 2h3v2H2zM3 4h2v1H3zM7 0h3v2H7zM7 2h2v1H7z"/><path fill="#5c5670" d="M0 11h4v1H0zM8 11h4v1H8zM3 10h1v1H3zM8 10h1v1H8z"/></svg><b aria-hidden="true">Mala Herba <span>Soft</span></b></p>
 </main>
-<section id="sales" hidden><header><h2 data-t="sales.titol"></h2><button id="s-tanca" data-t="sales.torna"></button></header><ol id="s-llista"></ol></section>
-<div id="frase"></div><div id="avis"></div><div id="pista"></div>
-<div id="ajuda" data-t="ajuda"></div>
+<section id="sales" data-nom="sales.titol" hidden><header><h2 data-t="sales.titol"></h2><button id="s-tanca" data-t="sales.torna"></button></header><div id="s-llista"></div></section>
+<div id="enrere"></div><div id="vel"></div><div id="frase" aria-live="polite"></div><div id="avis" role="status"></div><div id="ma"></div><div id="pista" hidden></div>
+<div id="fi" hidden><h1 id="fi-titol"></h1><p id="fi-text"></p><div><button id="b-fi" data-t="final.torna"></button></div></div>
+<div id="ajuda"><span data-t="ajuda"></span><span id="a-canvia" data-t="ajuda_canvia"></span></div>
+<div id="tactil">
+  <button id="t-esq" data-nom="tactil.esquerra">←</button><button id="t-avall" data-nom="tactil.avall">↓</button><button id="t-dre" data-nom="tactil.dreta">→</button><button id="t-amunt" data-nom="tactil.amunt">↑</button>
+  <button id="t-usa" data-t="tactil.usa"></button><button id="t-salt" data-t="tactil.salta"></button><button id="t-canvia" data-t="tactil.canvia"></button>
+</div>
+<div id="gira" role="alert"><i></i><h2 data-t="gira.titol"></h2><p class="toca" data-t="gira.toca"></p><p class="ma" data-t="gira.ma"></p></div>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

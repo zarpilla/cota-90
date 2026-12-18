@@ -1,0 +1,47 @@
+{
+  "nom": "Tap i tapa",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "avall"
+    ],
+    [
+      "esquerra",
+      "amunt"
+    ],
+    [
+      "avall",
+      "esquerra"
+    ]
+  ],
+  "finestres": [
+    [
+      14,
+      3,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "Un sol cop de gravetat, i tres coses que es mouen."
+  ],
+  "nota": "Amb la gravetat cap a l'esquerra, tot alhora: la plataforma del sostre tapa el raig, la caixa corre fins a la placa i la plataforma de baix s'hi posa al damunt. Elles s'aturen a la paret. Amunt, pel sostre, per sobre del tap: la caixa no es mou de la placa, perquè la tapa la hi aguanta, i la porta és oberta. A l'altra banda, avall.",
+  "valoracio": {
+    "dificultat": 5,
+    "punts": "3 palanques + caixa + 2 plataformes de carril + tot alhora (tap i tapa) = 7"
+  },
+  "mapa": [
+    "#########v############",
+    "#.gD.....------m.....#",
+    "#..D.......#.........#",
+    "#..D.......#.........#",
+    "#..D.......#.........#",
+    "#..D.......#.........#",
+    "#..D.......#g........#",
+    "#..D.---m..#.........#",
+    "X..D#p.b...#......g..S",
+    "######################"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "nom": "El fusible",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      5,
+      3,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "Aquest raig té un fusible. I la porta, una caixa buida."
+  ],
+  "nota": "La Vet treu el fusible de la caixa del raig: s'apaga. La caixa de la porta és al sostre, darrere d'una paret que penja: pel sostre no s'hi arriba. La Vet s'espera a terra, sota la caixa, i l'Iri gira la gravetat des de la palanca de la dreta. La Vet hi posa el fusible i la porta s'obre; l'Iri torna la gravetat avall des del sostre de la dreta, i fora.",
+  "valoracio": {
+    "dificultat": 3,
+    "punts": "2 palanques + fusible + clau (la Vet sota la caixa quan gira l'altra) + ordre (l'Iri gira, a l'anada i a la tornada) = 5"
+  },
+  "mapa": [
+    "############v#######",
+    "#..D...q.#g........#",
+    "#..D.....#.........#",
+    "#..D.....#.........#",
+    "#..D.....#.........#",
+    "#..D...............#",
+    "#..D...............#",
+    "#..D...............#",
+    "#..D...............#",
+    "X..D..........g.Q..S",
+    "####################"
+  ],
+  "fusibles": [
+    {
+      "obre": true
+    },
+    {
+      "raigs": [
+        0
+      ]
+    }
+  ]
+}

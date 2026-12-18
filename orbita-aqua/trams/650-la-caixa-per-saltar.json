@@ -1,0 +1,50 @@
+{
+  "nom": "La caixa per saltar",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "avall"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      11,
+      3,
+      2,
+      3
+    ]
+  ],
+  "frases": [
+    "Quatre caselles no se salten. Des de dalt d'una caixa, sí."
+  ],
+  "nota": "La paret de terra fa quatre caselles i la del sostre sis: cap no se salta. Des de dalt de la caixa, la de terra sí. La caixa és al prestatge de dalt: amunt (6,14), cau al sostre; s'empeny pel sostre fins a la paret (columna 8); avall (6,1), cau al peu de la paret, i des de dalt de la caixa se salta.",
+  "valoracio": {
+    "dificultat": 3,
+    "punts": "2 palanques + caixa + clau (la caixa, al peu de la paret) + clau (saltar des de la caixa) = 5"
+  },
+  "mapa": [
+    "###############",
+    "#.....g..#....#",
+    "#........#....#",
+    "#..b.....#....#",
+    "#.###....#....#",
+    "#........#....#",
+    "#........#....#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#........#....#",
+    "#........#....#",
+    "#........#....#",
+    "S.....g..#....X",
+    "###############"
+  ],
+  "pes": 0.4
+}

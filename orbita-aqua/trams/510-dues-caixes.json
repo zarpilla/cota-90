@@ -1,0 +1,61 @@
+{
+  "nom": "Dues caixes",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "esquerra"
+    ],
+    [
+      "esquerra",
+      "avall"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      5,
+      2,
+      3,
+      2
+    ]
+  ],
+  "frases": [
+    "Dues caixes que suren, i dues plaques a flor d'aigua."
+  ],
+  "nota": "Les plaques són on suren les caixes quan l'aigua és a baix, una a cada banda del pilar. Si es tira l'aigua a l'esquerra des de baix, les caixes corren juntes. Primer amunt (a l'entrada): les caixes suren contra l'aigua del sostre, a l'altura del pilar; a l'esquerra, el pilar n'atura una i l'altra arriba a l'aigua, i la resclosa d'entrada queda seca. Avall, les caixes cauen a les plaques, i la porta de fora s'obre; la resclosa de sortida és a flor d'aigua.",
+  "valoracio": {
+    "dificultat": 5,
+    "punts": "3 palanques + 2 caixes + aigua + ordre (primer amunt, el pilar) = 7"
+  },
+  "aigua": {
+    "de": [
+      4,
+      5
+    ],
+    "a": [
+      10,
+      11
+    ],
+    "gruix": 2
+  },
+  "mapa": [
+    "##############",
+    "#.D#########g#",
+    "#.D#########.#",
+    "#.D#########.#",
+    "#.D#########.#",
+    "#.D#.......#.#",
+    "#.D#.......#.#",
+    "#.D#...#...#.#",
+    "#.D#.g.....#.#",
+    "#.DR.bp.pb.#.#",
+    "#.D#.......#.#",
+    "X.D#.......RgS",
+    "##############"
+  ]
+}

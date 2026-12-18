@@ -1,0 +1,47 @@
+{
+  "nom": "La trapa",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "avall"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      2,
+      3,
+      2,
+      3
+    ]
+  ],
+  "frases": [
+    "La placa és al sostre, i la trapa, a terra."
+  ],
+  "nota": "La sortida és sota la trapa, i la trapa s'obre amb la placa del sostre. Totes dues amunt (2,11). Una es queda a la placa; l'altra, avall (8,1): cau a la trapa i, oberta, a sota. Des de sota l'aguanta, que no es tanca; la de la placa també avall (8,1), i cau per la trapa.",
+  "valoracio": {
+    "dificultat": 3,
+    "punts": "2 palanques + placa (l'altra fa de pes) + truc de la porta (aguantar la trapa des de sota) + ordre = 5"
+  },
+  "mapa": [
+    "###########",
+    "#.....p.g.#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#....#DDD##",
+    "S.g..#....X",
+    "###########"
+  ],
+  "dues": true
+}

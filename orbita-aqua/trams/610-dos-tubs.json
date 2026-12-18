@@ -1,0 +1,47 @@
+{
+  "nom": "Dos tubs",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "avall"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      10,
+      3,
+      2,
+      3
+    ]
+  ],
+  "frases": [
+    "Un tub per passar a l'altra banda. I un altre per a la caixa."
+  ],
+  "nota": "La sala està partida per una paret. El primer tub, a terra, passa a l'altra banda: hi va la caixa (empesa) i hi van elles. La placa de la porta és a la cambra tancada de dalt a la dreta, i només s'hi arriba pel segon tub, que té la boca al sostre de l'esquerra: la caixa s'empeny fins a sota (columna 5), amunt (4,12), i avall (6,2). Qui cau pel segon tub queda tancada a la cambra.",
+  "valoracio": {
+    "dificultat": 4,
+    "punts": "2 palanques + caixa + 2 tubs + clau (la caixa, sota la boca) = 6"
+  },
+  "mapa": [
+    "################",
+    "#.D##U###....#u#",
+    "#.D...g##....#.#",
+    "#.D....##....#p#",
+    "#.D....##....###",
+    "#.D....##......#",
+    "#.D....u#......#",
+    "#.D....##......#",
+    "#.D....##......#",
+    "#.D....##......#",
+    "#.D....##......#",
+    "#.D....##......#",
+    "X.D.g..#U..b...S",
+    "################"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "nom": "El pou del raig",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "avall"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      2,
+      3,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "El pou és massa ample per saltar-lo. I al fons hi ha un raig."
+  ],
+  "nota": "Amb poc pes, a l'entrada s'hi puja saltant. El pou fa cinc caselles: no se salta, i al fons hi ha un raig que surt de la paret de la dreta. Pel sostre, la paret que penja tanca el pas. La caixa és al prestatge: amunt (13,11), cau al sostre; s'empeny fins a la columna 9, la de la boca del raig; avall (13,1), cau al fons del pou i el tapa tot. Al pou, i a l'altra banda saltant.",
+  "valoracio": {
+    "dificultat": 3,
+    "punts": "2 palanques + caixa + clau (la caixa, a la boca del raig) + clau (sortir del pou saltant) = 5"
+  },
+  "mapa": [
+    "################",
+    "#......#.....g.#",
+    "#......#.......#",
+    "#......#.......#",
+    "#......#....b..#",
+    "#......#...###.#",
+    "#......#.......#",
+    "#......#.......#",
+    "#......#.......#",
+    "#......#.......#",
+    "#..............#",
+    "#............g.#",
+    "#.###.....####.#",
+    "#.###.....####.#",
+    "X.###.....<###.S",
+    "################"
+  ],
+  "pes": 0.4
+}

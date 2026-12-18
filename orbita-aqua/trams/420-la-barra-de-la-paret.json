@@ -1,0 +1,39 @@
+{
+  "nom": "La barra de la paret",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "esquerra"
+    ]
+  ],
+  "finestres": [
+    [
+      16,
+      2,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "Les barres fan de sostre, si la paret és el terra."
+  ],
+  "nota": "Amb la gravetat cap a l'esquerra, la paret del mig és el terra, i un raig n'ocupa un tros. L'Iri puja al sortint i s'agafa a les barres, que ara fan de sostre: hi passa per sobre del raig i, des de dalt de l'emissor, cau pel forat de dalt fins a la paret de fora. Allà hi ha la placa: la porta s'obre i la Vet hi cau.",
+  "valoracio": {
+    "dificultat": 2,
+    "punts": "palanca + barres + clau (caure des de dalt de l'emissor) = 3"
+  },
+  "mapa": [
+    "######################",
+    "#....................#",
+    "#.........#v.=.......#",
+    "#.........#..=.......#",
+    "#p........#..=.......#",
+    "#.........#..=.......#",
+    "#.........D..=.......#",
+    "#.........D#.=.......#",
+    "X.........D.....g....S",
+    "######################"
+  ]
+}

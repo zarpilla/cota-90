@@ -1,0 +1,53 @@
+{
+  "nom": "Tot el carril",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "dreta"
+    ],
+    [
+      "dreta",
+      "amunt"
+    ],
+    [
+      "avall",
+      "dreta"
+    ]
+  ],
+  "finestres": [
+    [
+      16,
+      4,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "La placa del sostre, el fusible i la palanca de l'altra banda del raig."
+  ],
+  "nota": "Cap a la dreta, la plataforma del sostre tapa el raig gran; amunt, pel sostre, i la plataforma del carril dret puja a la placa del sostre. El fusible és al sostre de l'entrada. Al sostre de la dreta hi ha un raig arran: només l'Iri hi passa, per les barres, i gira la gravetat cap a la dreta. La plataforma no baixa de la placa, perquè la gravetat va de través; la Vet cau fins a la porta i hi posa el fusible.",
+  "valoracio": {
+    "dificultat": 5,
+    "punts": "3 palanques + 2 plataformes de carril + fusible + barres + gravetat de través = 8"
+  },
+  "mapa": [
+    "##########v###############",
+    "#.Q.m------..p.#...<g.D..#",
+    "#.......#....|........D..#",
+    "#.......#....|.=====.qD..#",
+    "#.......#....|........D..#",
+    "#.......#....|........D..#",
+    "#......g#....|........D..#",
+    "#.......#....m........D..#",
+    "S...g...#....#........D..X",
+    "##########################"
+  ],
+  "fusibles": [
+    {},
+    {
+      "obre": true
+    }
+  ]
+}

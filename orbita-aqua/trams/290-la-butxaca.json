@@ -25,7 +25,8 @@
   ],
   "nota": "Amunt per l'escala, i al replà la caixa fa d'escut: s'empeny fins a la butxaca, davant mateix del raig, on no cau ni amunt ni avall. La palanca és a sota del replà: girant-la, s'hi queda penjada, i ha de sortir a caure amunt per l'escala, que és on passa el raig si la caixa no és a la butxaca.",
   "valoracio": {
-    "dificultat": 3
+    "dificultat": 3,
+    "punts": "2 palanques + caixa + clau (butxaca) + clau (sortir per l'escala) = 5"
   },
   "mapa": [
     "################",

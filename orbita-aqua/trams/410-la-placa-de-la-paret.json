@@ -1,0 +1,43 @@
+{
+  "nom": "La placa de la paret",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "dreta"
+    ],
+    [
+      "dreta",
+      "avall"
+    ]
+  ],
+  "finestres": [
+    [
+      4,
+      2,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "La placa és a la paret. Qui s'hi posa?"
+  ],
+  "nota": "Amb la gravetat cap a la dreta, la paret del mig és el terra: una camina fins a la placa, i la porta s'obre; l'altra cau a dins de la porta i s'hi queda, aturada pel sortint, i l'aguanta. La de la placa ja pot baixar i passar per la porta, fins a l'altra paret, on hi ha la palanca per tornar la gravetat avall.",
+  "valoracio": {
+    "dificultat": 2,
+    "punts": "2 palanques + l'altra (aguanta la porta) + truc de la porta = 4"
+  },
+  "mapa": [
+    "########################",
+    "#............#.........#",
+    "#...........p#.........#",
+    "#............#.........#",
+    "#............#........g#",
+    "#............D.........#",
+    "#............D.........#",
+    "#............D.........#",
+    "S....g.......D#........X",
+    "########################"
+  ]
+}

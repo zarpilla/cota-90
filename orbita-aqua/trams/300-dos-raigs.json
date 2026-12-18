@@ -25,7 +25,8 @@
   ],
   "nota": "Una caixa per a cada raig. La de terra tapa el raig de terra amb la gravetat avall; la del mig, el del sostre amb la gravetat amunt, i en tornar-la avall cau a la placa de la porta.",
   "valoracio": {
-    "dificultat": 3
+    "dificultat": 3,
+    "punts": "2 palanques + 2 caixes + quina per a cada raig = 5"
   },
   "mapa": [
     "##########v####",

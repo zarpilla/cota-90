@@ -1,0 +1,61 @@
+{
+  "nom": "El tap de dins",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "esquerra"
+    ],
+    [
+      "esquerra",
+      "avall"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      15,
+      2,
+      2,
+      3
+    ]
+  ],
+  "frases": [
+    "Un raig que l'aigua no tapa. Però la plataforma sí."
+  ],
+  "nota": "Dos raigs dins el dipòsit: el de terra (columna 11) l'apaga l'aigua avall i a la dreta; el del sostre (columna 10), amunt i a l'esquerra, però avall no: aquell l'ha de tapar la plataforma del carril. S'entra pel sostre, amunt (2,11), per la resclosa de l'esquerra. Nedant fins a la columna 9: a l'esquerra (9,6), la plataforma tapa la boca del raig del sostre, i qui neda no ha passat mai per la columna 10. Avall (9,9), la plataforma s'hi queda, i nedant fins a la resclosa de la dreta.",
+  "valoracio": {
+    "dificultat": 3,
+    "punts": "3 palanques + plataforma de carril + aigua = 5"
+  },
+  "aigua": {
+    "de": [
+      6,
+      3
+    ],
+    "a": [
+      13,
+      10
+    ],
+    "gruix": 3
+  },
+  "mapa": [
+    "###################",
+    "######............#",
+    "##########v####...#",
+    "######....---m#...#",
+    "######........#...#",
+    "######........#...#",
+    "#....R...g....#...#",
+    "#....#........R...#",
+    "#....#........##..#",
+    "#....#...g....#...#",
+    "#....#........#...#",
+    "S.g..######^###...X",
+    "###################"
+  ]
+}

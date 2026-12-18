@@ -3,14 +3,13 @@
 Una de les estacions de la Kessel en òrbita d'Aqua, el planeta de Vesper on el mar es va assecar: el «dipòsit vell que
 encara raja». A sota, Aqua és ocre i de sal, sense núvols; l'única aigua que es veu és la de dins.
 
-Un sol recorregut vist de costat en una estació en òrbita, amb la gravetat que es gira. Jugable ara: les sales 1–30 de les 91
-(**l'arrel**, **la fulla esquerra** i la meitat de **la fulla dreta**, amb els raigs), amb les mides i al lloc que diu el plànol, lligades
-amb escales, escales verticals, ascensors i una plataforma que va de costat. El primer
+Un sol recorregut vist de costat en una estació en òrbita, amb la gravetat que es gira. Escrites ara: les 91 sales
+(de la 50 a la 91, encara per jugar i revisar: l'aigua, els tubs, el poc pes, una gravetat per a cada una, les separades, tot alhora i la 91, a fora, en esborrany), amb les mides i al lloc que diu el plànol, lligades amb escales, escales verticals, ascensors i plataformes. El primer
 prototip (sis trencaclosques i dos pous) és a `trams/prototip/`: `?prototip` per jugar-lo, `npm run comprova -- prototip`.
 
 ```
 npm install
-npm run dev        # http://localhost:5189  (la portada; ?tram=3 comença pel tercer, sense portada; ?qui=iri)
+npm run dev        # http://localhost:5189  (la portada; ?tram=3 comença pel tercer, sense portada)
 npm run comprova   # tots els trams es poden fer? i sense dreceres?  (-- cami: escriu les solucions; -- des=150: d'aquest tram endavant;
                    #  -- nomes=150: només aquest; -- max=N: estats; -- dir=…: una altra carpeta; -- rapid: sense dreceres)
 npm run estacio    # el plànol quadra? i els trams jugables són on diu el plànol?
@@ -18,7 +17,7 @@ npm run textos     # tot és en català i en anglès?
 npm run build
 ```
 
-Fletxes per caminar (a les parets, amunt i avall; amunt i avall també per les escales verticals), Espai per saltar i enfilar-se, E per girar la gravetat, V per veure tota
+Fletxes per caminar (a les parets, amunt i avall; amunt i avall també per les escales verticals), Espai per saltar i enfilar-se, E per girar la gravetat, Tab (o C) per passar a l'altra, V per veure tota
 l'estació, Z enrere, R torna a començar el tram, M so, Esc a la portada. Per provar: N i P passen de tram.
 
 ## La regla del mapa
@@ -37,7 +36,7 @@ arrel, dues fulles, tija, flor amb el dipòsit al mig, i la 91 és la llavor que
 `npm run estacio` comprova que cada sala toqui la següent i que res no es trepitgi.
 
 Diu on va cada sala, quina mida té i com s'hi passa. El que hi ha dibuixat a dins de les sales només és orientatiu. `npm run estacio` també
-mira que cada tram jugable sigui exactament on diu el plànol. Encara no hi ha plataformes que es moguin ni comportes.
+mira que cada tram jugable sigui exactament on diu el plànol. Encara no hi ha comportes.
 
 ## Un tram
 
@@ -51,13 +50,19 @@ ja la mou): per saber si una caixa cal, cal treure-la i provar-ho. Una placa toc
 | `S` `X` | entrada i sortida (a la vora del mapa) |
 | `g` | palanca: canvia entre dues gravetats (`palanques`, de dalt a baix i d'esquerra a dreta) |
 | `o` | plataforma que es desprèn quan la deixes |
-| `b` `p` `D` | caixa, placa, porta (oberta si totes les plaques del tram tenen pes) |
+| `b` `p` `D` | caixa, placa, porta (oberta si totes les plaques del tram tenen pes; no es tanca si hi ha algú a tocar). En fila, és una trapa |
 | `>` `<` `^` `v` | emissor de raig, encastat a la paret: tira el raig cap on apunta fins que topa amb una paret o amb un bloc (una caixa, una plataforma que ha caigut). Si la toca, el tram torna a començar |
 | `H` | escala vertical: s'hi puja i s'hi baixa; a dalt s'atura arran de la casella més alta |
+| `=` | barra: l'Iri s'hi penja (saltant, o des de terra amb la fletxa amunt) i hi avança; la Vet no |
+| `q` `Q` | caixa de fusible, buida o plena. La Vet el treu i el posa (E). A `fusibles`, en ordre de lectura: `raigs` (els emissors que només van amb la caixa plena), `apaga` (els que la caixa plena apaga) i `obre` (la porta del tram vol la caixa plena, a més de les plaques) |
+| `I` | on espera l'Iri, a la sala on arriba (la 31); de llavors ençà, totes dues: d'una sala se'n surt juntes. En una sala de més endavant, l'Iri ja hi és, tancada en aquell lloc (les separades, 77–83) |
+| `U` `u` | tub: boca que xucla i boca per on surts (per parelles, en ordre de lectura). Hi passen elles i les caixes (centrades a la boca); si hi ha un bloc a la sortida, el tub és tapat |
+| `m` `-` `\|` | plataforma de carril i el carril (de costat o dret): cau cap on mana la gravetat, però només pel carril, i no s'empeny. Si la gravetat va de través, no es mou. Pot acabar en una placa (`p`), i la hi aguanta. Tapa raigs |
+| `R` | resclosa: una porta de la paret del dipòsit que s'obre quan hi ets a tocar, si l'aigua no la toca (de costat; de cantonada, no compta) |
 | `a` `A` | l'ascensor: on té el terra a baix (`a`) i a dalt (`A`); arrenca si t'hi estàs quieta. Si `a` i `A` són a la mateixa fila, és una plataforma que va de costat |
 
-`g` és la gravetat del principi: `avall`, `amunt`, `esquerra`, `dreta` o `cap`. `mirall` gira el tram, per anar cap a l'esquerra.
-`aigua` hi posa un tanc; `finestres`, forats a la paret del fons (`[columna, fila, amplada, alçada]`).
+`g` és la gravetat del principi: `avall`, `amunt`, `esquerra`, `dreta` o `cap`. `mirall` gira el tram, per anar cap a l'esquerra. `pes` (menys d'1) és el poc pes: es cau a poc a poc i se salta més. `dues: true`, una gravetat per a cada una: la palanca només gira la de qui la toca (les caixes, l'aigua i les plataformes van amb la del tram).
+`aigua` hi posa un dipòsit: `{de: [x, y], a: [x, y], gruix}`, les caselles de dins (de dalt a l'esquerra a baix a la dreta) i quantes files d'aigua té amb la gravetat avall. L'aigua va cap on mana la gravetat, també de costat i amunt, i fa el mateix volum (de costat, `gruix × amplada / alçada` columnes: ha de sortir enter). El dipòsit és tancat de parets i s'hi entra i se'n surt per rescloses (`R`). Qui hi cau neda a la superfície, sense capbussar-se, i en surt per una vora a flor d'aigua; les caixes suren; l'aigua atura els raigs (un emissor amb la boca a dins és apagat). `finestres`, forats a la paret del fons (`[columna, fila, amplada, alçada]`).
 
 ## Idiomes
 
@@ -69,4 +74,4 @@ o una frase que canvia: `npm run textos` diu què falta.
 
 `src/mon.ts`, les regles, sense dibuix; `src/vista.ts`, el dibuix; `src/main.ts`, tecles i desfer; `eines/comprova.ts`, el
 comprovador, que fa servir les mateixes regles. La persona i el so són de Resclosa 90, al mateix repo (`../src/comu.ts`, que
-es fa servir com a `@resclosa/comu.ts`): si s'hi toca res, `npm run prova` a l'arrel del repo. Llicències de textures, lletres i sons: `public/LLICENCIES.txt`.
+es fa servir com a `@resclosa/comu.ts`): si s'hi toca res, `npm run prova` a l'arrel del repo. El que la 90 té i aquí encara falta (tecles, mòbil, menús, avisos...): `../IGUALS.md`. Llicències de textures, lletres i sons: `public/LLICENCIES.txt`.

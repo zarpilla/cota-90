@@ -1,0 +1,50 @@
+{
+  "nom": "La barra i el fusible",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      14,
+      3,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "Jo passo per les barres. El fusible, el portes tu."
+  ],
+  "nota": "La Vet agafa el fusible de la dreta. Per terra hi ha un raig: l'Iri passa per les barres i, a l'esquerra, gira la gravetat. La Vet passa pel sostre i posa el fusible a la caixa de la porta, que és al sostre; la porta també vol pes a la placa del sostre. L'Iri s'hi està, la Vet es posa a la porta, que no es tanca, i l'Iri va a la palanca: avall, i fora.",
+  "valoracio": {
+    "dificultat": 4,
+    "punts": "2 palanques + fusible + barres + l'altra (placa) + truc de la porta = 6"
+  },
+  "mapa": [
+    "###################",
+    "#Dq.g.p...........#",
+    "#D................#",
+    "#D................#",
+    "#D................#",
+    "#D................#",
+    "#D................#",
+    "#D...=========....#",
+    "#D................#",
+    "XD.g.#.......<..Q.S",
+    "###################"
+  ],
+  "fusibles": [
+    {
+      "obre": true
+    },
+    {}
+  ]
+}

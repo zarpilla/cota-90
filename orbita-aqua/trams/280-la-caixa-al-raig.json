@@ -25,7 +25,8 @@
   ],
   "nota": "La caixa, a la columna del raig: tapa la placa, però el raig passa per sobre. Amb la gravetat amunt, la caixa puja fins a la boca del raig i el tapa tot; s'hi passa per sobre, pel sostre. A l'altra banda, en tornar-la avall, la caixa cau a la placa.",
   "valoracio": {
-    "dificultat": 3
+    "dificultat": 2,
+    "punts": "2 palanques + caixa + fa dues coses (raig i placa) = 4"
   },
   "mapa": [
     "########v########",

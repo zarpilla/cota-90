@@ -1,0 +1,59 @@
+{
+  "nom": "L'aigua apaga el raig",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "esquerra"
+    ],
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "esquerra",
+      "avall"
+    ]
+  ],
+  "finestres": [
+    [
+      1,
+      2,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "El raig no passa per l'aigua."
+  ],
+  "nota": "Dos raigs dins el dipòsit, un del sostre (columna 9) i un de terra (columna 7); l'aigua apaga el que té la boca a dins. Avall, el de terra és apagat i el del sostre arriba fins a l'aigua; amunt, al revés. S'entra per la resclosa de la dreta, a flor d'aigua. Amunt (10,6) per passar la columna 9; a l'esquerra (8,4) per passar la 7 (l'aigua tapa la boca de terra); avall (8,8), i nedant fins a la resclosa de l'esquerra.",
+  "valoracio": {
+    "dificultat": 4,
+    "punts": "3 palanques + aigua + on girar (posicions) + ordre = 6"
+  },
+  "aigua": {
+    "de": [
+      6,
+      1
+    ],
+    "a": [
+      11,
+      9
+    ],
+    "gruix": 3
+  },
+  "mapa": [
+    "#########v########",
+    "#....#......#....#",
+    "#....#......#....#",
+    "#....#......#....#",
+    "#....#..g...#....#",
+    "#....#......#....#",
+    "#....R....g.RH...#",
+    "#...##......#H...#",
+    "#....#..g...#H...#",
+    "X....#......#H...S",
+    "#######^##########"
+  ]
+}

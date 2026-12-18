@@ -187,5 +187,338 @@
   "300-dos-raigs": {
     "Dos raigs": "Two beams",
     "Un raig puja de terra i l'altre baixa del sostre.": "One beam rises from the floor and the other comes down from the ceiling."
+  },
+  "305-pou": {
+    "Ascensor": "Lift"
+  },
+  "310-la-resclosa": {
+    "La resclosa": "The airlock",
+    "Vet! Per aquí. Jo passo per dalt.": "Vet! Over here. I'll go over the top."
+  },
+  "320-per-sobre-del-raig": {
+    "Per sobre del raig": "Over the beam",
+    "Jo hi passo penjada. Tu, pel sostre.": "I'll hang across. You take the ceiling."
+  },
+  "325-escala": {
+    "Escala": "Stairs"
+  },
+  "330-la-porta-oberta": {
+    "La porta oberta": "Holding the door",
+    "Dues plaques, i la porta es tanca si no hi ha ningú.": "Two plates, and the door shuts if nobody's there."
+  },
+  "335-escala": {
+    "Escala": "Stairs"
+  },
+  "340-pel-sostre-penjada": {
+    "Pel sostre, penjada": "Hanging from the ceiling",
+    "El raig és al sostre. Les barres, just a sota.": "The beam is on the ceiling. The bars are just below it."
+  },
+  "345-escala": {
+    "Escala": "Stairs"
+  },
+  "350-el-fusible": {
+    "El fusible": "The fuse",
+    "Aquest raig té un fusible. I la porta, una caixa buida.": "This beam has a fuse. And the door has an empty box."
+  },
+  "355-escala": {
+    "Escala": "Stairs"
+  },
+  "360-un-fusible-dues-coses": {
+    "Un fusible, dues coses": "One fuse, two jobs",
+    "Un sol fusible. Aguanta'm la porta.": "Just one fuse. Hold the door for me."
+  },
+  "365-escala": {
+    "Escala": "Stairs"
+  },
+  "370-la-barra-i-el-fusible": {
+    "La barra i el fusible": "The bar and the fuse",
+    "Jo passo per les barres. El fusible, el portes tu.": "I'll take the bars. You carry the fuse."
+  },
+  "380-el-tallacircuits": {
+    "El tallacircuits": "The breaker",
+    "Dos raigs i un sol fusible que en talla un o l'altre.": "Two beams and a single fuse that cuts one or the other."
+  },
+  "385-ascensor": {
+    "Ascensor": "Lift"
+  },
+  "390-la-paret": {
+    "La paret": "The wall",
+    "I si la paret fos el terra?": "What if the wall were the floor?"
+  },
+  "395-escala-vertical": {
+    "Escala vertical": "Ladder"
+  },
+  "400-tres-palanques": {
+    "Tres palanques": "Three levers",
+    "La caixa ha de passar pel forat de dalt.": "The crate has to go through the gap at the top."
+  },
+  "405-plataforma": {
+    "Plataforma": "Platform"
+  },
+  "410-la-placa-de-la-paret": {
+    "La placa de la paret": "The plate on the wall",
+    "La placa és a la paret. Qui s'hi posa?": "The plate is on the wall. Who's standing on it?"
+  },
+  "415-pou": {
+    "Ascensor": "Lift"
+  },
+  "420-la-barra-de-la-paret": {
+    "La barra de la paret": "The bar on the wall",
+    "Les barres fan de sostre, si la paret és el terra.": "The bars become the ceiling when the wall is the floor."
+  },
+  "425-escala": {
+    "Ascensor": "Lift"
+  },
+  "430-la-caixa-de-costat": {
+    "La caixa de costat": "The crate on its side",
+    "El raig no té fusible. Però la caixa li fa d'escut.": "The beam has no fuse. But the crate can shield it."
+  },
+  "435-escala-vertical": {
+    "Escala vertical": "Ladder"
+  },
+  "440-el-fusible-i-la-placa": {
+    "El fusible i la placa": "The fuse and the plate",
+    "La porta vol el fusible i la placa. Totes dues coses.": "The door needs the fuse and the plate. Both."
+  },
+  "445-ascensor": {
+    "Ascensor": "Lift"
+  },
+  "450-el-carril": {
+    "El carril": "The rail",
+    "Aquesta plataforma només va pel carril. I on la deixes, s'hi queda.": "This platform only moves along its rail. And wherever you leave it, it stays."
+  },
+  "455-pou": {
+    "Ascensor": "Lift"
+  },
+  "460-la-tapa": {
+    "La tapa": "The lid",
+    "Una placa al sostre i una a terra. I la caixa, que no vol quedar-s'hi.": "One plate on the ceiling and one on the floor. And the crate won't stay put."
+  },
+  "465-plataforma": {
+    "Plataforma": "Platform"
+  },
+  "470-el-tap": {
+    "El tap": "The plug",
+    "Un raig de dalt a baix. Però al sostre hi ha un carril.": "A beam from top to bottom. But there's a rail on the ceiling."
+  },
+  "475-escala-vertical": {
+    "Escala vertical": "Ladder"
+  },
+  "480-tap-i-tapa": {
+    "Tap i tapa": "Plug and lid",
+    "Un sol cop de gravetat, i tres coses que es mouen.": "One turn of gravity, and three things move."
+  },
+  "485-escala": {
+    "Ascensor": "Lift"
+  },
+  "490-tot-el-carril": {
+    "Tot el carril": "All along the rail",
+    "La placa del sostre, el fusible i la palanca de l'altra banda del raig.": "The ceiling plate, the fuse, and the lever on the far side of the beam."
+  },
+  "495-ascensor": {
+    "Ascensor": "Lift"
+  },
+  "500-l-aigua": {
+    "L'aigua": "The water",
+    "L'aigua és al dipòsit. La resclosa no s'obre si l'aigua la toca.": "The water is in the tank. The airlock won't open if the water touches it."
+  },
+  "510-dues-caixes": {
+    "Dues caixes": "Two crates",
+    "Dues caixes que suren, i dues plaques a flor d'aigua.": "Two crates that float, and two plates just above the water."
+  },
+  "520-l-aigua-apaga-el-raig": {
+    "L'aigua apaga el raig": "Water puts out the beam",
+    "El raig no passa per l'aigua.": "The beam doesn't go through water."
+  },
+  "525-escala-vertical": {
+    "Escala vertical": "Ladder"
+  },
+  "530-el-fusible-de-sota-l-aigua": {
+    "El fusible de sota l'aigua": "The fuse under the water",
+    "El fusible és al fons. I nedant no s'hi arriba.": "The fuse is on the bottom. You can't reach it swimming."
+  },
+  "540-el-tap-de-dins": {
+    "El tap de dins": "The plug inside",
+    "Un raig que l'aigua no tapa. Però la plataforma sí.": "A beam the water can't block. But the platform can."
+  },
+  "550-el-carril-del-fons": {
+    "El carril del fons": "The rail at the bottom",
+    "La placa de la porta és al fons del dipòsit.": "The door's plate is at the bottom of the tank."
+  },
+  "560-el-fusible-i-el-sostre": {
+    "El fusible i el sostre": "The fuse and the ceiling",
+    "S'entra pel sostre del dipòsit. I la caixa de la porta també és al sostre.": "You enter through the tank's ceiling. And the door's fuse box is on the ceiling too."
+  },
+  "570-el-tub": {
+    "El tub": "The tube",
+    "Un tub que xucla. Però la boca és al sostre.": "A tube that sucks you in. But the mouth is on the ceiling."
+  },
+  "575-plataforma": {
+    "Plataforma": "Platform"
+  },
+  "580-la-caixa-pel-tub": {
+    "La caixa pel tub": "The crate through the tube",
+    "La placa és en una cambra tancada. Només s'hi arriba pel tub.": "The plate is in a closed chamber. The only way in is the tube."
+  },
+  "590-el-forat-del-fons": {
+    "El forat del fons": "The hole at the bottom",
+    "El dipòsit no té cap altra sortida que el forat del fons.": "The tank has no other way out than the hole at the bottom."
+  },
+  "600-el-tap-del-tub": {
+    "El tap del tub": "The tube plug",
+    "El tub surt just a sobre del raig.": "The tube comes out right above the beam."
+  },
+  "610-dos-tubs": {
+    "Dos tubs": "Two tubes",
+    "Un tub per passar a l'altra banda. I un altre per a la caixa.": "One tube to get to the other side. And another for the crate."
+  },
+  "620-el-fusible-i-el-tub": {
+    "El fusible i el tub": "The fuse and the tube",
+    "El tub surt davant del raig.": "The tube comes out in front of the beam."
+  },
+  "630-tot-pel-tub": {
+    "Tot pel tub": "All through the tube",
+    "La caixa per un tub, i elles per un altre.": "The crate through one tube, and them through another."
+  },
+  "635-ascensor": {
+    "Ascensor": "Lift"
+  },
+  "640-poc-pes": {
+    "Poc pes": "Light",
+    "A dins del dipòsit tot pesa poc. Se salta més alt.": "Inside the tank everything weighs little. You jump higher."
+  },
+  "650-la-caixa-per-saltar": {
+    "La caixa per saltar": "The crate to jump from",
+    "Quatre caselles no se salten. Des de dalt d'una caixa, sí.": "Four squares can't be jumped. From on top of a crate, they can."
+  },
+  "655-pou": {
+    "Ascensor": "Lift"
+  },
+  "660-el-raig-curt": {
+    "El raig curt": "The short beam",
+    "El raig de terra és curt. Amb poc pes, se salta.": "The floor beam is short. Weighing little, you can jump it."
+  },
+  "670-el-pou-del-raig": {
+    "El pou del raig": "The beam pit",
+    "El pou és massa ample per saltar-lo. I al fons hi ha un raig.": "The pit is too wide to jump. And there's a beam at the bottom."
+  },
+  "675-escala-vertical": {
+    "Escala vertical": "Ladder"
+  },
+  "680-les-barres-altes": {
+    "Les barres altes": "The high bars",
+    "Les barres són altes. Però aquí dins se salta molt.": "The bars are high. But in here you jump a lot."
+  },
+  "690-el-fusible-i-el-salt": {
+    "El fusible i el salt": "The fuse and the jump",
+    "La resclosa és massa alta. Però hi ha una caixa.": "The airlock is too high. But there's a crate."
+  },
+  "700-el-diposit": {
+    "El dipòsit": "The tank",
+    "A dins del dipòsit. Tota l'aigua de l'estació.": "Inside the tank. All the water in the station."
+  },
+  "710-una-per-a-cada-una": {
+    "Una per a cada una": "One each",
+    "Aquí cada palanca gira només la gravetat de qui la toca.": "Here each lever only turns the gravity of whoever pulls it."
+  },
+  "720-el-tub-i-les-dues-plaques": {
+    "El tub i les dues plaques": "The tube and the two plates",
+    "Una placa a cada banda de la porta. I un tub al sostre.": "A plate on each side of the door. And a tube on the ceiling."
+  },
+  "725-plataforma": {
+    "Plataforma": "Platform"
+  },
+  "730-el-fusible-de-la-paret": {
+    "El fusible de la paret": "The fuse on the wall",
+    "La porta vol el fusible i la placa. Totes dues coses alhora.": "The door wants the fuse and the plate. Both at once."
+  },
+  "740-la-placa-de-la-paret": {
+    "La placa de la paret": "The plate on the wall",
+    "La placa és a la paret, i el raig, a terra.": "The plate is on the wall, and the beam on the floor."
+  },
+  "745-escala-vertical": {
+    "Escala vertical": "Ladder"
+  },
+  "750-la-barra-i-el-sostre": {
+    "La barra i el sostre": "The bar and the ceiling",
+    "Una per les barres, l'altra pel sostre.": "One along the bars, the other along the ceiling."
+  },
+  "760-la-trapa": {
+    "La trapa": "The trapdoor",
+    "La placa és al sostre, i la trapa, a terra.": "The plate is on the ceiling, and the trapdoor on the floor."
+  },
+  "765-ascensor": {
+    "Ascensor": "Lift"
+  },
+  "770-la-gabia": {
+    "La gàbia": "The cage",
+    "L'Iri ha entrat per l'altra resclosa, i s'ha quedat tancada a la gàbia.": "Iri came in through the other airlock, and got locked in the cage.",
+    "La palanca és a dins, amb ella.": "The lever is inside, with her."
+  },
+  "780-el-tub-tapat": {
+    "El tub tapat": "The clogged tube",
+    "L'Iri té la palanca i el tub. La sortida del tub és a fora.": "Iri has the lever and the tube. The tube comes out outside."
+  },
+  "790-el-fusible-de-la-cella": {
+    "El fusible de la cel·la": "The cell fuse",
+    "El raig tanca la cel·la, i el fusible del sostre l'alimenta.": "The beam locks the cell, and the fuse on the ceiling powers it."
+  },
+  "800-la-porta-de-la-cella": {
+    "La porta de la cel·la": "The cell door",
+    "La sortida és a la cel·la de l'Iri. I el raig la parteix.": "The exit is in Iri's cell. And the beam splits it."
+  },
+  "810-al-diposit": {
+    "Al dipòsit": "In the tank",
+    "L'Iri ha anat a parar al dipòsit.": "Iri has ended up in the tank.",
+    "La resclosa és a terra, i l'aigua la tapa.": "The airlock is on the floor, and the water covers it."
+  },
+  "820-la-trapa-de-la-cella": {
+    "La trapa de la cel·la": "The cell trapdoor",
+    "A la cel·la només s'hi entra per la trapa de dalt.": "The only way into the cell is through the trapdoor above."
+  },
+  "825-pou": {
+    "Ascensor": "Lift"
+  },
+  "830-el-paquet": {
+    "El paquet": "The parcel",
+    "La placa de la trapa és a dins, amb l'Iri. El tub també hi arriba.": "The trapdoor plate is inside, with Iri. The tube reaches it too."
+  },
+  "840-tot-pel-sostre": {
+    "Tot pel sostre": "All along the ceiling",
+    "El raig talla la sala, i el fusible és al sostre del racó.": "The beam cuts the room, and its fuse is on the ceiling in the corner."
+  },
+  "850-dues-plaques-i-la-caixa": {
+    "Dues plaques i la caixa": "Two plates and the crate",
+    "La porta vol les dues plaques.": "The door wants both plates."
+  },
+  "860-l-esglao-i-les-barres": {
+    "L'esglaó i les barres": "The step and the bars",
+    "Una per sota, penjada; l'altra pel sostre.": "One below, hanging; the other along the ceiling."
+  },
+  "870-el-fusible-del-fons": {
+    "El fusible del fons": "The fuse at the bottom",
+    "El raig de la sortida només s'apaga amb el fusible del fons del dipòsit.": "The exit beam only goes off with the fuse at the bottom of the tank."
+  },
+  "875-ascensor": {
+    "Ascensor": "Lift"
+  },
+  "880-el-tub-i-el-fusible": {
+    "El tub i el fusible": "The tube and the fuse",
+    "Una pel tub, l'altra pel sostre. I la porta, amb les dues plaques.": "One through the tube, the other along the ceiling. And the door, with both plates."
+  },
+  "890-l-escut-del-carril": {
+    "L'escut del carril": "The rail shield",
+    "El raig no passa la plataforma.": "The beam doesn't go through the platform."
+  },
+  "900-l-ultima-porta": {
+    "L'última porta": "The last door",
+    "L'última porta. Les dues plaques, i res més.": "The last door. Both plates, and nothing else."
+  },
+  "905-comporta": {
+    "Comporta": "Floodgate"
+  },
+  "910-la-llavor": {
+    "La llavor": "The seed",
+    "A fora. Sense gravetat.": "Outside. No gravity."
   }
 }

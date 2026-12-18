@@ -1,0 +1,55 @@
+{
+  "nom": "Al dipòsit",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "dreta"
+    ],
+    [
+      "dreta",
+      "avall"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [],
+  "frases": [
+    "L'Iri ha anat a parar al dipòsit.",
+    "La resclosa és a terra, i l'aigua la tapa."
+  ],
+  "nota": "L'Iri és al dipòsit, nedant; l'única resclosa és a terra, i l'aigua la tapa avall i a l'esquerra: només s'obre amb la gravetat a la dreta. La Vet, amunt (15,11), i pel sostre fins a la palanca (14,1): a la dreta. L'aigua se'n va a la paret de la dreta; l'Iri surt per la resclosa i cau pel passadís de sota fins a la Vet. La Vet, avall (15,6). La porta de la sortida, amb la placa de terra: una s'hi queda, l'altra entra a la porta i l'aguanta, i fora juntes.",
+  "valoracio": {
+    "dificultat": 4,
+    "punts": "3 palanques + l'aigua (a la dreta, per obrir la resclosa) + placa (l'altra fa de pes) + truc de la porta = 6"
+  },
+  "aigua": {
+    "de": [
+      5,
+      4
+    ],
+    "a": [
+      10,
+      9
+    ],
+    "gruix": 3
+  },
+  "mapa": [
+    "#################",
+    "#.D...........g.#",
+    "#.D.............#",
+    "#.D.########....#",
+    "#.D.#......#....#",
+    "#.D.#......#....#",
+    "#.D.#......#...g#",
+    "#.D.#......#....#",
+    "#.D.#......#....#",
+    "#.D.#I.....#....#",
+    "#.D.###R####....#",
+    "X.Dp...........gS",
+    "#################"
+  ]
+}

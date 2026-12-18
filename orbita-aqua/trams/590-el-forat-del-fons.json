@@ -1,0 +1,58 @@
+{
+  "nom": "El forat del fons",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "esquerra",
+      "avall"
+    ],
+    [
+      "avall",
+      "esquerra"
+    ]
+  ],
+  "finestres": [
+    [
+      1,
+      2,
+      2,
+      3
+    ]
+  ],
+  "frases": [
+    "El dipòsit no té cap altra sortida que el forat del fons."
+  ],
+  "nota": "S'entra al dipòsit per la resclosa de la dreta; no n'hi ha cap altra. La boca del tub és al fons, sota l'aigua: avall no s'hi arriba. A l'esquerra (8,7), l'aigua va a la paret i qui neda queda just a la columna del forat: nedant avall, el tub se l'endú i la treu a dalt de tot, a l'esquerra. Amb la gravetat a l'esquerra cau a la paret, i el sortint no la deixa baixar: avall (1,6), i fins a la sortida.",
+  "valoracio": {
+    "dificultat": 3,
+    "punts": "2 palanques + aigua + tub + clau (nedar fins al forat del fons) = 5"
+  },
+  "aigua": {
+    "de": [
+      5,
+      4
+    ],
+    "a": [
+      10,
+      11
+    ],
+    "gruix": 4
+  },
+  "mapa": [
+    "################",
+    "#...########...#",
+    "#...u#######...#",
+    "#...########...#",
+    "#...#......#...#",
+    "#...#......#...#",
+    "#g..#......#...#",
+    "#...#...g..RH..#",
+    "###.#......#H..#",
+    "#...#......#H..#",
+    "#...#......#H..#",
+    "#...#......#H..#",
+    "X...###U####H..S",
+    "################"
+  ]
+}

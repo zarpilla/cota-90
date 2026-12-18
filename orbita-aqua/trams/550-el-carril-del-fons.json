@@ -1,0 +1,62 @@
+{
+  "nom": "El carril del fons",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "dreta",
+      "amunt"
+    ],
+    [
+      "avall",
+      "dreta"
+    ],
+    [
+      "amunt",
+      "avall"
+    ]
+  ],
+  "finestres": [
+    [
+      13,
+      2,
+      2,
+      3
+    ]
+  ],
+  "frases": [
+    "La placa de la porta és al fons del dipòsit."
+  ],
+  "nota": "La placa de la porta de fora és al fons del dipòsit, al final del carril: només la hi porta la plataforma, amb la gravetat a la dreta. El raig del sostre (columna 10) només l'apaga l'aigua, a la dreta o amunt, i la resclosa de sortida només s'obre amunt. Avall, a la dreta (6,7): la plataforma va a la placa; nedant amunt fins a (8,3), amunt, i nedant fins a la resclosa. A fora, avall (14,7), i per la porta. Si se surt sense la plataforma a la placa, ja no hi ha tornada.",
+  "valoracio": {
+    "dificultat": 4,
+    "punts": "3 palanques + plataforma de carril + aigua + trampa (sortir sense la placa) = 6"
+  },
+  "aigua": {
+    "de": [
+      4,
+      2
+    ],
+    "a": [
+      11,
+      11
+    ],
+    "gruix": 5
+  },
+  "mapa": [
+    "#################",
+    "#..#######v##...#",
+    "#..#........#...#",
+    "#..#....g...#...#",
+    "#..#........#...#",
+    "#..#........#...#",
+    "#.HR........#####",
+    "#.H#..g.....R.g.#",
+    "#.H#........#..D#",
+    "#.H#........#..D#",
+    "#.H#........#..D#",
+    "#.H#m------p#..D#",
+    "S.H##########..DX",
+    "#################"
+  ]
+}

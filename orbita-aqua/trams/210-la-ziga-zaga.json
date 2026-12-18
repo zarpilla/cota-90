@@ -52,6 +52,7 @@
     "####################"
   ],
   "valoracio": {
-    "dificultat": 3
+    "dificultat": 2,
+    "punts": "amunt/avall (repetit, compta un cop) + caixa = 3"
   }
 }

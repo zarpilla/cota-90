@@ -1,0 +1,43 @@
+{
+  "nom": "La paret",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "dreta"
+    ],
+    [
+      "avall",
+      "dreta"
+    ]
+  ],
+  "finestres": [
+    [
+      3,
+      2,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "I si la paret fos el terra?"
+  ],
+  "nota": "Una paret al mig que no se salta. Amb la gravetat cap a la dreta, tot cau cap a la paret i s'hi camina per damunt fins al forat de dalt: d'allà es cau fins a l'altra banda. La caixa és al prestatge: cap a la dreta cau fins a la paret, i s'ha d'empènyer paret amunt fins al forat, per on cau a l'altra banda i s'atura al sortint. Avall, cau al costat de la placa, i s'hi empeny.",
+  "valoracio": {
+    "dificultat": 3,
+    "punts": "2 palanques + caixa + clau (caminar per la paret) + clau (la caixa, paret amunt fins al forat) = 5"
+  },
+  "mapa": [
+    "######################",
+    "#...............#...D#",
+    "#..........#........D#",
+    "#..........#........D#",
+    "#.....b....#........D#",
+    "#.....#....#.......gD#",
+    "#..........#........D#",
+    "#..........#........D#",
+    "S..g.......#......p.DX",
+    "######################"
+  ]
+}

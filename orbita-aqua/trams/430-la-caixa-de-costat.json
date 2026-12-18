@@ -1,0 +1,47 @@
+{
+  "nom": "La caixa de costat",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "avall"
+    ],
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "dreta"
+    ]
+  ],
+  "finestres": [
+    [
+      4,
+      2,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "El raig no té fusible. Però la caixa li fa d'escut."
+  ],
+  "nota": "El raig baixa del sostre. Amb la gravetat cap a la dreta, la caixa corre fins al sortint de la paret i el tapa, però només si va a l'altura del sortint: s'ha de pujar al sostre, empènyer-la per sobre del prestatge i deixar-la-hi caure. Elles han de ser a terra, sota el prestatge: cauen a la dreta per sota de la caixa.",
+  "valoracio": {
+    "dificultat": 4,
+    "punts": "3 palanques + caixa + clau (altura del sortint) + on han de ser elles = 6"
+  },
+  "mapa": [
+    "##############v######",
+    "#..g................#",
+    "#...................#",
+    "#...................#",
+    "#..............#....#",
+    "#.......#####.......#",
+    "#...................#",
+    "#...................#",
+    "S..g..b....g........X",
+    "#####################"
+  ]
+}

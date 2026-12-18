@@ -1,0 +1,59 @@
+{
+  "nom": "El fusible i el tub",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "avall"
+    ],
+    [
+      "dreta",
+      "amunt"
+    ],
+    [
+      "avall",
+      "dreta"
+    ]
+  ],
+  "finestres": [
+    [
+      12,
+      4,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "El tub surt davant del raig."
+  ],
+  "nota": "El tub és l'únic pas a l'altra banda, i la boca de sortida tira just cap al raig (columna 6). El fusible que l'alimenta és a la paret de la dreta: a la dreta (11,10), la Vet el treu; amunt (17,3), pel sostre fins al tub. A l'altra banda cauen al sostre: avall (4,1), i el fusible a la caixa de la porta.",
+  "valoracio": {
+    "dificultat": 4,
+    "punts": "3 palanques + fusible + tub + ordre (el fusible abans del tub) = 6"
+  },
+  "mapa": [
+    "######v############",
+    "#.D.g...#####U#####",
+    "#.D.....#.........#",
+    "#.D.....#........g#",
+    "#.D.....#.........#",
+    "#.D.....u#.......Q#",
+    "#.D.....#.........#",
+    "#.D.....#.........#",
+    "#.D.....#.........#",
+    "#.D.....#.........#",
+    "X.D.q...#..g......S",
+    "###################"
+  ],
+  "fusibles": [
+    {
+      "raigs": [
+        0
+      ]
+    },
+    {
+      "obre": true
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "nom": "Tres palanques",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "esquerra",
+      "avall"
+    ],
+    [
+      "amunt",
+      "esquerra"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      11,
+      2,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "La caixa ha de passar pel forat de dalt."
+  ],
+  "nota": "La placa és a l'altra banda de la paret. Amunt, la caixa puja al sostre; cap a l'esquerra, passa pel forat de dalt amb elles i s'atura a la porta; avall, cau a la placa. Al sostre, la caixa s'ha d'empènyer cap a l'esquerra, més enllà de la palanca: si no, en girar la gravetat cap a l'esquerra, la caixa els cau a sobre.",
+  "valoracio": {
+    "dificultat": 3,
+    "punts": "3 palanques + caixa + trampa (si no passa la palanca, els cau a sobre) = 5"
+  },
+  "mapa": [
+    "####################",
+    "#D.g........g......#",
+    "#D......#..........#",
+    "#D......#..........#",
+    "#D......#..........#",
+    "#D......#..........#",
+    "#D......#..........#",
+    "#D......#..........#",
+    "XDp.....#......bg..S",
+    "####################"
+  ]
+}

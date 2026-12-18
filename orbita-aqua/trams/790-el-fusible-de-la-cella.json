@@ -1,0 +1,50 @@
+{
+  "nom": "El fusible de la cel·la",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "avall"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [],
+  "frases": [
+    "El raig tanca la cel·la, i el fusible del sostre l'alimenta."
+  ],
+  "nota": "L'Iri és a la cel·la de dalt, amb dues palanques, una a terra i una al sostre; la boca de la cel·la la talla un raig, que alimenta el fusible del sostre. La porta de la sortida s'obre amb el fusible a la caixa de terra. Al sostre, entre la Vet i el fusible, un tros de paret de dues: amb la caixa. La Vet empeny la caixa fins arran de la columna de la paret (10); l'Iri gira amunt (3,4): la caixa cau al costat de la paret, i la Vet hi puja i passa. Treu el fusible: el raig s'apaga. L'Iri, avall (2,1); la Vet posa el fusible a la caixa de terra (14,12): la porta s'obre. L'Iri surt de la cel·la, i fora juntes.",
+  "valoracio": {
+    "dificultat": 4,
+    "punts": "2 palanques + caixa (a la paret del sostre) + fusible (treure'l i posar-lo) + l'altra (gira per la Vet) + clau (la columna de la caixa) = 6"
+  },
+  "mapa": [
+    "##################",
+    "#.g..#.Q.#.......#",
+    "#....#...#.......#",
+    "#................#",
+    "#I.g.............#",
+    "#####^...........#",
+    "#D...............#",
+    "#D...............#",
+    "#D...............#",
+    "#D...............#",
+    "#D...............#",
+    "#D...............#",
+    "XD...........bq..S",
+    "##################"
+  ],
+  "fusibles": [
+    {
+      "raigs": [
+        0
+      ]
+    },
+    {
+      "obre": true
+    }
+  ]
+}

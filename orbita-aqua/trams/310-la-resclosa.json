@@ -1,0 +1,33 @@
+{
+  "nom": "La resclosa",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [],
+  "finestres": [
+    [
+      2,
+      2,
+      3,
+      2
+    ]
+  ],
+  "frases": [
+    "Vet! Per aquí. Jo passo per dalt."
+  ],
+  "nota": "Arriba l'Iri, per la resclosa d'aire de la dreta. Penjada de les barres, passa per sobre de la porta; a l'altra banda, la placa obre la porta a la Vet. Sense gravetat girada: és la presentació. Tab per canviar.",
+  "valoracio": {
+    "dificultat": 1,
+    "punts": "barres + l'altra (placa) = 2"
+  },
+  "mapa": [
+    "#################",
+    "#...............#",
+    "#....========...#",
+    "#..............I#",
+    "#.......D...#####",
+    "#.......D.......#",
+    "#.......D.......#",
+    "X...p...D.......S",
+    "#################"
+  ]
+}

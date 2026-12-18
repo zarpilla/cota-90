@@ -58,6 +58,7 @@
     "###################"
   ],
   "valoracio": {
-    "dificultat": 2
+    "dificultat": 1,
+    "punts": "caixa + plataforma = 2"
   }
 }

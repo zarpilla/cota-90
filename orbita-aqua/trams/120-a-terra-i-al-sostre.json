@@ -44,6 +44,7 @@
   ],
   "nota": "Una caixa a la placa de sota el voladís, que la hi aguanta quan la gravetat va amunt, i l'altra sota la placa del sostre. Es passa la porta pel sostre.",
   "valoracio": {
-    "dificultat": 3
+    "dificultat": 3,
+    "punts": "2 palanques + 2 caixes + on s'aguanten (voladís) = 5"
   }
 }

@@ -1,0 +1,43 @@
+{
+  "nom": "El carril",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "dreta",
+      "avall"
+    ],
+    [
+      "avall",
+      "dreta"
+    ]
+  ],
+  "finestres": [
+    [
+      5,
+      3,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "Aquesta plataforma només va pel carril. I on la deixes, s'hi queda."
+  ],
+  "nota": "La plataforma de carril cau cap on mana la gravetat, però només al llarg del carril; si la gravetat va de través, no es mou. La placa és a l'aire, al final del carril: amb la gravetat cap a la dreta, la plataforma hi arriba, i quan torna avall s'hi queda. Elles cauen a la dreta, s'enfilen per damunt de la paret de baix i ja són a l'altra banda de la trapa, oberta.",
+  "valoracio": {
+    "dificultat": 2,
+    "punts": "2 palanques + plataforma de carril = 3"
+  },
+  "mapa": [
+    "###################",
+    "#.................#",
+    "#.m---------p....g#",
+    "#.................#",
+    "#...........#DDDD##",
+    "#..........#......#",
+    "#..........#......#",
+    "#..........#......#",
+    "S...g......#......X",
+    "###################"
+  ]
+}

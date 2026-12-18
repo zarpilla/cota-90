@@ -1,0 +1,44 @@
+{
+  "nom": "La caixa pel tub",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "avall"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      1,
+      3,
+      2,
+      3
+    ]
+  ],
+  "frases": [
+    "La placa és en una cambra tancada. Només s'hi arriba pel tub."
+  ],
+  "nota": "La placa de la porta és en una cambra tancada, sota la boca de sortida del tub. La boca d'entrada és al sostre: la caixa s'ha d'empènyer fins a sota (columna 12), i amunt (11,9) hi cau; surt a la cambra, i avall (14,2) cau a la placa. Qui cau pel tub queda tancada a la cambra.",
+  "valoracio": {
+    "dificultat": 4,
+    "punts": "2 palanques + caixa + tub + clau (la caixa, sota la boca) + trampa (caure pel tub) = 6"
+  },
+  "mapa": [
+    "#################",
+    "#...D##u####U####",
+    "#...D##.##....g.#",
+    "#...D##p##......#",
+    "#...D#####......#",
+    "#...D...........#",
+    "#...D...........#",
+    "#...D...........#",
+    "#...D...........#",
+    "X...D......g..b.S",
+    "#################"
+  ]
+}

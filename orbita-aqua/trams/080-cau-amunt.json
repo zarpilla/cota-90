@@ -39,6 +39,7 @@
     "##################"
   ],
   "valoracio": {
-    "dificultat": 2
+    "dificultat": 1,
+    "punts": "palanca + plataforma = 2"
   }
 }

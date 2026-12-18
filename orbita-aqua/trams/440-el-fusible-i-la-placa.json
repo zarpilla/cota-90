@@ -1,0 +1,57 @@
+{
+  "nom": "El fusible i la placa",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "esquerra"
+    ],
+    [
+      "esquerra",
+      "avall"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      10,
+      2,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "La porta vol el fusible i la placa. Totes dues coses."
+  ],
+  "nota": "El fusible apaga el raig quan surt, i obre la porta quan entra a la caixa del sostre; però la porta també vol la placa, que és a la paret, a tocar. Amb la gravetat cap a l'esquerra, una a la placa; l'altra cau dins de la porta, a dalt, i l'aguanta; la de la placa passa per baix fins al racó de darrere la porta, on hi ha la palanca per tornar-la avall.",
+  "valoracio": {
+    "dificultat": 4,
+    "punts": "3 palanques + fusible + l'altra (porta) + porta i placa alhora = 6"
+  },
+  "mapa": [
+    "#######################",
+    "####.g..q.............#",
+    "####p.................#",
+    "####..................#",
+    "###D..................#",
+    "##.D..................#",
+    "##gD..................#",
+    "##.D..................#",
+    "X..D.............Q.g..S",
+    "############^##########"
+  ],
+  "fusibles": [
+    {
+      "obre": true
+    },
+    {
+      "raigs": [
+        0
+      ]
+    }
+  ]
+}

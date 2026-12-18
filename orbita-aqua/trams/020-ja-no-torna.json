@@ -27,6 +27,7 @@
     "###############"
   ],
   "valoracio": {
-    "dificultat": 1
+    "dificultat": 1,
+    "punts": "plataforma = 1"
   }
 }

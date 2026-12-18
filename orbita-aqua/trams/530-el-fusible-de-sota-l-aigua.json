@@ -1,0 +1,72 @@
+{
+  "nom": "El fusible de sota l'aigua",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "esquerra",
+      "avall"
+    ],
+    [
+      "dreta",
+      "esquerra"
+    ],
+    [
+      "avall",
+      "dreta"
+    ]
+  ],
+  "finestres": [
+    [
+      8,
+      1,
+      3,
+      1
+    ]
+  ],
+  "frases": [
+    "El fusible és al fons. I nedant no s'hi arriba."
+  ],
+  "nota": "El fusible és al fons del dipòsit: avall, nedant no s'hi arriba. S'entra a la dreta, per la resclosa de baix. A l'esquerra (9,6), l'aigua va a la paret i el fusible queda a l'altura de qui neda: la Vet el treu, i el raig de la columna 11 s'apaga. Avall (8,4), nedant fins a la resclosa de la dreta, i el fusible a la caixa de la porta.",
+  "valoracio": {
+    "dificultat": 4,
+    "punts": "3 palanques + aigua + fusible + on girar (posicions) = 6"
+  },
+  "aigua": {
+    "de": [
+      6,
+      4
+    ],
+    "a": [
+      11,
+      12
+    ],
+    "gruix": 3
+  },
+  "mapa": [
+    "##################",
+    "#...............D#",
+    "#...............D#",
+    "#....######v#...D#",
+    "#....#..g...#...D#",
+    "#....#......#...D#",
+    "#....#...g..#...D#",
+    "#....#......#...D#",
+    "#....#......#...D#",
+    "#....#......R...D#",
+    "#....#......##..D#",
+    "#....#......#...D#",
+    "S.g..R..Q...#..qDX",
+    "##################"
+  ],
+  "fusibles": [
+    {
+      "raigs": [
+        0
+      ]
+    },
+    {
+      "obre": true
+    }
+  ]
+}

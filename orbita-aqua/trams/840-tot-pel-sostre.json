@@ -1,0 +1,46 @@
+{
+  "nom": "Tot pel sostre",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "amunt",
+      "avall"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [],
+  "frases": [
+    "El raig talla la sala, i el fusible és al sostre del racó."
+  ],
+  "nota": "La placa de la porta és a la cambra tancada de dalt, sota la sortida del tub; l'entrada del tub és al sostre (columna 8). Un raig de dalt a baix (columna 6) talla la sala, i el seu fusible és al sostre de l'entrada. Amunt (2,11), el fusible (1,1): el raig s'apaga. Pel sostre fins a la palanca (11,1): avall. La caixa, fins a sota la boca (columna 8); amunt (2,11), i la caixa passa a la cambra. Pel sostre, avall (11,1): la caixa cau a la placa, i la porta s'obre.",
+  "valoracio": {
+    "dificultat": 5,
+    "punts": "2 palanques + fusible + caixa + tub + clau (la columna de la boca) + ordre (primer el fusible, que la caixa no passa el raig) = 7"
+  },
+  "mapa": [
+    "######v#U#####u##",
+    "#Q.........g.#..#",
+    "#............#..#",
+    "#............#p.#",
+    "#............####",
+    "#............D..#",
+    "#............D..#",
+    "#............D..#",
+    "#............D..#",
+    "#............D..#",
+    "#............D..#",
+    "S.g.b........D..X",
+    "#################"
+  ],
+  "fusibles": [
+    {
+      "raigs": [
+        0
+      ]
+    }
+  ]
+}

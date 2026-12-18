@@ -1,105 +1,171 @@
 /**
- * La portada, tecles, anar enrere i avisos. `?qui=iri`, per jugar-la amb l'Iri; `?tram=3`, per començar per un puzle sense passar per la portada.
+ * La portada, tecles, anar enrere i avisos. `?tram=3`, per començar per un puzle sense passar per la portada. Les tecles i els botons tàctils
+ * són els comuns amb la 90 (../src/control.ts): fletxes o WASD, Espai, E o Enter, Tab (l'altra), Z, R, M; a més, V (el mapa) i Esc.
  * Es desa el tram on s'és i el més llunyà on s'ha arribat (Continua i Sales).
  * Anar enrere (Z): es desa abans de cada cosa que no es desfà caminant i, si no, cada cop que és a un lloc nou. R: torna a començar el tram.
  */
 import { Mon, type Dades, type Estat } from './mon.ts';
 import { Vista } from './vista.ts';
-import { So } from '@resclosa/comu.ts';
+import { So, TECLES, accioDe, botoTactil, hiHaNova, mouMenu, preparaMobil, recarrega, statsFeta, statsJoc, statsJuga, statsSala, tactil, veDeRecarrega, versioJoc, vigila, type Accio } from '@resclosa/comu.ts';
 import { fesPla } from './estacio/pla.ts';
 import { ALTRE, T as TX, canviaIdioma, omple, posaText, posaTextos, tramEn } from './text.ts';
 
-const $ = (id: string) => document.getElementById(id)!, par = new URLSearchParams(location.search), qui = par.get('qui') === 'iri' ? 'iri' : 'vet', NOM = qui === 'iri' ? 'Iri' : 'Vet';
+const $ = (id: string) => document.getElementById(id)!, par = new URLSearchParams(location.search), NOM = (q: 'vet' | 'iri') => (q === 'iri' ? 'Iri' : 'Vet');
 const PROTO = par.has('prototip'), fitxers = (PROTO ? import.meta.glob('../trams/prototip/*.json', { eager: true, import: 'default' }) : import.meta.glob('../trams/*.json', { eager: true, import: 'default' })) as Record<string, Dades>;
-posaTextos();
-const m = new Mon(Object.entries(fitxers).sort(([a], [b]) => a.localeCompare(b)).map(([f, d]) => tramEn(f.replace(/^.*\/|\.json$/g, ''), d))), so = new So('orbita.so', ['pas_pedra_0', 'pas_pedra_1', 'pas_pedra_2', 'pas_pedra_3', 'salt', 'enfila', 'terra', 'terra_fort', 'palanca', 'gravetat', 'cop_metall', 'cop_pedra', 'surt', 'xap', 'reixa', 'aigua_bucle', 'arrossega_metall_bucle']), vista = new Vista(), PUZLES = m.trams.filter((T) => T.num).length;
+posaTextos(); statsJoc('orbital-aqua'); versioJoc('orbital-aqua');      // (les estadístiques i l'avís de versió nova, comuns amb la 90)
+const IDS = Object.keys(fitxers).sort((a, b) => a.localeCompare(b)).map((f) => f.replace(/^.*\/|\.json$/g, ''));      // (el nom del fitxer de cada tram: no canvia si se n'hi afegeixen)
+const m = new Mon(Object.entries(fitxers).sort(([a], [b]) => a.localeCompare(b)).map(([f, d]) => tramEn(f.replace(/^.*\/|\.json$/g, ''), d))), so = new So('orbita.so', ['pas_pedra_0', 'pas_pedra_1', 'pas_pedra_2', 'pas_pedra_3', 'salt', 'enfila', 'terra', 'terra_fort', 'palanca', 'gravetat', 'cop_metall', 'cop_pedra', 'surt', 'xap', 'reixa', 'canvi', 'enrere_bucle', 'aigua_bucle', 'arrossega_metall_bucle']), vista = new Vista(), PUZLES = m.trams.filter((T) => T.num).length;
 type Desat = { e: Estat; cami: number };
 let enPortada = true, enrere: Desat[] = [], inici!: Desat, estable!: Desat, acabat = false, rellotge = 0, ultim = { x: 0, y: 0, t: 0 }, vist = -1; const cami: { x: number; y: number }[] = [];
 const desat = (): Desat => ({ e: m.copia(), cami: cami.length });
 function desa(d: Desat): void { if (enrere[enrere.length - 1] === d) return; enrere.push(d); if (enrere.length > 400) enrere.shift(); ultim = { x: d.e.jo.x, y: d.e.jo.y, t: rellotge }; }
 function recupera(d: Desat): void { m.posa(d.e); cami.length = Math.min(cami.length, d.cami); estable = d; acabat = false; vista.mapa = false; avis(''); vista.posa(); ultim = { x: m.e.jo.x, y: m.e.jo.y, t: rellotge }; titol(); }
-function desfes(): void { const d = enrere.pop(); recupera(d && d.e.t === m.e.t ? d : inici); }
+function desfes(): void { partida.enreres++; enrereFins = rellotge + 0.3;      // (la vora blava i el so, com a la 90: un moment a cada pas, i seguit si es manté la Z)
+  const d = enrere.pop(); recupera(d && d.e.t === m.e.t ? d : inici); }
 function tornaTram(): void { if (acabat) obre(0); else { enrere = []; recupera(inici); } }
-function obre(i: number): void { m.comenca(i); guarda(); enrere = []; cami.length = 0; inici = estable = desat(); vist = -1; acabat = false; avis(''); vista.posa(); vista.sala = 3.5; titol(); }
+function obre(i: number): void { $('fi').hidden = true; m.comenca(i); guarda(); enrere = []; cami.length = 0; inici = estable = desat(); vist = -1; acabat = false; avis(''); vista.posa(); vista.sala = 3.5; titol(); }
 
-let fraseT = 0;
-function frase(t: string): void { const e = $('frase'); e.innerHTML = `<b>${NOM}</b> ${t}`; e.classList.add('si'); clearTimeout(fraseT); fraseT = window.setTimeout(() => e.classList.remove('si'), 4500); }
+let fraseT = 0, pistaDe = -1, enrereFins = 0;
+function frase(t: string): void { const e = $('frase'), b = document.createElement('b'); b.textContent = NOM(m.e.jo.qui); b.className = m.e.jo.qui; e.replaceChildren(b, ' ' + t);      // (el color del nom, comú amb la 90)
+  e.classList.add('si'); document.body.classList.add('parlen'); clearTimeout(fraseT); fraseT = window.setTimeout(() => { e.classList.remove('si'); document.body.classList.remove('parlen'); }, 4500); }      // (mentre parlen, la barra d'ajuda s'amaga, com a la 90)
 function avis(t: string): void { $('avis').textContent = t; $('avis').classList.toggle('si', !!t); }
-function titol(): void { const T = m.trams[m.e.t]; $('nom').textContent = T.num ? `${omple(TX.tram, { n: T.num, m: PUZLES })} · ${T.d.nom}` : T.d.nom; if (!enPortada && vist < m.e.t) { vist = m.e.t; if (T.d.frases?.[0]) frase(T.d.frases[0]); } so.posaMusica(T.d.musica); }
+function titol(): void { const T = m.trams[m.e.t]; if (pistaDe !== m.e.t) { pistaDe = m.e.t; posaPistes(); } $('nom').textContent = T.num ? `${omple(TX.tram, { n: T.num, m: PUZLES })} · ${T.d.nom}` : T.d.nom; if (!enPortada && vist < m.e.t) { vist = m.e.t; if (T.d.frases?.[0]) frase(T.d.frases[0]); } so.posaMusica(T.d.musica); }
 
-const premudes = new Set<string>(); let salta = false, usa = false;
+const premudes = new Set<Accio>(); let salta = false, usa = false, canvia = false;
+/** Una acció comuna (de tecla o de botó tàctil). Les fletxes es mantenen premudes; la resta, un cop. Z es pot mantenir (es va repetint). */
+function prem(a: Accio, repeteix = false): void {
+  if (a === 'esq' || a === 'dre' || a === 'amunt' || a === 'avall') { premudes.add(a); return; }
+  if (a === 'so') { if (!repeteix) { so.alterna(); posaSo(); } return; }
+  if (enPortada) return;
+  if (a === 'enr') desfes(); else if (repeteix) return; else if (a === 'salt') salta = true; else if (a === 'usa') usa = true; else if (a === 'canvia') canvia = true; else if (a === 'torna') tornaTram();
+}
 addEventListener('keydown', (ev) => {
-  so.desperta(); const k = ev.key.length === 1 ? ev.key.toLowerCase() : ev.key;
-  if (enPortada) { if (k === 'Escape' && !$('sales').hidden) tancaSales(); return; }
-  if (k === 'Escape') { mostraPortada(); return; }
-  if (k.startsWith('Arrow')) { ev.preventDefault(); premudes.add(k); }
-  else if (k === ' ') { ev.preventDefault(); if (!ev.repeat) salta = true; }
-  else if (k === 'Enter') { ev.preventDefault(); if (!ev.repeat) usa = true; }
-  else if (ev.repeat && k !== 'z') return;
-  else if (k === 'e') usa = true;
-  else if (k === 'z' || k === 'Backspace') desfes();
-  else if (k === 'r') tornaTram();
-  else if (k === 'v') { if (vista.mapa) vista.mapa = false; else if (vista.salaFixa || !vista.salaGran()) { vista.salaFixa = false; vista.mapa = true; } else vista.salaFixa = true; }      // (V: la sala sencera, si no hi cap; després, l'estació; i torna)
-  else if (k === 'n') obre(Math.min(m.trams.length - 1, m.e.t + 1)); else if (k === 'p') obre(Math.max(0, m.e.t - 1));
-  else if (k === 'm') { so.alterna(); posaSo(); }
+  so.desperta();
+  if (enPortada) { if (ev.code === 'Escape' && !$('sales').hidden) tancaSales(); else if (ev.code === 'KeyM' && !ev.repeat) prem('so'); else mouMenu(ev, $(!$('sales').hidden ? 'sales' : 'menu')); return; }
+  if (ev.code === 'Escape') { surt(); return; }
+  if (!$('fi').hidden) { if (accioDe(ev) !== 'so' && mouMenu(ev, $('fi'))) return; }      // (al final: les fletxes van pels botons)
+  if (ev.target instanceof HTMLButtonElement && (ev.code === 'Enter' || ev.code === 'NumpadEnter' || ev.code === 'Space')) return;      // (un botó enfocat: és per al botó)
+  const a = accioDe(ev); if (a) { ev.preventDefault(); prem(a, ev.repeat); return; }
+  if (ev.repeat || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  if (ev.code === 'KeyV') { if (vista.mapa) vista.mapa = false; else if (vista.salaFixa || !vista.salaGran()) { vista.salaFixa = false; vista.mapa = true; } else vista.salaFixa = true; }      // (V: la sala sencera, si no hi cap; després, l'estació; i torna)
+  else if (import.meta.env.DEV && ev.code === 'KeyN') obre(Math.min(m.trams.length - 1, m.e.t + 1)); else if (import.meta.env.DEV && ev.code === 'KeyP') obre(Math.max(0, m.e.t - 1));      // (només per provar)
 });
-addEventListener('keyup', (ev) => premudes.delete(ev.key)); addEventListener('blur', () => premudes.clear()); posaSo();
-function direccio(): { dx: number; dy: number } { const n = (k: string) => (premudes.has(k) ? 1 : 0); return { dx: n('ArrowRight') - n('ArrowLeft'), dy: n('ArrowUp') - n('ArrowDown') }; }
+addEventListener('keyup', (ev) => { const a = TECLES[ev.code]; if (a) premudes.delete(a); }); addEventListener('blur', () => premudes.clear()); posaSo();
+addEventListener('contextmenu', (ev) => ev.preventDefault()); addEventListener('pointerdown', () => so.desperta()); document.addEventListener('visibilitychange', () => so.dorm(document.hidden));      // (com a la 90)
+// els botons tàctils (només es veuen amb el dit): els mateixos que a la 90, amb ↑ i ↓ per les parets
+for (const [id, a] of [['t-esq', 'esq'], ['t-dre', 'dre'], ['t-amunt', 'amunt'], ['t-avall', 'avall'], ['t-salt', 'salt'], ['t-usa', 'usa'], ['t-canvia', 'canvia']] as const) botoTactil($(id), () => { so.desperta(); prem(a); }, () => premudes.delete(a));
+preparaMobil();
+function direccio(): { dx: number; dy: number } { const n = (k: Accio) => (premudes.has(k) ? 1 : 0); return { dx: n('dre') - n('esq'), dy: n('amunt') - n('avall') }; }
 
 function passa(): void {
   for (const f of m.fets.splice(0)) {
     vista.fet(f); if (['palanca', 'empeny', 'porta', 'despren', 'ascensor', 'aigua'].includes(f.que)) so.anima();      // (la sala es mou: el tema entra)
-    if (f.que === 'palanca') { desa(estable); so.toca('palanca'); so.toca('gravetat', 0.8); } else if (f.que === 'salt') so.toca('salt', 0.6); else if (f.que === 'terra') so.toca('terra', Math.min(0.8, 0.2 + f.f * 0.06)); else if (f.que === 'terraFort') so.toca('terra_fort', 0.8); else if (f.que === 'enfila') so.toca('enfila', 0.6); else if (f.que === 'xap') so.toca('xap', 0.7);
-    else if (f.que === 'aigua') { so.toca('xap'); so.toca('terra_fort', 0.7); } else if (f.que === 'cop') so.toca('cop_metall', Math.min(0.9, 0.2 + f.f * 0.05)); else if (f.que === 'despren') { desa(estable); so.toca('cop_metall', 0.5); } else if (f.que === 'porta') so.toca('reixa', 0.7); else if (f.que === 'ascensor') so.toca('reixa', 0.5);
-    else if (f.que === 'tram') { vista.sala = 3.5; so.toca('reixa', 0.4); enrere = []; inici = estable = desat(); titol(); guarda(); }
-    else if (f.que === 'caixa') { avis(TX.caixa); setTimeout(() => { if (m.e.jo.manera === 'fora') recupera(estable); }, 2200); }      // (la caixa li acaba de caure al cap: que es vegi)
-    else if (f.que === 'raig') { so.toca('cop_metall', 0.9); avis(TX.raig); setTimeout(() => { if (m.e.jo.manera === 'fora') recupera(estable); }, 1300); }
-    else if (f.que === 'fora') { avis(TX.fora); setTimeout(() => { if (m.e.jo.manera === 'fora') recupera(estable); }, 1300); }
-    else if (f.que === 'fi' && !acabat) { acabat = true; so.toca('surt'); vista.mapa = true; avis(omple(PROTO ? TX.fi_prototip : TX.fi, { n: PUZLES })); }
+    if (f.que === 'canvia') { so.toca('canvi', 0.3); frase(TX.ara); vista.haCanviat(); } else if (f.que === 'espera') { const a = m.e.altra; if (a) avis(TX.espera[a.qui]); setTimeout(() => avis(''), 2200); } else if (f.que === 'penja') so.toca('enfila', 0.45); else if (f.que === 'fusible') { desa(estable); so.toca('palanca', 0.7); }
+    else if (f.que === 'palanca') { desa(estable); so.toca('palanca'); so.toca('gravetat', 0.8); } else if (f.que === 'salt') so.toca('salt', 0.6); else if (f.que === 'terra') so.toca('terra', Math.min(0.8, 0.2 + f.f * 0.06)); else if (f.que === 'terraFort') so.toca('terra_fort', 0.8); else if (f.que === 'enfila') so.toca('enfila', 0.6); else if (f.que === 'xap') so.toca('xap', 0.7);
+    else if (f.que === 'aigua') { so.toca('xap'); so.toca('terra_fort', 0.7); } else if (f.que === 'cop') so.toca('cop_metall', Math.min(0.9, 0.2 + f.f * 0.05)); else if (f.que === 'despren') { desa(estable); so.toca('cop_metall', 0.5); } else if (f.que === 'porta') so.toca('reixa', 0.7); else if (f.que === 'ascensor') so.toca('reixa', 0.5); else if (f.que === 'tub') { so.toca('surt', 0.7); so.toca('cop_metall', 0.3); }
+    else if (f.que === 'tram') { vista.sala = 3.5; so.toca('reixa', 0.4); enrere = []; inici = estable = desat(); titol(); feta(m.e.t - 1); entra(m.e.t); guarda(); if (hiHaNova() && !PROTO) { recarrega(true); return; } }      // (versió nova: es recarrega aquí, entre sala i sala, i continua on era)
+    else if (f.que === 'caixa') { avis(TX.caixa); setTimeout(() => { if (m.fora()) recupera(estable); }, 2200); }      // (la caixa li acaba de caure al cap: que es vegi)
+    else if (f.que === 'raig') { so.toca('cop_metall', 0.9); avis(TX.raig); setTimeout(() => { if (m.fora()) recupera(estable); }, 1300); }
+    else if (f.que === 'fora') { avis(TX.fora); setTimeout(() => { if (m.fora()) recupera(estable); }, 1300); }
+    else if (f.que === 'fi' && !acabat) { feta(m.e.t); guarda(); acabat = true; so.toca('surt'); vista.mapa = true; acaba(); }
   }
 }
 
 const PAS = 1 / 120; let resta = 0, calma = 0;
 function juga(dt: number): void {
-  rellotge += dt; resta += dt;
-  while (resta >= PAS) { resta -= PAS; if (acabat || vista.mapa || enPortada) { salta = usa = false; m.pas(PAS, { dx: 0, dy: 0, salta: false, usa: false }); if (acabat) m.fets.length = 0; } else { m.pas(PAS, { ...direccio(), salta, usa }); salta = usa = false; } passa(); }
-  const j = m.e.jo, quiets = m.quiet() && (j.manera === 'terra' || j.manera === 'neda' || j.manera === 'flota' || j.manera === 'escala'); calma = quiets ? calma + dt : 0;
-  if (calma > 0.15 && Math.hypot(j.x - estable.e.jo.x, j.y - estable.e.jo.y) > 0.25) { const abans = estable; estable = desat(); if (JSON.stringify(abans.e.blocs.map((b) => b.c)) !== JSON.stringify(estable.e.blocs.map((b) => b.c))) desa(abans); else if (Math.hypot(j.x - ultim.x, j.y - ultim.y) > 2.2) desa(estable); }
+  rellotge += dt; resta += dt; if (!enPortada && !acabat) partida.segons += dt; document.body.classList.toggle('dues', !!m.e.altra);      // (dues: surt el botó de canviar)
+  while (resta >= PAS) { resta -= PAS; if (acabat || vista.mapa || enPortada) { salta = usa = canvia = false; m.pas(PAS, { dx: 0, dy: 0, salta: false, usa: false }); if (acabat) m.fets.length = 0; } else { m.pas(PAS, { ...direccio(), salta, usa, canvia }); salta = usa = canvia = false; } passa(); }
+  const j = m.e.jo, quiets = m.quiet() && (j.manera === 'terra' || j.manera === 'neda' || j.manera === 'flota' || j.manera === 'escala' || j.manera === 'penja'); calma = quiets ? calma + dt : 0;
+  if (calma > 0.15 && Math.hypot(j.x - estable.e.jo.x, j.y - estable.e.jo.y) > 0.25) { const abans = estable; estable = desat(); if (JSON.stringify(abans.e.blocs.map((b) => b.c)) !== JSON.stringify(estable.e.blocs.map((b) => b.c)) || abans.e.jo.qui !== estable.e.jo.qui) desa(abans); else if (Math.hypot(j.x - ultim.x, j.y - ultim.y) > 2.2) desa(estable); }
   const c = cami[cami.length - 1]; if (!acabat && j.manera !== 'fora' && (!c || Math.hypot(c.x - j.x, c.y - j.y) > 0.33)) cami.push({ x: j.x, y: j.y });
-  const emp = m.e.blocs.find((b) => b.emp && b.vp > 0.1); so.dura('arrossega_metall_bucle', emp ? 0.18 + emp.vp * 0.12 : 0, emp ? 0.75 + emp.vp * 0.18 : 1); so.passa(dt, false);      // (com a Resclosa 90)
-  so.dura('aigua_bucle', j.manera === 'neda' ? 0.3 : m.e.aigua.some((a) => Math.abs(a.v) > 1) ? 0.9 : 0);
-  const t = !acabat && !vista.mapa && m.aMa() && j.manera !== 'aire' ? TX.pista : ''; if ($('pista').textContent !== t) { $('pista').textContent = t; $('pista').classList.toggle('si', !!t); }
+  const emp = m.e.blocs.find((b) => b.emp && b.vp > 0.1); so.dura('arrossega_metall_bucle', emp ? 0.18 + emp.vp * 0.12 : 0, emp ? 0.75 + emp.vp * 0.18 : 1); const tornant = rellotge < enrereFins; $('enrere').style.opacity = tornant ? '1' : '0'; so.passa(dt, tornant);      // (com a Resclosa 90)
+  so.dura('aigua_bucle', m.cossos().some((q) => q.manera === 'neda') ? 0.3 : m.e.aigua.some((a) => Math.abs(a.v) > 1) ? 0.9 : 0);
+  const t = acabat || vista.mapa || j.manera === 'aire' ? '' : m.endollAMa() >= 0 ? (j.fus ? TX.pista_posa : TX.pista_treu) : m.aMa() ? TX.pista : ''; if ($('ma').textContent !== t) { $('ma').textContent = t; $('ma').classList.toggle('si', !!t); }
+  vigilaSortida();
   vista.frame(dt, cami);
 }
 
+// --- «Així, la sala ja no té solució»: ho mira un altre fil (src/sortida.ts) quan fa una estona que no es mou res, com a la 90 ---
+let sortida: Worker | null = null, demanada = 0, enCurs = false, mirat = '', perduda = false;
+/** El que importa de l'estat per saber si ha canviat (on són elles, les caixes, la gravetat, els fusibles, el que ha caigut). */
+function firma(): string { const e = m.e, r = (n: number) => Math.round(n * 2); return `${e.t}|${e.jo.qui}${r(e.jo.x)},${r(e.jo.y)}|${e.altra && !e.altra.amb ? `${r(e.altra.x)},${r(e.altra.y)}` : ''}|${e.g[e.t]}|${e.blocs.filter((b) => b.t === e.t).map((b) => b.c).join(';')}|${e.fusibles.map(Number).join('')}|${e.fora}|${e.portes[e.t]}`; }
+function miraSortida(f: string): void {
+  if (enCurs) { sortida?.terminate(); sortida = null; }      // (la d'abans ja no val: que no faci cua)
+  if (!sortida) {
+    sortida = new Worker(new URL('./sortida.ts', import.meta.url), { type: 'module' }); sortida.postMessage({ dades: m.trams.map((T) => T.d) });
+    sortida.onmessage = (ev: MessageEvent<{ id: number; perduda: boolean }>) => { enCurs = false; if (ev.data.id === demanada && ev.data.perduda && !enPortada && !acabat && firma() === f) { perduda = true; const a = $('avis'); posaText(a, tactil ? TX.perduda_dit : TX.perduda_tecla); a.classList.add('si'); } };
+  }
+  enCurs = true; sortida.postMessage({ id: ++demanada, e: m.copia() });
+}
+/** Cada fotograma: si fa un segon que no es mou res i l'estat és nou, ho fa mirar; si es torna a moure, l'avís se'n va. */
+function vigilaSortida(): void {
+  if (perduda && calma === 0) { perduda = false; avis(''); }
+  if (calma < 1 || acabat || vista.mapa || enPortada || !m.trams[m.e.t].num) return;
+  const f = firma(); if (f !== mirat) { mirat = f; miraSortida(f); }
+}
+
+// --- El final i les pistes, com a la 90 ---
+const compta = (f: string[], n: number) => (n === 1 ? f[0] : f[1]).replace('{n}', String(n));
+/** La pantalla del final, damunt de tota l'estació: el temps, els enreres, on s'ha arribat i els crèdits. Mentre l'estació no és sencera, «Fins aquí, de moment». */
+function acaba(): void {
+  const F = TX.final, min = compta(F.minuts, Math.max(1, Math.round(partida.segons / 60))), e = partida.enreres, sencer = PUZLES >= 91 && !PROTO;
+  $('fi-titol').textContent = sencer ? F.titol : F.prou; $('fi-text').textContent = `${min}${e ? ` · ${compta(F.enreres, e)}` : ''}\n\n${sencer ? '' : omple(PROTO ? TX.fi_prototip : TX.fi, { n: PUZLES }) + '\n\n'}${F.credits}`;
+  $('fi').hidden = false; $('b-fi').focus({ preventScroll: true });
+}
+$('b-fi').onclick = () => surt();
+let pista = -1;
+/** Les pistes de la sala (`pistes` del tram): cada toc, la següent; després de l'última, s'amaguen. Sense pistes, el botó no es veu. */
+function mostraPista(): void { const p = m.trams[m.e.t].d.pistes?.[pista]; if (!p) pista = -1; $('pista').hidden = !p; $('pista').textContent = p ?? ''; $('b-pista').ariaExpanded = String(!!p); }
+function posaPistes(): void { pista = -1; mostraPista(); $('b-pista').classList.toggle('cap', !m.trams[m.e.t].d.pistes?.length); }
+$('b-pista').onclick = () => { so.desperta(); $('b-pista').blur(); if (enPortada) return; if (pista < 0 && !partida.fetes.includes(IDS[m.e.t])) statsSala(IDS[m.e.t], 1); pista++; mostraPista(); };
+
 // --- La portada: Continua, Torna a començar, Sales i So ---
 const CLAU = PROTO ? 'orbita.prototip' : 'orbita.desat';
-function llegeix(): { t: number; lluny: number } { try { const d = JSON.parse(localStorage.getItem(CLAU) ?? '{}'); return { t: Math.min(m.trams.length - 1, Math.max(0, d.t | 0)), lluny: Math.min(m.trams.length - 1, Math.max(0, d.lluny | 0)) }; } catch { return { t: 0, lluny: 0 }; } }
-function guarda(): void { if (enPortada) return; const d = llegeix(); try { localStorage.setItem(CLAU, JSON.stringify({ t: m.e.t, lluny: Math.max(d.lluny, m.e.t) })); } catch { /* (sense desar) */ } }
+/** El que es recorda d'una visita a l'altra, com a la 90: on és (t) i on ha arribat (lluny), les sales fetes (pel nom del fitxer) i, de tota la partida, el temps i els enreres. */
+type Partida = { t: number; lluny: number; fetes: string[]; segons: number; enreres: number };
+function llegeix(): Partida { const lim = (n: unknown) => Math.min(m.trams.length - 1, Math.max(0, Number(n) | 0)); try { const d = JSON.parse(localStorage.getItem(CLAU) ?? '{}'); return { t: lim(d.t), lluny: lim(d.lluny), fetes: Array.isArray(d.fetes) ? d.fetes.filter((f: unknown) => typeof f === 'string') : [], segons: Number(d.segons) || 0, enreres: Number(d.enreres) | 0 }; } catch { return { t: 0, lluny: 0, fetes: [], segons: 0, enreres: 0 }; } }
+const partida = llegeix();
+function guarda(): void { if (enPortada) return; partida.t = m.e.t; partida.lluny = Math.max(partida.lluny, m.e.t); try { localStorage.setItem(CLAU, JSON.stringify({ ...partida, segons: Math.round(partida.segons) })); } catch { /* (sense desar) */ } }
+/** S'entra a una sala (un puzle) que encara no s'ha fet: per al panell. */
+function entra(i: number): void { if (m.trams[i]?.num && !partida.fetes.includes(IDS[i])) statsSala(IDS[i], 0); }
+/** Una sala (un puzle) feta: la primera vegada, es desa i es diu al panell. */
+function feta(i: number): void { if (!m.trams[i]?.num || partida.fetes.includes(IDS[i])) return; partida.fetes.push(IDS[i]); statsFeta(IDS[i]); }
+addEventListener('pagehide', guarda); document.addEventListener('visibilitychange', () => { if (document.hidden) guarda(); });
 /** El número de sala d'un tram: el d'un pas és el de la sala d'abans. */
 const sala = (i: number): number => { for (let k = i; k >= 0; k--) if (m.trams[k].num) return m.trams[k].num; return 1; };
 function posaSo(): void { const t = so.apagat ? TX.menu.so_no : TX.menu.so_si; $('m-so').textContent = t; $('b-so').classList.toggle('no', so.apagat); $('b-so').ariaLabel = t; posaText($('b-so').querySelector('span')!, t); }
+/** Cap a la portada, com a la 90: un so i fos a negre. */
+const fosc = (si: boolean) => { $('vel').style.opacity = si ? '1' : '0'; return new Promise<void>((ok) => setTimeout(ok, si ? 420 : 0)); };
+let sortint = false;
+function surt(): void { if (sortint) return; sortint = true; so.toca('canvi', 0.3); void fosc(true).then(() => { mostraPortada(); void fosc(false); sortint = false; }); }
 function mostraPortada(): void {
-  enPortada = true; vista.portada = true; obre(0); document.body.classList.remove('joc'); $('portada').classList.add('hi');
+  $('fi').hidden = true; enPortada = true; vista.portada = true; obre(0); document.body.classList.remove('joc'); $('portada').classList.add('hi');
   const d = llegeix(), b = $('m-continua'); b.hidden = d.t <= 0; b.replaceChildren(TX.menu.continua + ' '); const sm = document.createElement('small'); sm.textContent = omple(TX.menu.continua_sala, { n: sala(d.t) }); b.append(sm); $('m-nova').textContent = d.t > 0 ? TX.menu.de_nou : TX.menu.comenca; posaSo();
   $(d.t > 0 ? 'm-continua' : 'm-nova').focus({ preventScroll: true });
 }
-function comenca(i: number): void { $('sales').hidden = true; $('portada').classList.remove('hi'); document.body.classList.add('joc'); enPortada = false; vista.portada = false; (document.activeElement as HTMLElement | null)?.blur(); so.desperta(); obre(i); }
+function comenca(i: number): void { statsJuga(partida.fetes.length === 0); $('sales').hidden = true; $('portada').classList.remove('hi'); document.body.classList.add('joc'); enPortada = false; vista.portada = false; (document.activeElement as HTMLElement | null)?.blur(); so.desperta(); obre(i); entra(i); }
+const PLA = PROTO ? null : fesPla();
 function obreSales(): void {
-  const d = llegeix(), l = $('s-llista'); l.innerHTML = '';
-  m.trams.forEach((T, i) => { if (!T.num) return; const li = document.createElement('li'), b = document.createElement('button'), obert = i <= d.lluny; li.className = !obert ? 'tancada' : i < d.lluny ? 'feta' : ''; const nb = document.createElement('b'), nm = document.createElement('span'); nb.textContent = String(T.num); nm.textContent = obert ? T.d.nom : '· · ·'; b.append(nb, nm); if (!obert) b.title = TX.sales.tancada; b.disabled = !obert; b.onclick = () => comenca(i); li.append(b); l.append(li); });
+  // com a la 90: per capítols, i «feta» a sota de les que s'han fet. S'hi pot anar fins on s'ha arribat.
+  const l = $('s-llista'); l.replaceChildren(); let ol: HTMLOListElement | null = null, cap = -1;
+  m.trams.forEach((T, i) => { if (!T.num) return;
+    const c = PLA ? PLA.capitols.findIndex((q) => T.num >= q.de && T.num <= q.a) : -1; if (!ol || c !== cap) { cap = c; if (c >= 0) { const h = document.createElement('h3'); h.textContent = TX.sales.capitols[c] ?? ''; l.append(h); } ol = document.createElement('ol'); l.append(ol); }
+    const li = document.createElement('li'), b = document.createElement('button'), obert = i <= partida.lluny, feta = partida.fetes.includes(IDS[i]); li.className = !obert ? 'tancada' : feta ? 'feta' : '';
+    const nb = document.createElement('b'), nm = document.createElement('span'), s = document.createElement('small'); nb.textContent = String(T.num); nm.textContent = obert ? T.d.nom : '· · ·'; s.textContent = feta ? TX.sales.feta.replace(/^ · /, '') : '';
+    b.append(nb, nm, s); if (!obert) b.title = TX.sales.tancada; b.disabled = !obert; b.onclick = () => comenca(i); li.append(b); ol.append(li); });
   $('sales').hidden = false; ($('s-llista').querySelector('button:not([disabled])') as HTMLButtonElement | null)?.focus();
 }
 function tancaSales(): void { $('sales').hidden = true; $('m-sales').focus(); }
-$('m-continua').onclick = () => comenca(llegeix().t); $('m-nova').onclick = () => comenca(0); $('m-sales').onclick = obreSales; $('s-tanca').onclick = tancaSales; $('m-so').onclick = () => { so.desperta(); so.alterna(); posaSo(); };
+$('m-continua').onclick = () => comenca(llegeix().t); $('m-nova').onclick = () => { if (llegeix().t > 0) Object.assign(partida, { fetes: [], segons: 0, enreres: 0 }); comenca(0); };      /* (de nou: la partida torna a començar) */ $('m-sales').onclick = obreSales; $('s-tanca').onclick = tancaSales; $('m-so').onclick = () => { so.desperta(); so.alterna(); posaSo(); };
 // la botonera de dalt, com a Resclosa 90
 const boto = (id: string, f: () => void) => { $(id).onclick = () => { so.desperta(); $(id).blur(); if (!enPortada) f(); }; };
-boto('b-so', () => { so.alterna(); posaSo(); }); boto('b-enrere', desfes); boto('b-torna', tornaTram); boto('b-surt', mostraPortada);
+boto('b-so', () => { so.alterna(); posaSo(); }); boto('b-enrere', desfes); boto('b-torna', tornaTram); boto('b-surt', surt);
 $('m-idioma').textContent = ALTRE.nom; $('m-idioma').lang = ALTRE.id; $('m-idioma').onclick = canviaIdioma;
 
 let abans = performance.now();
 function bucle(t: number): void { const dt = Math.min(0.05, (t - abans) / 1000); abans = t; juga(dt); requestAnimationFrame(bucle); }
 await document.fonts.load('400 40px "Saira Stencil One"'); await document.fonts.load('700 20px "Pixelify Sans"'); await document.fonts.load('700 20px "Saira Condensed"');
 vista.trepitja = (k) => { const j = m.e.jo; if (j.manera !== 'terra') return; so.pas('pedra', k, 10); if (k < 0.7) vista.polseguera(j.x, j.y, 0, 0.1); };      // (i una mica de pols a cada pas, com a la 90)      // (els passos de la 90: els de ferro sonaven malament)
-await vista.carrega(m, qui, PROTO ? null : fesPla()); if (par.has('tram')) comenca(Math.max(0, m.trams.findIndex((T) => T.num === Number(par.get('tram'))))); else { mostraPortada(); vista.deCop = true; } requestAnimationFrame(bucle);
-(window as unknown as { joc: unknown }).joc = { m, vista, premudes, obre, cami, usa: () => (usa = true), comenca, mostraPortada };
+await vista.carrega(m, PLA); $('carrega').hidden = true; if (par.has('tram')) comenca(Math.max(0, m.trams.findIndex((T) => T.num === Number(par.get('tram'))))); else if (!PROTO && veDeRecarrega()) comenca(partida.t); else { mostraPortada(); vista.deCop = true; } requestAnimationFrame(bucle);
+vigila(() => { if (enPortada && $('sales').hidden) recarrega(); });      // (versió nova: a la portada, es recarrega de seguida; jugant, en passar de sala)
+if (import.meta.env.DEV) (window as unknown as { joc: unknown }).joc = { m, vista, premudes, obre, cami, usa: () => (usa = true), comenca, mostraPortada };

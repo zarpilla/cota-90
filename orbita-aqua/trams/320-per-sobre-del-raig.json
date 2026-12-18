@@ -1,0 +1,43 @@
+{
+  "nom": "Per sobre del raig",
+  "g": "avall",
+  "musica": "nucli",
+  "palanques": [
+    [
+      "avall",
+      "amunt"
+    ],
+    [
+      "avall",
+      "amunt"
+    ]
+  ],
+  "finestres": [
+    [
+      13,
+      2,
+      3,
+      3
+    ]
+  ],
+  "frases": [
+    "Jo hi passo penjada. Tu, pel sostre."
+  ],
+  "nota": "Un raig arran de terra, entre dos sortints, i una paret que penja del sostre: ni per terra ni pel sostre. L'Iri hi passa penjada de les barres i, a l'altra banda, gira la gravetat. La caixa cau al sostre amb la Vet, que l'empeny fins a la paret (columna 9 o 10). L'Iri torna la gravetat avall des del sostre de l'esquerra: la caixa cau al clot, davant del raig, i el tapa; la Vet hi passa per sobre.",
+  "valoracio": {
+    "dificultat": 3,
+    "punts": "2 palanques + barres + caixa + ordre (la caixa s'empeny pel sostre i l'Iri torna la gravetat) = 5"
+  },
+  "mapa": [
+    "##################",
+    "#..g....#........#",
+    "#.......#........#",
+    "#.......#........#",
+    "#.......#........#",
+    "#.......#........#",
+    "#....=======.....#",
+    "#................#",
+    "X.g..#.....<..b..S",
+    "##################"
+  ]
+}
