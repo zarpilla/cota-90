@@ -226,7 +226,7 @@ export class Mon {
       const q = T.ascensor, s = e.asc[i]; if (!q) return;
       const [a, b, py] = this.terraAsc(q, s.y), sobre = i === e.t && this.g === 0 && j.manera === 'terra' && Math.abs(j.y - RY - py) < 0.03 && j.x > a && j.x < b;
       if (!s.v) { if (!sobre) { s.k = 0; s.fet = false; return; } if (s.fet) return; s.k += dt; if (s.k < 0.4) return; s.v = s.y < (q.ya + q.yb) / 2 ? 1e-3 : -1e-3; this.fets.push({ que: 'ascensor', x: (a + b) / 2, y: py, f: 1 }); }
-      const meta = s.v > 0 ? q.yb : q.ya, falta = Math.abs(meta - s.y), v = Math.min(ASC, Math.abs(s.v) + 5 * dt, Math.sqrt(2 * 5 * falta) + 0.25), d = Math.min(falta, v * dt) * Math.sign(s.v);
+      const meta = s.v > 0 ? Math.max(q.ya, q.yb) : Math.min(q.ya, q.yb),          /* (la parada `a` pot ser la de dalt: llavors baixa) */ falta = Math.abs(meta - s.y), v = Math.min(ASC, Math.abs(s.v) + 5 * dt, Math.sqrt(2 * 5 * falta) + 0.25), d = Math.min(falta, v * dt) * Math.sign(s.v);
       s.y += d; if (sobre) { if (q.hor) j.x += d; else j.y += d; } s.v = Math.sign(s.v) * v; if (falta - Math.abs(d) < 1e-6) { s.y = meta; s.v = 0; s.fet = true; this.fets.push({ que: 'cop', x: (a + b) / 2 + (q.hor ? d : 0), y: py + (q.hor ? 0 : d), f: 2 }); }
     });
   }
