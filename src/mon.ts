@@ -46,7 +46,7 @@ export const VEL = 2.4;
 const ACC = 16, ACC_AIRE = 6, GRAV = 30, SALT = 8.3, MAX_V = 15, COIOT = 0.08, ABANS = 0.14;      // (el salt arriba a 1,15 caselles)
 const ENFILA = 1.1, ENFILA_AIRE = 0.6, ENFILA_AIGUA = 0.85, DINS = 0.62;                        // fins on s'enfila; i quant té a dins de l'aigua
 const B = 0.485, E = 1e-4, VEL_ESC = 2, ASC = 3.2;
-const EMPENTA = 2.1, ARRENCA = 5, ESPERA = 0.2, EMPENY_D = 0.265;     // (i a quina distància de la caixa té el cos: la de Resclosa 90, on la persona hi posa les mans)     // empènyer (com a Resclosa 90): la velocitat de la caixa, com arrenca, i quanta estona fa força abans
+const EMPENTA = 2.1, ARRENCA = 5, ESPERA = 0.2, EMPENY_D = 0.2;       // (i a quina distància de la caixa té el cos: on té els palmells, mesurat; és on hi topa)     // empènyer (com a Resclosa 90): la velocitat de la caixa, com arrenca, i quanta estona fa força abans
 
 type Caixa = [x0: number, x1: number, y0: number, y1: number, b?: Bloc];
 
