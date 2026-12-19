@@ -483,7 +483,11 @@ export class Vista {
     // palanques, llums, plaques, portes
     const cap = (i: number) => e.g[i];
     const ma = abs(j.vt) < 0.4 && abs(j.vn) < 0.4 && m.endollAMa() < 0 ? m.potUsar() : null;      // (només si s'hi atura: passant-hi corrent, no)
-    for (const p of this.pal) { const d = cap(p.i); animaActivador(p, (d < 0 ? 0 : d) * (PI / 2), p.p === ma, t, dt); }      // (s'encén quan el pot fer servir, com a la 90)
+    for (const p of this.pal) { const d = cap(p.i);
+      // (les lleixes de davant en tapen un tros, segons d'on es mira: es corre cap on es veu sencera i, si el forat és estret, s'encongeix una mica)
+      if (p.i === e.t && d >= 0) { const f = (0.62 + DAVANT) / max(5, this.cam.position.z - DAVANT), mou = [0, 0]; let mida = 1; for (const eix of [0, 1] as const) { const on = eix ? p.p.y : p.p.x, ull = eix ? this.cam.position.y : this.cam.position.x, ple = (s: number) => m.ple(Math.floor(p.p.x + (eix ? 0 : s)), Math.floor(p.p.y + (eix ? s : 0))), hi = ple(1) ? on + 0.5 + min(0, (on + 0.5 - ull) * f) : on + 9, lo = ple(-1) ? on - 0.5 + max(0, (on - 0.5 - ull) * f) : on - 9; mida = min(mida, max(0.6, (hi - lo) / 0.86)); const r0 = 0.43 * mida; mou[eix] = hi - lo < 2 * r0 ? (hi + lo) / 2 - on : max(lo + r0, min(hi - r0, on)) - on; }
+        const kp = this.deCop ? 1 : pas(6); p.o.position.x += (p.p.x + mou[0] - p.o.position.x) * kp; p.o.position.y += (p.p.y + mou[1] - p.o.position.y) * kp; p.o.scale.x += (mida - p.o.scale.x) * kp; p.o.scale.y = p.o.scale.x; }
+      animaActivador(p, (d < 0 ? 0 : d) * (PI / 2), p.p === ma, t, dt); }      // (s'encén quan el pot fer servir, com a la 90)
     for (const l of this.llums) { const d = cap(l.i); if (d < 0) { l.v += sin(t * 0.6 + l.x) * dt * 0.4; l.v *= 1 - dt * 0.3; } else { const q = l.a - d * (PI / 2); l.v += (-sin(q) * 26 + (cos(q) < -0.9 ? (l.v < 0 ? -8 : 8) : 0) - l.v * 1.7) * dt; } l.a += l.v * dt; l.o.rotation.z = l.a; }      // (de cap per avall és un equilibri: sense l'empenta, si la gravetat gira mitja volta el llum no es mou)
     const prop = [...this.llums].sort((p, q) => Math.hypot(p.x - j.x, p.y - j.y) - Math.hypot(q.x - j.x, q.y - j.y)); this.focus.forEach((f, k) => { const l = prop[k]; if (l) f.position.set(l.x + sin(l.a) * 0.95, l.y - cos(l.a) * 0.95, -1.1); });
     for (const p of this.plaques) { const on = m.oberta(p.i), pes = m.trepitjada(p.x, p.y); p.m.emissive.set(on ? '#5dffa0' : pes ? '#ffd25a' : '#ff8a3c'); if (p.tapa) p.tapa.position.y += ((pes ? -0.475 : -0.44) - p.tapa.position.y) * pas(14);
