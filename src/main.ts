@@ -24,7 +24,10 @@ const provada = params.get('sala'), demo = params.has('demo');
 
 /** El que es recorda d'una visita a l'altra. */
 const CLAU = 'resclosa.partida';
-const partida: { sala: string; fetes: string[]; segons: number; enreres: number; total: number; mals: string[] } = { sala: '', fetes: [], segons: 0, enreres: 0, total: 0, mals: [], ...(JSON.parse(localStorage.getItem(CLAU) ?? '{}') as object) };      // (segons i enreres: del capítol; total: de tota la partida)
+const partida: { sala: string; fetes: string[]; vistes: string[]; segons: number; enreres: number; total: number; mals: string[] } = { sala: '', fetes: [], vistes: [], segons: 0, enreres: 0, total: 0, mals: [], ...(JSON.parse(localStorage.getItem(CLAU) ?? '{}') as object) };      // (segons i enreres: del capítol; total: de tota la partida)
+/** Els comodins: un per començar i un altre cada deu sales passades. El que es gasta en una sala (`vistes`: n'han ensenyat la solució) torna quan la fas tu. */
+const passada = (n: number) => partida.fetes.includes(ID[n]) || partida.vistes.includes(ID[n]);
+const comodins = () => Math.max(0, 1 + Math.floor((partida.fetes.length + partida.vistes.length) / 10) - partida.vistes.length);
 const desa = () => { if (!demo) localStorage.setItem(CLAU, JSON.stringify(partida)); };
 
 const QUI = T.qui, quines = (n: number) => (Object.values(sales[n].peces).some((p) => p.tipus === 'juana') ? QUI.totes : QUI[sales[n].qui]);
@@ -58,7 +61,8 @@ function diuMal(com: 'aigua' | 'caiguda' | 'vista'): void {
   $('mal').textContent = T.avis[com]; $('mal').hidden = false;
   clearTimeout(tancaMal); tancaMal = window.setTimeout(() => { $('mal').hidden = true; }, 3500);
 }
-let guio: number[][] | null = null;                   // ?demo: el joc es juga sol amb la solució del comprovador
+let guio: number[][] | null = null;                   // ?demo, o el comodí: el joc es juga sol amb la solució del comprovador
+let mostrant = false, ajudada = false, atura = 0;     // el comodí: ara s'ensenya la solució; s'ha ensenyat des que s'ha obert la sala; passos que falten perquè es vegi què va a fer
 
 /** De què és el terra que trepitja. */
 function sola(c: Cos): 'pedra' | 'fusta' | 'ferro' {
@@ -105,6 +109,7 @@ function sonsLlargs(): void {
 let mou: number[] = [];
 
 async function obre(n: number, torna = false): Promise<void> {
+  guio = null; mostrant = ajudada = false; $('mostrada').hidden = true;
   const amb = params.get('ambient') ?? sales[n].ambient;
   canviant = true; await vista.vesteix(amb, !!sales[n].casa); canviant = false;
   num = n; mon = new Mon(sales[n]); passat = []; darrera = ''; passos = 0; mal = 0; tornant = false; pista = -1; espera = true; salta = ajup = 0; usa = canvia = false;      // (una tecla que ja estava premuda no compta fins que es deixa anar)
@@ -140,6 +145,7 @@ function silenci(): void { so.desperta(); so.alterna(); posaSo(); }
 function prem(a: string): void {
   so.desperta();
   if (premut.has(a)) return;
+  if (mostrant) { agafa(); if (a !== 'esq' && a !== 'dre' && a !== 'enr') return; }      // (la tecla que atura la demostració no fa saltar ni tocar res)
   premut.add(a);
   if (a === 'salt') salta = 8;                        // (si es prem una mica abans de tocar a terra, també val)
   if (a === 'usa') usa = true;
@@ -149,7 +155,7 @@ function prem(a: string): void {
 }
 addEventListener('keydown', (ev) => {
   if (ev.code === 'KeyM' && !ev.ctrlKey && !ev.metaKey && !ev.repeat) silenci();
-  if (mode !== 'joc') { if (!ev.repeat) tecles(ev); return; }
+  if (mode !== 'joc' || !$('mostrada').hidden) { if (!ev.repeat) tecles(ev); return; }
   if (ev.code === 'Escape' && !canviant) { surt(); return; }
   if (ev.target instanceof HTMLButtonElement && (ev.code === 'Enter' || ev.code === 'NumpadEnter' || ev.code === 'Space')) return;
   const a = TECLES[ev.code]; if (a && !ev.ctrlKey && !ev.metaKey) { ev.preventDefault(); if (!ev.repeat) prem(a); }
@@ -165,15 +171,40 @@ posaSo(); $('m-so').onclick = silenci; $('b-so').onclick = () => { silenci(); $(
 $('b-torna').onclick = () => { if (!canviant) void obre(num, true); $('b-torna').blur(); };
 /** La pista que toca, o cap si ja s'han vist totes (o si és -1). */
 function mostraPista(): void {
-  const p = sales[num].pistes[pista]; if (!p) pista = -1;
+  const ps = sales[num].pistes; if (pista === ps.length && !demo && !partida.fetes.includes(ID[num])) { ofereix(); return; }      // (després de l'última, el comodí)
+  const p = ps[pista]; if (!p) pista = -1;
   $('pista').hidden = !p; $('pista').textContent = p ?? ''; $('b-pista').ariaExpanded = String(!!p);
 }
-$('b-pista').onclick = () => { if (!partida.fetes.includes(ID[num])) statsSala(NOM[num], 1); pista++; mostraPista(); $('b-pista').blur(); };
+/** Després de l'última pista: que t'ensenyin la solució. Si ja t'ho han ensenyat en aquesta sala, tornar-ho a veure no gasta res. */
+function ofereix(): void {
+  const vista = partida.vistes.includes(ID[num]), n = comodins(), C = T.comodi, p = document.createElement('p'); p.textContent = vista ? C.ja_vista : n ? C.ofereix : C.cap;
+  $('pista').replaceChildren(p); $('pista').hidden = false; $('b-pista').ariaExpanded = 'true'; if (!vista && !n) return;
+  const b = document.createElement('button'); b.textContent = vista ? C.torna : compta(C.ensenya, n); b.onclick = () => { b.disabled = true; void ensenya(); }; $('pista').append(b);
+}
+/** El comodí: la sala torna a començar i es fa sola. Només es gasta si la solució s'ha pogut carregar. */
+async function ensenya(): Promise<void> {
+  const n = num; let es: number[][] | undefined;
+  try { es = ((await import('../eines/solucions.json')).default as unknown as Record<string, { entrades: number[][] }>)[fitxers[n]]?.entrades; } catch { /* (sense connexió) */ }
+  if (num !== n || mode !== 'joc' || canviant || mon.e.fet) return;
+  if (!es) { $('pista').textContent = T.comodi.error; return; }
+  if (!partida.vistes.includes(ID[n])) { partida.vistes.push(ID[n]); statsSala(NOM[n], 2); desa(); }
+  await obre(n, true); guio = es.slice(); mostrant = ajudada = true; ensenyar = -1; atura = 40;
+  $('pista').textContent = T.comodi[matchMedia('(pointer:coarse)').matches ? 'mira_dit' : 'mira_tecla']; $('pista').hidden = false;
+}
+/** Deixa d'ensenyar-ho: des d'aquí, es continua jugant. */
+function agafa(): void { guio = null; mostrant = false; atura = 0; pista = -1; mostraPista(); }
+/** S'ha acabat la demostració: ara tu, o la sala següent. */
+function mostrada(): void { canviant = true; mostrant = false; guio = null; premut.clear(); pista = -1; mostraPista(); $('mostrada').hidden = false; $('b-jo').focus({ preventScroll: true }); }
+$('b-jo').onclick = () => { $('b-jo').blur(); void obre(num, true).then(() => { canviant = false; }); }; $('b-segueix').onclick = () => { $('b-segueix').blur(); $('mostrada').hidden = true; void seguent(); };
+$('b-pista').onclick = () => { if (mostrant) { $('b-pista').blur(); return; } if (!partida.fetes.includes(ID[num])) statsSala(NOM[num], 1); pista++; mostraPista(); $('b-pista').blur(); };
 $('b-surt').onclick = () => { $('b-surt').blur(); if (!canviant) surt(); };
 
 const fosc = (si: boolean) => { $('vel').style.opacity = si ? '1' : '0'; return new Promise<void>((ok) => setTimeout(ok, si ? 420 : 0)); };
 async function seguent(): Promise<void> {
-  canviant = true; calla(); if (!partida.fetes.includes(ID[num])) { partida.fetes.push(ID[num]); statsFeta(NOM[num]); } desa(); await vista.creua(mon); await fosc(true);
+  canviant = true; calla();
+  // (amb la solució ensenyada, la sala queda vista i no feta, encara que l'hagi acabat a mitges; si la fa des del principi, recupera el comodí)
+  if (!ajudada && !partida.fetes.includes(ID[num])) { partida.fetes.push(ID[num]); partida.vistes = partida.vistes.filter((v) => v !== ID[num]); statsFeta(NOM[num]); }
+  desa(); await vista.creua(mon); await fosc(true);
   const ultima = num + 1 >= sales.length, cap = capDe(num);
   // (si s'ha publicat una versió nova, aquest és bon moment per carregar-la: la pantalla és fosca i la sala següent ja és desada)
   if (hiHaNova() && !demo && !provada && !ultima && capDe(num + 1) === cap) { partida.sala = ID[num + 1]; desa(); recarrega(true); return; }
@@ -188,10 +219,10 @@ function aPortada(iri = true, vet = true): void {
   vista.portada.comesta(); mode = 'portada'; canviant = true; premut.clear(); calla(); document.body.classList.remove('joc'); vista.portada.entra(false, iri, vet); so.posaMusica('poble');
 }
 function portada(): void {
-  aPortada(); vista.portada.mira('portada', true); $('fi').hidden = $('salta').hidden = true; $('portada').classList.add('hi');
+  aPortada(); vista.portada.mira('portada', true); $('fi').hidden = $('salta').hidden = $('mostrada').hidden = true; $('portada').classList.add('hi');
   // (si la darrera que va jugar ja és feta, en toca la següent; si era l'última del que hi ha fet, no hi ha res per continuar)
   let n = ID.indexOf(partida.sala); const feta = n >= 0 && partida.fetes.includes(ID[n]), mes = feta && n + 1 < ID.length && !!CAPITOLS[capDe(n + 1) - 1].fet; if (mes) partida.sala = ID[++n];
-  const hiHa = n >= 0 && partida.fetes.length > 0 && (!feta || mes);
+  const hiHa = n >= 0 && partida.fetes.length + partida.vistes.length > 0 && (!feta || mes);
   $('m-continua').hidden = !hiHa; if (hiHa) $('m-continua').innerHTML = `${T.menu.continua} <small>${omple(T.menu.continua_sala, numero(n))}</small>`;
   $('m-nova').textContent = hiHa ? T.menu.de_nou : T.menu.comenca;
   $(hiHa ? 'm-continua' : 'm-nova').focus({ preventScroll: true });
@@ -205,7 +236,7 @@ async function representa(nom: NomActe): Promise<void> {
 /** Un capítol des del principi: l'escena que hi porta, el cartell i la primera sala. */
 async function comenca(cap = 1): Promise<void> {
   const n = ID.findIndex((_, i) => capDe(i) === cap); statsJuga(cap === 1);
-  so.desperta(); partida.segons = partida.enreres = 0; if (cap === 1) partida.total = 0; partida.sala = ID[n]; if (cap === 1) partida.fetes = partida.fetes.filter((f) => !CAPITOLS[Number(f[0]) - 1].fet); desa();
+  so.desperta(); partida.segons = partida.enreres = 0; if (cap === 1) partida.total = 0; partida.sala = ID[n]; if (cap === 1) { const queda = (f: string) => !CAPITOLS[Number(f[0]) - 1].fet; partida.fetes = partida.fetes.filter(queda); partida.vistes = partida.vistes.filter(queda); } desa();
   await fosc(true); $('fi').hidden = $('sales').hidden = true; $('portada').classList.remove('hi');
   await actua(ACTES.find((a) => a.cap === cap)!); await fosc(true);
   const c = cartell(cap); await obre(n, true); vista.aLaPorta(mon); canviant = true; await c; await entra(); void diu(sales[n].frases ?? []);
@@ -247,13 +278,13 @@ function llistaEscenes(darrera = ''): void {
 const ambNotes = import.meta.env.DEV || params.has('notes');
 /** A la llista de sales només es pot triar la que ja has fet i la següent; amb `?totes` (o `?notes`, o en dev), qualsevol. */
 const totesObertes = ambNotes || params.has('totes');
-const oberta = (n: number) => totesObertes || n === 0 || partida.fetes.includes(ID[n]) || partida.fetes.includes(ID[n - 1]);
+const oberta = (n: number) => totesObertes || n === 0 || passada(n) || passada(n - 1);
 type Nota = (typeof NOTES)[number];
 let ordre: Nota | null = null;      // null: per capítols
 const lletres = (k: Nota) => T.notes.noms[k];
 function fitxa(n: number): HTMLLIElement {
   const li = document.createElement('li'), b = document.createElement('button'), q = document.createElement('b'), nom = document.createElement('span'), s = document.createElement('small'), feta = partida.fetes.includes(ID[n]);
-  q.textContent = String(numero(n)); nom.textContent = sales[n].nom; s.textContent = quines(n) + (feta ? T.sales.feta : ''); li.classList.toggle('feta', feta); b.append(q, nom, s); b.onclick = () => void juga(n); li.append(b);
+  q.textContent = String(numero(n)); nom.textContent = sales[n].nom; s.textContent = quines(n) + (feta ? T.sales.feta : passada(n) ? T.sales.vista : ''); li.classList.toggle('feta', feta); li.classList.toggle('vista', !feta && passada(n)); b.append(q, nom, s); b.onclick = () => void juga(n); li.append(b);
   if (!oberta(n)) { b.disabled = true; b.title = T.sales.tancada; li.classList.add('tancada'); }
   const v = sales[n].valoracio;
   if (ambNotes && v) {
@@ -264,7 +295,7 @@ function fitxa(n: number): HTMLLIElement {
   return li;
 }
 function llista(): void {
-  const l = $('s-llista'), totes = sales.map((_, n) => n); l.replaceChildren(); $('s-titol').textContent = T.sales.titol;
+  const l = $('s-llista'), totes = sales.map((_, n) => n); l.replaceChildren(); $('s-titol').textContent = T.sales.titol; { const s = document.createElement('small'); s.textContent = compta(T.comodi.queden, comodins()); $('s-titol').append(s); }
   const grup = (titol: string, seves: number[], nota = '') => {
     if (!seves.length) return;
     const h = document.createElement('h3'), ol = document.createElement('ol'); h.textContent = titol; if (nota) { const s = document.createElement('small'); s.textContent = nota; h.append(s); }
@@ -287,8 +318,9 @@ $('salta').onclick = () => escena?.fora();
 /** Tecles fora del joc: en una escena, Esc la salta; als menús, moure's. */
 function tecles(ev: KeyboardEvent): void {
   if (mode === 'escena') { if (ev.code === 'Escape') { prouEscenes = true; escena?.fora(); } return; }
+  if (ev.code === 'Escape' && !$('mostrada').hidden) { surt(); return; }
   if (ev.code === 'Escape' && !$('sales').hidden) { tancaSales(); return; }
-  mouMenu(ev, $(!$('sales').hidden ? 'sales' : !$('fi').hidden ? 'fi' : 'menu'));      // (com a l'Orbital Aqua: src/control.ts)
+  mouMenu(ev, $(!$('mostrada').hidden ? 'mostrada' : !$('sales').hidden ? 'sales' : !$('fi').hidden ? 'fi' : 'menu'));      // (com a l'Orbital Aqua: src/control.ts)
 }
 
 function enrere(): void {
@@ -301,6 +333,7 @@ async function esTroben(fs: Parameters<typeof diu>[0]): Promise<void> {
   const e = mon.e, o = e.altra, n = num; if (o) { e.cara = o.x > e.x ? 1 : -1; o.cara = o.x > e.x ? -1 : 1; e.vx = o.vx = 0; }
   canviant = true; await diu(fs); if (num === n && mode === 'joc' && mon.e.fet) void seguent();
 }
+let tocava = false;                                   // (el comodí: el pas d'abans ja tocava alguna cosa)
 let prova: Entrada | null = null, aturat = false;      // (proves: window.joc.fes avança pas a pas amb aquestes tecles)
 function pas(): void {
   if (canviant) return;
@@ -319,6 +352,13 @@ function pas(): void {
   if (espera) { if (dir === 0) espera = false; else dir = 0; }   // (cal deixar anar la tecla abans de tornar a caminar)
   let t: Entrada = { dir: dir as Entrada['dir'], salta: salta > 0, usa, canvia, ajup: ajup > 0 };
   if (prova) t = { ...prova };
+  if (mostrant && guio) {                              // (el comodí: abans de tocar res, si tot és quiet, un moment aturades, que es vegi què van a fer. El rellotge del món no corre: la solució hi quadra igual)
+    const g = guio[0]; if (!g) { agafa(); return; }
+    if (atura > 0 && --atura > 0) return;
+    const toca = !!(g[2] || g[3] || g[4]);
+    if (toca && !tocava && mon.e.terra && Math.abs(mon.e.vx) < 0.05) { tocava = true; atura = 24; return; }
+    tocava = toca;
+  }
   if (guio) { const g = guio.shift(); t = g ? { dir: g[0] as Entrada['dir'], salta: !!g[1], usa: !!g[2], canvia: !!g[3], ajup: !!g[4] } : { dir: 0, salta: false, usa: false }; }
   if (salta > 0) salta--;
   usa = canvia = false;
@@ -335,7 +375,7 @@ function pas(): void {
   if (quieta === 180 && !guio && $('avis').hidden && !mon.e.fet) miraSortida();
   const tr = sales[num].trobada; if (tr?.y !== undefined && !trobades && mon.e.y <= tr.y && mon.e.terra && mon.quiet()) { trobades = true; const c = sales[num].casa; if (c) mon.e.cara = c.x0 > mon.e.x ? 1 : -1; void diu(tr.frases); }
   if (mon.e.mal) { mal = 0.6; diuMal(mon.e.mal); so.toca(mon.e.mal === 'vista' ? 'vista' : mon.e.mal === 'aigua' ? 'ofega' : 'terra_fort', 0.6, mon.e.x); }
-  if (mon.e.fet) { so.toca('surt', 0.5, mon.e.x); if (tr && tr.y === undefined && !guio) void esTroben(tr.frases); else void seguent(); }
+  if (mon.e.fet) { so.toca('surt', 0.5, mon.e.x); if (mostrant) mostrada(); else if (tr && tr.y === undefined && !guio) void esTroben(tr.frases); else void seguent(); }
 }
 
 let abans = performance.now(), deute = 0;

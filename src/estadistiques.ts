@@ -75,8 +75,8 @@ export function statsJuga(nova: boolean): void {
 }
 
 const dites = new Set<string>();
-/** En una sala que encara no s'ha fet: s'hi entra (0) o s'hi demana la primera pista (1). Una vegada per pàgina. Al panell, les sales són missions, i això en són les fases. */
-export function statsSala(sala: string, que: 0 | 1): void {
+/** En una sala que encara no s'ha fet: s'hi entra (0) o s'hi demana la primera pista (1) o s'hi gasta un comodí, que n'ensenya la solució (2). Una vegada per pàgina. Al panell, les sales són missions, i això en són les fases. */
+export function statsSala(sala: string, que: 0 | 1 | 2): void {
   const v = `${sala}:${que}`;
   if (dites.has(v)) return;
   dites.add(v);

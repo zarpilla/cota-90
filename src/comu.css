@@ -24,5 +24,9 @@ html,body{touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-user
 /* La pista (#pista): sota la barra de dalt. I la barra d'ajuda: el Tab, només quan són dues; mentre parlen, s'amaga */
 #pista{position:fixed;top:60px;left:50%;transform:translateX(-50%);max-width:min(560px,86vw);background:#15171bee;border-radius:8px;padding:10px 16px;text-align:center}
 body:not(.dues) #a-canvia{display:none}body.parlen #ajuda{opacity:0;transition-delay:0s}
+/* El comodí: l'oferta, sota les pistes, i el que es tria quan ja s'ha vist la solució (#mostrada) */
+#pista p{margin:0}#pista button{margin-top:8px;border-color:#e8934a;font-weight:700}
+#mostrada{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;background:radial-gradient(ellipse at center,#0b0c0ed9 0,#0b0c0ed9 28%,#0b0c0e55 75%);text-align:center;padding:20px;z-index:3}
+#mostrada h2{margin:0;font:400 clamp(28px,5.5vh,50px)/1.1 "Saira Stencil One",sans-serif}#mostrada p{margin:0;max-width:34em;text-wrap:balance}#mostrada div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
 /* Tornant enrere: la vora blava (#enrere) */
 #enrere{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 140px #5aa7c9aa;opacity:0;transition:opacity .15s}

@@ -49,6 +49,27 @@
     "aigua": "Massa fons! Aquí no fa peu: torna a l'últim lloc segur.",
     "vista": "L'ha vista la càmera! Torna a l'últim lloc segur."
   },
+  "comodi": {
+    "ofereix": "No hi ha més pistes. Si vols, t'ensenyem com es fa.",
+    "ensenya": [
+      "Ensenya-m'ho (tens {n} comodí)",
+      "Ensenya-m'ho (tens {n} comodins)"
+    ],
+    "cap": "No hi ha més pistes ni et queda cap comodí. En guanyes un cada deu sales, i en recuperes un si fas tu una sala que només has vist.",
+    "ja_vista": "Aquesta ja te l'hem ensenyat. Tornar-la a veure no gasta cap comodí.",
+    "torna": "Torna-m'ho a ensenyar",
+    "error": "Ara no es pot carregar la solució. No has gastat cap comodí.",
+    "mira_tecla": "Mira com es fa. Prem qualsevol tecla de joc per continuar tu.",
+    "mira_dit": "Mira com es fa. Toca qualsevol botó de joc per continuar tu.",
+    "fet": "Així es fa",
+    "fet_text": "Si ara la fas tu, recuperes el comodí.",
+    "ara_jo": "Ara jo",
+    "segueix": "Sala següent",
+    "queden": [
+      "{n} comodí",
+      "{n} comodins"
+    ]
+  },
   "tactil": {
     "esquerra": "Esquerra",
     "dreta": "Dreta",
@@ -211,7 +232,8 @@
     "ordena": "Ordena les sales",
     "feta": " · feta",
     "obres": "en obres",
-    "tancada": "Encara no hi has arribat"
+    "tancada": "Encara no hi has arribat",
+    "vista": " · vista"
   },
   "capitol": "Capítol {n}",
   "fi": {

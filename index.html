@@ -38,10 +38,10 @@
   #portada h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   #menu{position:absolute;left:max(4.2vw,env(safe-area-inset-left));bottom:max(5vh,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-start;gap:.15em}
   #menu button{margin-left:-.5em}
-  #menu button,#fi button,#s-tanca,#salta{background:none;border:0;border-radius:3px;padding:.16em .5em;font-size:clamp(20px,4.1vh,40px);font-weight:700;line-height:1.15;color:#eefaf5;text-shadow:0 1px 10px #04181b}
+  #menu button,#fi button,#mostrada button,#s-tanca,#salta{background:none;border:0;border-radius:3px;padding:.16em .5em;font-size:clamp(20px,4.1vh,40px);font-weight:700;line-height:1.15;color:#eefaf5;text-shadow:0 1px 10px #04181b}
   #menu button small{font-size:.62em;font-weight:500;opacity:.85;margin-left:.45em}
   #s-tanca,#salta{font-size:clamp(19px,3.2vh,30px)}
-  :is(#menu button,#fi button,#s-tanca,#salta):is(:hover,:focus-visible){background:#f2e6cc;color:#0c2326;text-shadow:none;outline:0}
+  :is(#menu button,#fi button,#mostrada button,#s-tanca,#salta):is(:hover,:focus-visible){background:#f2e6cc;color:#0c2326;text-shadow:none;outline:0}
   @media (max-height:500px){#menu{display:grid;grid-template-columns:auto auto;column-gap:1.2em;justify-items:start}}
   #segell{position:absolute;right:max(2.5vw,env(safe-area-inset-right));bottom:max(3vh,env(safe-area-inset-bottom));margin:0;display:flex;align-items:center;gap:.55em;font:700 18px/1 "Pixelify Sans","Courier New",monospace;letter-spacing:.02em;color:#ece7dc;text-shadow:0 1px 6px #000}
   #segell svg{width:24px;height:24px;flex:none;filter:drop-shadow(0 1px 3px #000)}#segell b{font-weight:inherit}#segell b span{color:#9cc46a}
@@ -54,7 +54,7 @@
   #sales ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
   #sales li button{width:100%;text-align:left;display:grid;grid-template-columns:2.1em 1fr;column-gap:.3em;align-items:baseline;background:#10282b;border:1px solid #ffffff14;border-radius:5px;padding:8px 12px}
   #sales li button:hover{background:#1a3f43}#sales li b{font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums;grid-row:span 2}#sales li small{opacity:.72;grid-column:2}
-  #sales li.feta b{color:#8fe0a8}
+  #sales li.feta b{color:#8fe0a8}#sales li.vista b{color:#e8c15a}#s-titol small{font:500 19px "Saira Condensed",sans-serif;opacity:.8;margin-left:.8em}
   #sales li.tancada button{opacity:.38;cursor:default;background:#10282b}
   #s-ordre{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#s-ordre[hidden]{display:none}#s-ordre span{opacity:.8;margin-right:.3em}
   #s-ordre button[aria-pressed=true]{background:#f2e6cc;color:#0c2326}
@@ -123,6 +123,7 @@
 <div id="frase" aria-live="polite"></div>
 <div id="capitol"><p id="cap-num"></p><h2 id="cap-nom"></h2></div>
 <div id="gira" role="alert"><i></i><h2 data-t="gira.titol"></h2><p class="toca" data-t="gira.toca"></p><p class="ma" data-t="gira.ma"></p></div>
+<div id="mostrada" role="dialog" aria-labelledby="mostrada-titol" hidden><h2 id="mostrada-titol" data-t="comodi.fet"></h2><p data-t="comodi.fet_text"></p><div><button id="b-jo" data-t="comodi.ara_jo"></button><button id="b-segueix" data-t="comodi.segueix"></button></div></div>
 <div id="fi" hidden><h1 id="fi-titol"></h1><p id="fi-text"></p><div><button id="b-fi" data-t="fi.torna"></button><button id="b-mes" hidden></button></div></div>
 <script type="module" src="/src/main.ts"></script>
 </body>
