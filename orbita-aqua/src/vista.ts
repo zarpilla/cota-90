@@ -25,6 +25,8 @@ const FONS = -2.6, DAVANT = 0.55, ANGLE = 26;
 const ENDOLL = -0.8;
 /** El gest de la palanca: fins quan hi té la mà, i quan el cos ja torna a ser on és de debò (segons). */
 const MA_FINS = 0.15, MA_FI = 0.32;
+/** Passar per un tub: quan ja és tota a dins, quan comença a sortir i quan ja és on és de debò (segons). */
+const TUB_DINS = 0.12, TUB_FORA = 0.18, TUB_FI = 0.36;
 /** On són, de davant a darrere, els tres raigs de cada emissor (una cortina: no s'hi passa per cap banda). */
 const RAIG_Z = [-1.7, -0.7, 0.25];
 /** A la portada, on va Aqua: es desplaça el cel sencer. */
@@ -64,6 +66,9 @@ export class Vista {
   private toc: { qui: Qui; x: number; y: number; z: number; de: [number, number]; manera: Manera; t: number; fus: number } | null = null;
   /** L'ha tocada un raig: salta enrere i es desploma (on cau el terra, a `terra`). */
   private tocada: { qui: Qui; t: number; cap: number; enrere: number; terra: number } | null = null;
+  /** Qui (o quina caixa) passa per un tub ara: el dibuix l'encongeix cap a la boca que xucla, una claror corre pel tub i surt creixent per l'altra. */
+  private passen: { qui?: Qui; bloc?: number; de: [number, number]; a: [number, number]; on: [number, number]; t: number; i: number; k: number }[] = [];
+  private tubsV: { i: number; k: number; punts: [number, number][]; llum: THREE.Sprite }[] = []; /** La càmera corre (acaba de sortir per l'altra punta d'un tub). */ private corre = 0;
   /** Cap on anava la càmera al fotograma d'abans. */ private fita = [0, 0];
   private ull = { x: 0, y: 0, alt: 10, ix: -0.16, iy: 0.16 }; private cel = new THREE.Group();
   private u = { uU: { value: new THREE.Vector2(0, 1) }, uRect: { value: new THREE.Vector4() }, uK: { value: 1 }, t: { value: 0 } };
@@ -228,7 +233,7 @@ export class Vista {
         }
         const p0: [number, number] = [de[0] + 0.5 - m.boca(...de)[0] * 0.45, de[1] + 0.5 - m.boca(...de)[1] * 0.45], p1: [number, number] = [a[0] + 0.5 - m.boca(...a)[0] * 0.45, a[1] + 0.5 - m.boca(...a)[1] * 0.45], mig: [number, number] = [p1[0], p0[1]];
         for (const [q0, q1] of [[p0, mig], [mig, p1]]) { const l = abs(q1[0] - q0[0]) + abs(q1[1] - q0[1]); if (l < 0.01) continue; const c = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, l + 0.4, 14), tub); c.position.set((q0[0] + q1[0]) / 2, (q0[1] + q1[1]) / 2, zt); if (q1[1] === q0[1]) c.rotation.z = PI / 2; E.add(c); }
-        void k; });
+        const llumT = brilla('#9fe8ff', 2.6, 0); llumT.visible = false; E.add(llumT); this.tubsV.push({ i, k, punts: [p0, mig, p1], llum: llumT }); });
       if (T.portes.length > 1 && T.portes.every((p) => p[1] === T.portes[0][1])) {          // (una trapa: la mateixa porta, ajaguda; es plega cap a la dreta)
         const xs = T.portes.map((p) => p[0]), x0 = min(...xs), n = max(...xs) + 1 - x0, y = T.portes[0][1], o = new THREE.Group(); o.position.set(x0, y + 0.5, 0); o.rotation.z = -PI / 2;
         for (let k = 0; k < n; k++) { const c = reixa(k === 0); c.position.y = k + 0.5; c.userData = { y: k + 0.5, d: n - k }; o.add(c); } motor(x0 + n + 0.72, y + 0.5, -PI / 2); E.add(o); this.portes.push({ o, i }); }
@@ -379,7 +384,7 @@ export class Vista {
   /** Ho posa tot de cop com diu l'estat (en començar i en anar enrere). */
   posa(): void {
     for (const p of this.portesT) p.k = 0; this.dues = !!this.m.e.altra; this.marca.k = this.dues ? 2.5 : 0;
-    this.toc = this.tocada = null; for (const c of Object.values(this.cossos)) c.inclina = 0; const j = this.m.e.jo, g = this.m.g; this.angle = g < 0 ? this.angle : g * (PI / 2); for (const o of this.blocs.values()) o.removeFromParent(); this.blocs.clear(); for (const q of this.m.cossos()) { const c = this.cossos[q.qui]; c.ant = { x: q.x, y: q.y }; c.p.teletransporta(this.gest(q)); }
+    this.toc = this.tocada = null; this.passen = []; for (const c of Object.values(this.cossos)) c.inclina = 0; const j = this.m.e.jo, g = this.m.g; this.angle = g < 0 ? this.angle : g * (PI / 2); for (const o of this.blocs.values()) o.removeFromParent(); this.blocs.clear(); for (const q of this.m.cossos()) { const c = this.cossos[q.qui]; c.ant = { x: q.x, y: q.y }; c.p.teletransporta(this.gest(q)); }
     this.ull.x = j.x; this.ull.y = j.y; for (const p of this.portes) p.o.userData.k = (p.r ? this.m.resclosa(p.i, ...p.r) : this.m.oberta(p.i)) ? 1 : 0;
   }
 
@@ -399,6 +404,9 @@ export class Vista {
     if (f.que === 'palanca') { this.tremola = 0.35; for (let i = 0; i < 24; i++) this.espurnes.tira(f.x, f.y, -0.4, (a() - 0.5) * 4, (a() - 0.5) * 4, 0.3 + a() * 0.4, 0.08, g); }
     if (f.que === 'cop' || f.que === 'terraFort') { const D = AVALL[max(0, g)], R = COSTAT[max(0, g)]; if (f.que === 'cop') this.tremola = min(0.3, f.f * 0.02); for (let i = 0; i < 14; i++) { const s = (a() - 0.5) * 2; this.pols.tira(f.x + D[0] * 0.45 + R[0] * s * 0.4, f.y + D[1] * 0.45 + R[1] * s * 0.4, 0.2, R[0] * s * 1.6 - D[0] * a() * 0.6, R[1] * s * 1.6 - D[1] * a() * 0.6, 0.5 + a() * 0.4, 0.2, g, 1); } }
     if (f.que === 'empeny') { const D = AVALL[max(0, g)], R = COSTAT[max(0, g)]; for (let i = 0; i < 10; i++) { const s = -f.f * (0.3 + a() * 0.4); this.pols.tira(f.x + D[0] * 0.47 + R[0] * s * 0.6, f.y + D[1] * 0.47 + R[1] * s * 0.6, 0.1 + a() * 0.4, R[0] * s * 1.2 - D[0] * a() * 0.3, R[1] * s * 1.2 - D[1] * a() * 0.3, 0.4 + a() * 0.4, 0.14, g, 1); } }
+    if (f.que === 'tub') { const T = this.m.trams[this.m.e.t], prop = (q: { a: [number, number] }) => Math.hypot(q.a[0] + 0.5 - f.x, q.a[1] + 0.5 - f.y), k = T.tubs.reduce((b, q, n) => (prop(q) < prop(T.tubs[b]) ? n : b), 0), tb = T.tubs[k], j = this.m.cossos().find((q) => abs(q.x - f.x) + abs(q.y - f.y) < 0.01), b = j ? undefined : this.m.e.blocs.find((q) => abs(q.x - f.x) + abs(q.y - f.y) < 0.01);
+      const on: [number, number] = j ? [this.cossos[j.qui].ant.x, this.cossos[j.qui].ant.y] : [tb.de[0] + 0.5, tb.de[1] + 0.5]; this.passen.push({ qui: j?.qui, bloc: b?.id, de: tb.de, a: tb.a, on, t: 0, i: this.m.e.t, k }); if (j === this.m.e.jo) this.corre = 0.8;
+      for (const [p, surt] of [[tb.de, -1], [tb.a, 1]] as const) { const [dx, dy] = this.m.boca(...p); for (let i = 0; i < 18; i++) { const l = surt > 0 ? a() * 0.3 : 0.7 + a() * 0.8, c = (a() - 0.5) * 0.8, v = surt * (2.5 + a() * 3.5); this.pols.tira(p[0] + 0.5 + dx * l - dy * c, p[1] + 0.5 + dy * l + dx * c, -0.8 + a() * 1.2, dx * v + dy * c * surt, dy * v + dx * c * surt, surt > 0 ? 0.35 + a() * 0.4 : 0.2 + a() * 0.1, 0.16 + a() * 0.12, -1); } } }
     if (f.que === 'palanca' || f.que === 'fusible') { const j = this.m.e.jo, c = this.cossos[j.qui]; this.toc = { qui: j.qui, x: f.x, y: f.y, z: f.que === 'palanca' ? -0.55 : ENDOLL + 0.2, de: [c.ant.x, c.ant.y], manera: c.man, t: 0, fus: f.que === 'fusible' ? (f.f ? 1 : -1) : 0 }; }
     if (f.que === 'raig') { const j = this.m.cossos().find((q) => q.manera === 'fora') ?? this.m.e.jo, gk = max(0, this.m.gDe(j)), R = COSTAT[gk], D = AVALL[gk], ple = (x: number, y: number) => this.m.ple(Math.floor(x), Math.floor(y)) || this.m.e.blocs.some((b) => abs(b.x - x) < 0.5 && abs(b.y - y) < 0.5);
       let enrere = 0, terra = 0; while (enrere < 0.5 && !ple(j.x - R[0] * j.cara * (enrere + 0.45), j.y - R[1] * j.cara * (enrere + 0.45))) enrere += 0.1; while (terra < 6 && !ple(j.x + D[0] * (RY + 0.05 + terra) - R[0] * j.cara * enrere, j.y + D[1] * (RY + 0.05 + terra) - R[1] * j.cara * enrere)) terra += 0.05;
@@ -410,6 +418,11 @@ export class Vista {
   }
   private esquitxa(x: number, y: number, n: number, obre: number, v: number): void { const g = this.m.g, D = g < 0 ? [0, 0] : AVALL[g], R = COSTAT[max(0, g)]; for (let i = 0; i < n; i++) { const s = (Math.random() - 0.5) * 2, k = Math.random() * v; this.gotes.tira(x + R[0] * s * obre, y + R[1] * s * obre, FONS + Math.random() * 3, R[0] * s * 1.4 - D[0] * k, R[1] * s * 1.4 - D[1] * k, 0.5 + Math.random() * 0.6, 0.08 + Math.random() * 0.1, g); } }
 
+  /** Passant per un tub: a quina mida i on es dibuixa el que en realitat ja és a (x, y). */
+  private pelTub(p: { de: [number, number]; a: [number, number]; on: [number, number]; t: number }, x: number, y: number): [number, number, number] {
+    const S = THREE.MathUtils.smoothstep, [ax, ay] = this.m.boca(...p.de), [bx, by] = this.m.boca(...p.a), x0 = p.de[0] + 0.5 - ax * 0.4, y0 = p.de[1] + 0.5 - ay * 0.4, x1 = p.a[0] + 0.5 - bx * 0.3, y1 = p.a[1] + 0.5 - by * 0.3, e = S(p.t, 0, TUB_DINS), s = S(p.t, TUB_FORA, TUB_FI);
+    return p.t < TUB_FORA ? [max(0.001, p.t < TUB_DINS ? 1 - 0.85 * e : 0), p.on[0] + (x0 - p.on[0]) * e, p.on[1] + (y0 - p.on[1]) * e] : [0.15 + 0.85 * s, x1 + (x - x1) * s, y1 + (y - y1) * s];
+  }
   /** Nedant: quant avança (0, s'hi aguanta dreta; 1, estirada). Amb la paret a tocar es redreça, que estirada hi ficaria els braços. */
   private avanca(j: Jo): number {
     const g = this.m.gDe(j), R = COSTAT[max(0, g)], D = AVALL[max(0, g)], v = min(1, abs(j.vt) / 1.4); for (const d of [0.45, 0.65, 0.85]) { const x = j.x + R[0] * j.cara * d, y = j.y + R[1] * j.cara * d; if (this.m.ple(Math.floor(x - D[0] * 0.15), Math.floor(y - D[1] * 0.15))) return v * max(0, (d - 0.45) / 0.6); } return v;
@@ -431,6 +444,8 @@ export class Vista {
     const m = this.m, e = m.e, j = e.jo, g = m.g, t = (this.t += dt), u = this.u, a = Math.random, T = m.trams[e.t], pas = (k: number) => 1 - Math.exp(-dt * k); u.t.value = t; for (const f of this.mous) f(t);
     u.uRect.value.set(T.ox - 0.01, T.ox + T.W + 0.01, T.oy - 0.01, T.oy + T.H + 0.01); if (g >= 0) u.uU.value.set(-AVALL[g][0], -AVALL[g][1]); u.uK.value += ((g < 0 ? 0 : 1) - u.uK.value) * pas(4);
     // ella: es gira per la banda més curta
+    for (const p of this.passen) p.t += dt; this.passen = this.passen.filter((p) => p.t < TUB_FI); this.corre = max(0, this.corre - dt);
+    for (const v of this.tubsV) { const p = this.passen.find((q) => q.i === v.i && q.k === v.k), f = p ? (p.t - 0.05) / (TUB_FI - 0.12) : -1; v.llum.visible = f > 0 && f < 1; if (v.llum.visible) { const [p0, p1, p2] = v.punts, l1 = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), l2 = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]), l = f * (l1 + l2), [a0, b0, h] = l < l1 ? [p0, p1, l / l1] : [p1, p2, (l - l1) / max(0.01, l2)]; v.llum.position.set(a0[0] + (b0[0] - a0[0]) * h, a0[1] + (b0[1] - a0[1]) * h, DAVANT + 0.15); v.llum.material.opacity = 0.9 * sin(PI * f); } }
     if (this.tocada) { const to = this.tocada, c = this.cossos[to.qui].suport.position; if (j.manera !== 'fora' && e.altra?.manera !== 'fora') this.tocada = null; else { to.t += dt; if (to.t < 0.35 && a() < dt * 60) this.espurnes.tira(c.x + (a() - 0.5) * 0.4, c.y + (a() - 0.5) * 0.7, 0.25, (a() - 0.5) * 2, (a() - 0.5) * 2, 0.15 + a() * 0.2, 0.07, g); } }
     if (this.toc && (this.toc.t += dt) > MA_FI) this.toc = null; const toc = this.toc, aguanta = !!toc && !toc.fus && toc.t < MA_FINS;
     if (!aguanta) { const meta = g < 0 ? this.angle - j.vt * dt * 0.35 + sin(t * 0.5) * dt * 0.12 : g * (PI / 2); if (g < 0) this.angle = meta; else { let d = (meta - this.angle) % (2 * PI); if (d > PI) d -= 2 * PI; if (d < -PI) d += 2 * PI; this.angle += d * pas(11); } }
@@ -438,6 +453,7 @@ export class Vista {
     for (const q of ['vet', 'iri'] as const) { const c = this.cossos[q], k = hiSon.find((o) => o.qui === q); c.suport.visible = !!k; if (!k) continue;
       const dx = k.x - c.ant.x, dy = k.y - c.ant.y; c.ant = { x: k.x, y: k.y }; if (k.manera === 'terra' || k.manera === 'neda' || k.manera === 'penja') { const d = dx * R[0] + dy * R[1]; if (abs(d) < 0.3) c.s += d; } c.man = k.manera;
       c.p.anima(this.gest(k), dt); c.p.grup.position.set(0, -RY, 0); c.suport.position.set(k.x, k.y, 0); if (toc?.qui === q) { const f = 1 - THREE.MathUtils.smoothstep(toc.t, MA_FINS, MA_FI), va = f * THREE.MathUtils.smoothstep(toc.t, 0, 0.08), lx = toc.x - toc.de[0], ly = toc.y - toc.de[1], R0 = [cos(this.angle), sin(this.angle)], al = lx * R0[0] + ly * R0[1], prop = Math.sign(al) * max(0, abs(al) - 0.42) * va;          /* (si la té lluny, s'hi acosta un pas) */ c.suport.position.set(k.x + (toc.de[0] - k.x) * f + R0[0] * prop, k.y + (toc.de[1] - k.y) * f + R0[1] * prop, -0.24 * va); } const neda = k.manera === 'neda'; const nd = neda ? this.avanca(k) : 0; c.inclina += ((neda ? (0.16 + nd * 1.12) * -k.cara : 0) - c.inclina) * pas(6); const gk = this.m.gDe(k);
+      { const p = this.passen.find((o) => o.qui === q), [f, x, y] = p ? this.pelTub(p, k.x, k.y) : [1, 0, 0]; c.suport.scale.setScalar(f); if (p) c.suport.position.set(x, y, c.suport.position.z); }
       if (this.tocada?.qui === q) { const to = this.tocada, D = AVALL[max(0, gk)], Q = COSTAT[max(0, gk)], S = THREE.MathUtils.smoothstep, en = -to.cap * to.enrere * S(to.t, 0, 0.3), ajegut = S(to.t, 0.12, 0.5), b = min(to.terra + 0.35 * ajegut, 13 * max(0, to.t - 0.1) ** 2) - sin(PI * min(1, to.t / 0.3)) * 0.16;          // (fa un bot enrere i queda estirada a terra)
         c.inclina = to.cap * (0.35 * S(to.t, 0, 0.12) + 1.05 * ajegut); c.suport.position.x += Q[0] * en + D[0] * b; c.suport.position.y += Q[1] * en + D[1] * b; }
       if (neda && !T.d.fora) {          // (estirada, el cos queda una mica enrere i més amunt, arran d'aigua; i els peus esquitxen)
@@ -461,7 +477,7 @@ export class Vista {
     for (const p of this.portesT) { const obre = p.i === e.t && abs(j.x - p.x) < 1.7 && abs(j.y - p.y) < 1.3; p.k = obre ? min(1, p.k + dt / 0.45) : max(0, p.k - dt / 0.6); const ek = p.k * p.k * (3 - 2 * p.k);      /* (en un temps fix i amb una corba suau: amb l'exponencial, la meitat de baix es passava un o dos segons amb la cara de sobre a ras de terra, i parpellejava) */ for (const c of p.o.children) for (const mt of c.children) { mt.position.y = mt.userData.y + mt.userData.s * ek * (c.userData.h + 0.02); mt.visible = p.k < 1; } (p.l.material as Std).emissive.set(p.k > 0.5 ? '#5dffa0' : '#ff8a3c'); }
     // plataformes i blocs
     for (const [k, o] of this.fragils) { const t = j.trepitja.includes(k); o.visible = !e.fora.includes(k); o.position.y = Math.floor(k % 1000) - 500 + 0.5 - (t ? 0.03 + a() * 0.02 : 0); o.userData.led.emissiveIntensity = t ? (sin(this.t * 14) > 0 ? 4 : 0.3) : 0.5; }
-    const hi = new Set<number>(); for (const b of e.blocs) { hi.add(b.id); let o = this.blocs.get(b.id); if (!o) { o = b.o ? this.fragilN() : b.eix !== undefined ? this.plataformaN(b.eix) : this.caixaN(); if (b.o) o.userData.led.emissiveIntensity = 0; this.escena.add(o); this.blocs.set(b.id, o); } o.position.set(b.x, b.y, -0.05); } for (const [id, o] of this.blocs) if (!hi.has(id)) { o.removeFromParent(); this.blocs.delete(id); }
+    const hi = new Set<number>(); for (const b of e.blocs) { hi.add(b.id); let o = this.blocs.get(b.id); if (!o) { o = b.o ? this.fragilN() : b.eix !== undefined ? this.plataformaN(b.eix) : this.caixaN(); if (b.o) o.userData.led.emissiveIntensity = 0; this.escena.add(o); this.blocs.set(b.id, o); } o.position.set(b.x, b.y, -0.05); const p = this.passen.find((q) => q.bloc === b.id); if (p) { const [f, x, y] = this.pelTub(p, b.x, b.y); o.scale.setScalar(f); o.position.set(x, y, -0.05); } else o.scale.setScalar(1); } for (const [id, o] of this.blocs) if (!hi.has(id)) { o.removeFromParent(); this.blocs.delete(id); }
     for (const q of this.endollsV) { const ple = e.fusibles[q.k], eq = m.endolls[q.k], ara = toc?.fus && toc.t < MA_FINS && abs(toc.x - eq.x - 0.5) + abs(toc.y - eq.y - 0.5) < 0.1; q.fu.visible = ara ? !ple : ple; q.led.emissive.set(ple ? '#5dffa0' : '#ff5a3c'); }
     // els raigs: fins on arriben ara, i una mica de tremolor
     { const vius = new Map<number, ReturnType<Mon['raigs']>>(); for (const r of this.raigsV) { if (abs(r.i - e.t) > 2) { r.pl.visible = false; continue; } let rs = vius.get(r.i); if (!rs) vius.set(r.i, (rs = m.raigs(r.i))); const q = rs[r.k], L = Math.hypot(q.x1 - q.x0, q.y1 - q.y0), mx = (q.x0 + q.x1) / 2, my = (q.y0 + q.y1) / 2, rot = q.d[0] ? PI / 2 : 0;
@@ -481,7 +497,7 @@ export class Vista {
     { const f = this.aixeta?.frame(m, dt, t); if (f?.gota) this.sona('gota'); if (f?.xarrup) this.sona('xarrup'); } this.motes.visible = !T.d.fora; this.foraK += ((T.d.fora && !this.mapa ? 1 : 0) - this.foraK) * pas(1.5);
 
     // --- La càmera ---
-    this.sala = max(0, this.sala - dt); const q = this.ull, as = this.cam.aspect, k = pas(this.mapa || this.mapaK > 0.02 ? 1.9 : 3), w0 = this.tot; this.mapaK += ((this.mapa ? 1 : 0) - this.mapaK) * pas(2.4); this.tremola = max(0, this.tremola - dt);
+    this.sala = max(0, this.sala - dt); const q = this.ull, as = this.cam.aspect, k = pas(this.mapa || this.mapaK > 0.02 ? 1.9 : this.corre > 0 ? 9 : 3), w0 = this.tot; this.mapaK += ((this.mapa ? 1 : 0) - this.mapaK) * pas(2.4); this.tremola = max(0, this.tremola - dt);
     // (a la portada: l'entrada, a la dreta del mig, i va i ve a poc a poc seguint una mica el ratolí)
     const cop = this.deCop; this.deCop = false; this.portK += ((this.portada ? 1 : 0) - this.portK) * (cop ? 1 : pas(2.2)); if (this.portK > 0.001) { const meta = [sin(t * 0.11) * 0.5 + this.ratoli[0] * 0.6, sin(t * 0.073) * 0.25 + this.ratoli[1] * 0.35]; this.gir.forEach((v, i) => { this.gir[i] = v + (meta[i] - v) * pas(1.8); }); }
     const mx = T.ox + T.W / 2, my = T.oy + T.H / 2, pa = max(12.5, 22 / as), [tx0, ty0, ta] = this.portada ? [this.port.x - pa * as * 0.06 + this.gir[0], this.port.y - 1.8 + this.gir[1], pa] : this.aixeta && this.aixeta.t >= 0 && !this.mapa ? this.aixeta.camera(as) : this.mapa ? [(w0.x0 + w0.x1) / 2, (w0.y0 + w0.y1) / 2, max((w0.y1 - w0.y0) * 1.12, ((w0.x1 - w0.x0) * 1.06) / as)] : this.salaGran() && (this.salaFixa || this.sala > 0) ? [mx, my, max(T.H * 1.18, (T.W * 1.08) / as)] : T.roda ? ((c) => [j.x + 2.2 + (T.roda[0] + 1 - j.x - 2.2) * c, j.y + 0.8 + (T.roda[1] - j.y - 0.8) * c, max(12, 19 / as) + (max(8.6, 14 / as) - max(12, 19 / as)) * c])(1 - THREE.MathUtils.smoothstep(Math.hypot(j.x - T.roda[0], j.y - T.roda[1]), 3, 9)) : [j.x + (mx - j.x) * 0.35, j.y + (my - j.y) * 0.35, max(8.8, 13.5 / as)];
