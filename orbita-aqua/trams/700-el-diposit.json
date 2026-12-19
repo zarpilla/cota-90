@@ -41,6 +41,12 @@
   "frases": [
     "A dins del dipòsit. Tota l'aigua de l'estació."
   ],
+  "pistes": [
+    "Primer s'ha d'entrar al dipòsit. Comença pel fossat de l'entrada.",
+    "Gira la gravetat des del fons del fossat: pujaràs fins a sota del prestatge, al costat de la resclosa.",
+    "A dins hi ha dos raigs. El de terra l'apaga l'aigua, amb la gravetat avall. El del sostre té un fusible, al fons.",
+    "Avall, neda cap a la dreta fins a la palanca. Cap a la dreta, la Vet neda avall fins al fusible. Torna l'aigua avall i surt per la resclosa de la dreta."
+  ],
   "nota": "El dipòsit gran. Al fons del fossat hi ha la palanca: amunt (9,18), des de sota el prestatge, i es cau fins a sota (si no, al sostre; (5,1) torna avall). Amb l'aigua a dalt, el raig de terra (columna 24) tanca el pas; avall (14,11), i nedant fins a la columna 27: el raig del sostre (columna 30) arriba fins a l'aigua. A la dreta (27,19), nedant avall fins al fusible del fons, que l'alimenta: la Vet el treu. Avall (28,24), i nedant fins a la resclosa de la dreta. Al pou, avall fins a la sortida.",
   "valoracio": {
     "dificultat": 5,

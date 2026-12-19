@@ -23,6 +23,11 @@
   "frases": [
     "Les barres són altes. Però aquí dins se salta molt."
   ],
+  "pistes": [
+    "En aquesta banda no hi ha cap palanca. Una ha de passar primer.",
+    "L'Iri pot arribar a les barres saltant: aquí tot pesa poc.",
+    "L'Iri passa per les barres i gira la gravetat. La Vet passa pel sostre, i avall."
+  ],
   "nota": "Un raig arran de terra, massa llarg per saltar-lo, i a aquesta banda cap palanca. Les barres són a tres caselles: amb poc pes, l'Iri hi arriba saltant, i hi passa penjada. A l'altra banda gira la gravetat amunt (12,12): la Vet cau al sostre i hi passa per dalt. Avall (13,1).",
   "valoracio": {
     "dificultat": 3,

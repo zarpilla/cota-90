@@ -27,6 +27,11 @@
   "frases": [
     "El raig no passa per l'aigua."
   ],
+  "pistes": [
+    "L'aigua apaga el raig que té la boca a dins.",
+    "Amb l'aigua a dalt, s'apaga el raig del sostre. Amb l'aigua a baix, el de terra.",
+    "Amunt, i passa el primer raig. Cap a l'esquerra, i passa el segon. Llavors, avall i cap a la resclosa."
+  ],
   "nota": "Dos raigs dins el dipòsit, un del sostre (columna 9) i un de terra (columna 7); l'aigua apaga el que té la boca a dins. Avall, el de terra és apagat i el del sostre arriba fins a l'aigua; amunt, al revés. S'entra per la resclosa de la dreta, a flor d'aigua. Amunt (10,6) per passar la columna 9; a l'esquerra (8,4) per passar la 7 (l'aigua tapa la boca de terra); avall (8,8), i nedant fins a la resclosa de l'esquerra.",
   "valoracio": {
     "dificultat": 4,

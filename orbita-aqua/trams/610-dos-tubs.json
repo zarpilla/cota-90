@@ -23,6 +23,11 @@
   "frases": [
     "Un tub per passar a l'altra banda. I un altre per a la caixa."
   ],
+  "pistes": [
+    "El tub de terra porta a l'altra banda. El del sostre, a la cambra de la placa.",
+    "La caixa ha de passar pels dos tubs. Vosaltres, només pel primer.",
+    "A l'altra banda, la caixa ha de quedar just a sota del segon tub. Empeny-la des del forat que hi ha a baix de la paret. Després, amunt i avall."
+  ],
   "nota": "La sala està partida per una paret. El primer tub, a terra, passa a l'altra banda: hi va la caixa (empesa) i hi van elles. La placa de la porta és a la cambra tancada de dalt a la dreta, i només s'hi arriba pel segon tub, que té la boca al sostre de l'esquerra: la caixa cau a l'esglaó de sota el tub, i s'empeny fins a sota la boca (columna 5) des del forat de la paret (7,11). Qui l'empeny hi ha de ser abans que la caixa caigui: una passa primer, i l'altra l'hi envia, amunt (4,12), i avall (6,2). Qui cau pel segon tub queda tancada a la cambra.",
   "valoracio": {
     "dificultat": 4,

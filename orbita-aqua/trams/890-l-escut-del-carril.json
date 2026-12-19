@@ -20,6 +20,11 @@
   "frases": [
     "El raig no passa la plataforma."
   ],
+  "pistes": [
+    "El raig no té fusible. Mira on s'acaba el carril.",
+    "Amb la gravetat cap a l'esquerra, la plataforma es posa al mig del raig i s'hi queda. Torneu avall i passeu per sota.",
+    "A l'altra banda, amunt: una a la placa del sostre i l'altra a la porta, perquè no es tanqui. Després, avall."
+  ],
   "nota": "Un raig de dalt a baix (columna 9) talla la sala, i el carril de la plataforma s'acaba just a la columna del raig: si la plataforma hi arriba, li fa d'escut, i per sota s'hi passa. A l'esquerra (14,12): la plataforma corre fins al final del carril, i elles cauen contra el sortint de terra. Avall (14,12), i per sota la plataforma. La porta, amb la placa del sostre: amunt (6,12), una a la placa (4,1), l'altra a la porta, que no es tanqui; avall (1,1), i fora juntes.",
   "valoracio": {
     "dificultat": 4,

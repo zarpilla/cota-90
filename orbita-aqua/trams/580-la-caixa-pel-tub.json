@@ -23,6 +23,11 @@
   "frases": [
     "La placa és en una cambra tancada. Només s'hi arriba pel tub."
   ],
+  "pistes": [
+    "A la cambra de la placa només s'hi arriba pel tub. Si hi vas tu, t'hi quedes tancada.",
+    "La caixa també pot anar pel tub, si cau amunt just a sota de la boca.",
+    "Empeny la caixa fins a sota de la boca i gira la gravetat: surt a la cambra. Avall, i cau a la placa."
+  ],
   "nota": "La placa de la porta és en una cambra tancada, sota la boca de sortida del tub. La boca d'entrada és al sostre: la caixa s'ha d'empènyer fins a sota (columna 12), i amunt (11,9) hi cau; surt a la cambra, i avall (14,2) cau a la placa. Qui cau pel tub queda tancada a la cambra.",
   "valoracio": {
     "dificultat": 4,

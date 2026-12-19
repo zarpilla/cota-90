@@ -27,6 +27,11 @@
   "frases": [
     "Un raig que l'aigua no tapa. Però la plataforma sí."
   ],
+  "pistes": [
+    "Hi ha dos raigs. L'aigua només pot amb el de terra; l'altre l'ha de tapar una altra cosa.",
+    "La plataforma del carril arriba fins a la boca del raig del sostre, si la gravetat va cap a l'esquerra.",
+    "Entra amb la gravetat amunt i neda fins a la palanca sense passar el raig. Cap a l'esquerra, la plataforma el tapa; avall, s'hi queda, i pots nedar fins a la resclosa."
+  ],
   "nota": "Dos raigs dins el dipòsit: el de terra (columna 11) l'apaga l'aigua avall i a la dreta; el del sostre (columna 10), amunt i a l'esquerra, però avall no: aquell l'ha de tapar la plataforma del carril. S'entra pel sostre, amunt (2,11), per la resclosa de l'esquerra. Nedant fins a la columna 9: a l'esquerra (9,6), la plataforma tapa la boca del raig del sostre, i qui neda no ha passat mai per la columna 10. Avall (9,9), la plataforma s'hi queda, i nedant fins a la resclosa de la dreta.",
   "valoracio": {
     "dificultat": 3,

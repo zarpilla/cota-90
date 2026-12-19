@@ -27,6 +27,11 @@
   "frases": [
     "Dues caixes que suren, i dues plaques a flor d'aigua."
   ],
+  "pistes": [
+    "Les plaques són a l'altura on suren les caixes. Només han de quedar una a cada banda del pilar.",
+    "Si gires cap a l'esquerra des de baix, les caixes corren juntes. Puja-les abans.",
+    "Amunt, i després cap a l'esquerra: el pilar n'atura una i l'altra passa. Entra-hi i torna la gravetat avall."
+  ],
   "nota": "Les plaques són on suren les caixes quan l'aigua és a baix, una a cada banda del pilar. Si es tira l'aigua a l'esquerra des de baix, les caixes corren juntes. Primer amunt (a l'entrada): les caixes suren contra l'aigua del sostre, a l'altura del pilar; a l'esquerra, el pilar n'atura una i l'altra arriba a l'aigua, i la resclosa d'entrada queda seca. Avall, les caixes cauen a les plaques, i la porta de fora s'obre; la resclosa de sortida és a flor d'aigua.",
   "valoracio": {
     "dificultat": 5,

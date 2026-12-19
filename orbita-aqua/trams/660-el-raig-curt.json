@@ -31,6 +31,11 @@
   "frases": [
     "El raig de terra és curt. Amb poc pes, se salta."
   ],
+  "pistes": [
+    "El raig de terra és curt. Amb poc pes, el pots saltar.",
+    "El fusible és al sostre de la dreta, i la caixa de la porta, al de l'esquerra. Entremig s'ha de passar pel forat dels dos raigs.",
+    "Amunt, la Vet agafa el fusible. Avall, salta al bloc del mig i passa pel forat. A l'esquerra, amunt una altra vegada, i posa'l a la caixa."
+  ],
   "nota": "Dos raigs a la columna del mig, un del sostre i un de terra, i entre els dos blocs, un forat d'una casella. El de terra fa dues caselles: amb poc pes, s'hi salta per sobre fins al bloc, i pel forat a l'altra banda. El fusible és al sostre de la dreta i la caixa de la porta, al de l'esquerra: amunt (10,13), la Vet treu el fusible; avall (12,1); saltar el raig; amunt (3,13), el fusible a la caixa, i avall (5,1).",
   "valoracio": {
     "dificultat": 4,

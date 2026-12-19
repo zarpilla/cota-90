@@ -202,8 +202,8 @@
     "El pou i la trapa": "The pit and the hatch",
     "Un pou i una trapa. Dues caixes, i cadascuna té la seva feina.": "A pit and a hatch. Two crates, and each has its own job.",
     "Són dues sales en una. Comença pel pou de terra.": "It's two rooms in one. Start with the pit in the floor.",
-    "Treu la caixa del racó del sostre, deixa-la caure i empeny-la al pou. A l'altra banda, la trapa vol pes a la placa.": "Get the crate out of the ceiling nook, let it drop and push it into the pit. On the other side, the trapdoor wants weight on its plate.",
-    "L'altra caixa, a la placa, sota el voladís: no se'n mourà. Gira la gravetat i puja per la trapa.": "The other crate goes on the plate, under the overhang: it won't budge. Flip gravity and rise through the trapdoor."
+    "Treu la caixa del racó del sostre, deixa-la caure i empeny-la al pou. A l'altra banda, la trapa vol pes a la placa.": "Get the crate out of the ceiling nook, let it drop and push it into the pit. On the other side, the hatch wants weight on its plate.",
+    "L'altra caixa, a la placa, sota el voladís: no se'n mourà. Gira la gravetat i puja per la trapa.": "The other crate goes on the plate, under the overhang: it won't budge. Flip gravity and rise through the hatch."
   },
   "235-plataforma": {
     "Plataforma": "Platform"
@@ -420,7 +420,7 @@
     "Aquesta plataforma només va pel carril. I on la deixes, s'hi queda.": "This platform only moves along its rail. And wherever you leave it, it stays.",
     "La placa és a l'aire, al final del carril. Només hi pot arribar la plataforma.": "The plate is in mid-air, at the end of the rail. Only the platform can get there.",
     "La plataforma es mou si la gravetat va al llarg del carril. Si va de través, es queda on és.": "The platform moves when gravity runs along its rail. If it runs across, it stays put.",
-    "Gravetat cap a la dreta: la plataforma va a la placa i la trapa s'obre. Enfileu-vos per la paret fins a la palanca de dalt, i avall per la trapa.": "Gravity to the right: the platform reaches the plate and the trapdoor opens. Climb along the wall to the upper lever, then down through the trapdoor."
+    "Gravetat cap a la dreta: la plataforma va a la placa i la trapa s'obre. Enfileu-vos per la paret fins a la palanca de dalt, i avall per la trapa.": "Gravity to the right: the platform reaches the plate and the hatch opens. Climb along the wall to the upper lever, then down through the hatch."
   },
   "455-pou": {
     "Ascensor": "Lift"
@@ -467,132 +467,214 @@
   },
   "500-l-aigua": {
     "L'aigua": "The water",
-    "L'aigua és al dipòsit. La resclosa no s'obre si l'aigua la toca.": "The water is in the tank. The airlock won't open if the water touches it."
+    "L'aigua és al dipòsit. La resclosa no s'obre si l'aigua la toca.": "The water is in the tank. The airlock won't open if the water touches it.",
+    "La resclosa no s'obre si l'aigua la toca. Amb l'aigua a baix, no hi ha manera.": "The airlock won't open while water touches it. With the water at the bottom, there's no way in.",
+    "Gira la gravetat cap a l'esquerra: l'aigua se'n va a l'altra paret i pots entrar.": "Turn gravity to the left: the water goes to the far wall and you can get in.",
+    "A dins, torna-la avall amb l'altra palanca. Neda per la superfície fins a la resclosa de l'altra banda.": "Inside, bring it back down with the other lever. Swim along the surface to the airlock on the other side."
   },
   "510-dues-caixes": {
     "Dues caixes": "Two crates",
-    "Dues caixes que suren, i dues plaques a flor d'aigua.": "Two crates that float, and two plates just above the water."
+    "Dues caixes que suren, i dues plaques a flor d'aigua.": "Two crates that float, and two plates just above the water.",
+    "Les plaques són a l'altura on suren les caixes. Només han de quedar una a cada banda del pilar.": "The plates are right where the crates float. They just have to end up one on each side of the pillar.",
+    "Si gires cap a l'esquerra des de baix, les caixes corren juntes. Puja-les abans.": "If you turn left from below, the crates slide together. Take them up first.",
+    "Amunt, i després cap a l'esquerra: el pilar n'atura una i l'altra passa. Entra-hi i torna la gravetat avall.": "Up, then to the left: the pillar stops one and the other gets past. Go in and bring gravity back down."
   },
   "520-l-aigua-apaga-el-raig": {
     "L'aigua apaga el raig": "Water puts out the beam",
-    "El raig no passa per l'aigua.": "The beam doesn't go through water."
+    "El raig no passa per l'aigua.": "The beam doesn't go through water.",
+    "L'aigua apaga el raig que té la boca a dins.": "Water puts out any beam whose mouth is under it.",
+    "Amb l'aigua a dalt, s'apaga el raig del sostre. Amb l'aigua a baix, el de terra.": "With the water up, the ceiling beam goes out. With it down, the floor one does.",
+    "Amunt, i passa el primer raig. Cap a l'esquerra, i passa el segon. Llavors, avall i cap a la resclosa.": "Up, and pass the first beam. Left, and pass the second. Then down, and on to the airlock."
   },
   "525-escala-vertical": {
     "Escala vertical": "Ladder"
   },
   "530-el-fusible-de-sota-l-aigua": {
     "El fusible de sota l'aigua": "The fuse under the water",
-    "El fusible és al fons. I nedant no s'hi arriba.": "The fuse is on the bottom. You can't reach it swimming."
+    "El fusible és al fons. I nedant no s'hi arriba.": "The fuse is on the bottom. You can't reach it swimming.",
+    "Nedant només ets a la superfície. El fusible és al fons, si el fons és a baix.": "Swimming keeps you at the surface. The fuse is at the bottom, as long as the bottom is down.",
+    "Per entrar, envia l'aigua cap a la dreta. A dins, envia-la cap a l'esquerra.": "To get in, send the water to the right. Once inside, send it to the left.",
+    "Amb l'aigua a l'esquerra, la Vet arriba nedant al fusible i el raig s'apaga. Torna l'aigua avall, surt per la resclosa de la dreta i posa'l a la caixa de la porta.": "With the water on the left, Vet can swim to the fuse and the beam goes out. Bring the water down, leave by the right-hand airlock and put it in the door's box."
   },
   "540-el-tap-de-dins": {
     "El tap de dins": "The plug inside",
-    "Un raig que l'aigua no tapa. Però la plataforma sí.": "A beam the water can't block. But the platform can."
+    "Un raig que l'aigua no tapa. Però la plataforma sí.": "A beam the water can't block. But the platform can.",
+    "Hi ha dos raigs. L'aigua només pot amb el de terra; l'altre l'ha de tapar una altra cosa.": "There are two beams. The water only handles the floor one; something else has to block the other.",
+    "La plataforma del carril arriba fins a la boca del raig del sostre, si la gravetat va cap a l'esquerra.": "The platform on the rail reaches the mouth of the ceiling beam, if gravity goes left.",
+    "Entra amb la gravetat amunt i neda fins a la palanca sense passar el raig. Cap a l'esquerra, la plataforma el tapa; avall, s'hi queda, i pots nedar fins a la resclosa.": "Go in with gravity up and swim to the lever without crossing the beam. Left, the platform blocks it; down, it stays there, and you can swim to the airlock."
   },
   "550-el-carril-del-fons": {
     "El carril del fons": "The rail at the bottom",
-    "La placa de la porta és al fons del dipòsit.": "The door's plate is at the bottom of the tank."
+    "La placa de la porta és al fons del dipòsit.": "The door's plate is at the bottom of the tank.",
+    "La placa és al fons, i no hi arribaràs. La plataforma del carril, sí.": "The plate is at the bottom and you can't reach it. The platform on the rail can.",
+    "Abans de sortir del dipòsit, deixa la plataforma a la placa. Després ja no hi podràs tornar.": "Before you leave the tank, park the platform on the plate. You can't come back for it later.",
+    "Cap a la dreta: la plataforma va a la placa i l'aigua apaga el raig. Neda amunt fins a l'altra palanca, gira la gravetat amunt i surt per la resclosa.": "To the right: the platform goes to the plate and the water puts out the beam. Swim up to the other lever, flip gravity up and leave through the airlock."
   },
   "560-el-fusible-i-el-sostre": {
     "El fusible i el sostre": "The fuse and the ceiling",
-    "S'entra pel sostre del dipòsit. I la caixa de la porta també és al sostre.": "You enter through the tank's ceiling. And the door's fuse box is on the ceiling too."
+    "S'entra pel sostre del dipòsit. I la caixa de la porta també és al sostre.": "You enter through the tank's ceiling. And the door's fuse box is on the ceiling too.",
+    "S'entra per la resclosa del sostre del dipòsit. El raig de dins té un fusible, al fons.": "You get in through the airlock in the tank's ceiling. The beam inside has a fuse, at the bottom.",
+    "Amb l'aigua a l'esquerra, el fusible queda a l'abast de qui neda.": "With the water on the left, a swimmer can reach the fuse.",
+    "La Vet el treu, l'aigua torna avall i sortiu per la dreta. La caixa de la porta és al sostre: amunt, posa-hi el fusible, i avall.": "Vet takes it out, the water goes back down and you leave on the right. The door's box is on the ceiling: go up, put the fuse in, and come down."
   },
   "570-el-tub": {
     "El tub": "The tube",
-    "Un tub que xucla. Però la boca és al sostre.": "A tube that sucks you in. But the mouth is on the ceiling."
+    "Un tub que xucla. Però la boca és al sostre.": "A tube that sucks you in. But the mouth is on the ceiling.",
+    "La boca blava xucla i la taronja escup.": "The blue mouth sucks in and the orange one spits out.",
+    "La boca blava és al sostre. Gira la gravetat i camina-hi.": "The blue mouth is on the ceiling. Flip gravity and walk to it.",
+    "A l'altra banda, torna la gravetat avall amb la palanca del sostre.": "On the other side, bring gravity back down with the ceiling lever."
   },
   "575-plataforma": {
     "Plataforma": "Platform"
   },
   "580-la-caixa-pel-tub": {
     "La caixa pel tub": "The crate through the tube",
-    "La placa és en una cambra tancada. Només s'hi arriba pel tub.": "The plate is in a closed chamber. The only way in is the tube."
+    "La placa és en una cambra tancada. Només s'hi arriba pel tub.": "The plate is in a closed chamber. The only way in is the tube.",
+    "A la cambra de la placa només s'hi arriba pel tub. Si hi vas tu, t'hi quedes tancada.": "Only the tube leads to the chamber with the plate. If you go in yourself, you'll be stuck.",
+    "La caixa també pot anar pel tub, si cau amunt just a sota de la boca.": "The crate can take the tube too, if it falls upwards right below its mouth.",
+    "Empeny la caixa fins a sota de la boca i gira la gravetat: surt a la cambra. Avall, i cau a la placa.": "Push the crate under the mouth and flip gravity: it comes out in the chamber. Then down, and it drops onto the plate."
   },
   "590-el-forat-del-fons": {
     "El forat del fons": "The hole at the bottom",
-    "El dipòsit no té cap altra sortida que el forat del fons.": "The tank has no other way out than the hole at the bottom."
+    "El dipòsit no té cap altra sortida que el forat del fons.": "The tank has no other way out than the hole at the bottom.",
+    "El dipòsit té un forat al fons, i és un tub. Nedant a la superfície no hi arribes.": "The tank has a hole at the bottom, and it's a tube. You can't reach it from the surface.",
+    "Si l'aigua és a la paret de l'esquerra, la superfície passa just per davant del forat.": "If the water is against the left wall, its surface passes right by the hole.",
+    "Gira cap a l'esquerra i neda avall: el tub se t'endurà. A fora, busca la palanca de la paret i torna la gravetat avall.": "Turn left and swim down: the tube takes you. Outside, find the lever on the wall and bring gravity back down."
   },
   "600-el-tap-del-tub": {
     "El tap del tub": "The tube plug",
-    "El tub surt just a sobre del raig.": "The tube comes out right above the beam."
+    "El tub surt just a sobre del raig.": "The tube comes out right above the beam.",
+    "La sortida del tub és just a sobre de la boca del raig.": "The tube's exit is right above the mouth of the beam.",
+    "Si hi vas tu, caus al raig. Que hi vagi la caixa.": "If you go, you'll fall into the beam. Send the crate.",
+    "Empeny la caixa una sola casella, fins a sota de la boca blava. Amunt i avall: la caixa tapa el raig i hi passes per sobre.": "Push the crate just one square, below the blue mouth. Up and down again: the crate plugs the beam and you can climb over it."
   },
   "610-dos-tubs": {
     "Dos tubs": "Two tubes",
-    "Un tub per passar a l'altra banda. I un altre per a la caixa.": "One tube to get to the other side. And another for the crate."
+    "Un tub per passar a l'altra banda. I un altre per a la caixa.": "One tube to get to the other side. And another for the crate.",
+    "El tub de terra porta a l'altra banda. El del sostre, a la cambra de la placa.": "The floor tube leads to the other side. The ceiling one, to the chamber with the plate.",
+    "La caixa ha de passar pels dos tubs. Vosaltres, només pel primer.": "The crate has to go through both tubes. You two, only through the first.",
+    "A l'altra banda, la caixa ha de quedar just a sota del segon tub. Empeny-la des del forat que hi ha a baix de la paret. Després, amunt i avall.": "On the other side, the crate has to end up right below the second tube. Push it from the gap at the foot of the wall. Then up, and down again."
   },
   "620-el-fusible-i-el-tub": {
     "El fusible i el tub": "The fuse and the tube",
-    "El tub surt davant del raig.": "The tube comes out in front of the beam."
+    "El tub surt davant del raig.": "The tube comes out in front of the beam.",
+    "Qui surt pel tub va a parar al raig. Abans s'ha d'apagar.": "Whoever leaves the tube lands in the beam. It has to go out first.",
+    "El fusible és a la paret de la dreta. Gira la gravetat cap allà i la Vet hi podrà arribar.": "The fuse is on the right-hand wall. Turn gravity that way and Vet can reach it.",
+    "Amb el fusible a la mà, amunt, i pel sostre fins al tub. A l'altra banda, avall, i el fusible a la caixa de la porta.": "With the fuse in hand, go up and along the ceiling to the tube. On the other side, come down and put the fuse in the door's box."
   },
   "630-un-tub-per-a-cada-cosa": {
     "Un tub per a cada cosa": "A tube for each thing",
-    "Un tub al sostre i un altre a terra. La caixa, pel que toca.": "One tube on the ceiling, another on the floor. The crate goes through the right one."
+    "Un tub al sostre i un altre a terra. La caixa, pel que toca.": "One tube on the ceiling, another on the floor. The crate goes through the right one.",
+    "Dos tubs: un per a vosaltres i un per a la caixa.": "Two tubes: one for you and one for the crate.",
+    "La caixa va pel del sostre, que porta a la cambra de la placa. Empeny-la fins a sota de la boca; si et passes, se l'endú el de terra.": "The crate takes the ceiling one, which leads to the plate's chamber. Push it below the mouth; go too far and the floor tube takes it.",
+    "Amunt, la caixa passa a la cambra, i la Vet treu el fusible del sostre. Avall, la porta s'obre. Ara, pel tub de terra.": "Up: the crate goes into the chamber, and Vet pulls the fuse from the ceiling. Down: the door opens. Now take the floor tube."
   },
   "635-ascensor": {
     "Ascensor": "Lift"
   },
   "640-poc-pes": {
     "Poc pes": "Light",
-    "A dins del dipòsit tot pesa poc. Se salta més alt.": "Inside the tank everything weighs little. You jump higher."
+    "A dins del dipòsit tot pesa poc. Se salta més alt.": "Inside the tank everything weighs little. You jump higher.",
+    "Aquí tot pesa poc: se salta fins a tres caselles.": "Everything is light in here: you can jump up to three squares.",
+    "La paret de terra és massa alta, però la del sostre és més curta.": "The floor wall is too high, but the ceiling one is shorter.",
+    "Gira la gravetat, salta la paret del sostre i torna avall.": "Flip gravity, jump over the ceiling wall and come back down."
   },
   "650-la-caixa-per-saltar": {
     "La caixa per saltar": "The crate to jump from",
-    "Quatre caselles no se salten. Des de dalt d'una caixa, sí.": "Four squares can't be jumped. From on top of a crate, they can."
+    "Quatre caselles no se salten. Des de dalt d'una caixa, sí.": "Four squares can't be jumped. From on top of a crate, they can.",
+    "Cap de les dues parets no se salta. La de terra, per ben poc.": "You can't jump either wall. The floor one is only just too high.",
+    "La caixa és en un prestatge. Pel sostre la pots portar fins a la paret.": "The crate is on a shelf. You can take it to the wall along the ceiling.",
+    "Amunt, empeny la caixa fins a tocar de la paret del sostre. Avall, cau al peu de l'altra: puja-hi i salta.": "Up: push the crate until it touches the ceiling wall. Down: it lands at the foot of the other one. Climb on it and jump."
   },
   "655-pou": {
     "Ascensor": "Lift"
   },
   "660-el-raig-curt": {
     "El raig curt": "The short beam",
-    "El raig de terra és curt. Amb poc pes, se salta.": "The floor beam is short. Weighing little, you can jump it."
+    "El raig de terra és curt. Amb poc pes, se salta.": "The floor beam is short. Weighing little, you can jump it.",
+    "El raig de terra és curt. Amb poc pes, el pots saltar.": "The floor beam is short. With so little weight, you can jump it.",
+    "El fusible és al sostre de la dreta, i la caixa de la porta, al de l'esquerra. Entremig s'ha de passar pel forat dels dos raigs.": "The fuse is on the ceiling on the right, and the door's box on the left. In between, you have to go through the gap between the beams.",
+    "Amunt, la Vet agafa el fusible. Avall, salta al bloc del mig i passa pel forat. A l'esquerra, amunt una altra vegada, i posa'l a la caixa.": "Up: Vet takes the fuse. Down: jump onto the middle block and through the gap. On the left, go up again and put it in the box."
   },
   "670-el-pou-del-raig": {
     "El pou del raig": "The beam pit",
-    "El pou és massa ample per saltar-lo. I al fons hi ha un raig.": "The pit is too wide to jump. And there's a beam at the bottom."
+    "El pou és massa ample per saltar-lo. I al fons hi ha un raig.": "The pit is too wide to jump. And there's a beam at the bottom.",
+    "El pou no se salta. Hi heu de baixar, i al fons hi ha un raig.": "You can't jump the pit. You have to go down into it, and there's a beam at the bottom.",
+    "La caixa pot tapar la boca del raig, si cau just al davant.": "The crate can plug the beam, if it falls right in front of its mouth.",
+    "Amunt, empeny la caixa pel sostre fins a sobre de la vora dreta del pou. Avall, cau davant del raig. Baixeu i sortiu saltant.": "Up: push the crate along the ceiling until it's above the right edge of the pit. Down: it falls in front of the beam. Go down and jump out the other side."
   },
   "675-escala-vertical": {
     "Escala vertical": "Ladder"
   },
   "680-les-barres-altes": {
     "Les barres altes": "The high bars",
-    "Les barres són altes. Però aquí dins se salta molt.": "The bars are high. But in here you jump a lot."
+    "Les barres són altes. Però aquí dins se salta molt.": "The bars are high. But in here you jump a lot.",
+    "En aquesta banda no hi ha cap palanca. Una ha de passar primer.": "There's no lever on this side. One of you has to cross first.",
+    "L'Iri pot arribar a les barres saltant: aquí tot pesa poc.": "Iri can jump up to the bars: everything is light in here.",
+    "L'Iri passa per les barres i gira la gravetat. La Vet passa pel sostre, i avall.": "Iri crosses along the bars and flips gravity. Vet crosses along the ceiling, and then down."
   },
   "690-el-fusible-i-el-salt": {
     "El fusible i el salt": "The fuse and the jump",
-    "La resclosa és massa alta. Però hi ha una caixa.": "The airlock is too high. But there's a crate."
+    "La resclosa és massa alta. Però hi ha una caixa.": "The airlock is too high. But there's a crate.",
+    "La resclosa és a dalt del pilar. Cal un graó per arribar-hi.": "The airlock is on top of the pillar. You need a step to reach it.",
+    "A dins, el fusible del fons alimenta el raig. Amb l'aigua a l'esquerra, la Vet hi arriba nedant.": "Inside, the fuse at the bottom feeds the beam. With the water on the left, Vet can swim to it.",
+    "Caixa al pilar i salt. A dins, cap a l'esquerra, treu el fusible, i avall. Surt per la dreta i posa'l a la caixa de la porta.": "Crate to the pillar, and jump. Inside, go left, take the fuse, then down. Leave on the right and put it in the door's box."
   },
   "700-el-diposit": {
     "El dipòsit": "The tank",
-    "A dins del dipòsit. Tota l'aigua de l'estació.": "Inside the tank. All the water in the station."
+    "A dins del dipòsit. Tota l'aigua de l'estació.": "Inside the tank. All the water in the station.",
+    "Primer s'ha d'entrar al dipòsit. Comença pel fossat de l'entrada.": "First you have to get into the tank. Start with the pit by the entrance.",
+    "Gira la gravetat des del fons del fossat: pujaràs fins a sota del prestatge, al costat de la resclosa.": "Flip gravity from the bottom of the pit: you'll rise to just below the shelf, next to the airlock.",
+    "A dins hi ha dos raigs. El de terra l'apaga l'aigua, amb la gravetat avall. El del sostre té un fusible, al fons.": "There are two beams inside. Water puts out the floor one, with gravity down. The ceiling one has a fuse, at the bottom.",
+    "Avall, neda cap a la dreta fins a la palanca. Cap a la dreta, la Vet neda avall fins al fusible. Torna l'aigua avall i surt per la resclosa de la dreta.": "Down, then swim right to the lever. Gravity to the right, and Vet swims down to the fuse. Bring the water back down and leave by the right-hand airlock."
   },
   "710-una-per-a-cada-una": {
     "Una per a cada una": "One each",
-    "Aquí cada palanca gira només la gravetat de qui la toca.": "Here each lever only turns the gravity of whoever pulls it."
+    "Aquí cada palanca gira només la gravetat de qui la toca.": "Here each lever only turns the gravity of whoever pulls it.",
+    "Ara cada palanca només gira la gravetat de qui la toca.": "From now on, each lever only flips gravity for whoever pulls it.",
+    "Hi ha una placa al sostre i una a terra. Una per a cada una.": "There's a plate on the ceiling and one on the floor. One each.",
+    "Amb totes dues plaques premudes, la de terra fa un pas cap a la porta i s'hi queda. La del sostre baixa i ja pot passar.": "With both plates pressed, the one on the floor takes a step into the doorway and stays. The one on the ceiling comes down and can go through."
   },
   "720-el-tub-i-les-dues-plaques": {
     "El tub i les dues plaques": "The tube and the two plates",
-    "Una placa a cada banda de la porta. I un tub al sostre.": "A plate on each side of the door. And a tube on the ceiling."
+    "Una placa a cada banda de la porta. I un tub al sostre.": "A plate on each side of the door. And a tube on the ceiling.",
+    "Les plaques són una a cada banda de la porta. Una ha de passar sense obrir-la.": "The plates are on either side of the door. One of you has to get across without opening it.",
+    "El tub del sostre porta a l'altra banda. Només cal que hi vagi una.": "The ceiling tube leads to the other side. Only one needs to take it.",
+    "La que ha passat es posa a la placa del sostre, i l'altra, a la de terra. La de terra entra a la porta i l'aguanta mentre l'altra baixa.": "The one who crossed stands on the ceiling plate, the other on the floor plate. The one on the floor gets into the doorway and holds it while the other comes down."
   },
   "725-plataforma": {
     "Plataforma": "Platform"
   },
   "730-el-fusible-de-la-paret": {
     "El fusible de la paret": "The fuse on the wall",
-    "La porta vol el fusible i la placa. Totes dues coses alhora.": "The door wants the fuse and the plate. Both at once."
+    "La porta vol el fusible i la placa. Totes dues coses alhora.": "The door wants the fuse and the plate. Both at once.",
+    "La porta vol el fusible i algú a la placa. La Vet porta el fusible; l'Iri, a la placa.": "The door wants the fuse and someone on the plate. Vet carries the fuse; Iri takes the plate.",
+    "El fusible és a la paret. La Vet s'hi ha de girar ella sola.": "The fuse is on the wall. Vet has to turn that way on her own.",
+    "La Vet cau a la dreta, agafa el fusible, va amunt i el posa a la caixa del sostre. Amb l'Iri a la placa, s'obre: la Vet es queda a la porta i l'Iri passa.": "Vet falls to the right, takes the fuse, goes up and puts it in the ceiling box. With Iri on the plate, it opens: Vet stays in the doorway and Iri goes through."
   },
   "740-la-placa-de-la-paret": {
     "La placa de la paret": "The plate on the wall",
-    "La placa és a la paret, i el raig, a terra.": "The plate is on the wall, and the beam on the floor."
+    "La placa és a la paret, i el raig, a terra.": "The plate is on the wall, and the beam on the floor.",
+    "El raig de terra té el fusible al sostre, i la placa és a la paret. Tot és feina de la Vet.": "The floor beam's fuse is on the ceiling, and the plate is on the wall. It's all work for Vet.",
+    "La Vet va amunt i treu el fusible. Després, cap a la dreta, i cau a la paret.": "Vet goes up and pulls the fuse. Then to the right, and she falls to the wall.",
+    "Amb la Vet a la placa, l'Iri va per terra fins a la porta i s'hi queda. Ara la Vet ja pot baixar.": "With Vet on the plate, Iri walks to the door and stays there. Now Vet can come down."
   },
   "745-escala-vertical": {
     "Escala vertical": "Ladder"
   },
   "750-la-barra-i-el-sostre": {
     "La barra i el sostre": "The bar and the ceiling",
-    "Una per les barres, l'altra pel sostre.": "One along the bars, the other along the ceiling."
+    "Una per les barres, l'altra pel sostre.": "One along the bars, the other along the ceiling.",
+    "El raig és massa llarg per saltar-lo. Cadascuna passa per un altre lloc.": "The beam is too long to jump. Each of you takes a different way.",
+    "L'Iri, per les barres. La Vet, pel sostre. Però al sostre hi ha la porta.": "Iri takes the bars. Vet takes the ceiling. But the door is on the ceiling.",
+    "L'Iri passa i es queda a la placa fins que la Vet ha travessat la porta de dalt.": "Iri crosses and stays on the plate until Vet has gone through the door up there."
   },
   "760-la-trapa": {
-    "La trapa": "The trapdoor",
-    "La placa és al sostre, i la trapa, a terra.": "The plate is on the ceiling, and the trapdoor on the floor."
+    "La trapa": "The hatch",
+    "La placa és al sostre, i la trapa, a terra.": "The plate is on the ceiling, and the hatch on the floor.",
+    "La trapa s'obre amb la placa del sostre.": "The hatch opens with the ceiling plate.",
+    "Pugeu totes dues. Una es queda a la placa i l'altra baixa per la trapa.": "Both go up. One stays on the plate and the other drops through the hatch.",
+    "La de baix es queda arran de la trapa, i no es tanca. Llavors baixa l'altra.": "The one below stays right by the hatch, so it doesn't close. Then the other comes down."
   },
   "765-ascensor": {
     "Ascensor": "Lift"
@@ -600,66 +682,109 @@
   "770-la-gabia": {
     "La gàbia": "The cage",
     "L'Iri ha entrat per l'altra resclosa, i s'ha quedat tancada a la gàbia.": "Iri came in through the other airlock, and got locked in the cage.",
-    "La palanca és a dins, amb ella.": "The lever is inside, with her."
+    "La palanca és a dins, amb ella.": "The lever is inside, with her.",
+    "L'Iri té la palanca i la Vet té la placa. Cap de les dues no pot sortir-ne sola.": "Iri has the lever and Vet has the plate. Neither can do it alone.",
+    "L'Iri gira la gravetat. La Vet cau al sostre i va a la placa, que obre la gàbia.": "Iri flips gravity. Vet falls to the ceiling and goes to the plate, which opens the cage.",
+    "La Vet no s'ha de moure de la placa fins que l'Iri i la caixa siguin fora. La caixa us farà de graó a la paret de la sortida.": "Vet mustn't leave the plate until Iri and the crate are out. The crate will be your step at the wall by the exit."
   },
   "780-el-tub-tapat": {
     "El tub tapat": "The clogged tube",
-    "L'Iri té la palanca i el tub. La sortida del tub és a fora.": "Iri has the lever and the tube. The tube comes out outside."
+    "L'Iri té la palanca i el tub. La sortida del tub és a fora.": "Iri has the lever and the tube. The tube comes out outside.",
+    "L'Iri pot sortir pel tub, si no hi ha res que el tapi a l'altra punta.": "Iri can leave through the tube, if nothing blocks the other end.",
+    "Quan l'Iri gira la gravetat, la caixa puja i tapa la sortida del tub. La Vet l'ha d'apartar.": "When Iri flips gravity, the crate rises and blocks the tube's exit. Vet has to move it.",
+    "La Vet empeny la caixa pel sostre fins a sobre de la placa de terra. L'Iri surt pel tub i torna la gravetat avall.": "Vet pushes the crate along the ceiling until it's above the floor plate. Iri leaves through the tube and brings gravity back down."
   },
   "790-el-fusible-de-la-cella": {
     "El fusible de la cel·la": "The cell fuse",
-    "El raig tanca la cel·la, i el fusible del sostre l'alimenta.": "The beam locks the cell, and the fuse on the ceiling powers it."
+    "El raig tanca la cel·la, i el fusible del sostre l'alimenta.": "The beam locks the cell, and the fuse on the ceiling powers it.",
+    "El raig tanca l'Iri. El seu fusible és al sostre de fora, darrere d'un tros de paret.": "The beam locks Iri in. Its fuse is on the ceiling outside, behind a bit of wall.",
+    "La Vet necessita un graó al sostre. La caixa puja on l'hagi deixat a terra.": "Vet needs a step on the ceiling. The crate rises from wherever she leaves it on the floor.",
+    "La Vet deixa la caixa a sota de la dreta de la paret del sostre i l'Iri gira. La Vet hi puja, passa i treu el fusible.": "Vet leaves the crate below the right side of the ceiling wall, and Iri flips gravity. Vet climbs it, gets across and pulls the fuse.",
+    "L'Iri torna la gravetat avall. El fusible, a la caixa de terra, obre la porta.": "Iri brings gravity back down. The fuse goes in the floor box and opens the door."
   },
   "800-la-porta-de-la-cella": {
     "La porta de la cel·la": "The cell door",
-    "La sortida és a la cel·la de l'Iri. I el raig la parteix.": "The exit is in Iri's cell. And the beam splits it."
+    "La sortida és a la cel·la de l'Iri. I el raig la parteix.": "The exit is in Iri's cell. And the beam splits it.",
+    "La sortida és a la banda de l'Iri, i la porta, a l'altra banda del raig.": "The exit is on Iri's side, and the door is across the beam.",
+    "La Vet ho fa tot pel sostre: allà hi ha el fusible i la placa.": "Vet does it all on the ceiling: the fuse and the plate are both there.",
+    "La Vet treu el fusible i es posa a la placa. L'Iri va a la porta i s'hi queda, i la Vet passa per dalt.": "Vet pulls the fuse and stands on the plate. Iri goes into the doorway and stays, and Vet crosses above."
   },
   "810-al-diposit": {
     "Al dipòsit": "In the tank",
     "L'Iri ha anat a parar al dipòsit.": "Iri has ended up in the tank.",
-    "La resclosa és a terra, i l'aigua la tapa.": "The airlock is on the floor, and the water covers it."
+    "La resclosa és a terra, i l'aigua la tapa.": "The airlock is on the floor, and the water covers it.",
+    "L'Iri és a l'aigua, i la resclosa és a terra. Amb l'aigua a sobre no s'obre.": "Iri is in the water, and the airlock is in the floor. It won't open with water on it.",
+    "La Vet pot fer el tomb per fora i enviar l'aigua a una altra paret.": "Vet can go around the outside and send the water to another wall.",
+    "La Vet, amunt i després cap a la dreta: la resclosa queda seca i l'Iri surt. Avall, i una a la placa mentre l'altra aguanta la porta.": "Vet goes up and then to the right: the airlock is dry and Iri gets out. Then down, and one takes the plate while the other holds the door."
   },
   "820-la-trapa-de-la-cella": {
-    "La trapa de la cel·la": "The cell trapdoor",
-    "A la cel·la només s'hi entra per la trapa de dalt.": "The only way into the cell is through the trapdoor above."
+    "La trapa de la cel·la": "The cell hatch",
+    "A la cel·la només s'hi entra per la trapa de dalt.": "The only way into the cell is through the hatch above.",
+    "La sortida és a la cel·la de l'Iri. La Vet hi ha d'entrar per dalt.": "The exit is in Iri's cell. Vet has to come in from above.",
+    "Primer s'ha d'apagar el raig: el fusible és a terra, a tocar de la cel·la.": "First the beam has to go out: the fuse is on the floor, next to the cell.",
+    "La Vet treu el fusible, va amunt i passa pel sostre fins a l'altra palanca. Avall, cau damunt de la trapa; l'Iri l'obre amb la placa.": "Vet pulls the fuse, goes up and crosses the ceiling to the other lever. Down, she lands on the hatch; Iri opens it with the plate."
   },
   "825-pou": {
     "Ascensor": "Lift"
   },
   "830-el-paquet": {
     "El paquet": "The parcel",
-    "La placa de la trapa és a dins, amb l'Iri. El tub també hi arriba.": "The trapdoor plate is inside, with Iri. The tube reaches it too."
+    "La placa de la trapa és a dins, amb l'Iri. El tub també hi arriba.": "The hatch plate is inside, with Iri. The tube reaches it too.",
+    "Si l'Iri deixa la placa, la trapa es tanca. Hi ha de quedar una altra cosa.": "If Iri leaves the plate, the hatch closes. Something else has to stay there.",
+    "La caixa hi pot arribar pel tub. La Vet l'hi ha d'enviar.": "The crate can get there through the tube. Vet has to send it.",
+    "La Vet empeny la caixa fins a sota del tub i gira amunt. Torna-la avall: la caixa cau a la cambra i l'Iri l'empeny fins a la placa.": "Vet pushes the crate below the tube and flips up. Then back down: the crate falls into the chamber and Iri pushes it onto the plate."
   },
   "840-tot-pel-sostre": {
     "Tot pel sostre": "All along the ceiling",
-    "El raig talla la sala, i el fusible és al sostre del racó.": "The beam cuts the room, and its fuse is on the ceiling in the corner."
+    "El raig talla la sala, i el fusible és al sostre del racó.": "The beam cuts the room, and its fuse is on the ceiling in the corner.",
+    "Primer, el raig. El fusible és al sostre, a tocar de l'entrada.": "The beam first. The fuse is on the ceiling, near the entrance.",
+    "Per empènyer la caixa fins a sota del tub, heu de ser a terra i amb el raig apagat.": "To push the crate below the tube, you have to be on the floor with the beam out.",
+    "Amunt, treu el fusible; per la palanca del fons, avall. Empeny la caixa fins a sota del tub i gira dues vegades més: amunt entra a la cambra, i avall cau a la placa.": "Up, and pull the fuse; use the far lever to come down. Push the crate below the tube and flip twice more: up, it enters the chamber; down, it lands on the plate."
   },
   "850-dues-plaques-i-la-caixa": {
     "Dues plaques i la caixa": "Two plates and the crate",
-    "La porta vol les dues plaques.": "The door wants both plates."
+    "La porta vol les dues plaques.": "The door wants both plates.",
+    "Dues plaques i una porta. Algú ha de poder sortir de la placa sense que es tanqui.": "Two plates and a door. Someone has to be able to leave a plate without it closing.",
+    "La caixa, a la placa de terra. La del sostre és per a una de vosaltres.": "The crate goes on the floor plate. The ceiling one is for one of you.",
+    "Amb la porta oberta, l'altra s'hi posa al mig. La del sostre ja pot passar i baixar a l'altra banda.": "With the door open, the other stands in the doorway. The one on the ceiling can now cross and come down on the other side."
   },
   "860-l-esglao-i-les-barres": {
     "L'esglaó i les barres": "The step and the bars",
-    "Una per sota, penjada; l'altra pel sostre.": "One below, hanging; the other along the ceiling."
+    "Una per sota, penjada; l'altra pel sostre.": "One below, hanging; the other along the ceiling.",
+    "L'Iri passa per les barres i la Vet pel sostre. La Vet, però, no arriba a la palanca.": "Iri takes the bars and Vet the ceiling. But Vet can't reach the lever.",
+    "Empeny la caixa fins a la paret de l'entrada: serà el graó per a totes dues.": "Push the crate to the wall by the entrance: it'll be the step for both of you.",
+    "L'Iri va per les barres fins a la placa i s'hi queda. La Vet passa la porta pel sostre i baixa.": "Iri takes the bars to the plate and stays on it. Vet goes through the door along the ceiling and comes down."
   },
   "870-el-fusible-del-fons": {
     "El fusible del fons": "The fuse at the bottom",
-    "El raig de la sortida només s'apaga amb el fusible del fons del dipòsit.": "The exit beam only goes off with the fuse at the bottom of the tank."
+    "El raig de la sortida només s'apaga amb el fusible del fons del dipòsit.": "The exit beam only goes off with the fuse at the bottom of the tank.",
+    "El raig de la sortida s'apaga amb el fusible del fons del dipòsit.": "The beam by the exit goes out with the fuse at the bottom of the tank.",
+    "Per entrar, l'aigua ha d'anar a la dreta. Per arribar al fusible, a l'esquerra.": "To get in, the water has to go right. To reach the fuse, left.",
+    "La Vet treu el fusible nedant al costat de la paret. Torna l'aigua avall i surt per la resclosa de la dreta.": "Vet swims along the wall and pulls the fuse. Bring the water back down and leave by the right-hand airlock."
   },
   "875-ascensor": {
     "Ascensor": "Lift"
   },
   "880-el-tub-i-el-fusible": {
     "El tub i el fusible": "The tube and the fuse",
-    "Una pel tub, l'altra pel sostre. I la porta, amb les dues plaques.": "One through the tube, the other along the ceiling. And the door, with both plates."
+    "Una pel tub, l'altra pel sostre. I la porta, amb les dues plaques.": "One through the tube, the other along the ceiling. And the door, with both plates.",
+    "Una per dalt i una per baix. La Vet comença, perquè hi ha un raig.": "One goes high and the other low. Vet starts, because of the beam.",
+    "La Vet, amunt: treu el fusible i va a la placa del sostre. L'Iri no pot saltar la paret, però hi ha un tub a terra.": "Vet goes up, pulls the fuse and takes the ceiling plate. Iri can't jump the wall, but there's a tube in the floor.",
+    "L'Iri surt a l'altra banda i va a la placa de terra. Quan la porta s'obre, s'hi posa al mig, i la Vet passa per dalt.": "Iri comes out on the other side and takes the floor plate. When the door opens, she stands in the doorway, and Vet crosses above."
   },
   "890-l-escut-del-carril": {
     "L'escut del carril": "The rail shield",
-    "El raig no passa la plataforma.": "The beam doesn't go through the platform."
+    "El raig no passa la plataforma.": "The beam doesn't go through the platform.",
+    "El raig no té fusible. Mira on s'acaba el carril.": "The beam has no fuse. See where the rail ends.",
+    "Amb la gravetat cap a l'esquerra, la plataforma es posa al mig del raig i s'hi queda. Torneu avall i passeu per sota.": "With gravity to the left, the platform moves into the beam and stays there. Come back down and pass underneath.",
+    "A l'altra banda, amunt: una a la placa del sostre i l'altra a la porta, perquè no es tanqui. Després, avall.": "On the other side, go up: one on the ceiling plate and the other in the doorway so it doesn't close. Then down."
   },
   "900-l-ultima-porta": {
     "L'última porta": "The last door",
-    "L'última porta. Les dues plaques, i res més.": "The last door. Both plates, and nothing else."
+    "L'última porta. Les dues plaques, i res més.": "The last door. Both plates, and nothing else.",
+    "Tot el que heu après, junt: un graó, un fusible, un tub i dues plaques.": "Everything you've learned, together: a step, a fuse, a tube and two plates.",
+    "La caixa, contra la paret de l'entrada, i la Vet puja a la palanca. Al sostre hi ha el fusible del raig i una de les plaques.": "The crate goes against the wall by the entrance, and Vet climbs to the lever. The beam's fuse and one of the plates are on the ceiling.",
+    "L'Iri passa pel tub de terra i va a l'altra placa. Quan s'obre, es posa a la porta, i la Vet passa per dalt i baixa.": "Iri takes the floor tube and goes to the other plate. When it opens, she stands in the doorway, and Vet crosses above and comes down."
   },
   "905-comporta": {
     "Comporta": "Floodgate"

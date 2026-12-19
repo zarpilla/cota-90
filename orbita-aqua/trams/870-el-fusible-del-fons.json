@@ -20,6 +20,11 @@
   "frases": [
     "El raig de la sortida només s'apaga amb el fusible del fons del dipòsit."
   ],
+  "pistes": [
+    "El raig de la sortida s'apaga amb el fusible del fons del dipòsit.",
+    "Per entrar, l'aigua ha d'anar a la dreta. Per arribar al fusible, a l'esquerra.",
+    "La Vet treu el fusible nedant al costat de la paret. Torna l'aigua avall i surt per la resclosa de la dreta."
+  ],
   "nota": "La sortida és en un pou estret, i un raig de dalt a baix la talla; el fusible és al fons del dipòsit. A la dreta (1,11): l'aigua se'n va a la dreta, la resclosa de l'entrada queda seca, i s'hi cau. Nedant, a l'esquerra (7,6): l'aigua va a l'altra paret, i el fusible queda a la columna de qui neda. La Vet el treu, nedant fins al fons, i el raig s'apaga. Avall (7,9): nedant fins a la resclosa de la dreta, i pel pou fins a la sortida.",
   "valoracio": {
     "dificultat": 4,

@@ -16,6 +16,11 @@
   "frases": [
     "A la cel·la només s'hi entra per la trapa de dalt."
   ],
+  "pistes": [
+    "La sortida és a la cel·la de l'Iri. La Vet hi ha d'entrar per dalt.",
+    "Primer s'ha d'apagar el raig: el fusible és a terra, a tocar de la cel·la.",
+    "La Vet treu el fusible, va amunt i passa pel sostre fins a l'altra palanca. Avall, cau damunt de la trapa; l'Iri l'obre amb la placa."
+  ],
   "nota": "La sortida és a la cel·la de l'Iri, i a la cel·la només s'hi entra per la trapa del sostre, que s'obre amb la placa de dins. Un raig de dalt a baix talla la sala. Cadascuna té la seva gravetat, i l'Iri no té palanca. La Vet treu el fusible (9,9): el raig s'apaga. Amunt (11,9), pel sostre fins a la palanca de l'esquerra (2,1): avall, i cau damunt la cel·la. L'Iri, a la placa (2,9): la trapa s'obre, i la Vet hi cau. Fora juntes.",
   "valoracio": {
     "dificultat": 3,

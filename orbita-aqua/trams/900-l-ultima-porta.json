@@ -16,6 +16,11 @@
   "frases": [
     "L'última porta. Les dues plaques, i res més."
   ],
+  "pistes": [
+    "Tot el que heu après, junt: un graó, un fusible, un tub i dues plaques.",
+    "La caixa, contra la paret de l'entrada, i la Vet puja a la palanca. Al sostre hi ha el fusible del raig i una de les plaques.",
+    "L'Iri passa pel tub de terra i va a l'altra placa. Quan s'obre, es posa a la porta, i la Vet passa per dalt i baixa."
+  ],
   "nota": "L'última difícil. La porta vol les dues plaques, la de terra i la del sostre; cadascuna té la seva gravetat, i només hi ha dues palanques: la de l'entrada, dalt d'una paret de dues, i la de l'altra banda de la porta. Un raig de dalt a baix (columna 16) talla la sala, i el fusible és al sostre de l'entrada; a terra, passat el raig, una paret de cinc. La caixa, contra la paret de l'entrada, i la Vet hi puja: amunt (18,9). Treu el fusible (19,1): el raig s'apaga. Pel sostre, a la placa (5,1). L'Iri, pel tub de terra (12,12), surt al sostre de l'altra banda de la paret, hi cau, i a la placa (3,11), arran de la porta: la porta s'obre. L'Iri hi entra i l'aguanta; la Vet passa per dalt, avall (1,1), i fora juntes.",
   "valoracio": {
     "dificultat": 5,

@@ -16,6 +16,11 @@
   "frases": [
     "La sortida és a la cel·la de l'Iri. I el raig la parteix."
   ],
+  "pistes": [
+    "La sortida és a la banda de l'Iri, i la porta, a l'altra banda del raig.",
+    "La Vet ho fa tot pel sostre: allà hi ha el fusible i la placa.",
+    "La Vet treu el fusible i es posa a la placa. L'Iri va a la porta i s'hi queda, i la Vet passa per dalt."
+  ],
   "nota": "La sortida és dins la cel·la de l'Iri, i un raig la parteix: l'Iri, a la banda de la sortida; la porta, a l'altra. Cadascuna té la seva gravetat. La Vet amunt (15,10): treu el fusible del sostre (13,1), i el raig s'apaga. Es posa a la placa del sostre (9,1): la porta s'obre, i l'Iri hi entra i s'hi queda, que no es tanqui. La Vet passa pel sostre, dins la cel·la avall (5,1), i fora juntes.",
   "valoracio": {
     "dificultat": 4,

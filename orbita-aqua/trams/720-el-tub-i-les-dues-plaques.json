@@ -23,6 +23,11 @@
   "frases": [
     "Una placa a cada banda de la porta. I un tub al sostre."
   ],
+  "pistes": [
+    "Les plaques són una a cada banda de la porta. Una ha de passar sense obrir-la.",
+    "El tub del sostre porta a l'altra banda. Només cal que hi vagi una.",
+    "La que ha passat es posa a la placa del sostre, i l'altra, a la de terra. La de terra entra a la porta i l'aguanta mentre l'altra baixa."
+  ],
   "nota": "La porta vol les dues plaques: la de terra, arran de la porta, i la del sostre, a l'altra banda. Una va amunt (2,13) i pel tub del sostre passa a l'altra banda: cau al sostre, i a la placa. L'altra, a la placa de terra: la porta s'obre, i hi entra, que així no es tanca. La de l'altra banda torna avall (12,1), i fora juntes.",
   "valoracio": {
     "dificultat": 4,

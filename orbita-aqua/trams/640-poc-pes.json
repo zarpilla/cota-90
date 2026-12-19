@@ -23,6 +23,11 @@
   "frases": [
     "A dins del dipòsit tot pesa poc. Se salta més alt."
   ],
+  "pistes": [
+    "Aquí tot pesa poc: se salta fins a tres caselles.",
+    "La paret de terra és massa alta, però la del sostre és més curta.",
+    "Gira la gravetat, salta la paret del sostre i torna avall."
+  ],
   "nota": "Presentació del poc pes: a dins del dipòsit se salta tres caselles. La paret de terra en fa quatre: no se salta. Amunt (2,11), la del sostre en fa tres: s'hi salta per sobre, i avall (10,1).",
   "valoracio": {
     "dificultat": 2,

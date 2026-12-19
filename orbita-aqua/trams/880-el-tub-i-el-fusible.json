@@ -16,6 +16,11 @@
   "frases": [
     "Una pel tub, l'altra pel sostre. I la porta, amb les dues plaques."
   ],
+  "pistes": [
+    "Una per dalt i una per baix. La Vet comença, perquè hi ha un raig.",
+    "La Vet, amunt: treu el fusible i va a la placa del sostre. L'Iri no pot saltar la paret, però hi ha un tub a terra.",
+    "L'Iri surt a l'altra banda i va a la placa de terra. Quan la porta s'obre, s'hi posa al mig, i la Vet passa per dalt."
+  ],
   "nota": "La porta vol les dues plaques, la de terra i la del sostre. Un raig de dalt a baix talla la sala, i a terra, una paret de quatre. Cadascuna té la seva gravetat. La Vet, amunt (15,9): treu el fusible del sostre (13,1), i el raig s'apaga; pel sostre, a la placa (5,1). L'Iri, pel tub de terra (10,10), surt al sostre de l'altra banda de la paret, hi cau, i a la placa (3,9), arran de la porta: la porta s'obre. L'Iri hi entra i l'aguanta; la Vet passa per dalt, avall (1,1), i fora juntes.",
   "valoracio": {
     "dificultat": 5,

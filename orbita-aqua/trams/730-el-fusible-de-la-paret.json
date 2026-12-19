@@ -27,6 +27,11 @@
   "frases": [
     "La porta vol el fusible i la placa. Totes dues coses alhora."
   ],
+  "pistes": [
+    "La porta vol el fusible i algú a la placa. La Vet porta el fusible; l'Iri, a la placa.",
+    "El fusible és a la paret. La Vet s'hi ha de girar ella sola.",
+    "La Vet cau a la dreta, agafa el fusible, va amunt i el posa a la caixa del sostre. Amb l'Iri a la placa, s'obre: la Vet es queda a la porta i l'Iri passa."
+  ],
   "nota": "La porta vol el fusible a la caixa del sostre i algú a la placa de terra. La Vet, a la dreta (11,14): a la paret, el fusible; amunt (14,3), i pel sostre fins a la caixa. L'Iri, a terra, a la placa: la porta s'obre. La Vet passa pel sostre i s'atura a la porta, que no es tanca; l'Iri hi passa per terra. A l'altra banda, la Vet avall (2,1), i fora juntes.",
   "valoracio": {
     "dificultat": 4,

@@ -16,6 +16,11 @@
   "frases": [
     "La placa de la trapa és a dins, amb l'Iri. El tub també hi arriba."
   ],
+  "pistes": [
+    "Si l'Iri deixa la placa, la trapa es tanca. Hi ha de quedar una altra cosa.",
+    "La caixa hi pot arribar pel tub. La Vet l'hi ha d'enviar.",
+    "La Vet empeny la caixa fins a sota del tub i gira amunt. Torna-la avall: la caixa cau a la cambra i l'Iri l'empeny fins a la placa."
+  ],
   "nota": "L'Iri és a la cambra de dalt, amb la placa de la trapa del seu terra; sola, si surt de la placa, la trapa es tanca. La sortida del tub és al sostre de la cambra, i l'entrada, al sostre de fora. La Vet empeny la caixa fins a sota la boca (columna 7), amunt (3,12): la caixa hi cau, i surt a la cambra. Avall (10,1): la caixa cau a terra; l'Iri, des de la trapa, l'empeny fins a la placa (17,4). La trapa s'obre, l'Iri hi cau, i fora juntes.",
   "valoracio": {
     "dificultat": 4,

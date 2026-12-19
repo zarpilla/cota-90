@@ -16,6 +16,11 @@
   "frases": [
     "El raig talla la sala, i el fusible és al sostre del racó."
   ],
+  "pistes": [
+    "Primer, el raig. El fusible és al sostre, a tocar de l'entrada.",
+    "Per empènyer la caixa fins a sota del tub, heu de ser a terra i amb el raig apagat.",
+    "Amunt, treu el fusible; per la palanca del fons, avall. Empeny la caixa fins a sota del tub i gira dues vegades més: amunt entra a la cambra, i avall cau a la placa."
+  ],
   "nota": "La placa de la porta és a la cambra tancada de dalt, sota la sortida del tub; l'entrada del tub és al sostre (columna 8). Un raig de dalt a baix (columna 6) talla la sala, i el seu fusible és al sostre de l'entrada. Amunt (2,11), el fusible (1,1): el raig s'apaga. Pel sostre fins a la palanca (11,1): avall. La caixa, fins a sota la boca (columna 8); amunt (2,11), i la caixa passa a la cambra. Pel sostre, avall (11,1): la caixa cau a la placa, i la porta s'obre.",
   "valoracio": {
     "dificultat": 5,

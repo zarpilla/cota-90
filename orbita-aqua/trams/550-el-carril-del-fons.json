@@ -27,6 +27,11 @@
   "frases": [
     "La placa de la porta és al fons del dipòsit."
   ],
+  "pistes": [
+    "La placa és al fons, i no hi arribaràs. La plataforma del carril, sí.",
+    "Abans de sortir del dipòsit, deixa la plataforma a la placa. Després ja no hi podràs tornar.",
+    "Cap a la dreta: la plataforma va a la placa i l'aigua apaga el raig. Neda amunt fins a l'altra palanca, gira la gravetat amunt i surt per la resclosa."
+  ],
   "nota": "La placa de la porta de fora és al fons del dipòsit, al final del carril: només la hi porta la plataforma, amb la gravetat a la dreta. El raig del sostre (columna 10) només l'apaga l'aigua, a la dreta o amunt, i la resclosa de sortida només s'obre amunt. Avall, a la dreta (6,7): la plataforma va a la placa; nedant amunt fins a (8,3), amunt, i nedant fins a la resclosa. A fora, avall (14,7), i per la porta. Si se surt sense la plataforma a la placa, ja no hi ha tornada.",
   "valoracio": {
     "dificultat": 4,

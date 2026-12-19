@@ -23,6 +23,11 @@
   "frases": [
     "Quatre caselles no se salten. Des de dalt d'una caixa, sí."
   ],
+  "pistes": [
+    "Cap de les dues parets no se salta. La de terra, per ben poc.",
+    "La caixa és en un prestatge. Pel sostre la pots portar fins a la paret.",
+    "Amunt, empeny la caixa fins a tocar de la paret del sostre. Avall, cau al peu de l'altra: puja-hi i salta."
+  ],
   "nota": "La paret de terra fa quatre caselles i la del sostre sis: cap no se salta. Des de dalt de la caixa, la de terra sí. La caixa és al prestatge de dalt: amunt (6,14), cau al sostre; s'empeny pel sostre fins a la paret (columna 8); avall (6,1), cau al peu de la paret, i des de dalt de la caixa se salta.",
   "valoracio": {
     "dificultat": 3,

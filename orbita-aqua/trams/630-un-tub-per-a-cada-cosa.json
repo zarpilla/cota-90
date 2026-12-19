@@ -23,6 +23,11 @@
   "frases": [
     "Un tub al sostre i un altre a terra. La caixa, pel que toca."
   ],
+  "pistes": [
+    "Dos tubs: un per a vosaltres i un per a la caixa.",
+    "La caixa va pel del sostre, que porta a la cambra de la placa. Empeny-la fins a sota de la boca; si et passes, se l'endú el de terra.",
+    "Amunt, la caixa passa a la cambra, i la Vet treu el fusible del sostre. Avall, la porta s'obre. Ara, pel tub de terra."
+  ],
   "nota": "Una paret parteix la sala. El tub de terra (10,12) les porta a l'altra banda, davant d'un raig; el del sostre (columna 11), a una cambra tancada, amb la placa de la porta. La caixa s'empeny dues caselles, fins a la columna 11 i ni una més: si es passa, se l'endú el tub de terra. Amunt (16,11): la caixa passa a la cambra, i la Vet treu el fusible del sostre (17,1), que apaga el raig. Avall (14,1): la caixa cau a la placa i la porta s'obre. Totes dues pel tub de terra, i fora.",
   "valoracio": {
     "dificultat": 5,

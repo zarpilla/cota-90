@@ -31,6 +31,11 @@
   "frases": [
     "S'entra pel sostre del dipòsit. I la caixa de la porta també és al sostre."
   ],
+  "pistes": [
+    "S'entra per la resclosa del sostre del dipòsit. El raig de dins té un fusible, al fons.",
+    "Amb l'aigua a l'esquerra, el fusible queda a l'abast de qui neda.",
+    "La Vet el treu, l'aigua torna avall i sortiu per la dreta. La caixa de la porta és al sostre: amunt, posa-hi el fusible, i avall."
+  ],
   "nota": "S'entra al dipòsit per la resclosa del sostre, que fa de trapa. El fusible del fons alimenta el raig del sostre (columna 9), que avall talla el pas cap a la resclosa de la dreta. A l'esquerra (6,6), nedant avall fins al fusible; la Vet el treu i el raig s'apaga. Amunt fins a (7,4), avall, i nedant fins a la resclosa. A fora, la caixa de la porta és al sostre: amunt (13,6), el fusible a la caixa, i avall (13,1).",
   "valoracio": {
     "dificultat": 4,

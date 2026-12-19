@@ -29,6 +29,11 @@
   "frases": [
     "Aquí cada palanca gira només la gravetat de qui la toca."
   ],
+  "pistes": [
+    "Ara cada palanca només gira la gravetat de qui la toca.",
+    "Hi ha una placa al sostre i una a terra. Una per a cada una.",
+    "Amb totes dues plaques premudes, la de terra fa un pas cap a la porta i s'hi queda. La del sostre baixa i ja pot passar."
+  ],
   "nota": "Presentació de les dues gravetats: aquí una palanca només gira la de qui la toca. La porta vol les dues plaques, la de terra i la del sostre. Una va amunt (4,14) i es posa a la del sostre; l'altra, a la de terra, arran de la porta, i la porta s'obre: la de terra fa un pas a la porta i s'hi queda, que així no es tanca. La del sostre torna avall (5,1), i fora juntes.",
   "valoracio": {
     "dificultat": 3,

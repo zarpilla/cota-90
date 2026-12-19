@@ -27,6 +27,11 @@
   "frases": [
     "El fusible és al fons. I nedant no s'hi arriba."
   ],
+  "pistes": [
+    "Nedant només ets a la superfície. El fusible és al fons, si el fons és a baix.",
+    "Per entrar, envia l'aigua cap a la dreta. A dins, envia-la cap a l'esquerra.",
+    "Amb l'aigua a l'esquerra, la Vet arriba nedant al fusible i el raig s'apaga. Torna l'aigua avall, surt per la resclosa de la dreta i posa'l a la caixa de la porta."
+  ],
   "nota": "El fusible és al fons del dipòsit: avall, nedant no s'hi arriba. S'entra a la dreta, per la resclosa de baix. A l'esquerra (9,6), l'aigua va a la paret i el fusible queda a l'altura de qui neda: la Vet el treu, i el raig de la columna 11 s'apaga. Avall (8,4), nedant fins a la resclosa de la dreta, i el fusible a la caixa de la porta.",
   "valoracio": {
     "dificultat": 4,

@@ -17,6 +17,11 @@
     "L'Iri ha entrat per l'altra resclosa, i s'ha quedat tancada a la gàbia.",
     "La palanca és a dins, amb ella."
   ],
+  "pistes": [
+    "L'Iri té la palanca i la Vet té la placa. Cap de les dues no pot sortir-ne sola.",
+    "L'Iri gira la gravetat. La Vet cau al sostre i va a la placa, que obre la gàbia.",
+    "La Vet no s'ha de moure de la placa fins que l'Iri i la caixa siguin fora. La caixa us farà de graó a la paret de la sortida."
+  ],
   "nota": "Separades: l'Iri és a la gàbia, amb la palanca i una caixa; la Vet, a fora, amb la placa del sostre, que obre la gàbia. Al costat de la sortida, una paret de dues que només se salta amb la caixa. L'Iri gira (9,3); la Vet cau al sostre i es posa a la placa (14,1): la porta s'obre. L'Iri empeny la caixa pel sostre, fora de la gàbia, i surt; la Vet no es mou de la placa fins que han passat. La palanca del sostre (16,1), avall; la caixa, a la paret de la sortida, i amunt totes dues.",
   "valoracio": {
     "dificultat": 3,

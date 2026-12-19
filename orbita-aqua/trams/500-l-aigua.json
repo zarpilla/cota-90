@@ -23,6 +23,11 @@
   "frases": [
     "L'aigua és al dipòsit. La resclosa no s'obre si l'aigua la toca."
   ],
+  "pistes": [
+    "La resclosa no s'obre si l'aigua la toca. Amb l'aigua a baix, no hi ha manera.",
+    "Gira la gravetat cap a l'esquerra: l'aigua se'n va a l'altra paret i pots entrar.",
+    "A dins, torna-la avall amb l'altra palanca. Neda per la superfície fins a la resclosa de l'altra banda."
+  ],
   "nota": "L'aigua és a dins d'un dipòsit tancat, i cau cap on mana la gravetat; s'hi neda, a la superfície. S'hi entra i se'n surt per les rescloses, que s'obren quan hi ets a tocar, però no si l'aigua les toca. Amb la gravetat avall, l'aigua tapa la resclosa d'entrada; cap a l'esquerra, se'n va a l'altra banda i s'hi cau. Avall altra vegada, nedant, s'arriba a la resclosa de sortida, que és just a flor d'aigua.",
   "valoracio": {
     "dificultat": 2,

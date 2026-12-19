@@ -16,6 +16,11 @@
   "frases": [
     "L'Iri té la palanca i el tub. La sortida del tub és a fora."
   ],
+  "pistes": [
+    "L'Iri pot sortir pel tub, si no hi ha res que el tapi a l'altra punta.",
+    "Quan l'Iri gira la gravetat, la caixa puja i tapa la sortida del tub. La Vet l'ha d'apartar.",
+    "La Vet empeny la caixa pel sostre fins a sobre de la placa de terra. L'Iri surt pel tub i torna la gravetat avall."
+  ],
   "nota": "L'Iri, tancada, amb la palanca i la boca d'un tub al sostre de la cel·la; la sortida del tub és al sostre de fora, just damunt de la caixa: si la gravetat gira, la caixa cau al sostre i el tapa. La sortida de la sala, darrere d'una porta que obre la placa de terra (4,11), a l'altra banda de la cel·la. L'Iri gira (10,11); la Vet empeny la caixa pel sostre, que destapa el tub, fins a la columna de la placa (4). L'Iri passa pel tub, i pel sostre fins a la palanca (5,1): avall. La caixa cau a la placa, la porta s'obre, i fora juntes.",
   "valoracio": {
     "dificultat": 4,
