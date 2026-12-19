@@ -666,6 +666,9 @@
   },
   "910-la-llavor": {
     "La llavor": "The seed",
-    "A fora. Sense gravetat.": "Outside. No gravity."
+    "A fora. Aquí no hi ha ni amunt ni avall.": "Outside. There's no up or down out here.",
+    "Passeu per sobre dels mòduls, cap a la dreta. Aneu lligades: l'una estira l'altra.": "Go over the modules, to the right. You're roped together: one pulls the other.",
+    "La roda de la mànega és massa dura per a una de sola.": "The wheel on the hose is too stiff for one person.",
+    "Agafeu-vos-hi una a cada banda.": "Take hold of it, one on each side."
   }
 }

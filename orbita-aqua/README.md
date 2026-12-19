@@ -4,7 +4,7 @@ Una de les estacions de la Kessel en òrbita d'Aqua, el planeta de Vesper on el 
 encara raja». A sota, Aqua és ocre i de sal, sense núvols; l'única aigua que es veu és la de dins.
 
 Un sol recorregut vist de costat en una estació en òrbita, amb la gravetat que es gira. Escrites ara: les 91 sales
-(de la 50 a la 91, encara per jugar i revisar: l'aigua, els tubs, el poc pes, una gravetat per a cada una, les separades, tot alhora i la 91, a fora, en esborrany), amb les mides i al lloc que diu el plànol, lligades amb escales, escales verticals, ascensors i plataformes. El primer
+(de la 50 a la 91, encara per jugar i revisar: l'aigua, els tubs, el poc pes, una gravetat per a cada una, les separades, tot alhora i la 91, a fora, amb la mànega i l'escena del final: `src/aixeta.ts`), amb les mides i al lloc que diu el plànol, lligades amb escales, escales verticals, ascensors i plataformes. El primer
 prototip (sis trencaclosques i dos pous) és a `trams/prototip/`: `?prototip` per jugar-lo, `npm run comprova -- prototip`.
 
 ```
@@ -61,7 +61,7 @@ ja la mou): per saber si una caixa cal, cal treure-la i provar-ho. Una placa toc
 | `R` | resclosa: una porta de la paret del dipòsit que s'obre quan hi ets a tocar, si l'aigua no la toca (de costat; de cantonada, no compta) |
 | `a` `A` | l'ascensor: on té el terra a baix (`a`) i a dalt (`A`); arrenca si t'hi estàs quieta. Si `a` i `A` són a la mateixa fila, és una plataforma que va de costat |
 
-`g` és la gravetat del principi: `avall`, `amunt`, `esquerra`, `dreta` o `cap`. `mirall` gira el tram, per anar cap a l'esquerra. `pes` (menys d'1) és el poc pes: es cau a poc a poc i se salta més. `dues: true`, una gravetat per a cada una: la palanca només gira la de qui la toca (les caixes, l'aigua i les plataformes van amb la del tram).
+`g` és la gravetat del principi: `avall`, `amunt`, `esquerra`, `dreta` o `cap`. `mirall` gira el tram, per anar cap a l'esquerra. `pes` (menys d'1) és el poc pes: es cau a poc a poc i se salta més. `dues: true`, una gravetat per a cada una: la palanca només gira la de qui la toca (les caixes, l'aigua i les plataformes van amb la del tram). `fora` (quantes files, des de dalt, són a l'espai) i `roda` (el mig de la roda de la mànega) només són a la 91.
 `aigua` hi posa un dipòsit: `{de: [x, y], a: [x, y], gruix}`, les caselles de dins (de dalt a l'esquerra a baix a la dreta) i quantes files d'aigua té amb la gravetat avall. L'aigua va cap on mana la gravetat, també de costat i amunt, i fa el mateix volum (de costat, `gruix × amplada / alçada` columnes: ha de sortir enter). El dipòsit és tancat de parets i s'hi entra i se'n surt per rescloses (`R`). Qui hi cau neda a la superfície, sense capbussar-se, i en surt per una vora a flor d'aigua; les caixes suren; l'aigua atura els raigs (un emissor amb la boca a dins és apagat). `finestres`, forats a la paret del fons (`[columna, fila, amplada, alçada]`).
 
 ## Idiomes

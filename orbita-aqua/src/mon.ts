@@ -27,6 +27,7 @@ export interface Dades {
   /** De dalt a baix i d'esquerra a dreta, com al mapa: entre quines dues gravetats canvia cada palanca (`g`). */ palanques: [NomG, NomG][];
   /** Finestres a la paret del fons: [columna, fila, amplada, alçada]. */ finestres?: [number, number, number, number][];
   aigua?: { de: [number, number]; a: [number, number]; gruix: number };
+  /** La sala de fora (91): quantes files, des de dalt, són a l'espai. Van lligades amb una corda (l'altra segueix la que es mou) i no se'n poden allunyar. */ fora?: number; /** La roda de la mànega, [columna, fila] del mig: s'hi agafen totes dues i gira. És el final. */ roda?: [number, number];
   /** Les caixes de fusible (`q` buida, `Q` plena), de dalt a baix i d'esquerra a dreta: quins raigs alimenten (els emissors, en el mateix ordre), quins apaguen quan són plenes (un tallacircuits) i si obren la porta. Un raig que no té cap caixa sempre és encès. */
   fusibles?: { raigs?: number[]; apaga?: number[]; obre?: boolean }[];
   /** El primer pla, com a la 90 (src/davant.ts): siluetes fosques entre la càmera i el tram, amb els punts en [columna, fila] del mapa (es poden passar de la vora). */ davant?: Silueta[];
@@ -45,7 +46,7 @@ export const es_emissor = (c: string): boolean => c in EMISSOR;
 /** Una caixa de fusible: on és, de quin tram, si comença plena, quins emissors alimenta (índexs del tram) i si obre la porta. */
 export interface Endoll { t: number; x: number; y: number; ple: boolean; raigs: number[]; apaga: number[]; obre: boolean }
 export type Qui = 'vet' | 'iri';
-export interface Tram { d: Dades; /** Els emissors de raig. */ emissors: Emissor[]; /** On espera l'Iri, a la sala on entra (la resclosa d'aire de fora). */ iri: [number, number] | null; /** Quin puzle és (0, si és un pas). */ num: number; mapa: string[]; finestres: [number, number, number, number][]; /** Cap on se'n surt. */ cap: [number, number]; ox: number; oy: number; W: number; H: number; g: G; palanques: Palanca[]; plaques: [number, number][]; portes: [number, number][]; /** La resclosa (`R`): la porta del dipòsit d'aigua. */ rescloses: [number, number][]; fragils: [number, number][]; caixes: [number, number][]; /** Les plataformes de carril, i cap on va el carril. */ carrils: [number, number, 0 | 1][]; ascensor: Ascensor | null; /** La gravetat del tram (1, la de sempre; menys, amb poc pes). */ pes: number; /** Una gravetat per a cada una. */ dues: boolean; /** Els tubs pneumàtics (`U` xucla, `u` treu; per parelles, en ordre de lectura). */ tubs: { de: [number, number]; a: [number, number] }[]; entrada: [number, number]; sortida: [number, number]; tanc: Tanc | null }
+export interface Tram { d: Dades; /** Els emissors de raig. */ emissors: Emissor[]; /** On espera l'Iri, a la sala on entra (la resclosa d'aire de fora). */ iri: [number, number] | null; /** Quin puzle és (0, si és un pas). */ num: number; mapa: string[]; finestres: [number, number, number, number][]; /** Cap on se'n surt. */ cap: [number, number]; ox: number; oy: number; W: number; H: number; g: G; palanques: Palanca[]; plaques: [number, number][]; portes: [number, number][]; /** La resclosa (`R`): la porta del dipòsit d'aigua. */ rescloses: [number, number][]; fragils: [number, number][]; caixes: [number, number][]; /** Les plataformes de carril, i cap on va el carril. */ carrils: [number, number, 0 | 1][]; ascensor: Ascensor | null; /** La gravetat del tram (1, la de sempre; menys, amb poc pes). */ pes: number; /** Una gravetat per a cada una. */ dues: boolean; /** Els tubs pneumàtics (`U` xucla, `u` treu; per parelles, en ordre de lectura). */ tubs: { de: [number, number]; a: [number, number] }[]; entrada: [number, number]; sortida: [number, number]; tanc: Tanc | null; /** El mig de la roda de la mànega. */ roda: [number, number] | null }
 /** Un bloc solt: la casella on és (o on va) i on es veu ara. `o`: abans era una plataforma. */
 export interface Bloc { id: number; o: boolean; /** Una plataforma de carril (`m`): només es mou al llarg del carril (0, de costat; 1, amunt i avall), cap on mana la gravetat, i no s'empeny. */ eix?: 0 | 1; t: number; c: [number, number]; x: number; y: number; v: number; emp: number; /** Empesa: a quina velocitat va. */ vp: number }
 export interface Estat {
@@ -57,11 +58,12 @@ export interface Estat {
   /** L'ascensor de cada tram: on és, a quina velocitat va, quanta estona fa que ella hi és a sobre i si ja ha fet el viatge. */
   asc: { y: number; v: number; k: number; fet: boolean }[];
   jo: Jo;
+  /** A fora: per on ha passat la que es mou, des de l'altra fins a ella (la corda), i quant ha girat la roda (de 0 a 1). */ corda?: [number, number][]; roda?: number;
 }
 export type Manera = 'terra' | 'aire' | 'neda' | 'enfila' | 'flota' | 'escala' | 'penja' | 'fora';
-export interface Jo { qui: Qui; /** La seva gravetat, si el tram en té una per a cada una. */ g?: G; /** Penjada (l'Iri): la casella de la barra. */ barra: [number, number] | null; /** S'acaba de deixar anar: encara no s'hi torna a agafar. */ solta: number; /** Porta un fusible (la Vet). */ fus: boolean; /** Va amb l'altra, en un pas: no es veu ni es mou. */ amb: boolean; x: number; y: number; vt: number; vn: number; manera: Manera; cara: 1 | -1; aire: number; demanat: number; forca: number; empeny: boolean; /** La caixa que empeny (id), o -1. */ duu: number; /** Acaba d'entrar al tram amb la fletxa premuda: no empeny res fins que la deixi anar. */ entra?: boolean; trepitja: number[]; enf: { k: number; dura: number; de: [number, number]; a: [number, number]; cantell: number; alt: number } | null }
+export interface Jo { qui: Qui; /** La seva gravetat, si el tram en té una per a cada una. */ g?: G; /** Penjada (l'Iri): la casella de la barra. */ barra: [number, number] | null; /** S'acaba de deixar anar: encara no s'hi torna a agafar. */ solta: number; /** A quina banda de la roda és agafada (0, l'esquerra; 1, la dreta). */ roda?: 0 | 1; /** Porta un fusible (la Vet). */ fus: boolean; /** Va amb l'altra, en un pas: no es veu ni es mou. */ amb: boolean; x: number; y: number; vt: number; vn: number; manera: Manera; cara: 1 | -1; aire: number; demanat: number; forca: number; empeny: boolean; /** La caixa que empeny (id), o -1. */ duu: number; /** Acaba d'entrar al tram amb la fletxa premuda: no empeny res fins que la deixi anar. */ entra?: boolean; trepitja: number[]; enf: { k: number; dura: number; de: [number, number]; a: [number, number]; cantell: number; alt: number } | null }
 export interface Entrada { dx: number; dy: number; salta: boolean; usa: boolean; /** Passa a moure l'altra. */ canvia?: boolean }
-export interface Fet { que: 'canvia' | 'espera' | 'penja' | 'fusible' | 'raig' | 'ascensor' | 'palanca' | 'salt' | 'terra' | 'terraFort' | 'enfila' | 'xap' | 'cop' | 'despren' | 'empeny' | 'porta' | 'tram' | 'fora' | 'caixa' | 'fi' | 'aigua' | 'tub'; x: number; y: number; f: number }
+export interface Fet { que: 'canvia' | 'roda' | 'espera' | 'penja' | 'fusible' | 'raig' | 'ascensor' | 'palanca' | 'salt' | 'terra' | 'terraFort' | 'enfila' | 'xap' | 'cop' | 'despren' | 'empeny' | 'porta' | 'tram' | 'fora' | 'caixa' | 'fi' | 'aigua' | 'tub'; x: number; y: number; f: number }
 
 export const RX = 0.2, RY = 0.465;
 export const VEL = 2.4;
@@ -73,6 +75,9 @@ const B = 0.485, E = 1e-4, VEL_ESC = 2, ASC = 3.2;
 const EMPENTA = 2.1, ARRENCA = 5, ESPERA = 0.2, EMPENY_D = 0.2;       // (i a quina distància de la caixa té el cos: on té els palmells, mesurat; és on hi topa)     // empènyer (com a Resclosa 90): la velocitat de la caixa, com arrenca, i quanta estona fa força abans
 
 type Caixa = [x0: number, x1: number, y0: number, y1: number, b?: Bloc];
+
+/** La corda que les lliga, a fora, i la roda de la mànega: el radi, a quina distància del mig s'hi agafen, quant gira i quanta estona. */
+export const CORDA = 2.3, RODA = { r: 1.3, cos: 1.67, gira: -Math.PI * 1.5, dura: 6 };
 
 const QUIETA: Entrada = { dx: 0, dy: 0, salta: false, usa: false };
 
@@ -95,6 +100,7 @@ export class Mon {
       llegeix('qQ').forEach(([c, X, Y], k) => { const [px, py] = a([X, Y]), f = d.fusibles?.[k]; this.endolls.push({ t, x: px, y: py, ple: c === 'Q', raigs: f?.raigs ?? [], apaga: f?.apaga ?? [], obre: !!f?.obre }); });
       const iri = troba('I').map(a)[0] ?? null;
       this.trams.push({ emissors, iri, d, num: d.pas ? 0 : ++num, mapa, cap, ox, oy, W, H, g: gir(d.g), entrada: a(s), sortida: a(x), plaques: troba('p').map(a), portes: troba('D').map(a), rescloses: troba('R').map(a), pes: d.pes ?? 1, dues: !!d.dues, tubs: troba('U').map(a).flatMap((p, k) => { const q = troba('u').map(a)[k]; return q ? [{ de: p, a: q }] : []; }), fragils: troba('o').map(a), caixes: troba('b').map(a), carrils: troba('m').map(([X, Y]) => { const f = d.mapa[H - 1 - Y], x0 = mir ? W - 1 - X : X, hor = '-m'.includes(f[x0 - 1] ?? '#') || '-m'.includes(f[x0 + 1] ?? '#'); const [px, py] = a([X, Y]); return [px, py, hor ? 0 : 1] as [number, number, 0 | 1]; }), ascensor,
+        roda: d.roda ? [ox + d.roda[0] + 0.5, oy + H - d.roda[1] - 0.5] : null,
         finestres: (d.finestres ?? []).map(([c, f, W1, H1]) => [mir ? W - c - W1 : c, f, W1, H1]),
         palanques: troba('g').map((p, i) => ({ x: p[0] + ox + 0.5, y: p[1] + oy + 0.5, entre: d.palanques[i].map(gir) as [G, G] })),
         tanc: w && wx ? { x0: ox + wx[0], x1: ox + wx[1] + 1, y0: oy + H - 1 - w.a[1], y1: oy + H - w.de[1], gruix: w.gruix } : null });
@@ -184,12 +190,13 @@ export class Mon {
   fora(): boolean { return this.cossos().some((j) => j.manera === 'fora'); }
   pas(dt: number, ent: Entrada): void {
     const e = this.e; if (this.fora()) { this.cauAlCap(dt); return; }
-    if (ent.canvia && e.altra && !e.altra.amb && e.jo.manera !== 'enfila' && e.altra.manera !== 'enfila') { [e.jo, e.altra] = [e.altra, e.jo]; this.fets.push({ que: 'canvia', x: e.jo.x, y: e.jo.y, f: 1 }); }
+    if (ent.canvia && e.altra && !e.altra.amb && e.jo.manera !== 'enfila' && e.altra.manera !== 'enfila') { [e.jo, e.altra] = [e.altra, e.jo]; e.corda?.reverse(); this.fets.push({ que: 'canvia', x: e.jo.x, y: e.jo.y, f: 1 }); }
     const j = e.jo;
     if (ent.usa && j.manera !== 'enfila') this.usa();
     this.mouAigua(dt); this.mouBlocs(dt); this.mouAscensors(dt); if (this.fora()) return;          // (una caixa li ha caigut al cap)
-    this.mouCos(dt, ent); const a = e.altra; if (a && !a.amb) { e.jo = a; e.altra = j; this.mouCos(dt, QUIETA); e.jo = j; e.altra = a; this.reten(a); }
+    this.mouCos(dt, ent); const a = e.altra; if (a && !a.amb && this.trams[e.t].roda) this.estira(dt, a); else if (a && !a.amb) { e.jo = a; e.altra = j; this.mouCos(dt, QUIETA); e.jo = j; e.altra = a; this.reten(a); }
     if (this.fora()) return;
+    this.giraRoda(dt);
     const g = this.g;
     for (let i = 0; i < this.trams.length; i++) { const o = this.premuda(i), [x, y] = this.trams[i].portes[0] ?? [0, 0]; if (o === this.e.portes[i]) continue; if (!o && this.trams[i].portes.some(([a, b]) => this.cossos().some((q) => Math.abs(q.x - a - 0.5) < 0.75 && Math.abs(q.y - b - 0.5) < 1))) continue; this.e.portes[i] = o; this.fets.push({ que: 'porta', x, y, f: 1 }); }
     // passar de tram
@@ -220,7 +227,7 @@ export class Mon {
   }
   /** El que fa una de les dues, la que és a `e.jo` ara: caminar, penjar-se, enfilar-se, nedar... i si la toca un raig o cau a fora. */
   private mouCos(dt: number, ent: Entrada): void {
-    const e = this.e, j = e.jo, g = this.g; if (j.manera === 'fora') return; j.solta = Math.max(0, j.solta - dt);
+    const e = this.e, j = e.jo, g = this.g; if (j.manera === 'fora') return; j.solta = Math.max(0, j.solta - dt); if (j.roda !== undefined) { this.alaRoda(dt, j); return; }
     if (g < 0) this.flota(dt, ent); else if (j.manera === 'enfila') this.enfilant(dt, g as 0); else if (j.manera === 'escala') this.escalant(dt, ent, g as 0); else if (j.manera === 'penja') this.penjant(dt, ent, g as 0); else this.camina(dt, ent, g as 0);
     const tb = j.manera === 'terra' || j.manera === 'aire' || j.manera === 'neda' ? this.trams[e.t].tubs.find((q) => this.xuclada(q.de, j.x, j.y) && !e.blocs.some((b) => (b.c[0] === q.a[0] && b.c[1] === q.a[1]) || (b.c[0] === q.de[0] && b.c[1] === q.de[1]))) : undefined; if (tb) this.xucla(j, tb.a);          // (si hi ha una caixa a la boca de sortida, el tub és embussat)
     if ((j.manera as Manera) !== 'fora' && this.trams[e.t].emissors.length && this.tocaRaig()) { j.manera = 'fora'; this.fets.push({ que: 'raig', x: j.x, y: j.y, f: 1 }); return; }
@@ -265,6 +272,7 @@ export class Mon {
   /** La palanca que té a mà, si ara la pot fer servir (a l'aire només si no hi ha gravetat). */
   potUsar(): Palanca | null { return this.e.jo.manera === 'aire' && this.g >= 0 ? null : this.aMa(); }
   private usa(): void {
+    if (this.rodaAMa()) { const j = this.e.jo, R = this.trams[this.e.t].roda!, al = this.e.altra?.roda; if (j.roda !== undefined) j.roda = undefined; else { j.roda = al !== undefined ? (al ? 0 : 1) : j.x > R[0] ? 1 : 0; j.vt = j.vn = 0; this.fets.push({ que: 'roda', x: R[0], y: R[1], f: 0 }); } return; }
     const k = this.endollAMa(); if (k >= 0) { const q = this.endolls[k]; this.e.fusibles[k] = !this.e.fusibles[k]; this.e.jo.fus = !this.e.jo.fus; this.fets.push({ que: 'fusible', x: q.x + 0.5, y: q.y + 0.5, f: this.e.fusibles[k] ? 1 : 0 }); return; }
     const p = this.potUsar(); if (!p) return;
     const abans = this.g, nova = abans === p.entre[0] ? p.entre[1] : p.entre[0];
@@ -341,6 +349,34 @@ export class Mon {
     const j = this.e.jo, f = 1 - Math.exp(-dt * 0.5); j.manera = 'flota'; j.vt += ent.dx * 4.2 * dt - j.vt * f; j.vn += ent.dy * 4.2 * dt - j.vn * f; const v = Math.hypot(j.vt, j.vn); if (v > 2.6) { j.vt *= 2.6 / v; j.vn *= 2.6 / v; }
     const h = 0.34; if (this.caixes(j.x + j.vt * dt, j.y, h, h).length) j.vt *= -0.35; else j.x += j.vt * dt; if (this.caixes(j.x, j.y + j.vn * dt, h, h).length) j.vn *= -0.35; else j.y += j.vn * dt;
     if (Math.abs(j.vt) > 0.2) j.cara = j.vt > 0 ? 1 : -1;
+    const T = this.trams[this.e.t]; if (!T.d.fora) return;
+    // (a fora no hi ha parets: si s'allunya massa, la corda de servei la fa tornar; i si l'altra és agafada a la roda, la seva)
+    const x0 = T.ox + 1.5, x1 = T.ox + T.W - 2, y1 = T.oy + T.H - 1.5; j.vt += ((j.x < x0 ? x0 - j.x : j.x > x1 ? x1 - j.x : 0) * 12) * dt; if (j.y > y1) j.vn += (y1 - j.y) * 12 * dt;
+    const a = this.e.altra, R = T.roda; if (a?.roda !== undefined && R) { const dx = R[0] - j.x, dy = R[1] - j.y, d = Math.hypot(dx, dy); if (d > 3.6) { j.vt += (dx / d) * (d - 3.6) * 14 * dt; j.vn += (dy / d) * (d - 3.6) * 14 * dt; } }
+  }
+  /** A fora, l'altra va darrere de la que es mou, lligada amb la corda i pel mateix camí: així no s'encalla enlloc. */
+  private estira(dt: number, a: Jo): void {
+    const e = this.e, j = e.jo, c = (e.corda ??= []); a.manera = 'flota'; if (a.roda !== undefined) { this.alaRoda(dt, a); c.length = 0; return; } if (j.roda !== undefined) { a.vt *= 1 - dt; a.vn *= 1 - dt; a.vt = a.vn = 0; return; }
+    const u = c[c.length - 1] ?? [a.x, a.y]; if (Math.hypot(u[0] - j.x, u[1] - j.y) > 0.25) c.push([j.x, j.y]);
+    let llarg = 0, x = a.x, y = a.y; for (const [px, py] of [...c, [j.x, j.y]]) { llarg += Math.hypot(px - x, py - y); x = px; y = py; }
+    let pas = Math.max(0, llarg - CORDA) * (1 - Math.exp(-dt * 2.2)); const ax = a.x, ay = a.y;
+    while (pas > 1e-6) { const p = c[0] ?? [j.x, j.y], d = Math.hypot(p[0] - a.x, p[1] - a.y); if (d <= pas) { a.x = p[0]; a.y = p[1]; pas -= d; if (!c.length) break; c.shift(); } else { a.x += ((p[0] - a.x) / d) * pas; a.y += ((p[1] - a.y) / d) * pas; pas = 0; } }
+    a.vt = (a.x - ax) / dt; a.vn = (a.y - ay) / dt; if (Math.abs(a.vt) > 0.2) a.cara = a.vt > 0 ? 1 : -1;
+  }
+  /** Quant ha girat la roda, en radiants (arrenca i s'atura a poc a poc). */
+  angleRoda(): number { const k = this.e.roda ?? 0; return k * k * (3 - 2 * k) * RODA.gira; }
+  /** Agafada a la roda: va cap al seu lloc i hi volta. */
+  private alaRoda(dt: number, j: Jo): void {
+    const R = this.trams[this.e.t].roda!, q = this.angleRoda() + (j.roda ? 0 : Math.PI), k = this.e.roda ? 1 - Math.exp(-dt * 30) : 1 - Math.exp(-dt * 5), [x, y] = [R[0] + Math.cos(q) * RODA.cos, R[1] + Math.sin(q) * RODA.cos];
+    j.manera = 'flota'; j.vt = j.vn = 0; j.x += (x - j.x) * k; j.y += (y - j.y) * k; j.cara = j.roda ? -1 : 1;
+  }
+  /** Té la roda a l'abast (o ja hi és agafada i encara no gira)? */
+  rodaAMa(): boolean { const j = this.e.jo, R = this.trams[this.e.t].roda; return !!R && !this.e.roda && (j.roda !== undefined || Math.hypot(j.x - R[0], j.y - R[1]) < 2.7); }
+  /** Amb totes dues agafades, la roda cedeix i gira; quan ha donat la volta, s'ha acabat. */
+  private giraRoda(dt: number): void {
+    const e = this.e, j = e.jo, a = e.altra, R = this.trams[e.t].roda; if (!R || j.roda === undefined || a?.roda === undefined || (e.roda ?? 0) >= 1) return;
+    if (!e.roda && this.cossos().some((q) => Math.hypot(q.x - R[0] - (q.roda ? 1 : -1) * RODA.cos, q.y - R[1]) > 0.12)) return;
+    if (!e.roda) this.fets.push({ que: 'roda', x: R[0], y: R[1], f: 1 }); e.roda = Math.min(1, (e.roda ?? 0) + dt / RODA.dura); if (e.roda >= 1) this.fets.push({ que: 'fi', x: R[0], y: R[1], f: 1 });
   }
   /** Fins on arriba l'aigua per sobre dels seus peus (negatiu, si no la toca). I a quina velocitat es mou. */
   private aigua(g: G): { fons: number; v: number } | null {

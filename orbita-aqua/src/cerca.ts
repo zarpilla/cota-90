@@ -17,7 +17,7 @@ export const SURA: Accio[] = [{ nom: '→', d: 1, aguanta: 0.6 }, { nom: '←', 
 export type Prohibit = { palanca?: boolean; despren?: boolean; caixa?: boolean };
 export const PER_NOM = new Map([...ACCIONS, ...ESCALA, ...SURA, CANVIA].map((a) => [a.nom, a]));
 /** Pot fer servir el que té a mà (una palanca o, la Vet, una caixa de fusible)? */
-export const potUsar = (m: Mon, no: Prohibit = {}) => m.endollAMa() >= 0 || (!no.palanca && !!m.aMa());
+export const potUsar = (m: Mon, no: Prohibit = {}) => m.endollAMa() >= 0 || m.rodaAMa() || (!no.palanca && !!m.aMa());
 
 /** Fa una acció des de l'estat que hi ha ara: guanya (passa de tram o acaba), malament (cau fora, o es desprèn res si no es pot) o res. */
 export function fes(m: Mon, a: Accio, no: Prohibit = {}): { guanya: boolean; malament: boolean } {

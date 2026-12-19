@@ -8,6 +8,7 @@
  * Cada tram es busca sol, en un procés a part, amb només ell i els dos del costat (amb l'estació sencera a cada pas era unes 60 vegades més lent),
  * i uns quants alhora (-- fils=8). Després la solució es torna a jugar a l'estació sencera, tot seguit, que és el que val.
  * Un tram massa gran per buscar-lo sencer: -- nomes=700 "solucio=-- E ++ ..." hi desa una solució trobada a part, si guanya (sense saber si té dreceres).
+ * -- rejuga: si només han canviat les regles, torna a jugar les solucions desades en lloc de buscar-les; les que encara guanyen valen (les dreceres no es tornen a mirar).
  * Un tram amb "esborrany": true se salta.
  * Les solucions es desen a eines/solucions.json: un tram que no ha canviat (ni les regles, ni cap tram d'abans) no es torna a
  * buscar; se'n torna a jugar la solució desada, que és de seguida, i si encara guanya, val.
@@ -48,6 +49,7 @@ const claus: string[] = []; dades.forEach((d, i) => { const { valoracio: _v, nom
 let mal = 0, e = m.copia(); const nomes = process.argv.find((a) => a.startsWith('nomes='))?.slice(6), des = nomes ?? process.argv.find((a) => a.startsWith('des='))?.slice(4), primer = des ? Math.max(0, fitxers.findIndex((f) => f.startsWith(des))) : 0;
 // els que no tenen la solució desada (o ha canviat alguna cosa), uns quants alhora
 const esborrany = (i: number) => !!(dades[i] as { esborrany?: boolean }).esborrany;
+const REJUGA = process.argv.includes('rejuga'); if (REJUGA) dades.forEach((_, i) => { const v = abans[fitxers[i]]; if (!v || v.clau === claus[i]) return; m.comenca(i); if (rejuga(m.copia(), v.cami)) ara[fitxers[i]] = abans[fitxers[i]] = { ...v, clau: claus[i] }; else console.log(`  ${fitxers[i]}: la solució desada ja no guanya`); }); if (REJUGA && desat) writeFileSync(desat, JSON.stringify(ara, null, 1));
 const perFer = m.trams.map((_, i) => i).filter((i) => i >= primer && !esborrany(i) && !(nomes && i > primer) && (tot || abans[fitxers[i]]?.clau !== claus[i])), trobats = new Map<number, Trobat>(), donada = nomes && arg('solucio')?.trim().split(/\s+/), FILS = Number(arg('fils') ?? Math.max(1, Math.floor(cpus().length / 2)));
 if (donada) { trobats.set(primer, { cami: donada, estats: 0, ms: 0, avisos: [] }); perFer.length = 0; }
 const unFill = (i: number) => new Promise<void>((fet) => { let surt = ''; const f = spawn(process.execPath, [...process.execArgv, ...process.argv.slice(1).filter((a) => !a.startsWith('nomes=') && !a.startsWith('des=')), `fill=${i}`], { stdio: ['ignore', 'pipe', 'ignore'] }); f.stdout.on('data', (d) => (surt += d)); f.on('close', () => { try { trobats.set(i, JSON.parse(surt)); } catch { /* ha petat (la memòria): es dirà a sota */ } if (perFer.length > 1) process.stderr.write(`\r${trobats.size}/${perFer.length} `); fet(); }); });
