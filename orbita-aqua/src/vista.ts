@@ -72,7 +72,7 @@ export class Vista {
   /** Quant se separa l'altra (de costat i cap al fons) si són al mateix lloc, i qui era. */
   private sep = 0; private sepZ = 0;
   /** S'espera a la porta amb la gravetat cap enfora: es dibuixa dreta damunt de la comporta tancada (quant hi és, 0..1). */
-  private dreta = 0; private aLaPorta: Jo[] = [];
+  private dreta = 0; private dretaDe: Qui = 'vet'; private aLaPorta: Jo[] = [];
   /** Cap on anava la càmera al fotograma d'abans. */ private fita = [0, 0];
   private ull = { x: 0, y: 0, alt: 10, ix: -0.16, iy: 0.16 }; private cel = new THREE.Group();
   private u = { uU: { value: new THREE.Vector2(0, 1) }, uRect: { value: new THREE.Vector4() }, uK: { value: 1 }, t: { value: 0 } };
@@ -497,7 +497,7 @@ export class Vista {
     // (si són al mateix lloc, només al dibuix: l'altra queda més endins i, si estan quietes, fa un pas al costat, cap on té lloc)
     let sep = 0, sepZ = 0; if (e.altra && !e.altra.amb && !T.d.fora && m.gDe(e.altra) === g && j.manera !== 'fora' && e.altra.manera !== 'fora') { const al = e.altra, d = (al.x - j.x) * R[0] + (al.y - j.y) * R[1], n = abs((al.x - j.x) * R[1]) + abs((al.y - j.y) * R[0]);
       if (abs(d) < 0.5 && n < 0.75) { sepZ = -0.42; if (abs(j.vt) < 0.5 && abs(j.vn) < 1 && abs(al.vn) < 1) { const falta = 0.46 - abs(d), pot = (s: number) => { const x = al.x + R[0] * s * (falta + 0.15), y = al.y + R[1] * s * (falta + 0.15); return !m.ple(Math.floor(x), Math.floor(y)) && !e.blocs.some((b) => abs(b.x - x) < 0.5 && abs(b.y - y) < 0.5); }, s = abs(d) < 0.03 ? -j.cara : Math.sign(d); if (falta > 0) sep = pot(s) ? s * falta : abs(d) < 0.2 && pot(-s) ? -s * (falta + 2 * abs(d)) : s * 0.14; } } } else if (seg && Math.hypot(seg.x - j.x, seg.y - j.y) < 0.7) sepZ = -0.42;
-    const surt = g >= 0 && AVALL[g][0] * T.cap[0] + AVALL[g][1] * T.cap[1] > 0 ? m.esperantSe() : []; this.dreta += ((surt.includes(j) ? 1 : 0) - this.dreta) * pas(surt.includes(j) ? 60 : 12); this.aLaPorta = surt;
+    const surt = g >= 0 && AVALL[g][0] * T.cap[0] + AVALL[g][1] * T.cap[1] > 0 ? m.esperantSe().filter((o) => abs(o.x - T.sortida[0] - 0.5) < 1.7 && abs(o.y - T.sortida[1] - 0.5) < 1.7) : []; if (j.qui !== this.dretaDe) { this.dretaDe = j.qui; this.dreta = 0; const al = e.altra; if (al && !al.amb) { const c = this.cossos[al.qui], { x, y } = c.suport.position, l = Math.hypot(x - al.x, y - al.y); if (c.suport.visible && l > 0.3 && l < 1.6 && al.manera === 'terra') c.resta = [x - al.x, y - al.y]; } } this.dreta += ((surt.includes(j) ? 1 : 0) - this.dreta) * pas(surt.includes(j) ? 60 : 12); this.aLaPorta = surt;      // (el pas enrere és de la que es porta, i només si és a la porta: en canviar, les regles encara recorden una estona que n'hi havia una que esperava. I la que esperava hi torna caminant, no de cop)
     this.sep += (sep - this.sep) * pas(7); this.sepZ += (sepZ - this.sepZ) * pas(7);
     for (const q of ['vet', 'iri'] as const) { const c = this.cossos[q], k = hiSon.find((o) => o.qui === q); c.suport.visible = !!k; if (!k) continue;
       const dx = k.x - c.ant.x, dy = k.y - c.ant.y; c.ant = { x: k.x, y: k.y }; if (k.manera === 'terra' || k.manera === 'neda' || k.manera === 'penja') { const d = dx * R[0] + dy * R[1]; if (abs(d) < 0.3) c.s += d; } c.man = k.manera;
