@@ -73,7 +73,7 @@ export class Aixeta {
     // --- La Cantimplora ---
     this.final = this.boca.clone().add(new THREE.Vector3(17.5, 5.4, -1.2)); const S = 12 / 36; this.nau.visible = false; G.add(this.nau);
     void new GLTFLoader().loadAsync('models/cantimplora.glb').then(({ scene: m }) => { const nous = [0, 1, 2].map((k) => k); m.traverse((o) => { if (/^flama_/.test(o.name)) this.flames.push(o); else if (o instanceof THREE.Mesh) { o.castShadow = o.receiveShadow = true; const d = /^diposit(\d)/.exec(o.name); if (d && nous.includes(Number(d[1]))) { const k = 2 - Number(d[1]); this.tancs[k] ??= (o.material as THREE.MeshStandardMaterial).clone(); this.tancs[k].emissive.set('#1f8fb8'); this.tancs[k].emissiveIntensity = 0; o.material = this.tancs[k]; } } }); m.scale.setScalar(S); m.rotation.y = PI / 2; this.nau.add(m); });      // (el morro, cap a l'esquerra)
-    const fn = new THREE.PointLight('#ffe2b4', 26, 16, 1.5); fn.position.set(-7.6, 0.4, 3.4); this.nau.add(fn); for (const s of [-1, 1]) { const q = p.brilla('#fff0cf', 1.5, 0.75); q.position.set(-6.1, -0.9, s * 1.1 + 0.4); this.nau.add(q); }
+    const fn = (this.fn = new THREE.Object3D()); fn.position.set(-7.6, 0.4, 3.4); this.nau.add(fn); for (const s of [-1, 1]) { const q = p.brilla('#fff0cf', 1.5, 0.75); q.position.set(-6.1, -0.9, s * 1.1 + 0.4); this.nau.add(q); }
     const morro = this.final.clone().add(new THREE.Vector3(-6, -1.1, 0.8)), B0 = this.boca; this.cami = new THREE.CatmullRomCurve3([B0.clone().add(new THREE.Vector3(0.15, 0.03, 0)), B0.clone().add(new THREE.Vector3(2.4, 0.35, 0.1)), B0.clone().add(new THREE.Vector3(5.2, 0.5, 0.3)), B0.clone().add(new THREE.Vector3(8, 1.5, 0.2)), morro]);
 
     // --- Els cascos, les motxilles d'aire i la corda ---
@@ -87,6 +87,9 @@ export class Aixeta {
   private polsos: THREE.Sprite[] = [];
 
   comenca(): void { this.t = 0; this.begut = 0; }
+  private fn!: THREE.Object3D; private farP = new THREE.Vector3();
+  /** On és el far de la nau, si hi és: la llum la posa la vista, que en té sempre el mateix nombre. */
+  far(): THREE.Vector3 | null { return this.nau.visible ? this.fn.getWorldPosition(this.farP) : null; }
   para(): void { this.t = -1; this.nau.visible = this.aigua.visible = false; }
   /** S'hi ha agafat una de sola: cedeix una mica i torna. */
   sacseja(): void { this.tremola = 1; }

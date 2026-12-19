@@ -63,7 +63,7 @@ export interface Estat {
 }
 export type Manera = 'terra' | 'aire' | 'neda' | 'enfila' | 'flota' | 'escala' | 'penja' | 'fora';
 export interface Jo { qui: Qui; /** La seva gravetat, si el tram en té una per a cada una. */ g?: G; /** Penjada (l'Iri): la casella de la barra. */ barra: [number, number] | null; /** S'acaba de deixar anar: encara no s'hi torna a agafar. */ solta: number; /** A quina banda de la roda és agafada (0, l'esquerra; 1, la dreta). */ roda?: 0 | 1; /** Porta un fusible (la Vet). */ fus: boolean; /** Va amb l'altra, en un pas: no es veu ni es mou. */ amb: boolean; x: number; y: number; vt: number; vn: number; manera: Manera; cara: 1 | -1; aire: number; demanat: number; forca: number; empeny: boolean; /** La caixa que empeny (id), o -1. */ duu: number; /** Acaba d'entrar al tram amb la fletxa premuda: no empeny res fins que la deixi anar. */ entra?: boolean; trepitja: number[]; enf: { k: number; dura: number; de: [number, number]; a: [number, number]; cantell: number; alt: number } | null }
-export interface Entrada { dx: number; dy: number; salta: boolean; usa: boolean; /** Passa a moure l'altra. */ canvia?: boolean }
+export interface Entrada { dx: number; dy: number; salta: boolean; usa: boolean; /** Passa a moure l'altra. */ canvia?: boolean; /** Cap on va l'altra tota sola (`vaSola`). */ altra?: { dx: number; dy: number } }
 export interface Fet { que: 'canvia' | 'roda' | 'espera' | 'penja' | 'fusible' | 'raig' | 'ascensor' | 'palanca' | 'salt' | 'terra' | 'terraFort' | 'enfila' | 'xap' | 'cop' | 'despren' | 'empeny' | 'porta' | 'tram' | 'fora' | 'caixa' | 'fi' | 'aigua' | 'tub'; x: number; y: number; f: number }
 
 export const RX = 0.2, RY = 0.465;
@@ -195,7 +195,7 @@ export class Mon {
     const j = e.jo;
     if (ent.usa && j.manera !== 'enfila') this.usa();
     this.mouAigua(dt); this.mouBlocs(dt); this.mouAscensors(dt); if (this.fora()) return;          // (una caixa li ha caigut al cap)
-    this.mouCos(dt, ent); const a = e.altra; if (a && !a.amb && this.trams[e.t].roda) this.estira(dt, a); else if (a && !a.amb) { e.jo = a; e.altra = j; this.mouCos(dt, QUIETA); e.jo = j; e.altra = a; this.reten(a); }
+    this.mouCos(dt, ent); const a = e.altra; if (a && !a.amb && this.trams[e.t].roda) this.estira(dt, a); else if (a && !a.amb) { e.jo = a; e.altra = j; this.mouCos(dt, ent.altra ? { ...QUIETA, ...ent.altra } : QUIETA); e.jo = j; e.altra = a; this.reten(a); }
     if (this.fora()) return;
     this.giraRoda(dt);
     const g = this.g;
@@ -221,6 +221,18 @@ export class Mon {
     }
   }
   private espera = 0;
+  /** L'altra va sola cap a la porta, on ja l'esperen: el que fan totes dues en aquest pas, o null si no pot (no és al mateix pla, o li cal més que caminar). */
+  vaSola(): Entrada | null {
+    const { jo: j, altra: a, t } = this.e, T = this.trams[t]; if (!a || a.amb || T.roda || this.fora() || a.manera !== 'terra') return null;
+    const g = this.gDe(a); if (g < 0 || g !== this.gDe(j)) return null; const R = COSTAT[g], sx = T.sortida[0] + 0.5, sy = T.sortida[1] + 0.5, d = (sx - a.x) * R[0] + (sy - a.y) * R[1], alt = Math.abs((sx - a.x) * R[1]) + Math.abs((sy - a.y) * R[0]); if (alt > 0.6) return null;
+    const s = Math.abs(d) < 0.1 ? 0 : Math.sign(d), prop = Math.abs(d) < 1.3; return { dx: prop ? T.cap[0] : 0, dy: prop ? T.cap[1] : 0, salta: false, usa: false, altra: { dx: R[0] * s, dy: R[1] * s } };
+  }
+  /** Hi arribaria, sortint de com està tot ara? Ho prova amb les regles de debò, sense deixar-ne rastre: caminant recte, sense moure cap caixa ni trepitjar res que es desprengui. */
+  potAnarSola(): boolean {
+    if (!this.vaSola()) return false; const abans = this.copia(), fets = this.fets, espera = this.espera, caixes = () => JSON.stringify(this.e.blocs.map((b) => b.c)), c0 = caixes(); let be = false, parada = 0; this.fets = [];
+    for (let k = 0; k < 900 && parada < 20; k++) { const ent = this.vaSola(), { x, y } = this.e.altra!; if (!ent) break; this.pas(1 / 60, ent); parada = this.e.altra && Math.hypot(this.e.altra.x - x, this.e.altra.y - y) > 0.005 ? 0 : parada + 1; if (this.fets.some((f) => f.que === 'tram' || f.que === 'fi')) { be = true; break; } if (this.fets.some((f) => f.que === 'despren' || f.que === 'raig' || f.que === 'caixa' || f.que === 'fora' || f.que === 'empeny' || f.que === 'tub') || caixes() !== c0) break; this.fets.length = 0; }
+    this.posa(abans); this.fets = fets; this.espera = espera; return be;
+  }
   /** Les que són a la porta del tram i no en surten perquè han d'esperar l'altra. */
   esperantSe(): Jo[] {
     const { jo: j, altra: al, t } = this.e, T = this.trams[t], [cx, cy] = T.cap, r: Jo[] = []; if (this.espera) r.push(j);
