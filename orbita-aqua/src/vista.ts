@@ -395,12 +395,16 @@ export class Vista {
   }
   private esquitxa(x: number, y: number, n: number, obre: number, v: number): void { const g = this.m.g, D = g < 0 ? [0, 0] : AVALL[g], R = COSTAT[max(0, g)]; for (let i = 0; i < n; i++) { const s = (Math.random() - 0.5) * 2, k = Math.random() * v; this.gotes.tira(x + R[0] * s * obre, y + R[1] * s * obre, FONS + Math.random() * 3, R[0] * s * 1.4 - D[0] * k, R[1] * s * 1.4 - D[1] * k, 0.5 + Math.random() * 0.6, 0.08 + Math.random() * 0.1, g); } }
 
+  /** Nedant: quant avança (0, s'hi aguanta dreta; 1, estirada). Amb la paret a tocar es redreça, que estirada hi ficaria els braços. */
+  private avanca(j: Jo): number {
+    const g = this.m.gDe(j), R = COSTAT[max(0, g)], D = AVALL[max(0, g)], v = min(1, abs(j.vt) / 1.4); for (const d of [0.45, 0.65, 0.85]) { const x = j.x + R[0] * j.cara * d, y = j.y + R[1] * j.cara * d; if (this.m.ple(Math.floor(x - D[0] * 0.15), Math.floor(y - D[1] * 0.15))) return v * max(0, (d - 0.45) / 0.6); } return v;
+  }
   private gest(j: Jo): Gest {
     const e = j.enf, s0 = this.cossos[j.qui].s; const fet = e ? abs((j.x - e.de[0]) * COSTAT[max(0, this.m.g)][0] + (j.y - e.de[1]) * COSTAT[max(0, this.m.g)][1]) : 0, pujat = e ? abs((j.x - e.de[0]) * AVALL[max(0, this.m.g)][0] + (j.y - e.de[1]) * AVALL[max(0, this.m.g)][1]) : 0;
     const esc = j.manera === 'escala';
     const D = AVALL[max(0, this.m.g)];
     if (j.roda !== undefined) return { rumb: null, x: s0, y: 0, z: 0, cara: j.cara, terra: true, vy: 0, empeny: false, girat: false, mal: '', mira: null, toca: [s0 + j.cara * 0.3, 0.62], ambdues: true, prepara: false, pes: 1, vora: null, espera: false, puja: null };      // (agafada a la roda de la mànega, amb totes dues mans)
-    return { escala: esc ? (-(j.x * D[0] + j.y * D[1]) - RY - 0.125) / 0.25 : undefined, rumb: esc ? PI : null, x: s0, y: 0, z: 0, cara: j.cara, terra: j.manera === 'terra' || j.manera === 'neda', vy: j.manera === 'flota' ? 0.4 : j.vn, empeny: j.empeny, girat: false, mal: this.m.aixafada && j.manera === 'fora' ? 'caiguda' : '', mira: null, toca: null, prepara: false, pes: 1, vora: null, espera: j !== this.m.e.jo, penja: j.manera === 'penja' ? MANS : undefined, fusible: j.fus, puja: e ? { k: e.k, x: s0 + j.cara * max(0.02, e.cantell - fet), y: e.alt - pujat, alt: e.alt } : null };
+    return { escala: esc ? (-(j.x * D[0] + j.y * D[1]) - RY - 0.125) / 0.25 : undefined, rumb: esc ? PI : null, x: s0, y: 0, z: 0, cara: j.cara, terra: j.manera === 'terra' || j.manera === 'neda', vy: j.manera === 'flota' ? 0.4 : j.vn, empeny: j.empeny, girat: false, neda: j.manera === 'neda' ? this.avanca(j) : undefined, mal: this.m.aixafada && j.manera === 'fora' ? 'caiguda' : '', mira: null, toca: null, prepara: false, pes: 1, vora: null, espera: j !== this.m.e.jo, penja: j.manera === 'penja' ? MANS : undefined, fusible: j.fus, puja: e ? { k: e.k, x: s0 + j.cara * max(0.02, e.cantell - fet), y: e.alt - pujat, alt: e.alt } : null };
   }
 
   frame(dt: number, cami: { x: number; y: number }[]): void {
@@ -411,7 +415,11 @@ export class Vista {
     const R = COSTAT[max(0, g)], hiSon = this.m.cossos();
     for (const q of ['vet', 'iri'] as const) { const c = this.cossos[q], k = hiSon.find((o) => o.qui === q); c.suport.visible = !!k; if (!k) continue;
       const dx = k.x - c.ant.x, dy = k.y - c.ant.y; c.ant = { x: k.x, y: k.y }; if (k.manera === 'terra' || k.manera === 'neda' || k.manera === 'penja') { const d = dx * R[0] + dy * R[1]; if (abs(d) < 0.3) c.s += d; }
-      c.p.anima(this.gest(k), dt); c.p.grup.position.set(0, -RY, 0); c.suport.position.set(k.x, k.y, 0); const neda = k.manera === 'neda'; c.inclina += ((neda ? min(1, abs(k.vt) / 1.3) * 0.95 * -k.cara : 0) - c.inclina) * pas(8); const gk = this.m.gDe(k); if (T.d.fora) { const on = k.roda !== undefined ? m.angleRoda() : sin(t * 0.6 + (q === 'iri' ? 2 : 0)) * 0.1 - k.vt * 0.2 + k.cara * k.vn * 0.12; c.gir = (c.gir ?? 0) + (on - (c.gir ?? 0)) * (k.roda !== undefined && m.e.roda ? 1 : pas(2.5)); c.suport.rotation.z = c.gir; } else c.suport.rotation.z = (k === this.m.e.jo || gk < 0 ? this.angle : gk * (PI / 2)) + c.inclina; }          // (amb una gravetat per a cada una, l'altra va dreta a la seva)
+      c.p.anima(this.gest(k), dt); c.p.grup.position.set(0, -RY, 0); c.suport.position.set(k.x, k.y, 0); const neda = k.manera === 'neda'; const nd = neda ? this.avanca(k) : 0; c.inclina += ((neda ? (0.16 + nd * 1.12) * -k.cara : 0) - c.inclina) * pas(6); const gk = this.m.gDe(k);
+      if (neda && !T.d.fora) {          // (estirada, el cos queda una mica enrere i més amunt, arran d'aigua; i els peus esquitxen)
+        const D = AVALL[max(0, gk)], Q = COSTAT[max(0, gk)], e = abs(sin(c.inclina)), puja = 0.05 * e + sin(t * 2.1 + (q === 'iri' ? 2 : 0)) * 0.022, rere = -k.cara * 0.12 * e; c.suport.position.x += Q[0] * rere - D[0] * puja; c.suport.position.y += Q[1] * rere - D[1] * puja;
+        if (nd > 0.5 && a() < dt * 26) { const l = -k.cara * (0.5 + a() * 0.15); this.gotes.tira(k.x + Q[0] * l - D[0] * 0.16, k.y + Q[1] * l - D[1] * 0.16, (a() - 0.5) * 0.3, -Q[0] * k.cara * a() * 0.7 - D[0] * (0.7 + a()), -Q[1] * k.cara * a() * 0.7 - D[1] * (0.7 + a()), 0.35 + a() * 0.25, 0.06 + a() * 0.05, gk); }
+      } if (T.d.fora) { const on = k.roda !== undefined ? m.angleRoda() : sin(t * 0.6 + (q === 'iri' ? 2 : 0)) * 0.1 - k.vt * 0.2 + k.cara * k.vn * 0.12; c.gir = (c.gir ?? 0) + (on - (c.gir ?? 0)) * (k.roda !== undefined && m.e.roda ? 1 : pas(2.5)); c.suport.rotation.z = c.gir; } else c.suport.rotation.z = (k === this.m.e.jo || gk < 0 ? this.angle : gk * (PI / 2)) + c.inclina; }          // (amb una gravetat per a cada una, l'altra va dreta a la seva)
     this.prop.position.set(j.x - 0.5, j.y + 0.4, 1.5);
     { const al = e.altra, aq = T.d.fora ? this.cossos[j.qui].gir ?? 0 : this.angle, ux = -sin(aq), uy = cos(aq); if (!!al !== this.dues) { this.dues = !!al; if (al) encenMarca(this.marca); } animaMarca(this.marca, !!al && !al.amb && !(m.e.roda ?? 0), j.x + ux * (0.45 - RY), j.y + uy * (0.45 - RY), ux, uy, 0.1, t, dt); }      // (la marca, a sobre del cap de la que es porta; als passos van juntes i no cal)
     // palanques, llums, plaques, portes
