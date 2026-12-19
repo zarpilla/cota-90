@@ -13,6 +13,8 @@
   html,body{margin:0;height:100%;overflow:hidden;background:#05070c;color:#e6e0d2;font:500 18px/1.35 "Saira Condensed",system-ui,sans-serif;user-select:none}
   canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
   #dalt{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(18px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));display:flex;gap:2px;align-items:center;text-shadow:0 1px 3px #000}
+  /* (un vel fosc darrere del nom i els botons: a sobre hi pot haver una altra sala) */
+  #dalt::before{content:"";position:fixed;inset:0 0 auto;height:96px;z-index:-1;pointer-events:none;background:linear-gradient(#05070ce6 30%,#05070c00)}
   #titol{font:400 22px "Saira Stencil One",sans-serif;letter-spacing:.04em;color:#f0a45c;margin-right:14px}
   #nom{flex:1;opacity:.85}
   @media (max-width:700px){#titol{display:none}}
