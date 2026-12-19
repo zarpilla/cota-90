@@ -385,7 +385,7 @@ export class Vista {
 
   fet(f: Fet): void {
     const a = Math.random, g = this.m.g;
-    if (f.que === 'salt') this.polseguera(f.x, f.y, 0.3, 0.15); if (f.que === 'terra' || f.que === 'terraFort') this.polseguera(f.x, f.y, min(1, f.f * 0.09), 0.2);
+    if (f.que === 'salt' && f.f) this.polseguera(f.x, f.y, 0.3, 0.15); if (f.que === 'terra' || f.que === 'terraFort') this.polseguera(f.x, f.y, min(1, f.f * 0.09), 0.2);
     if (f.que === 'palanca') { this.tremola = 0.35; for (let i = 0; i < 24; i++) this.espurnes.tira(f.x, f.y, -0.4, (a() - 0.5) * 4, (a() - 0.5) * 4, 0.3 + a() * 0.4, 0.08, g); }
     if (f.que === 'cop' || f.que === 'terraFort') { const D = AVALL[max(0, g)], R = COSTAT[max(0, g)]; if (f.que === 'cop') this.tremola = min(0.3, f.f * 0.02); for (let i = 0; i < 14; i++) { const s = (a() - 0.5) * 2; this.pols.tira(f.x + D[0] * 0.45 + R[0] * s * 0.4, f.y + D[1] * 0.45 + R[1] * s * 0.4, 0.2, R[0] * s * 1.6 - D[0] * a() * 0.6, R[1] * s * 1.6 - D[1] * a() * 0.6, 0.5 + a() * 0.4, 0.2, g, 1); } }
     if (f.que === 'empeny') { const D = AVALL[max(0, g)], R = COSTAT[max(0, g)]; for (let i = 0; i < 10; i++) { const s = -f.f * (0.3 + a() * 0.4); this.pols.tira(f.x + D[0] * 0.47 + R[0] * s * 0.6, f.y + D[1] * 0.47 + R[1] * s * 0.6, 0.1 + a() * 0.4, R[0] * s * 1.2 - D[0] * a() * 0.3, R[1] * s * 1.2 - D[1] * a() * 0.3, 0.4 + a() * 0.4, 0.14, g, 1); } }

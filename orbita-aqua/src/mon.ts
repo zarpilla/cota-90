@@ -401,7 +401,7 @@ export class Mon {
   /** Penjada (l'Iri): avança amb les mans per les barres del costat; avall o Espai, es deixa anar; Espai amb una fletxa, salta. */
   private penjant(dt: number, ent: Entrada, g: 0 | 1 | 2 | 3): void {
     const j = this.e.jo, R = COSTAT[g], D = AVALL[g], [hx, hy] = this.mides(g), d = Math.max(-1, Math.min(1, ent.dx * R[0] + ent.dy * R[1])), u = -(ent.dx * D[0] + ent.dy * D[1]);
-    const deixa = (salt: boolean) => { j.barra = null; j.manera = 'aire'; j.solta = salt ? 0.2 : 0.35; j.vn = salt ? SALT_PENJA : 0; j.vt = salt ? d * VEL : 0; if (salt) this.fets.push({ que: 'salt', x: j.x, y: j.y, f: 1 }); };
+    const deixa = (salt: boolean) => { j.barra = null; j.manera = 'aire'; j.solta = salt ? 0.2 : 0.35; j.vn = salt ? SALT_PENJA : 0; j.vt = salt ? d * VEL : 0; if (salt) this.fets.push({ que: 'salt', x: j.x, y: j.y, f: 0 });          /* (f: 0, des d'una barra: no hi ha terra que faci pols) */ };
     if (u < -0.5 || (ent.salta && Math.abs(d) < 0.1)) { deixa(false); return; }
     if (ent.salta) { deixa(true); return; }
     if (Math.abs(d) > 0.1) j.cara = d > 0 ? 1 : -1;
