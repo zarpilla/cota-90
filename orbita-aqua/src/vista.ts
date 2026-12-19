@@ -248,10 +248,13 @@ export class Vista {
         const p0: [number, number] = [de[0] + 0.5 - m.boca(...de)[0] * 0.45, de[1] + 0.5 - m.boca(...de)[1] * 0.45], p1: [number, number] = [a[0] + 0.5 - m.boca(...a)[0] * 0.45, a[1] + 0.5 - m.boca(...a)[1] * 0.45], mig: [number, number] = [p1[0], p0[1]];
         for (const [q0, q1] of [[p0, mig], [mig, p1]]) { const l = abs(q1[0] - q0[0]) + abs(q1[1] - q0[1]); if (l < 0.01) continue; const c = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, l + 0.4, 14), tub); c.position.set((q0[0] + q1[0]) / 2, (q0[1] + q1[1]) / 2, zt); if (q1[1] === q0[1]) c.rotation.z = PI / 2; E.add(c); }
         const llumT = brilla('#9fe8ff', 2.6, 0); llumT.visible = false; E.add(llumT); this.tubsV.push({ i, k, punts: [p0, mig, p1], llum: llumT }); });
-      if (T.portes.length > 1 && T.portes.every((p) => p[1] === T.portes[0][1])) {          // (una trapa: la mateixa porta, ajaguda; es plega cap a la dreta)
+      if (this.ajaguda(T.portes)) {          // (una trapa: la mateixa porta, ajaguda; es plega cap a la dreta)
         const xs = T.portes.map((p) => p[0]), x0 = min(...xs), n = max(...xs) + 1 - x0, y = T.portes[0][1], o = new THREE.Group(); o.position.set(x0, y + 0.5, 0); o.rotation.z = -PI / 2;
         for (let k = 0; k < n; k++) { const c = reixa(k === 0); c.position.y = k + 0.5; c.userData = { y: k + 0.5, d: n - k }; o.add(c); } motor(x0 + n + 0.72, y + 0.5, -PI / 2); E.add(o); this.portes.push({ o, i }); }
-      else if (T.portes.length) { const ys = T.portes.map((p) => p[1]), y0 = min(...ys), y1 = max(...ys) + 1, x = T.portes[0][0]; const o = new THREE.Group(); o.position.set(x + 0.5, 0, 0); for (let y = y0; y < y1; y++) { const c = reixa(y === y0); c.position.y = y + 0.5; c.userData = { y: y + 0.5, d: y1 - y }; o.add(c); } motor(x + 0.5, y1 + 0.72, 0); E.add(o); this.portes.push({ o, i }); }      // (oberta, es plega com un telescopi dins la casella de paret de dalt)
+      else if (T.portes.length) { const ys = T.portes.map((p) => p[1]), y0 = min(...ys), y1 = max(...ys) + 1, x = T.portes[0][0]; const o = new THREE.Group(), avall = this.avall(T.portes); o.position.set(x + 0.5, 0, 0);      // (oberta, es plega com un telescopi dins la casella de paret de dalt; si a dalt no hi ha paret, dins el terra, i llavors hi ha una tapa d'una casella d'ample, que s'hi pot pujar)
+        for (let y = y0; y < y1; y++) { const c = reixa(y === y0); c.position.y = y + 0.5; c.userData = { y: y + 0.5, d: avall ? y0 - 1.04 - y : y1 - y }; o.add(c);
+          if (avall && y === y1 - 1) { const zt = (FONS + DAVANT - 0.1) / 2, ft = DAVANT - FONS - 0.1, tp = new THREE.Group(); c.add(tp); o.userData.tapa = tp; caixaA(0.98, 0.07, ft, bastiment, 0, 0.465, zt, tp); caixaA(0.98, 0.1, 0.05, franja, 0, 0.45, DAVANT - 0.07, tp); for (const q of [-1, 1]) caixaA(0.06, 0.06, ft, ferro, q * 0.3, 0.4, zt, tp); } }
+        motor(x + 0.5, avall ? y0 - 0.72 : y1 + 0.72, 0); E.add(o); this.portes.push({ o, i }); }
       for (const [x, y] of T.plaques) {
         // (com a la 90: una placa groga amb volum, sobre un marc fosc, que s'enfonsa quan hi ha pes; el llum del cantell diu si la porta és oberta)
         const pl = llum('#ff8a3c', 2); let tapa: THREE.Object3D | null = null;
@@ -465,11 +468,15 @@ export class Vista {
     const v = this.rastreL; this.rastreL += min(meta - v, max(3.4, (meta - v) * 5) * dt); let k = r.findIndex((p) => p.l >= this.rastreL); if (k < 0) k = r.length - 1; const b = r[k], a = r[max(0, k - 1)], f = b.l > a.l ? (this.rastreL - a.l) / (b.l - a.l) : 1; if (k > 2) r.splice(0, k - 2);
     return { ...b.q, qui: al.qui, g: b.g, fus: al.fus, amb: false, empeny: false, x: a.q.x + (b.q.x - a.q.x) * f, y: a.q.y + (b.q.y - a.q.y) * f, vn: b.q.manera === 'aire' ? b.q.vn : 0 };
   }
+  /** Una trapa: una porta ajaguda, amb paret a banda i banda (n'hi ha d'una sola casella). */
+  private ajaguda(ps: readonly (readonly [number, number])[]): boolean { const [x, y] = ps[0] ?? [0, 0], p = (a: number, b: number) => this.m.lletra(a, b) === '#'; return ps.length > 1 ? ps.every((q) => q[1] === y) : ps.length === 1 && p(x - 1, y) && p(x + 1, y) && !p(x, y + 1); }
+  /** Una porta dreta que no arriba al sostre: es plega cap avall, dins el terra. */
+  private avall(ps: readonly (readonly [number, number])[]): boolean { if (!ps.length || this.ajaguda(ps)) return false; const x = ps[0][0], ys = ps.map((q) => q[1]), p = (b: number) => this.m.lletra(x, b) === '#'; return !p(max(...ys) + 1) && p(min(...ys) - 1); }
   /** Una porta que s'hauria de tancar i no pot, perquè hi ha algú a sota: fins on baixa, una mica per sobre del cap (com a la 90). `k`, quina part en queda oberta; `n`, quantes caselles fa. */
   private finsOn(i: number): { k: number; n: number } | null {
-    const ps = this.m.trams[i].portes, eix = ps.length > 1 && ps.every((p) => p[1] === ps[0][1]) ? 0 : 1, c = ps.map((p) => p[eix]), baix = min(...c), n = max(...c) + 1 - baix; let cap = -Infinity;
+    const ps = this.m.trams[i].portes, eix = this.ajaguda(ps) ? 0 : 1, c = ps.map((p) => p[eix]), baix = min(...c), n = max(...c) + 1 - baix; let cap = -Infinity;
     for (const q of this.m.cossos()) if (ps.some(([x, y]) => abs(q.x - x - 0.5) < 0.75 && abs(q.y - y - 0.5) < 1)) cap = max(cap, (eix ? q.y : q.x) + ((this.m.gDe(q) % 2 === 0) === !!eix ? RY : RX));
-    return cap === -Infinity ? null : { k: max(0, min(1, (cap + 0.15 - baix) / n)), n };
+    return cap === -Infinity ? null : this.avall(ps) ? { k: 1, n } : { k: max(0, min(1, (cap + 0.15 - baix) / n)), n };
   }
   private gest(j: Jo): Gest {
     const e = j.enf, s0 = this.cossos[j.qui].s; const fet = e ? abs((j.x - e.de[0]) * COSTAT[max(0, this.m.g)][0] + (j.y - e.de[1]) * COSTAT[max(0, this.m.g)][1]) : 0, pujat = e ? abs((j.x - e.de[0]) * AVALL[max(0, this.m.g)][0] + (j.y - e.de[1]) * AVALL[max(0, this.m.g)][1]) : 0;
@@ -528,10 +535,10 @@ export class Vista {
     for (const p of this.plaques) { const on = m.oberta(p.i), pes = m.trepitjada(p.x, p.y); p.m.emissive.set(on ? '#5dffa0' : pes ? '#ffd25a' : '#ff8a3c'); if (p.tapa) p.tapa.position.y += ((pes ? -0.475 : -0.44) - p.tapa.position.y) * pas(14);
       p.k += ((pes || on ? 1 : 0) - p.k) * pas(pes || on ? 10 : 4); const viu = p.k * (0.9 + sin(t * 23 + p.x) * 0.06 + sin(t * 7.3) * 0.04);      // (com a la 90: amb pes, el cable s'encén i tremola una mica)
       p.fil.emissiveIntensity = 0.08 + viu * 1.6; p.halos.forEach((h, n) => { h.material.opacity = viu * (0.32 + sin(t * 5 - n * 0.9) * 0.08); });
-      p.pols.forEach((h, n) => { const f = (t * 0.9 + n / 3) % 1; h.position.x = p.xa + (p.xb - p.xa) * f; h.material.opacity = (pes ? p.k : 0) * sin(f * PI) * 0.9; }); } for (const p of this.portes) { const d = p.o.userData as { k?: number }, ob = p.r ? m.resclosa(p.i, ...p.r) : m.oberta(p.i), fins = ob && !p.r && p.i === e.t && !m.premuda(p.i) ? this.finsOn(p.i) : null; let k = d.k ?? 0;
+      p.pols.forEach((h, n) => { const f = (t * 0.9 + n / 3) % 1; h.position.x = p.xa + (p.xb - p.xa) * f; h.material.opacity = (pes ? p.k : 0) * sin(f * PI) * 0.9; }); } for (const p of this.portes) { const d = p.o.userData as { k?: number; tapa?: THREE.Group }, ob = p.r ? m.resclosa(p.i, ...p.r) : m.oberta(p.i), fins = ob && !p.r && p.i === e.t && !m.premuda(p.i) ? this.finsOn(p.i) : null; let k = d.k ?? 0;
       if (fins !== null && k > fins.k) { k = max(fins.k, k - (5 * dt) / fins.n); if (k === fins.k && !p.topa) { p.topa = true; this.sona('reixa'); this.tremola = max(this.tremola, 0.12); } }      // (baixa de cop i hi topa, com a la 90)
       else { k += ((fins ? fins.k : ob ? 1 : 0) - k) * pas(8); if (!fins) p.topa = false; }
-      d.k = k; for (const c of p.o.children) c.position.y = c.userData.y + k * c.userData.d; }
+      d.k = k; if (d.tapa) d.tapa.scale.x = max(0.26, 1 - k * 5);          /* (en obrir-se, la tapa es recull, que no fregui qui ja hi entra) */ for (const c of p.o.children) c.position.y = c.userData.y + k * c.userData.d; }
     // ascensors i portes
     for (const a of this.ascs) { const y = e.asc[a.i].y; if (a.hor) { a.o.position.x = y + a.hor / 2; continue; } a.o.position.y = y; for (const c of a.cables) { const l = max(0.1, a.dalt - y); c.scale.y = l; c.position.y = l / 2; } }
     // (la que acaben de passar no es tanca fins que l'altra, que hi entra darrere, també és a l'altra banda)
