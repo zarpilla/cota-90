@@ -38,13 +38,13 @@ function busca(i: number): Trobat {
 }
 // (un fill: busca un tram i n'escriu el resultat)
 const fill = arg('fill'); if (fill) { process.stdout.write(JSON.stringify(busca(Number(fill))), () => process.exit(0)); await new Promise(() => {}); }
-// On es desen les solucions (només les de la carpeta de sempre). La clau d'un tram: les regles, el tram (sense notes ni textos) i la clau
+// On es desen les solucions (només les de la carpeta de sempre). La clau d'un tram: les regles, el tram (sense notes, textos ni decoració) i la clau
 // del d'abans, perquè cada tram comença tal com acaba l'anterior.
 interface Desat { clau: string; cami: string[]; estats: number; avisos: string[] }
 const desat = !altre && !process.argv.includes('prototip') ? new URL('solucions.json', import.meta.url) : null, tot = process.argv.includes('tot');
 const abans: Record<string, Desat> = desat && existsSync(desat) ? JSON.parse(readFileSync(desat, 'utf8')) : {}, ara: Record<string, Desat> = { ...abans };
 const regles = ['../src/mon.ts', '../src/cerca.ts', '../../src/comu.ts'].map((f) => readFileSync(new URL(f, import.meta.url), 'utf8')).join('') + JSON.stringify(ACCIONS);
-const claus: string[] = []; dades.forEach((d, i) => { const { valoracio: _v, nom: _n, pistes: _p, ...joc } = d as Dades & { valoracio?: unknown }; claus.push(createHash('sha1').update(regles + JSON.stringify(joc) + (claus[i - 1] ?? '')).digest('hex')); });
+const claus: string[] = []; dades.forEach((d, i) => { const { valoracio: _v, nom: _n, pistes: _p, vida: _d, ...joc } = d as Dades & { valoracio?: unknown }; claus.push(createHash('sha1').update(regles + JSON.stringify(joc) + (claus[i - 1] ?? '')).digest('hex')); });
 
 let mal = 0, e = m.copia(); const nomes = process.argv.find((a) => a.startsWith('nomes='))?.slice(6), des = nomes ?? process.argv.find((a) => a.startsWith('des='))?.slice(4), primer = des ? Math.max(0, fitxers.findIndex((f) => f.startsWith(des))) : 0;
 // els que no tenen la solució desada (o ha canviat alguna cosa), uns quants alhora
