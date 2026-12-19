@@ -8,6 +8,9 @@ import { Mon, type Dades, type Estat } from './mon.ts';
 import { DURA } from './aixeta.ts';
 import { Vista } from './vista.ts';
 import { So, TECLES, accioDe, botoTactil, hiHaNova, mouMenu, preparaMobil, recarrega, statsFeta, statsJoc, statsJuga, statsSala, tactil, veDeRecarrega, versioJoc, vigila, type Accio } from '@resclosa/comu.ts';
+import { comodins, nComodins, ofereix } from '@resclosa/comodi.ts';
+import { DT } from './cerca.ts';
+import { demostra, type Pas } from './demostra.ts';
 import { fesPla } from './estacio/pla.ts';
 import { ALTRE, T as TX, canviaIdioma, omple, posaText, posaTextos, tramEn } from './text.ts';
 
@@ -22,9 +25,9 @@ const desat = (): Desat => ({ e: m.copia(), cami: cami.length });
 function desa(d: Desat): void { if (enrere[enrere.length - 1] === d) return; enrere.push(d); if (enrere.length > 400) enrere.shift(); ultim = { x: d.e.jo.x, y: d.e.jo.y, t: rellotge }; }
 function recupera(d: Desat): void { m.posa(d.e); cami.length = Math.min(cami.length, d.cami); estable = d; acabat = false; vista.mapa = false; avis(''); vista.posa(); ultim = { x: m.e.jo.x, y: m.e.jo.y, t: rellotge }; titol(); }
 function desfes(): void { partida.enreres++; enrereFins = rellotge + 0.3;      // (la vora blava i el so, com a la 90: un moment a cada pas, i seguit si es manté la Z)
-  const d = enrere.pop(); recupera(d && d.e.t === m.e.t ? d : inici); }
-function tornaTram(): void { if (acabat) obre(0); else { enrere = []; recupera(inici); } }
-function obre(i: number): void { $('fi').hidden = true; vista.aixeta?.para(); m.comenca(i); guarda(); enrere = []; cami.length = 0; inici = estable = desat(); vist = -1; acabat = false; avis(''); vista.posa(); vista.sala = 3.5; titol(); }
+  const d = enrere.pop(), hi = d && d.e.t === m.e.t; if (!hi) ajudada = false; recupera(hi ? d : inici); }
+function tornaTram(): void { if (acabat) obre(0); else { agafa(); ajudada = false; enrere = []; recupera(inici); } }
+function obre(i: number): void { guio = null; ajudada = false; $('mostrada').hidden = true; $('fi').hidden = true; vista.aixeta?.para(); m.comenca(i); guarda(); enrere = []; cami.length = 0; inici = estable = desat(); vist = -1; acabat = false; avis(''); vista.posa(); vista.sala = 3.5; titol(); }
 
 let fraseT = 0, pistaDe = -1, enrereFins = 0;
 function frase(t: string): void { const e = $('frase'), b = document.createElement('b'); b.textContent = NOM(m.e.jo.qui); b.className = m.e.jo.qui; e.replaceChildren(b, ' ' + t);      // (el color del nom, comú amb la 90)
@@ -36,20 +39,23 @@ const premudes = new Set<Accio>(); let salta = false, usa = false, canvia = fals
 /** Una acció comuna (de tecla o de botó tàctil). Les fletxes es mantenen premudes; la resta, un cop. Z es pot mantenir (es va repetint). */
 function prem(a: Accio, repeteix = false): void {
   if (enEscena()) { if (!repeteix && a !== 'so') { acabaEscena(); return; } if (a !== 'so') return; }
-  if (a === 'esq' || a === 'dre' || a === 'amunt' || a === 'avall') { premudes.add(a); return; }
+  if (!$('mostrada').hidden && a !== 'so') return;
+  if (a === 'esq' || a === 'dre' || a === 'amunt' || a === 'avall') { if (guio && !repeteix) agafa(); premudes.add(a); return; }
   if (a === 'so') { if (!repeteix) { so.alterna(); posaSo(); } return; }
   if (enPortada) return;
+  if (guio) { if (repeteix) return; agafa(); if (a !== 'enr' && a !== 'torna') return; }      // (la tecla que atura la demostració no fa saltar ni tocar res)
   if (a === 'enr') desfes(); else if (repeteix) return; else if (a === 'salt') salta = true; else if (a === 'usa') usa = true; else if (a === 'canvia') canvia = true; else if (a === 'torna') tornaTram();
 }
 addEventListener('keydown', (ev) => {
   so.desperta();
   if (enPortada) { if (ev.code === 'Escape' && !$('sales').hidden) tancaSales(); else if (ev.code === 'KeyM' && !ev.repeat) prem('so'); else mouMenu(ev, $(!$('sales').hidden ? 'sales' : 'menu')); return; }
   if (ev.code === 'Escape') { if (enEscena()) acabaEscena(); else surt(); return; }
+  if (!$('mostrada').hidden) { if (accioDe(ev) !== 'so' && mouMenu(ev, $('mostrada'))) return; }
   if (!$('fi').hidden) { if (accioDe(ev) !== 'so' && mouMenu(ev, $('fi'))) return; }      // (al final: les fletxes van pels botons)
   if (ev.target instanceof HTMLButtonElement && (ev.code === 'Enter' || ev.code === 'NumpadEnter' || ev.code === 'Space')) return;      // (un botó enfocat: és per al botó)
   const a = accioDe(ev); if (a) { ev.preventDefault(); prem(a, ev.repeat); return; }
   if (ev.repeat || ev.ctrlKey || ev.metaKey || ev.altKey) return;
-  if (ev.code === 'KeyV') { if (vista.mapa) vista.mapa = false; else if (vista.salaFixa || !vista.salaGran()) { vista.salaFixa = false; vista.mapa = true; } else vista.salaFixa = true; }      // (V: la sala sencera, si no hi cap; després, l'estació; i torna)
+  if (ev.code === 'KeyV' && !guio && $('mostrada').hidden) { if (vista.mapa) vista.mapa = false; else if (vista.salaFixa || !vista.salaGran()) { vista.salaFixa = false; vista.mapa = true; } else vista.salaFixa = true; }      // (V: la sala sencera, si no hi cap; després, l'estació; i torna)
   else if (import.meta.env.DEV && ev.code === 'KeyN') obre(Math.min(m.trams.length - 1, m.e.t + 1)); else if (import.meta.env.DEV && ev.code === 'KeyP') obre(Math.max(0, m.e.t - 1));      // (només per provar)
 });
 addEventListener('keyup', (ev) => { const a = TECLES[ev.code]; if (a) premudes.delete(a); }); addEventListener('blur', () => premudes.clear()); posaSo();
@@ -65,11 +71,11 @@ function passa(): void {
     if (f.que === 'canvia') { so.toca('canvi', 0.3); frase(TX.ara); vista.haCanviat(); } else if (f.que === 'espera') { const a = m.e.altra; if (a) avis(TX.espera[a.qui]); setTimeout(() => avis(''), 2200); } else if (f.que === 'penja') so.toca('enfila', 0.45); else if (f.que === 'fusible') { desa(estable); so.toca('palanca', 0.7); }
     else if (f.que === 'palanca') { desa(estable); so.toca('palanca'); so.toca('gravetat', 0.8); } else if (f.que === 'salt') so.toca('salt', 0.6); else if (f.que === 'terra') so.toca('terra', Math.min(0.8, 0.2 + f.f * 0.06)); else if (f.que === 'terraFort') so.toca('terra_fort', 0.8); else if (f.que === 'enfila') so.toca('enfila', 0.6); else if (f.que === 'xap') so.toca('xap', 0.7);
     else if (f.que === 'aigua') { so.toca('xap'); so.toca('terra_fort', 0.7); } else if (f.que === 'cop') so.toca('cop_metall', Math.min(0.9, 0.2 + f.f * 0.05)); else if (f.que === 'despren') { desa(estable); so.toca('cop_metall', 0.5); } else if (f.que === 'porta') so.toca('reixa', 0.7); else if (f.que === 'ascensor') so.toca('reixa', 0.5); else if (f.que === 'tub') { so.toca('surt', 0.7); so.toca('cop_metall', 0.3); }
-    else if (f.que === 'tram') { vista.sala = 3.5; so.toca('reixa', 0.4); enrere = []; inici = estable = desat(); titol(); feta(m.e.t - 1); entra(m.e.t); guarda(); if (hiHaNova() && !PROTO) { recarrega(true); return; } }      // (versió nova: es recarrega aquí, entre sala i sala, i continua on era)
+    else if (f.que === 'tram') { const mostrat = !!guio; guio = null; vista.sala = 3.5; so.toca('reixa', 0.4); enrere = []; inici = estable = desat(); titol(); feta(m.e.t - 1); ajudada = false; entra(m.e.t); guarda(); if (mostrat) mostrada(); else if (hiHaNova() && !PROTO) { recarrega(true); return; } }      // (versió nova: es recarrega aquí, entre sala i sala, i continua on era)
     else if (f.que === 'caixa') { avis(TX.caixa); setTimeout(() => { if (m.fora()) recupera(estable); }, 2200); }      // (la caixa li acaba de caure al cap: que es vegi)
     else if (f.que === 'raig') { so.toca('cop_metall', 0.9); avis(TX.raig); setTimeout(() => { if (m.fora()) recupera(estable); }, 1300); }
     else if (f.que === 'fora') { avis(TX.fora); setTimeout(() => { if (m.fora()) recupera(estable); }, 1300); }
-    else if (f.que === 'fi' && !acabat) { feta(m.e.t); guarda(); acabat = true; so.toca('surt'); if (vista.aixeta) { avis(''); vista.aixeta.comenca(); so.anima(); } else { vista.mapa = true; acaba(); } }
+    else if (f.que === 'fi' && !acabat) { if (guio) agafa(); feta(m.e.t); guarda(); acabat = true; so.toca('surt'); if (vista.aixeta) { avis(''); vista.aixeta.comenca(); so.anima(); } else { vista.mapa = true; acaba(); } }
     else if (f.que === 'roda') { if (f.f) { so.toca('reixa', 0.8); so.anima(); frase(TX.roda_juntes); } else { so.toca('cop_metall', 0.5); if (m.e.altra?.roda === undefined) { vista.aixeta?.sacseja(); frase(TX.roda_sola); } } }
   }
 }
@@ -81,7 +87,8 @@ vista.sona = (q) => { if (q === 'gota') so.toca('xap', 0.6, 10, 0.7); else so.to
 const PAS = 1 / 120; let resta = 0, calma = 0;
 function juga(dt: number): void {
   rellotge += dt; resta += dt; if (!enPortada && !acabat) partida.segons += dt; document.body.classList.toggle('dues', !!m.e.altra);      // (dues: surt el botó de canviar)
-  while (resta >= PAS) { resta -= PAS; if (acabat || vista.mapa || enPortada) { salta = usa = canvia = false; m.pas(PAS, { dx: 0, dy: 0, salta: false, usa: false }); if (acabat) m.fets.length = 0; } else { m.pas(PAS, { ...direccio(), salta, usa, canvia }); salta = usa = canvia = false; } passa(); }
+  while (resta >= PAS) { if (guio) { if (resta < DT) break; resta -= DT; if (!vista.mapa) mostra(); continue; }
+    resta -= PAS; if (acabat || !$('mostrada').hidden || vista.mapa || enPortada) { salta = usa = canvia = false; m.pas(PAS, { dx: 0, dy: 0, salta: false, usa: false }); if (acabat) m.fets.length = 0; } else { m.pas(PAS, { ...direccio(), salta, usa, canvia }); salta = usa = canvia = false; } passa(); }
   const j = m.e.jo, quiets = m.quiet() && (j.manera === 'terra' || j.manera === 'neda' || j.manera === 'flota' || j.manera === 'escala' || j.manera === 'penja'); calma = quiets ? calma + dt : 0;
   if (calma > 0.15 && Math.hypot(j.x - estable.e.jo.x, j.y - estable.e.jo.y) > 0.25) { const abans = estable; estable = desat(); if (JSON.stringify(abans.e.blocs.map((b) => b.c)) !== JSON.stringify(estable.e.blocs.map((b) => b.c)) || abans.e.jo.qui !== estable.e.jo.qui) desa(abans); else if (Math.hypot(j.x - ultim.x, j.y - ultim.y) > 2.2) desa(estable); }
   document.body.classList.toggle('escena', enEscena()); const c = cami[cami.length - 1]; if (!acabat && j.manera !== 'fora' && (!c || Math.hypot(c.x - j.x, c.y - j.y) > 0.33)) cami.push({ x: j.x, y: j.y });
@@ -123,21 +130,48 @@ function acaba(): void {
 $('b-fi').onclick = () => surt();
 let pista = -1;
 /** Les pistes de la sala (`pistes` del tram): cada toc, la següent; després de l'última, s'amaguen. Sense pistes, el botó no es veu. */
-function mostraPista(): void { const p = m.trams[m.e.t].d.pistes?.[pista]; if (!p) pista = -1; $('pista').hidden = !p; $('pista').textContent = p ?? ''; $('b-pista').ariaExpanded = String(!!p); }
+function mostraPista(): void { const ps = m.trams[m.e.t].d.pistes; if (ps?.length && pista === ps.length && !PROTO && !partida.fetes.includes(IDS[m.e.t])) { ofereix($('pista'), partida.vistes.includes(IDS[m.e.t]), queden(), TX.comodi, () => void ensenya()); $('b-pista').ariaExpanded = 'true'; return; }      // (després de l'última, el comodí)
+  const p = ps?.[pista]; if (!p) pista = -1; $('pista').hidden = !p; $('pista').textContent = p ?? ''; $('b-pista').ariaExpanded = String(!!p); }
 function posaPistes(): void { pista = -1; mostraPista(); $('b-pista').classList.toggle('cap', !m.trams[m.e.t].d.pistes?.length); }
-$('b-pista').onclick = () => { so.desperta(); $('b-pista').blur(); if (enPortada) return; if (pista < 0 && !partida.fetes.includes(IDS[m.e.t])) statsSala(IDS[m.e.t], 1); pista++; mostraPista(); };
+$('b-pista').onclick = () => { so.desperta(); $('b-pista').blur(); if (enPortada || guio) return; if (pista < 0 && !partida.fetes.includes(IDS[m.e.t])) statsSala(IDS[m.e.t], 1); pista++; mostraPista(); };
+
+// --- El comodí, com a la 90 (../src/comodi.ts): després de l'última pista, la sala es fa sola ---
+let guio: Pas[] | null = null, ajudada = false, atura = 0;      // (les tecles que queden; s'ha ensenyat des que ha començat la sala; passos que falten per moure's)
+const queden = () => comodins(partida.fetes.length, partida.vistes.length);
+/** Comprova que la solució desada encara val i, si val, gasta el comodí, torna a començar la sala i la fa. */
+async function ensenya(): Promise<void> {
+  const t = m.e.t, id = IDS[t]; let es: Pas[] | null = null;
+  try { const c = ((await import('../eines/solucions.json')).default as unknown as Record<string, { cami: string[] }>)[id + '.json']?.cami; if (c) es = demostra(m.trams.map((T) => T.d), t, c); } catch { /* (sense connexió) */ }
+  if (m.e.t !== t || enPortada || acabat) return;
+  if (!es) { $('pista').textContent = TX.comodi.error; return; }
+  if (!partida.vistes.includes(id)) { partida.vistes.push(id); statsSala(id, 2); }
+  vista.mapa = false; obre(t); guio = es; ajudada = true; atura = 40; resta = 0; pista = -1; $('pista').textContent = tactil ? TX.comodi.mira_dit : TX.comodi.mira_tecla; $('pista').hidden = false;
+}
+/** Un pas de la demostració. Aturades, el món no corre: la solució hi quadra igual. */
+function mostra(): void {
+  if (atura > 0) { atura--; return; }
+  const p = guio![0]; if (!p) { agafa(); return; }
+  if (p.pausa) { p.pausa = false; atura = 24; return; }
+  guio!.shift(); m.pas(DT, p); passa();
+}
+/** Deixa d'ensenyar-ho: des d'aquí, es continua jugant. */
+function agafa(): void { if (!guio) return; guio = null; salta = usa = canvia = false; pista = -1; mostraPista(); }
+/** Ja són a la sala següent: tornar a fer aquesta, o seguir. */
+let vistaDe = 0;
+function mostrada(): void { vistaDe = m.e.t - 1; premudes.clear(); $('mostrada').hidden = false; $('b-jo').focus({ preventScroll: true }); }
+$('b-jo').onclick = () => { $('b-jo').blur(); obre(vistaDe); }; $('b-segueix').onclick = () => { $('b-segueix').blur(); $('mostrada').hidden = true; vista.sala = 3.5; vist = m.e.t - 1; titol(); };
 
 // --- La portada: Continua, Torna a començar, Sales i So ---
 const CLAU = PROTO ? 'orbita.prototip' : 'orbita.desat';
 /** El que es recorda d'una visita a l'altra, com a la 90: on és (t) i on ha arribat (lluny), les sales fetes (pel nom del fitxer) i, de tota la partida, el temps i els enreres. */
-type Partida = { t: number; lluny: number; fetes: string[]; segons: number; enreres: number };
-function llegeix(): Partida { const lim = (n: unknown) => Math.min(m.trams.length - 1, Math.max(0, Number(n) | 0)); try { const d = JSON.parse(localStorage.getItem(CLAU) ?? '{}'); return { t: lim(d.t), lluny: lim(d.lluny), fetes: Array.isArray(d.fetes) ? d.fetes.filter((f: unknown) => typeof f === 'string') : [], segons: Number(d.segons) || 0, enreres: Number(d.enreres) | 0 }; } catch { return { t: 0, lluny: 0, fetes: [], segons: 0, enreres: 0 }; } }
+type Partida = { t: number; lluny: number; fetes: string[]; /** Les sales que només s'han vist fer (comodins gastats). */ vistes: string[]; segons: number; enreres: number };
+function llegeix(): Partida { const lim = (n: unknown) => Math.min(m.trams.length - 1, Math.max(0, Number(n) | 0)); const noms = (q: unknown): string[] => (Array.isArray(q) ? q.filter((f: unknown) => typeof f === 'string') : []); try { const d = JSON.parse(localStorage.getItem(CLAU) ?? '{}'); return { t: lim(d.t), lluny: lim(d.lluny), fetes: noms(d.fetes), vistes: noms(d.vistes), segons: Number(d.segons) || 0, enreres: Number(d.enreres) | 0 }; } catch { return { t: 0, lluny: 0, fetes: [], vistes: [], segons: 0, enreres: 0 }; } }
 const partida = llegeix();
 function guarda(): void { if (enPortada) return; partida.t = m.e.t; partida.lluny = Math.max(partida.lluny, m.e.t); try { localStorage.setItem(CLAU, JSON.stringify({ ...partida, segons: Math.round(partida.segons) })); } catch { /* (sense desar) */ } }
 /** S'entra a una sala (un puzle) que encara no s'ha fet: per al panell. */
 function entra(i: number): void { if (m.trams[i]?.num && !partida.fetes.includes(IDS[i])) statsSala(IDS[i], 0); }
 /** Una sala (un puzle) feta: la primera vegada, es desa i es diu al panell. */
-function feta(i: number): void { if (!m.trams[i]?.num || partida.fetes.includes(IDS[i])) return; partida.fetes.push(IDS[i]); statsFeta(IDS[i]); }
+function feta(i: number): void { if (!m.trams[i]?.num || ajudada || partida.fetes.includes(IDS[i])) return; partida.fetes.push(IDS[i]); partida.vistes = partida.vistes.filter((v) => v !== IDS[i]); statsFeta(IDS[i]); }
 addEventListener('pagehide', guarda); document.addEventListener('visibilitychange', () => { if (document.hidden) guarda(); });
 /** El número de sala d'un tram: el d'un pas és el de la sala d'abans. */
 const sala = (i: number): number => { for (let k = i; k >= 0; k--) if (m.trams[k].num) return m.trams[k].num; return 1; };
@@ -155,16 +189,16 @@ function comenca(i: number): void { statsJuga(partida.fetes.length === 0); $('sa
 const PLA = PROTO ? null : fesPla();
 function obreSales(): void {
   // com a la 90: per capítols, i «feta» a sota de les que s'han fet. S'hi pot anar fins on s'ha arribat.
-  const l = $('s-llista'); l.replaceChildren(); let ol: HTMLOListElement | null = null, cap = -1;
+  $('s-comodins').textContent = nComodins(TX.comodi.queden, queden()); const l = $('s-llista'); l.replaceChildren(); let ol: HTMLOListElement | null = null, cap = -1;
   m.trams.forEach((T, i) => { if (!T.num) return;
     const c = PLA ? PLA.capitols.findIndex((q) => T.num >= q.de && T.num <= q.a) : -1; if (!ol || c !== cap) { cap = c; if (c >= 0) { const h = document.createElement('h3'); h.textContent = TX.sales.capitols[c] ?? ''; l.append(h); } ol = document.createElement('ol'); l.append(ol); }
-    const li = document.createElement('li'), b = document.createElement('button'), obert = i <= partida.lluny, feta = partida.fetes.includes(IDS[i]); li.className = !obert ? 'tancada' : feta ? 'feta' : '';
-    const nb = document.createElement('b'), nm = document.createElement('span'), s = document.createElement('small'); nb.textContent = String(T.num); nm.textContent = obert ? T.d.nom : '· · ·'; s.textContent = feta ? TX.sales.feta.replace(/^ · /, '') : '';
+    const li = document.createElement('li'), b = document.createElement('button'), obert = i <= partida.lluny, feta = partida.fetes.includes(IDS[i]); const vista1 = !feta && partida.vistes.includes(IDS[i]); li.className = !obert ? 'tancada' : feta ? 'feta' : vista1 ? 'vista' : '';
+    const nb = document.createElement('b'), nm = document.createElement('span'), s = document.createElement('small'); nb.textContent = String(T.num); nm.textContent = obert ? T.d.nom : '· · ·'; s.textContent = feta ? TX.sales.feta.replace(/^ · /, '') : vista1 ? TX.sales.vista.replace(/^ · /, '') : '';
     b.append(nb, nm, s); if (!obert) b.title = TX.sales.tancada; b.disabled = !obert; b.onclick = () => comenca(i); li.append(b); ol.append(li); });
   $('sales').hidden = false; ($('s-llista').querySelector('button:not([disabled])') as HTMLButtonElement | null)?.focus();
 }
 function tancaSales(): void { $('sales').hidden = true; $('m-sales').focus(); }
-$('m-continua').onclick = () => comenca(llegeix().t); $('m-nova').onclick = () => { if (llegeix().t > 0) Object.assign(partida, { fetes: [], segons: 0, enreres: 0 }); comenca(0); };      /* (de nou: la partida torna a començar) */ $('m-sales').onclick = obreSales; $('s-tanca').onclick = tancaSales; $('m-so').onclick = () => { so.desperta(); so.alterna(); posaSo(); };
+$('m-continua').onclick = () => comenca(llegeix().t); $('m-nova').onclick = () => { if (llegeix().t > 0) Object.assign(partida, { fetes: [], vistes: [], segons: 0, enreres: 0 }); comenca(0); };      /* (de nou: la partida torna a començar) */ $('m-sales').onclick = obreSales; $('s-tanca').onclick = tancaSales; $('m-so').onclick = () => { so.desperta(); so.alterna(); posaSo(); };
 // la botonera de dalt, com a Resclosa 90
 const boto = (id: string, f: () => void) => { $(id).onclick = () => { so.desperta(); $(id).blur(); if (!enPortada) f(); }; };
 boto('b-so', () => { so.alterna(); posaSo(); }); boto('b-enrere', desfes); boto('b-torna', tornaTram); boto('b-surt', surt);
@@ -176,4 +210,4 @@ await document.fonts.load('400 40px "Saira Stencil One"'); await document.fonts.
 vista.trepitja = (k) => { const j = m.e.jo; if (j.manera !== 'terra') return; so.pas('pedra', k, 10); if (k < 0.7) vista.polseguera(j.x, j.y, 0, 0.1); };      // (i una mica de pols a cada pas, com a la 90)      // (els passos de la 90: els de ferro sonaven malament)
 await vista.carrega(m, PLA); $('carrega').hidden = true; if (par.has('tram')) comenca(Math.max(0, m.trams.findIndex((T) => T.num === Number(par.get('tram'))))); else if (!PROTO && veDeRecarrega()) comenca(partida.t); else { mostraPortada(); vista.deCop = true; } requestAnimationFrame(bucle);
 vigila(() => { if (enPortada && $('sales').hidden) recarrega(); });      // (versió nova: a la portada, es recarrega de seguida; jugant, en passar de sala)
-if (import.meta.env.DEV) (window as unknown as { joc: unknown }).joc = { m, vista, premudes, obre, cami, usa: () => (usa = true), comenca, mostraPortada };
+if (import.meta.env.DEV) (window as unknown as { joc: unknown }).joc = { m, vista, premudes, obre, cami, juga, get guio() { return guio; }, usa: () => (usa = true), comenca, mostraPortada };

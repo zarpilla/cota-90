@@ -13,7 +13,8 @@
     "so_si": "So: sí",
     "so_no": "So: no"
   },
-  "sales": { "titol": "Sales", "torna": "Torna", "tancada": "Encara no hi has arribat", "feta": " · feta", "capitols": ["L'arrel", "La fulla esquerra", "La fulla dreta", "La tija", "La flor, per sota", "El dipòsit", "La dreta del dipòsit", "La corona", "La llavor"] },
+  "sales": { "titol": "Sales", "torna": "Torna", "tancada": "Encara no hi has arribat", "vista": " · vista", "feta": " · feta", "capitols": ["L'arrel", "La fulla esquerra", "La fulla dreta", "La tija", "La flor, per sota", "El dipòsit", "La dreta del dipòsit", "La corona", "La llavor"] },
+  "comodi": {"ofereix": "No hi ha més pistes. Si vols, t'ensenyem com es fa.", "ensenya": ["Ensenya-m'ho (tens {n} comodí)", "Ensenya-m'ho (tens {n} comodins)"], "cap": "No hi ha més pistes ni et queda cap comodí. En guanyes un cada deu sales, i en recuperes un si fas tu una sala que només has vist.", "ja_vista": "Aquesta ja te l'hem ensenyat. Tornar-la a veure no gasta cap comodí.", "torna": "Torna-m'ho a ensenyar", "error": "Ara no es pot carregar la solució. No has gastat cap comodí.", "mira_tecla": "Mira com es fa. Prem qualsevol tecla de joc per continuar tu.", "mira_dit": "Mira com es fa. Toca qualsevol botó de joc per continuar tu.", "fet": "Així es fa", "fet_text": "Si ara la fas tu, recuperes el comodí.", "ara_jo": "Ara jo", "segueix": "Sala següent", "queden": ["{n} comodí", "{n} comodins"]},
   "botons": { "so": "So", "enrere": "Enrere", "torna": "Torna a començar", "portada": "Portada", "pista": "Pista" },
   "ajuda": "*Fletxes* o *WASD* caminar (a les parets, amunt i avall) · *Espai* saltar i enfilar-se · *E* o *Enter* girar la gravetat · *V* veure la sala sencera i tota l'estació · *Z* enrere · *R* tornar a començar el tram · *M* so · *Esc* portada",
   "ajuda_canvia": " · *Tab* l'altra",

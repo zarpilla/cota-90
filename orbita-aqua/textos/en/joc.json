@@ -13,7 +13,8 @@
     "so_si": "Sound: on",
     "so_no": "Sound: off"
   },
-  "sales": { "titol": "Rooms", "torna": "Back", "tancada": "You haven't got this far yet", "feta": " · done", "capitols": ["The root", "The left leaf", "The right leaf", "The stem", "The flower, from below", "The tank", "The right of the tank", "The crown", "The seed"] },
+  "sales": { "titol": "Rooms", "torna": "Back", "tancada": "You haven't got this far yet", "vista": " · watched", "feta": " · done", "capitols": ["The root", "The left leaf", "The right leaf", "The stem", "The flower, from below", "The tank", "The right of the tank", "The crown", "The seed"] },
+  "comodi": {"ofereix": "No more hints. If you like, we'll show you how it's done.", "ensenya": ["Show me ({n} joker left)", "Show me ({n} jokers left)"], "cap": "No more hints, and no jokers left. You earn one every ten rooms, and get one back when you solve a room you've only watched.", "ja_vista": "We've already shown you this one. Watching it again costs nothing.", "torna": "Show me again", "error": "The solution can't be loaded right now. You haven't spent a joker.", "mira_tecla": "Watch how it's done. Press any game key to take over.", "mira_dit": "Watch how it's done. Tap any game button to take over.", "fet": "That's how it's done", "fet_text": "Solve it yourself now and you get the joker back.", "ara_jo": "My turn", "segueix": "Next room", "queden": ["{n} joker", "{n} jokers"]},
   "botons": { "so": "Sound", "enrere": "Undo", "torna": "Restart", "portada": "Title screen", "pista": "Hint" },
   "ajuda": "*Arrows* or *WASD* walk (up and down the walls too) · *Space* jump and climb · *E* or *Enter* turn gravity · *V* see the whole room and the whole station · *Z* back · *R* restart the section · *M* sound · *Esc* title screen",
   "ajuda_canvia": " · *Tab* the other one",

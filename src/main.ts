@@ -6,6 +6,7 @@ import { So } from './so.ts';
 import { TECLES as COMUNES, botoTactil, mouMenu, preparaMobil, type Accio } from './comu.ts';
 import { MATERIALS, type Cos } from './sim.ts';
 import { CAPITOLS, Escena, calla, cartell, diu } from './historia.ts';
+import { comodins, nComodins, ofereix } from './comodi.ts';
 import { statsFeta, statsJuga, statsSala } from './estadistiques.ts';
 import { hiHaNova, recarrega, veDeRecarrega, vigila } from './versio.ts';
 import { ALTRE, T, canviaIdioma, compta, omple, posaText, posaTextos, salaEn } from './text.ts';
@@ -27,7 +28,7 @@ const CLAU = 'resclosa.partida';
 const partida: { sala: string; fetes: string[]; vistes: string[]; segons: number; enreres: number; total: number; mals: string[] } = { sala: '', fetes: [], vistes: [], segons: 0, enreres: 0, total: 0, mals: [], ...(JSON.parse(localStorage.getItem(CLAU) ?? '{}') as object) };      // (segons i enreres: del capítol; total: de tota la partida)
 /** Els comodins: un per començar i un altre cada deu sales passades. El que es gasta en una sala (`vistes`: n'han ensenyat la solució) torna quan la fas tu. */
 const passada = (n: number) => partida.fetes.includes(ID[n]) || partida.vistes.includes(ID[n]);
-const comodins = () => Math.max(0, 1 + Math.floor((partida.fetes.length + partida.vistes.length) / 10) - partida.vistes.length);
+const queden = () => comodins(partida.fetes.length, partida.vistes.length);
 const desa = () => { if (!demo) localStorage.setItem(CLAU, JSON.stringify(partida)); };
 
 const QUI = T.qui, quines = (n: number) => (Object.values(sales[n].peces).some((p) => p.tipus === 'juana') ? QUI.totes : QUI[sales[n].qui]);
@@ -171,16 +172,12 @@ posaSo(); $('m-so').onclick = silenci; $('b-so').onclick = () => { silenci(); $(
 $('b-torna').onclick = () => { if (!canviant) void obre(num, true); $('b-torna').blur(); };
 /** La pista que toca, o cap si ja s'han vist totes (o si és -1). */
 function mostraPista(): void {
-  const ps = sales[num].pistes; if (pista === ps.length && !demo && !partida.fetes.includes(ID[num])) { ofereix(); return; }      // (després de l'última, el comodí)
+  const ps = sales[num].pistes; if (pista === ps.length && !demo && !partida.fetes.includes(ID[num])) { oferta(); return; }      // (després de l'última, el comodí)
   const p = ps[pista]; if (!p) pista = -1;
   $('pista').hidden = !p; $('pista').textContent = p ?? ''; $('b-pista').ariaExpanded = String(!!p);
 }
 /** Després de l'última pista: que t'ensenyin la solució. Si ja t'ho han ensenyat en aquesta sala, tornar-ho a veure no gasta res. */
-function ofereix(): void {
-  const vista = partida.vistes.includes(ID[num]), n = comodins(), C = T.comodi, p = document.createElement('p'); p.textContent = vista ? C.ja_vista : n ? C.ofereix : C.cap;
-  $('pista').replaceChildren(p); $('pista').hidden = false; $('b-pista').ariaExpanded = 'true'; if (!vista && !n) return;
-  const b = document.createElement('button'); b.textContent = vista ? C.torna : compta(C.ensenya, n); b.onclick = () => { b.disabled = true; void ensenya(); }; $('pista').append(b);
-}
+function oferta(): void { ofereix($('pista'), partida.vistes.includes(ID[num]), queden(), T.comodi, () => void ensenya()); $('b-pista').ariaExpanded = 'true'; }
 /** El comodí: la sala torna a començar i es fa sola. Només es gasta si la solució s'ha pogut carregar. */
 async function ensenya(): Promise<void> {
   const n = num; let es: number[][] | undefined;
@@ -295,7 +292,7 @@ function fitxa(n: number): HTMLLIElement {
   return li;
 }
 function llista(): void {
-  const l = $('s-llista'), totes = sales.map((_, n) => n); l.replaceChildren(); $('s-titol').textContent = T.sales.titol; { const s = document.createElement('small'); s.textContent = compta(T.comodi.queden, comodins()); $('s-titol').append(s); }
+  const l = $('s-llista'), totes = sales.map((_, n) => n); l.replaceChildren(); $('s-titol').textContent = T.sales.titol; { const s = document.createElement('small'); s.textContent = nComodins(T.comodi.queden, queden()); $('s-titol').append(s); }
   const grup = (titol: string, seves: number[], nota = '') => {
     if (!seves.length) return;
     const h = document.createElement('h3'), ol = document.createElement('ol'); h.textContent = titol; if (nota) { const s = document.createElement('small'); s.textContent = nota; h.append(s); }

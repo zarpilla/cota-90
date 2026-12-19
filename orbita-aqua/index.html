@@ -36,7 +36,7 @@
   .si{opacity:1!important}
   /* (#carrega, #vel, #fi, #pista i la barra d'ajuda: ../src/comu.css, comuns amb la 90) */
   [hidden]{display:none!important}
-  #fi button{background:none;border:0;border-radius:3px;padding:.16em .5em;font-size:clamp(20px,4.1vh,40px);font-weight:700;color:#f3ede2;text-shadow:0 1px 10px #000}#fi button:is(:hover,:focus-visible){background:#f2e6cc;color:#14100b;text-shadow:none;outline:0}
+  :is(#fi,#mostrada) button{background:none;border:0;border-radius:3px;padding:.16em .5em;font-size:clamp(20px,4.1vh,40px);font-weight:700;color:#f3ede2;text-shadow:0 1px 10px #000}:is(#fi,#mostrada) button:is(:hover,:focus-visible){background:#f2e6cc;color:#14100b;text-shadow:none;outline:0}
   #b-pista.cap{visibility:hidden}
   body:not(.joc) :is(#dalt,#ajuda,#frase,#avis,#pista,#ma,#tactil){display:none!important}
   /* Al mòbil (l'aspecte dels botons i l'avís de girar-lo, comuns amb la 90: ../src/comu.css): fletxes en T a l'esquerra (↑ i ↓, per
@@ -75,7 +75,7 @@
   #sales li button{width:100%;text-align:left;display:grid;grid-template-columns:2.1em 1fr;column-gap:.3em;align-items:baseline;background:#121823;border:1px solid #ffffff14;border-radius:5px;padding:8px 12px}
   #sales li button:hover,#sales li button:focus-visible{background:#1f2a3a;outline:0}#sales li b{font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums;color:#d69a5a}
   #sales h3{margin:1.5em 0 .5em;font-size:22px;font-weight:700;color:#e9dcc2}#sales h3 small{font-weight:500;opacity:.7;font-size:17px;margin-left:.4em}#sales li small{opacity:.72;grid-column:2}
-  #sales li.feta b{color:#8fe0a8}#sales li.tancada button{opacity:.38;cursor:default;background:#121823}
+  #sales li.feta b{color:#8fe0a8}#sales li.vista b{color:#f2e07a}#sales h2 small{font:500 19px "Saira Condensed",sans-serif;opacity:.8;margin-left:.8em}#sales li.tancada button{opacity:.38;cursor:default;background:#121823}
   body.escena #ajuda,body.escena #tactil{opacity:0;transition-delay:0s}
 </style>
 </head>
@@ -92,8 +92,9 @@
   <nav id="menu" data-nom="menu.nom"><button id="m-continua" hidden></button><button id="m-nova"></button><button id="m-sales" data-t="menu.sales"></button><button id="m-so"></button><button id="m-idioma"></button></nav>
   <p id="segell" role="img" data-nom="segell"><svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="#9cc46a" d="M5 4h2v8H5zM2 2h3v2H2zM3 4h2v1H3zM7 0h3v2H7zM7 2h2v1H7z"/><path fill="#5c5670" d="M0 11h4v1H0zM8 11h4v1H8zM3 10h1v1H3zM8 10h1v1H8z"/></svg><b aria-hidden="true">Mala Herba <span>Soft</span></b></p>
 </main>
-<section id="sales" data-nom="sales.titol" hidden><header><h2 data-t="sales.titol"></h2><button id="s-tanca" data-t="sales.torna"></button></header><div id="s-llista"></div></section>
+<section id="sales" data-nom="sales.titol" hidden><header><h2><span data-t="sales.titol"></span><small id="s-comodins"></small></h2><button id="s-tanca" data-t="sales.torna"></button></header><div id="s-llista"></div></section>
 <div id="enrere"></div><div id="vel"></div><div id="frase" aria-live="polite"></div><div id="avis" role="status"></div><div id="ma"></div><div id="pista" hidden></div>
+<div id="mostrada" role="dialog" aria-labelledby="mostrada-titol" hidden><h2 id="mostrada-titol" data-t="comodi.fet"></h2><p data-t="comodi.fet_text"></p><div><button id="b-jo" data-t="comodi.ara_jo"></button><button id="b-segueix" data-t="comodi.segueix"></button></div></div>
 <div id="fi" hidden><h1 id="fi-titol"></h1><p id="fi-text"></p><div><button id="b-fi" data-t="final.torna"></button></div></div>
 <div id="ajuda"><span data-t="ajuda"></span><span id="a-canvia" data-t="ajuda_canvia"></span></div>
 <div id="tactil">
