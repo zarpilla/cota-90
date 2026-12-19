@@ -39,6 +39,31 @@
     "dificultat": 3,
     "punts": "2 palanques + 2 plaques (l'altra fa de pes) + truc de la porta = 5"
   },
+  "vida": [
+    {
+      "que": "vapor",
+      "a": [
+        7.6,
+        3.8
+      ]
+    },
+    {
+      "que": "cable",
+      "a": [
+        16.4,
+        3.0
+      ],
+      "k": 1.2
+    },
+    {
+      "que": "ventilador",
+      "a": [
+        8.6,
+        7.0
+      ],
+      "k": 0.8
+    }
+  ],
   "mapa": [
     "###################",
     "#....g...p....D...#",

@@ -30,6 +30,24 @@
     "dificultat": 4,
     "punts": "3 palanques + plataforma (escut del raig) + placa (l'altra fa de pes) + truc de la porta = 6"
   },
+  "vida": [
+    {
+      "que": "ventilador",
+      "a": [
+        7.6,
+        5.4
+      ],
+      "k": 0.8
+    },
+    {
+      "que": "pantalla",
+      "a": [
+        16.8,
+        3.8
+      ],
+      "k": 0.65
+    }
+  ],
   "mapa": [
     "#########v##########",
     "#gD.p..............#",

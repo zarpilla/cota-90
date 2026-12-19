@@ -33,6 +33,24 @@
     "dificultat": 5,
     "punts": "2 palanques + caixa + 2 tubs + fusible + clau (la columna de la caixa) = 7"
   },
+  "vida": [
+    {
+      "que": "ventilador",
+      "a": [
+        16.8,
+        4.8
+      ],
+      "k": 0.8
+    },
+    {
+      "que": "eina",
+      "a": [
+        14.6,
+        7.2
+      ],
+      "k": 0.6
+    }
+  ],
   "mapa": [
     "####u##u###U########",
     "#.D#.#..##....g..Q.#",

@@ -35,6 +35,23 @@
     "La primera, fins a sota de l'entrada del forat; la segona, fins al peu de la paret del sostre, per fer de graó. Quan tornis avall, aquesta torna pel túnel fins a la placa de terra."
   ],
   "nota": "Les dues caixes, pel túnel, a l'altra banda: la primera fins al peu del forat del sostre, la segona fins al peu de la paret del sostre. Amunt: la segona fa de graó, i la primera entra al forat, a la placa. Avall, i la del graó torna pel túnel fins a la placa de terra.",
+  "vida": [
+    {
+      "que": "eina",
+      "a": [
+        14.6,
+        4.4
+      ],
+      "k": 0.6
+    },
+    {
+      "que": "nau",
+      "a": [
+        3.0,
+        3.5
+      ]
+    }
+  ],
   "mapa": [
     "###################",
     "#.....###...#g.pD.#",

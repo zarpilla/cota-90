@@ -29,6 +29,30 @@
     "dificultat": 2,
     "punts": "palanca + barres + clau (caure des de dalt de l'emissor) = 3"
   },
+  "vida": [
+    {
+      "que": "llum",
+      "a": [
+        19.5,
+        2.5
+      ]
+    },
+    {
+      "que": "pantalla",
+      "a": [
+        6.2,
+        3.8
+      ],
+      "k": 0.8
+    },
+    {
+      "que": "gel",
+      "a": [
+        17.5,
+        3.5
+      ]
+    }
+  ],
   "mapa": [
     "######################",
     "#....................#",

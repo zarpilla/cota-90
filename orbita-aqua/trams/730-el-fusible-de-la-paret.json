@@ -37,6 +37,24 @@
     "dificultat": 4,
     "punts": "3 palanques + fusible + placa (l'altra fa de pes) + truc de la porta = 6"
   },
+  "vida": [
+    {
+      "que": "pantalla",
+      "a": [
+        10.4,
+        9.8
+      ],
+      "k": 0.8
+    },
+    {
+      "que": "ventilador",
+      "a": [
+        11.4,
+        3.0
+      ],
+      "k": 0.65
+    }
+  ],
   "mapa": [
     "################",
     "#.g..D.q.......#",

@@ -35,6 +35,23 @@
     "Amunt: empeny la caixa de l'esquerra fins al racó. Avall: empeny l'altra a la placa de terra."
   ],
   "nota": "Al revés de l'anterior: una caixa al racó del sostre, on el voladís l'aguanta quan la gravetat torna avall, i l'altra a la placa de terra.",
+  "vida": [
+    {
+      "que": "cable",
+      "a": [
+        10.6,
+        4.6
+      ],
+      "k": 1.4
+    },
+    {
+      "que": "vapor",
+      "a": [
+        7.2,
+        6.2
+      ]
+    }
+  ],
   "mapa": [
     "##################",
     "#...#p.....g.....#",

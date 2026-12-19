@@ -29,6 +29,16 @@
     "Amunt, empeny la caixa pel sostre fins al racó. Avall, trepitja la plataforma i surt-ne."
   ],
   "nota": "La caixa, del racó del sostre al racó de la placa, pel sostre. La plataforma, en deixar-la, cau al clot de la placa de terra. Quan la gravetat torna avall, totes dues s'hi queden.",
+  "vida": [
+    {
+      "que": "cable",
+      "a": [
+        9.6,
+        2.6
+      ],
+      "k": 1.2
+    }
+  ],
   "mapa": [
     "##################",
     "#.....bg.....p.D.#",

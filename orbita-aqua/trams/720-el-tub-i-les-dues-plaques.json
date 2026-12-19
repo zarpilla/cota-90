@@ -33,6 +33,23 @@
     "dificultat": 4,
     "punts": "2 palanques + tub + 2 plaques (l'altra fa de pes) + truc de la porta = 6"
   },
+  "vida": [
+    {
+      "que": "gotes",
+      "a": [
+        5.4,
+        1.8
+      ]
+    },
+    {
+      "que": "eina",
+      "a": [
+        10.4,
+        2.4
+      ],
+      "k": 0.6
+    }
+  ],
   "mapa": [
     "#####U#########",
     "#.......D.p.g.#",

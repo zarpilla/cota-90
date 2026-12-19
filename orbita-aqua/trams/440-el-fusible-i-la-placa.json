@@ -37,6 +37,31 @@
     "dificultat": 4,
     "punts": "3 palanques + fusible + l'altra (porta) + porta i placa alhora = 6"
   },
+  "vida": [
+    {
+      "que": "ventilador",
+      "a": [
+        20.6,
+        3.2
+      ],
+      "k": 0.8
+    },
+    {
+      "que": "eina",
+      "a": [
+        9.6,
+        3.4
+      ],
+      "k": 0.6
+    },
+    {
+      "que": "gel",
+      "a": [
+        11.5,
+        3.5
+      ]
+    }
+  ],
   "mapa": [
     "#######################",
     "####.g..q.............#",

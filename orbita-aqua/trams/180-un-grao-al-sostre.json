@@ -35,6 +35,23 @@
     "Amunt, amb la caixa de l'esquerra tocant a la paret, puja-hi i passa. Empeny l'altra fins al racó. Avall, la del graó encara serveix per a la placa de terra."
   ],
   "nota": "Amunt: la caixa de l'esquerra fa de graó per passar la paret del sostre; l'altra, al forat del sostre, a la placa, on s'aguanta. Avall des de la palanca del sostre, i la del graó, empesa fins a la placa de terra.",
+  "vida": [
+    {
+      "que": "gotes",
+      "a": [
+        11.0,
+        2.4
+      ]
+    },
+    {
+      "que": "ventilador",
+      "a": [
+        6.2,
+        6.4
+      ],
+      "k": 0.8
+    }
+  ],
   "mapa": [
     "##################",
     "#......##g....pD.#",

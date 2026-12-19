@@ -35,6 +35,24 @@
     "Gira la gravetat, passa per sobre de la plataforma i deixa-la enrere: cau a la placa."
   ],
   "nota": "La plataforma tapa el pou del sostre. Si s'hi passa per sobre amb la gravetat amunt, en deixar-la cau amunt, a la placa. Es passa la porta pel sostre.",
+  "vida": [
+    {
+      "que": "ventilador",
+      "a": [
+        13.0,
+        7.0
+      ],
+      "k": 0.8
+    },
+    {
+      "que": "pantalla",
+      "a": [
+        8.6,
+        7.6
+      ],
+      "k": 0.8
+    }
+  ],
   "mapa": [
     "###################",
     "##########p########",

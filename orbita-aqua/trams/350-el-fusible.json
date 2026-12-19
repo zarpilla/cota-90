@@ -33,6 +33,30 @@
     "dificultat": 3,
     "punts": "2 palanques + fusible + clau (la Vet sota la caixa quan gira l'altra) + ordre (l'Iri gira, a l'anada i a la tornada) = 5"
   },
+  "vida": [
+    {
+      "que": "ventilador",
+      "a": [
+        15.4,
+        6.2
+      ],
+      "k": 0.8
+    },
+    {
+      "que": "llum",
+      "a": [
+        12.5,
+        2.5
+      ]
+    },
+    {
+      "que": "satellit",
+      "a": [
+        6.5,
+        4.5
+      ]
+    }
+  ],
   "mapa": [
     "############v#######",
     "#..D...q.#g........#",

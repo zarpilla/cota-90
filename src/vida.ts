@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import type { Mon } from './sim.ts';
 import { T } from './text.ts';
 import { alFons } from './camera.ts';
+import { feix, fesPantalla, fesVentilador, pla, poli } from './ginys.ts';
 
 export interface Lloc {                    // el que sap el dibuix de com ha quedat la sala
   m: Mon; pare: THREE.Group; fons: number; r: () => number;
@@ -22,13 +23,6 @@ type Viu = (t: number, dt: number) => void;
 export type Sona = (nom: string, x: number) => void;
 
 const punt = (() => { let t: THREE.Texture | null = null; return () => { if (t) return t; const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d')!, g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, '#fff'); g.addColorStop(0.4, '#ffffff70'); g.addColorStop(1, '#fff0'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return (t = new THREE.CanvasTexture(c)); }; })();
-const poli = (p: number[][]) => new THREE.ShapeGeometry(new THREE.Shape(p.map(([x, y]) => new THREE.Vector2(x, y))));
-const pla = (color: string, opacity = 1, suma = false) => new THREE.MeshBasicMaterial({ color, transparent: opacity < 1 || suma, opacity, fog: false, side: THREE.DoubleSide, depthWrite: opacity >= 1 && !suma, blending: suma ? THREE.AdditiveBlending : THREE.NormalBlending });
-/** Un feix de llum que es fon cap a la punta i cap als costats. */
-function feix(llarg: number, obre: number, color: string, opacity: number): THREE.Mesh {
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, llarg * 0.55, obre, 0, llarg * 0.5, 0, 0, llarg * 0.55, -obre, 0, llarg, 0, 0], 3)); g.setAttribute('color', new THREE.Float32BufferAttribute([1, 1, 1, 0, 0, 0, 0.55, 0.55, 0.55, 0, 0, 0, 0, 0, 0], 3)); g.setIndex([0, 2, 1, 0, 3, 2, 1, 2, 4, 2, 3, 4]);
-  const m = pla(color, opacity, true); m.vertexColors = true; return new THREE.Mesh(g, m);
-}
 function nuvol(pare: THREE.Object3D, n: number, mida: number, color: string, opacity: number, suma = true) {
   const g = new THREE.BufferGeometry(), p = new Float32Array(n * 3).fill(-99); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
   const o = new THREE.Points(g, new THREE.PointsMaterial({ size: mida, map: punt(), color, transparent: true, opacity, depthWrite: false, fog: false, blending: suma ? THREE.AdditiveBlending : THREE.NormalBlending })); o.frustumCulled = false; pare.add(o);
@@ -97,13 +91,7 @@ const COSES: Record<string, (l: Lloc, sona: Sona) => Viu | null> = {
   // ---------- A la paret ----------
   ventilador(l) {
     const p = paret(l, 1.7, 1.7, 4); if (!p) return null;
-    const g = new THREE.Group(); g.position.set(p[0], p[1], -l.fons + 0.02); l.pare.add(g);
-    const fons = new THREE.Mesh(new THREE.CircleGeometry(0.66, 30), pla(l.m.sala.qui.startsWith('iri') ? '#7fa898' : '#a8593a')); g.add(fons);
-    const ar = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.1, 10, 36), l.mats.ferro); ar.castShadow = true; g.add(ar);
-    const pales = new THREE.Group(); pales.position.z = 0.06; g.add(pales); for (let i = 0; i < 5; i++) { const a = new THREE.Mesh(poli([[0.06, -0.05], [0.62, -0.24], [0.64, 0.14], [0.06, 0.09]]), l.mats.negre); a.rotation.z = (i * Math.PI * 2) / 5; pales.add(a); }
-    for (let k = -2; k <= 2; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.03, Math.sqrt(0.46 - (k * 0.24) ** 2) * 2, 0.03), l.mats.fosc); b.position.set(k * 0.24, 0, 0.14); g.add(b); }
-    const raig = new THREE.Group(); raig.position.set(0, 0, 0.2); for (let i = 0; i < 5; i++) { const a = feix(3, 0.45, '#ffd9a0', 0.1); a.rotation.z = (i * Math.PI * 2) / 5; raig.add(a); } g.add(raig);
-    let v = 2.4; return (t, dt) => { v = 2.4 + Math.sin(t * 0.23) * 1.6; pales.rotation.z -= v * dt; raig.rotation.z = pales.rotation.z + 0.6; };
+    const o = fesVentilador(l.mats, l.m.sala.qui.startsWith('iri') ? '#7fa898' : '#a8593a', '#ffd9a0'); o.o.position.set(p[0], p[1], -l.fons + 0.02); l.pare.add(o.o); return o.pinta;
   },
   vapor(l, sona) {
     const p = paret(l, 0.9, 1.8, 2.5); if (!p) return null;
@@ -139,9 +127,7 @@ const COSES: Record<string, (l: Lloc, sona: Sona) => Viu | null> = {
   },
   pantalla(l) {
     let lloc: [number, number] | null = null, k = 1; for (k of [1, 0.8, 0.65]) if ((lloc = paret(l, 1.5 * k, k, 2.2, 9.4, true))) break; if (!lloc) return null; const p = fora(l, lloc, 1.35 * k, 0.9 * k);
-    const c = document.createElement('canvas'); c.width = 128; c.height = 80; const x = c.getContext('2d')!, tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; const caixa = new THREE.Mesh(new THREE.BoxGeometry(1.35 * k, 0.9 * k, 0.22), l.mats.fosc); caixa.position.set(p[0], p[1], -l.fons + 0.1); caixa.castShadow = true;
-    const v = new THREE.Mesh(new THREE.PlaneGeometry(1.2 * k, 0.75 * k), new THREE.MeshBasicMaterial({ map: tex })); v.position.set(p[0], p[1], -l.fons + 0.215); l.pare.add(caixa, v); let seg = 0;
-    return (t, dt) => { seg -= dt; if (seg > 0) return; seg = 0.1; x.fillStyle = '#071512'; x.fillRect(0, 0, 128, 80); x.strokeStyle = '#5affc0'; x.lineWidth = 2; x.beginPath(); for (let i = 0; i <= 128; i += 4) x.lineTo(i, 34 + Math.sin(i * 0.09 + t * 2) * 10 + Math.sin(i * 0.31 - t * 3.3) * 5); x.stroke(); x.fillStyle = '#2f8f6c'; for (let i = 0; i < 10; i++) x.fillRect(8 + i * 12, 74 - (8 + Math.abs(Math.sin(t * 0.7 + i * 1.7)) * 12), 8, 20); x.fillStyle = '#0006'; for (let i = 0; i < 80; i += 3) x.fillRect(0, i, 128, 1); if (Math.random() < 0.04) { x.fillStyle = '#bfffe640'; x.fillRect(0, Math.random() * 80, 128, 6); } tex.needsUpdate = true; };
+    const o = fesPantalla(l.mats, k); o.o.position.set(p[0], p[1], -l.fons); l.pare.add(o.o); return o.pinta;
   },
   comportes(l) {                            // les quatre comportes, a baix de tot: tancades, amb el volant parat i el llum vermell que va d'una a l'altra
     const y = terra(l, 8.5), alt = Math.min(3.3, l.sostre(8.5) - y - 0.3), caixa = (g: THREE.Group, w: number, h: number, d: number, x: number, v: number, z: number, m: THREE.Material) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, v, z); o.castShadow = o.receiveShadow = true; g.add(o); };

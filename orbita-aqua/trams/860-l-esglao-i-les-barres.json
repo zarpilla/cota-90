@@ -26,6 +26,23 @@
     "dificultat": 4,
     "punts": "2 palanques + caixa (esglaó) + barres + placa (l'Iri fa de pes) + ordre (l'Iri a la placa mentre la Vet passa) = 6"
   },
+  "vida": [
+    {
+      "que": "llum",
+      "a": [
+        7.5,
+        2.5
+      ]
+    },
+    {
+      "que": "pantalla",
+      "a": [
+        10.2,
+        5.8
+      ],
+      "k": 0.8
+    }
+  ],
   "mapa": [
     "################",
     "#............Dg#",

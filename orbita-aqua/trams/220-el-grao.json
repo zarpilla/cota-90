@@ -35,6 +35,30 @@
     "Amunt, empeny-la cap a la dreta fins que toqui la paret que penja. Avall, caurà just on la vols."
   ],
   "nota": "La caixa del racó del sostre, pel sostre fins a tocar la paret que penja; en tornar avall, cau just al peu de la paret de terra i hi fa de graó.",
+  "vida": [
+    {
+      "que": "llum",
+      "a": [
+        10.5,
+        3.5
+      ]
+    },
+    {
+      "que": "pantalla",
+      "a": [
+        15.2,
+        7.6
+      ],
+      "k": 0.8
+    },
+    {
+      "que": "satellit",
+      "a": [
+        3.5,
+        5.0
+      ]
+    }
+  ],
   "mapa": [
     "##################",
     "#......b..g.##...#",

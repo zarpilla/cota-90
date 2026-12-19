@@ -37,6 +37,30 @@
     "dificultat": 3,
     "punts": "3 palanques + caixa + trampa (si no passa la palanca, els cau a sobre) = 5"
   },
+  "vida": [
+    {
+      "que": "cable",
+      "a": [
+        10.4,
+        2.8
+      ],
+      "k": 1.2
+    },
+    {
+      "que": "gotes",
+      "a": [
+        16.0,
+        2.4
+      ]
+    },
+    {
+      "que": "gel",
+      "a": [
+        12.5,
+        3.5
+      ]
+    }
+  ],
   "mapa": [
     "####################",
     "#D.g........g......#",

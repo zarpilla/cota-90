@@ -41,6 +41,15 @@
     "dificultat": 4,
     "punts": "4 palanques + fusible + clau (saltar el raig curt pel forat) = 6"
   },
+  "vida": [
+    {
+      "que": "llum",
+      "a": [
+        7.5,
+        2.5
+      ]
+    }
+  ],
   "mapa": [
     "#######v######",
     "#.D.qg.....Qg#",

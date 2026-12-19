@@ -19,6 +19,22 @@
     "Trepitja-la i surt-ne: cau a terra i ja tens un graó."
   ],
   "nota": "La plataforma que es desprèn cau a terra i es converteix en una caixa: és el graó per arribar a la sortida.",
+  "vida": [
+    {
+      "que": "vapor",
+      "a": [
+        12.6,
+        4.4
+      ]
+    },
+    {
+      "que": "satellit",
+      "a": [
+        8.0,
+        2.5
+      ]
+    }
+  ],
   "mapa": [
     "###############",
     "#.............#",

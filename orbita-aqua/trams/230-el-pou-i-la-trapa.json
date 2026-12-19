@@ -37,6 +37,23 @@
     "L'altra caixa, a la placa, sota el voladís: no se'n mourà. Gira la gravetat i puja per la trapa."
   ],
   "nota": "Primer el pou, amb la caixa del racó del sostre, com a «El pou». Després la trapa: l'altra caixa a la placa de sota el voladís, i amunt per la trapa.",
+  "vida": [
+    {
+      "que": "cable",
+      "a": [
+        3.6,
+        4.4
+      ],
+      "k": 1.2
+    },
+    {
+      "que": "gotes",
+      "a": [
+        11.0,
+        2.4
+      ]
+    }
+  ],
   "mapa": [
     "###########################",
     "#....bg.##..#........g....#",

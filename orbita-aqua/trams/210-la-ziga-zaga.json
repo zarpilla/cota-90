@@ -43,6 +43,23 @@
     "Sempre igual: la caixa passa la paret, la segueixes, i la palanca del tros següent la porta a l'altre costat. Alterna sostre i terra fins a la placa."
   ],
   "nota": "Cada paret deixa un pas just: les de terra, a dalt; la del sostre, a baix. La caixa hi passa alternant la gravetat, i ella al darrere.",
+  "vida": [
+    {
+      "que": "ventilador",
+      "a": [
+        11.4,
+        7.0
+      ],
+      "k": 0.8
+    },
+    {
+      "que": "vapor",
+      "a": [
+        7.4,
+        7.4
+      ]
+    }
+  ],
   "mapa": [
     "####################",
     "#......g.#.....g..D#",

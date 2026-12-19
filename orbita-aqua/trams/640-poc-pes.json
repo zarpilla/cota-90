@@ -33,6 +33,15 @@
     "dificultat": 2,
     "punts": "2 palanques + clau (saltar la paret del sostre) = 3"
   },
+  "vida": [
+    {
+      "que": "llum",
+      "a": [
+        2.5,
+        7.5
+      ]
+    }
+  ],
   "mapa": [
     "############",
     "#......#..g#",

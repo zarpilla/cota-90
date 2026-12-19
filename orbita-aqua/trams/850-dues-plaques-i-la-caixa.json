@@ -26,6 +26,23 @@
     "dificultat": 4,
     "punts": "2 palanques + caixa (a la placa) + placa del sostre (la Vet fa de pes) + truc de la porta (l'Iri) + ordre (l'Iri a la porta abans que la Vet baixi) = 6"
   },
+  "vida": [
+    {
+      "que": "ventilador",
+      "a": [
+        5.0,
+        7.0
+      ],
+      "k": 0.8
+    },
+    {
+      "que": "vapor",
+      "a": [
+        7.6,
+        9.6
+      ]
+    }
+  ],
   "mapa": [
     "##################",
     "#........p..D..g.#",

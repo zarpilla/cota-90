@@ -8,7 +8,11 @@
       "amunt"
     ]
   ],
-  "numero": [11.7, 4.9, 0.8],
+  "numero": [
+    11.7,
+    4.9,
+    0.8
+  ],
   "finestres": [
     [
       9,
@@ -26,6 +30,22 @@
     "Empeny la caixa fins a sota del forat, ni un pas més, i gira la palanca."
   ],
   "nota": "La caixa tapa el passadís. S'ha d'empènyer fins a sota de la xemeneia i fer-la caure amunt; si va més enllà, tapa la sortida.",
+  "vida": [
+    {
+      "que": "vapor",
+      "a": [
+        10.2,
+        4.6
+      ]
+    },
+    {
+      "que": "satellit",
+      "a": [
+        10.5,
+        2.5
+      ]
+    }
+  ],
   "mapa": [
     "##############",
     "#########....#",

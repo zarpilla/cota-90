@@ -34,6 +34,30 @@
     "Gira la palanca i camina pel sostre fins a l'altra."
   ],
   "nota": "La primera palanca: la paret no es pot saltar, però pel sostre s'hi passa.",
+  "vida": [
+    {
+      "que": "llum",
+      "a": [
+        7.5,
+        3.5
+      ]
+    },
+    {
+      "que": "ventilador",
+      "a": [
+        7.8,
+        6.6
+      ],
+      "k": 0.65
+    },
+    {
+      "que": "nau",
+      "a": [
+        15.0,
+        4.0
+      ]
+    }
+  ],
   "mapa": [
     "####################",
     "#.....g............#",

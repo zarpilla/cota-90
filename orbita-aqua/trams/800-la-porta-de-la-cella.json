@@ -27,6 +27,23 @@
     "dificultat": 4,
     "punts": "2 palanques + fusible (el raig) + placa (la Vet fa de pes) + truc de la porta (l'Iri) + ordre (primer el fusible, l'Iri a la porta abans que la Vet baixi de la placa) = 6"
   },
+  "vida": [
+    {
+      "que": "pantalla",
+      "a": [
+        9.0,
+        5.6
+      ],
+      "k": 0.8
+    },
+    {
+      "que": "llum",
+      "a": [
+        8.5,
+        3.5
+      ]
+    }
+  ],
   "mapa": [
     "##################",
     "#....gD..p...Q...#",

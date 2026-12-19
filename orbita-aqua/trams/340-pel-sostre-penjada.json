@@ -33,6 +33,29 @@
     "dificultat": 3,
     "punts": "2 palanques + barres + clau (sortint del sostre) + caixa = 5"
   },
+  "vida": [
+    {
+      "que": "gotes",
+      "a": [
+        4.4,
+        2.4
+      ]
+    },
+    {
+      "que": "llum",
+      "a": [
+        12.5,
+        5.5
+      ]
+    },
+    {
+      "que": "gel",
+      "a": [
+        3.5,
+        4.5
+      ]
+    }
+  ],
   "mapa": [
     "###################",
     "#.g..>.......#....#",

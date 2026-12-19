@@ -33,6 +33,30 @@
     "dificultat": 3,
     "punts": "2 palanques + caixa + tub + clau (la caixa, sota la boca) = 5"
   },
+  "vida": [
+    {
+      "que": "gotes",
+      "a": [
+        4.6,
+        2.4
+      ]
+    },
+    {
+      "que": "ventilador",
+      "a": [
+        13.4,
+        7.6
+      ],
+      "k": 0.8
+    },
+    {
+      "que": "satellit",
+      "a": [
+        3.5,
+        4.5
+      ]
+    }
+  ],
   "mapa": [
     "#################",
     "#......#u###U####",

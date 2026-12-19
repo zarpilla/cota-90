@@ -20,6 +20,23 @@
     "Salta la primera caixa i empeny abans la de la dreta, fins al forat. Després, la de l'esquerra, fins a la paret."
   ],
   "nota": "Primer la caixa de la dreta al forat de la placa; si s'empeny abans la de l'esquerra, es queda encallada.",
+  "vida": [
+    {
+      "que": "llum",
+      "a": [
+        8.5,
+        2.5
+      ]
+    },
+    {
+      "que": "satellit",
+      "a": [
+        5.5,
+        2.0
+      ],
+      "k": 0.8
+    }
+  ],
   "mapa": [
     "###############",
     "#...........D.#",

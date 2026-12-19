@@ -34,6 +34,30 @@
     "dificultat": 4,
     "punts": "2 palanques + fusible + barres + l'altra (placa) + truc de la porta = 6"
   },
+  "vida": [
+    {
+      "que": "eina",
+      "a": [
+        9.6,
+        2.4
+      ],
+      "k": 0.6
+    },
+    {
+      "que": "llum",
+      "a": [
+        12.5,
+        2.5
+      ]
+    },
+    {
+      "que": "gel",
+      "a": [
+        15.5,
+        4.5
+      ]
+    }
+  ],
   "mapa": [
     "###################",
     "#Dq.g.p...........#",

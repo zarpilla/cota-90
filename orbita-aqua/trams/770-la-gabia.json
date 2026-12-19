@@ -28,6 +28,24 @@
     "dificultat": 3,
     "punts": "2 palanques + placa (la Vet fa de pes) + caixa (fora de la gàbia i a la paret) + ordre (la Vet a la placa fins que passen) = 5"
   },
+  "vida": [
+    {
+      "que": "pantalla",
+      "a": [
+        6.6,
+        9.0
+      ],
+      "k": 0.8
+    },
+    {
+      "que": "cable",
+      "a": [
+        4.6,
+        2.4
+      ],
+      "k": 1.2
+    }
+  ],
   "mapa": [
     "###################",
     "#.....#....D..p.g.#",

@@ -33,6 +33,16 @@
     "dificultat": 3,
     "punts": "2 palanques + 2 caixes + quina per a cada raig = 5"
   },
+  "vida": [
+    {
+      "que": "eina",
+      "a": [
+        3.8,
+        4.6
+      ],
+      "k": 0.6
+    }
+  ],
   "mapa": [
     "##########v####",
     "#...........gD#",

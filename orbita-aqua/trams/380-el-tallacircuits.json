@@ -33,6 +33,30 @@
     "dificultat": 3,
     "punts": "2 palanques + fusible + tornar-lo a buscar + clau (per sobre la llosa) = 5"
   },
+  "vida": [
+    {
+      "que": "gotes",
+      "a": [
+        3.0,
+        2.4
+      ]
+    },
+    {
+      "que": "ventilador",
+      "a": [
+        15.8,
+        4.8
+      ],
+      "k": 0.8
+    },
+    {
+      "que": "nau",
+      "a": [
+        3.0,
+        4.5
+      ]
+    }
+  ],
   "mapa": [
     "######v############",
     "#........qg.......#",

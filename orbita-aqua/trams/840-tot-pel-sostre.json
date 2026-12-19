@@ -26,6 +26,23 @@
     "dificultat": 5,
     "punts": "2 palanques + fusible + caixa + tub + clau (la columna de la boca) + ordre (primer el fusible, que la caixa no passa el raig) = 7"
   },
+  "vida": [
+    {
+      "que": "eina",
+      "a": [
+        4.6,
+        2.4
+      ],
+      "k": 0.6
+    },
+    {
+      "que": "gotes",
+      "a": [
+        8.8,
+        1.8
+      ]
+    }
+  ],
   "mapa": [
     "######v#U#####u##",
     "#Q.........g.#..#",

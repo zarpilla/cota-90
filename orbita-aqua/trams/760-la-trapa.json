@@ -33,6 +33,15 @@
     "dificultat": 3,
     "punts": "2 palanques + placa (l'altra fa de pes) + truc de la porta (aguantar la trapa des de sota) + ordre = 5"
   },
+  "vida": [
+    {
+      "que": "vapor",
+      "a": [
+        8.0,
+        7.0
+      ]
+    }
+  ],
   "mapa": [
     "###########",
     "#.....p.g.#",

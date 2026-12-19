@@ -35,6 +35,30 @@
     "Gira la gravetat, empeny la caixa pel sostre fins que caigui al pou i passa-hi per sobre."
   ],
   "nota": "Per terra, la paret no es pot passar; pel sostre, hi ha un pou. La caixa, empesa pel sostre, hi cau amunt i hi fa de pont.",
+  "vida": [
+    {
+      "que": "cable",
+      "a": [
+        16.6,
+        5.4
+      ],
+      "k": 1.2
+    },
+    {
+      "que": "gotes",
+      "a": [
+        8.0,
+        5.8
+      ]
+    },
+    {
+      "que": "gel",
+      "a": [
+        4.5,
+        4.5
+      ]
+    }
+  ],
   "mapa": [
     "###################",
     "#########..########",

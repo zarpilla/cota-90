@@ -29,6 +29,30 @@
   "frases": [
     "Una placa a terra i una al sostre. I la gravetat només va cap a una banda."
   ],
+  "vida": [
+    {
+      "que": "eina",
+      "a": [
+        10.6,
+        4.2
+      ],
+      "k": 0.6
+    },
+    {
+      "que": "gotes",
+      "a": [
+        15.0,
+        2.4
+      ]
+    },
+    {
+      "que": "nau",
+      "a": [
+        13.5,
+        4.5
+      ]
+    }
+  ],
   "mapa": [
     "##################",
     "#g.D.......p.....#",

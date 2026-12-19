@@ -37,6 +37,31 @@
     "dificultat": 5,
     "punts": "3 palanques + caixa + 2 plataformes de carril + la tapa aguanta la caixa = 7"
   },
+  "vida": [
+    {
+      "que": "pantalla",
+      "a": [
+        10.4,
+        6.0
+      ],
+      "k": 0.8
+    },
+    {
+      "que": "eina",
+      "a": [
+        4.6,
+        3.2
+      ],
+      "k": 0.6
+    },
+    {
+      "que": "satellit",
+      "a": [
+        13.5,
+        3.5
+      ]
+    }
+  ],
   "mapa": [
     "########################",
     "#..g....D...........p..#",

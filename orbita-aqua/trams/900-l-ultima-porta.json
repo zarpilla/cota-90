@@ -26,6 +26,22 @@
     "dificultat": 5,
     "punts": "2 palanques + caixa (esglaó) + fusible + tub + 2 plaques (cadascuna fa de pes) + truc de la porta + ordre = 8"
   },
+  "vida": [
+    {
+      "que": "llum",
+      "a": [
+        12.5,
+        2.5
+      ]
+    },
+    {
+      "que": "gotes",
+      "a": [
+        11.0,
+        2.4
+      ]
+    }
+  ],
   "mapa": [
     "#######u########v#####",
     "#gD..p.............Q.#",

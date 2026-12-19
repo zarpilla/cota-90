@@ -33,6 +33,30 @@
     "dificultat": 2,
     "punts": "2 palanques + l'altra (aguanta la porta) + truc de la porta = 4"
   },
+  "vida": [
+    {
+      "que": "ventilador",
+      "a": [
+        15.2,
+        5.2
+      ],
+      "k": 0.65
+    },
+    {
+      "que": "vapor",
+      "a": [
+        18.4,
+        6.6
+      ]
+    },
+    {
+      "que": "nau",
+      "a": [
+        5.5,
+        3.5
+      ]
+    }
+  ],
   "mapa": [
     "########################",
     "#............#.........#",

@@ -37,6 +37,30 @@
     "dificultat": 5,
     "punts": "3 palanques + 2 plataformes de carril + fusible + barres + gravetat de través = 8"
   },
+  "vida": [
+    {
+      "que": "eina",
+      "a": [
+        3.2,
+        5.4
+      ],
+      "k": 0.6
+    },
+    {
+      "que": "llum",
+      "a": [
+        11.5,
+        3.5
+      ]
+    },
+    {
+      "que": "nau",
+      "a": [
+        17.5,
+        5.5
+      ]
+    }
+  ],
   "mapa": [
     "##########v###############",
     "#.Q.m------..p.#...<g.D..#",

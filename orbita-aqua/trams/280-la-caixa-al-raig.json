@@ -33,6 +33,30 @@
     "dificultat": 2,
     "punts": "2 palanques + caixa + fa dues coses (raig i placa) = 4"
   },
+  "vida": [
+    {
+      "que": "llum",
+      "a": [
+        12.5,
+        3.5
+      ]
+    },
+    {
+      "que": "pantalla",
+      "a": [
+        5.2,
+        6.6
+      ],
+      "k": 0.8
+    },
+    {
+      "que": "gel",
+      "a": [
+        3.5,
+        3.5
+      ]
+    }
+  ],
   "mapa": [
     "########v########",
     "#...........g..D#",

@@ -25,6 +25,23 @@
     "Empeny la caixa fins al peu de la paret i puja-hi."
   ],
   "nota": "La caixa, contra la paret, fa de graó: la paret fa dos d'alçada i sola no s'hi puja.",
+  "vida": [
+    {
+      "que": "gotes",
+      "a": [
+        16.0,
+        1.8
+      ]
+    },
+    {
+      "que": "eina",
+      "a": [
+        7.4,
+        4.6
+      ],
+      "k": 0.6
+    }
+  ],
   "mapa": [
     "##################",
     "#................#",

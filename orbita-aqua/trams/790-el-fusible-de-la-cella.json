@@ -28,6 +28,23 @@
     "dificultat": 4,
     "punts": "2 palanques + caixa (a la paret del sostre) + fusible (treure'l i posar-lo) + l'altra (gira per la Vet) + clau (la columna de la caixa) = 6"
   },
+  "vida": [
+    {
+      "que": "gotes",
+      "a": [
+        13.8,
+        2.4
+      ]
+    },
+    {
+      "que": "ventilador",
+      "a": [
+        13.6,
+        8.2
+      ],
+      "k": 0.8
+    }
+  ],
   "mapa": [
     "##################",
     "#.g..#.Q.#.......#",

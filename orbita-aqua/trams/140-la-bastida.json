@@ -29,28 +29,21 @@
     "Passa per la plataforma fins a la palanca de dalt i gira-la: la plataforma i la caixa cauen amunt, cadascuna a la seva placa."
   ],
   "nota": "La caixa sota la primera placa del sostre; per l'escala, a la plataforma que cau, i girar la gravetat des de dalt: la plataforma cau amunt, a la segona placa. Es passa la porta pel sostre.",
-  "davant": [
+  "vida": [
     {
-      "que": "tub",
-      "de": [
-        16.6,
-        -1
-      ],
+      "que": "cable",
       "a": [
-        16.6,
-        7.4
+        9.6,
+        4.6
       ],
-      "gruix": 0.42,
-      "z": 4
+      "k": 1.3
     },
     {
-      "que": "cadena",
-      "de": [
-        5.4,
-        0.2
-      ],
-      "llarg": 1.9,
-      "z": 3.6
+      "que": "nau",
+      "a": [
+        7.0,
+        4.5
+      ]
     }
   ],
   "mapa": [

@@ -37,6 +37,29 @@
     "dificultat": 3,
     "punts": "3 palanques + plataforma de carril + fusible = 5"
   },
+  "vida": [
+    {
+      "que": "gotes",
+      "a": [
+        4.4,
+        2.4
+      ]
+    },
+    {
+      "que": "llum",
+      "a": [
+        6.5,
+        3.5
+      ]
+    },
+    {
+      "que": "nau",
+      "a": [
+        4.5,
+        4.5
+      ]
+    }
+  ],
   "mapa": [
     "##########v##########",
     "#...m------.....qD.g#",

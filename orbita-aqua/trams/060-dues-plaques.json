@@ -26,28 +26,28 @@
     "Trepitja la plataforma de dalt i surt-ne: cau just a la segona placa."
   ],
   "nota": "La caixa a la primera placa; per l'escala vertical, a la plataforma que cau a la segona.",
-  "davant": [
+  "vida": [
     {
-      "que": "tub",
-      "de": [
-        18.5,
-        -1
-      ],
+      "que": "vapor",
       "a": [
-        18.5,
-        7.3
-      ],
-      "gruix": 0.45,
-      "z": 4.5
+        6.2,
+        6.4
+      ]
     },
     {
-      "que": "llum",
-      "de": [
-        8.2,
-        0.1
+      "que": "pantalla",
+      "a": [
+        11.6,
+        6.2
       ],
-      "llarg": 1.4,
-      "z": 3.4
+      "k": 0.8
+    },
+    {
+      "que": "gel",
+      "a": [
+        4.5,
+        2.5
+      ]
     }
   ],
   "mapa": [

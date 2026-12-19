@@ -35,6 +35,30 @@
     "Amb la porta oberta, passa pel sostre. A l'altra banda tens una palanca per tornar a terra."
   ],
   "nota": "La caixa sota la placa i la gravetat amunt: la caixa hi cau. A l'altra banda de la porta, una altra palanca per tornar a terra.",
+  "vida": [
+    {
+      "que": "gotes",
+      "a": [
+        10.0,
+        2.4
+      ]
+    },
+    {
+      "que": "eina",
+      "a": [
+        11.6,
+        5.4
+      ],
+      "k": 0.6
+    },
+    {
+      "que": "gel",
+      "a": [
+        14.0,
+        4.0
+      ]
+    }
+  ],
   "mapa": [
     "##################",
     "#.g.D....p.......#",

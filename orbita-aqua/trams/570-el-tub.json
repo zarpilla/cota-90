@@ -39,6 +39,15 @@
     "dificultat": 2,
     "punts": "2 palanques + tub = 3"
   },
+  "vida": [
+    {
+      "que": "vapor",
+      "a": [
+        2.2,
+        9.0
+      ]
+    }
+  ],
   "mapa": [
     "#############",
     "#.....U#.g..#",

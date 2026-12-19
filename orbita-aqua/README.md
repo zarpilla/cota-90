@@ -64,6 +64,9 @@ ja la mou): per saber si una caixa cal, cal treure-la i provar-ho. Una placa toc
 `g` és la gravetat del principi: `avall`, `amunt`, `esquerra`, `dreta` o `cap`. `mirall` gira el tram, per anar cap a l'esquerra. `pes` (menys d'1) és el poc pes: es cau a poc a poc i se salta més. `dues: true`, una gravetat per a cada una: la palanca només gira la de qui la toca (les caixes, l'aigua i les plataformes van amb la del tram). `fora` (quantes files, des de dalt, són a l'espai) i `roda` (el mig de la roda de la mànega) només són a la 91.
 `aigua` hi posa un dipòsit: `{de: [x, y], a: [x, y], gruix}`, les caselles de dins (de dalt a l'esquerra a baix a la dreta) i quantes files d'aigua té amb la gravetat avall. L'aigua va cap on mana la gravetat, també de costat i amunt, i fa el mateix volum (de costat, `gruix × amplada / alçada` columnes: ha de sortir enter). El dipòsit és tancat de parets i s'hi entra i se'n surt per rescloses (`R`). Qui hi cau neda a la superfície, sense capbussar-se, i en surt per una vora a flor d'aigua; les caixes suren; l'aigua atura els raigs (un emissor amb la boca a dins és apagat). `finestres`, forats a la paret del fons (`[columna, fila, amplada, alçada]`).
 
+`vida` és el que s'hi mou sol (`src/vida.ts`): `[{que, a: [columna, fila], k}]`. `llum` fa fallar i gronxar el llum que penja més a prop; `cable`, `eina`, `gotes` i `vapor` van amb la gravetat; `ventilador` i
+`pantalla` són a la paret; `nau`, `satellit` i `gel` passen per fora, i `a` és el mig de la finestra. `k` és la mida (o la llargada del que penja).
+
 ## Idiomes
 
 Català i anglès, com a Resclosa 90: `?lang=en`, o el botó de la portada, o el del navegador. El menú, l'ajuda i els avisos són a

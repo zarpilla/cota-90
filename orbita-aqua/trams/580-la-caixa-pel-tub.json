@@ -33,6 +33,23 @@
     "dificultat": 4,
     "punts": "2 palanques + caixa + tub + clau (la caixa, sota la boca) + trampa (caure pel tub) = 6"
   },
+  "vida": [
+    {
+      "que": "eina",
+      "a": [
+        14.2,
+        4.6
+      ],
+      "k": 0.6
+    },
+    {
+      "que": "nau",
+      "a": [
+        2.0,
+        4.5
+      ]
+    }
+  ],
   "mapa": [
     "#################",
     "#...D##u####U####",

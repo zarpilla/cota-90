@@ -27,6 +27,23 @@
     "dificultat": 4,
     "punts": "2 palanques + caixa (destapar i a la placa) + tub + ordre (primer destapar) + clau (la columna de la placa) = 6"
   },
+  "vida": [
+    {
+      "que": "llum",
+      "a": [
+        7.5,
+        2.5
+      ]
+    },
+    {
+      "que": "eina",
+      "a": [
+        10.4,
+        2.4
+      ],
+      "k": 0.6
+    }
+  ],
   "mapa": [
     "##############u####",
     "#.D..g............#",

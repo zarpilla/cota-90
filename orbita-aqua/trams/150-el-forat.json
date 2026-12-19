@@ -35,6 +35,23 @@
     "Gira la palanca de dalt: la caixa puja pel forat fins al sostre. Empeny-la fins a sobre de la placa, i avall."
   ],
   "nota": "La caixa, sota el forat; de dalt estant, es gira la gravetat i la caixa puja pel forat fins al sostre. Pel sostre, fins sobre la placa, i avall.",
+  "vida": [
+    {
+      "que": "gotes",
+      "a": [
+        7.6,
+        5.8
+      ]
+    },
+    {
+      "que": "satellit",
+      "a": [
+        4.5,
+        2.0
+      ],
+      "k": 0.8
+    }
+  ],
   "mapa": [
     "################",
     "#.......g......#",

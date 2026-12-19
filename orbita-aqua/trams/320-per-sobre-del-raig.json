@@ -34,6 +34,31 @@
     "dificultat": 3,
     "punts": "2 palanques + barres + caixa + ordre (la caixa s'empeny pel sostre i l'Iri torna la gravetat) = 5"
   },
+  "vida": [
+    {
+      "que": "ventilador",
+      "a": [
+        6.2,
+        4.2
+      ],
+      "k": 0.8
+    },
+    {
+      "que": "pantalla",
+      "a": [
+        2.8,
+        6.4
+      ],
+      "k": 0.8
+    },
+    {
+      "que": "satellit",
+      "a": [
+        14.5,
+        3.5
+      ]
+    }
+  ],
   "mapa": [
     "##################",
     "#..g....#........#",

@@ -9,7 +9,7 @@
  * x: cap a la dreta; y: amunt. Una casella = 1. La gravetat és 0 avall, 1 dreta, 2 amunt, 3 esquerra, i -1 si no n'hi ha.
  * Ella es mou en els seus eixos: `R` és el seu costat dret i `U` és amunt per a ella. Així les quatre direccions són el mateix codi.
  */
-import type { Silueta } from '@resclosa/comu.ts';
+import type { Cosa } from './vida.ts';
 export type G = -1 | 0 | 1 | 2 | 3;
 export type NomG = 'avall' | 'dreta' | 'amunt' | 'esquerra' | 'cap';
 const DE_NOM: Record<NomG, G> = { cap: -1, avall: 0, dreta: 1, amunt: 2, esquerra: 3 };
@@ -31,7 +31,7 @@ export interface Dades {
   /** La sala de fora (91): quantes files, des de dalt, són a l'espai. Van lligades amb una corda (l'altra segueix la que es mou) i no se'n poden allunyar. */ fora?: number; /** La roda de la mànega, [columna, fila] del mig: s'hi agafen totes dues i gira. És el final. */ roda?: [number, number];
   /** Les caixes de fusible (`q` buida, `Q` plena), de dalt a baix i d'esquerra a dreta: quins raigs alimenten (els emissors, en el mateix ordre), quins apaguen quan són plenes (un tallacircuits) i si obren la porta. Un raig que no té cap caixa sempre és encès. */
   fusibles?: { raigs?: number[]; apaga?: number[]; obre?: boolean }[];
-  /** El primer pla, com a la 90 (src/davant.ts): siluetes fosques entre la càmera i el tram, amb els punts en [columna, fila] del mapa (es poden passar de la vora). */ davant?: Silueta[];
+  /** El que s'hi mou sol, i on (src/vida.ts): cables, eines, gotes, vapor, ventiladors... i el que passa per fora. */ vida?: Cosa[];
   mapa: string[];
 }
 export interface Palanca { x: number; y: number; entre: [G, G] }

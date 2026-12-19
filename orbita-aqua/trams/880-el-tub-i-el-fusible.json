@@ -26,6 +26,23 @@
     "dificultat": 5,
     "punts": "2 palanques + fusible + tub + 2 plaques (cadascuna fa de pes) + truc de la porta + ordre = 7"
   },
+  "vida": [
+    {
+      "que": "eina",
+      "a": [
+        15.4,
+        2.4
+      ],
+      "k": 0.6
+    },
+    {
+      "que": "gotes",
+      "a": [
+        4.0,
+        1.8
+      ]
+    }
+  ],
   "mapa": [
     "####u###v#########",
     "#gD..p.......Q...#",

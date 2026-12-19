@@ -18,7 +18,7 @@ const $ = (id: string) => document.getElementById(id)!, par = new URLSearchParam
 const PROTO = par.has('prototip'), fitxers = (PROTO ? import.meta.glob('../trams/prototip/*.json', { eager: true, import: 'default' }) : import.meta.glob('../trams/*.json', { eager: true, import: 'default' })) as Record<string, Dades>;
 posaTextos(); posaHistoria('orbital-aqua', IDIOMA); statsJoc('orbital-aqua'); versioJoc('orbital-aqua');      // (les estadístiques i l'avís de versió nova, comuns amb la 90)
 const IDS = Object.keys(fitxers).sort((a, b) => a.localeCompare(b)).map((f) => f.replace(/^.*\/|\.json$/g, ''));      // (el nom del fitxer de cada tram: no canvia si se n'hi afegeixen)
-const m = new Mon(Object.entries(fitxers).sort(([a], [b]) => a.localeCompare(b)).map(([f, d]) => tramEn(f.replace(/^.*\/|\.json$/g, ''), d))), so = new So('orbita.so', ['pas_pedra_0', 'pas_pedra_1', 'pas_pedra_2', 'pas_pedra_3', 'salt', 'enfila', 'terra', 'terra_fort', 'palanca', 'gravetat', 'cop_metall', 'cop_pedra', 'surt', 'xap', 'reixa', 'canvi', 'enrere_bucle', 'aigua_bucle', 'arrossega_metall_bucle']), vista = new Vista(), PUZLES = m.trams.filter((T) => T.num).length;
+const m = new Mon(Object.entries(fitxers).sort(([a], [b]) => a.localeCompare(b)).map(([f, d]) => tramEn(f.replace(/^.*\/|\.json$/g, ''), d))), so = new So('orbita.so', ['pas_pedra_0', 'pas_pedra_1', 'pas_pedra_2', 'pas_pedra_3', 'salt', 'enfila', 'terra', 'terra_fort', 'palanca', 'gravetat', 'cop_metall', 'cop_pedra', 'surt', 'xap', 'reixa', 'canvi', 'enrere_bucle', 'aigua_bucle', 'arrossega_metall_bucle', 'espurna', 'vapor', 'brunzit']), vista = new Vista(), PUZLES = m.trams.filter((T) => T.num).length;
 type Desat = { e: Estat; cami: number };
 let enPortada = true, enrere: Desat[] = [], inici!: Desat, estable!: Desat, acabat = false, rellotge = 0, ultim = { x: 0, y: 0, t: 0 }, vist = -1; const cami: { x: number; y: number }[] = [];
 const desat = (): Desat => ({ e: m.copia(), cami: cami.length });
@@ -85,7 +85,7 @@ function passa(): void {
 /** L'escena del final (src/aixeta.ts): mentre dura, qualsevol tecla o toc la salta. En acabar, tota l'estació i els crèdits. */
 const enEscena = (): boolean => acabat && !!vista.aixeta && vista.aixeta.t >= 0 && $('fi').hidden;
 function acabaEscena(): void { vista.mapa = true; acaba(); }
-vista.sona = (q) => { if (q === 'reixa') so.toca('reixa', 0.5); else if (q === 'gota') so.toca('xap', 0.6, 10, 0.7); else so.toca('xap', 0.22, 10, 0.9 + Math.random() * 0.3); };
+vista.sona = (q) => { if (q === 'reixa') so.toca('reixa', 0.5); else if (q === 'espurna' || q === 'vapor' || q === 'brunzit') so.toca(q, q === 'espurna' ? 0.16 : 0.12); else if (q === 'gota') so.toca('xap', 0.6, 10, 0.7); else so.toca('xap', 0.22, 10, 0.9 + Math.random() * 0.3); };
 /** El que fa qui juga. Si l'altra va sola cap a la porta, la de la porta l'espera; una tecla que no hi vagi ho atura. */
 function entrada(): Entrada {
   const d = direccio(), [cx, cy] = m.trams[m.e.t].cap, ve = sola && !salta && !usa && !canvia && d.dx * cx + d.dy * cy >= 0 && !(d.dx * cy) && !(d.dy * cx) ? m.vaSola() : null; sola = !!ve; return ve ?? { ...d, salta, usa, canvia };

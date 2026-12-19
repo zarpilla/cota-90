@@ -27,6 +27,15 @@
     "dificultat": 3,
     "punts": "2 palanques + fusible (el raig) + placa (l'Iri fa de pes) + ordre (l'Iri a la placa quan la Vet és a la trapa) = 5"
   },
+  "vida": [
+    {
+      "que": "llum",
+      "a": [
+        2.5,
+        5.5
+      ]
+    }
+  ],
   "mapa": [
     "######v#######",
     "#.g..........#",

@@ -32,6 +32,23 @@
     "Trepitja la plataforma perquè es desprengui, torna a la palanca i gira-la: la tindràs al sostre, fent de graó."
   ],
   "nota": "La plataforma que cau, en girar la gravetat, cau amunt i fa de graó.",
+  "vida": [
+    {
+      "que": "vapor",
+      "a": [
+        14.4,
+        3.6
+      ]
+    },
+    {
+      "que": "satellit",
+      "a": [
+        3.5,
+        2.0
+      ],
+      "k": 0.8
+    }
+  ],
   "mapa": [
     "##################",
     "#.......##.......X",

@@ -34,6 +34,31 @@
     "dificultat": 2,
     "punts": "2 palanques + caixa (tornar-la a sota la llosa) + clau (caure a la dreta) = 4"
   },
+  "vida": [
+    {
+      "que": "eina",
+      "a": [
+        15.4,
+        3.4
+      ],
+      "k": 0.6
+    },
+    {
+      "que": "gotes",
+      "a": [
+        8.0,
+        2.4
+      ]
+    },
+    {
+      "que": "nau",
+      "a": [
+        12.5,
+        2.0
+      ],
+      "k": 0.8
+    }
+  ],
   "mapa": [
     "##################",
     "#..............g.#",

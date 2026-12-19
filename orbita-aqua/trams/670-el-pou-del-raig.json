@@ -33,6 +33,15 @@
     "dificultat": 3,
     "punts": "2 palanques + caixa + clau (la caixa, a la boca del raig) + clau (sortir del pou saltant) = 5"
   },
+  "vida": [
+    {
+      "que": "llum",
+      "a": [
+        12.5,
+        7.5
+      ]
+    }
+  ],
   "mapa": [
     "################",
     "#......#.....g.#",

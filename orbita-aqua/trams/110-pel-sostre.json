@@ -29,6 +29,23 @@
   "frases": [
     "La caixa no passa la paret. Per dalt, potser sí."
   ],
+  "vida": [
+    {
+      "que": "llum",
+      "a": [
+        12.5,
+        5.5
+      ]
+    },
+    {
+      "que": "pantalla",
+      "a": [
+        7.6,
+        7.2
+      ],
+      "k": 0.8
+    }
+  ],
   "mapa": [
     "###################",
     "#....g............#",

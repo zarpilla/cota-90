@@ -34,6 +34,24 @@
     "dificultat": 4,
     "punts": "2 palanques + caixa + clau (caminar per la paret) + clau (la caixa, paret amunt fins al forat) + trampa (si passa de la boca del raig, ja no es torna) = 6"
   },
+  "vida": [
+    {
+      "que": "pantalla",
+      "a": [
+        2.2,
+        4.2
+      ],
+      "k": 0.65
+    },
+    {
+      "que": "eina",
+      "a": [
+        8.8,
+        4.6
+      ],
+      "k": 0.6
+    }
+  ],
   "mapa": [
     "######################",
     "#.............g.#....#",

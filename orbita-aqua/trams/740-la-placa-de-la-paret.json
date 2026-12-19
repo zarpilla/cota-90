@@ -37,6 +37,23 @@
     "dificultat": 5,
     "punts": "3 palanques + fusible + placa (l'altra fa de pes) + truc de la porta + ordre (qui fa què) = 7"
   },
+  "vida": [
+    {
+      "que": "llum",
+      "a": [
+        2.5,
+        2.5
+      ]
+    },
+    {
+      "que": "eina",
+      "a": [
+        10.6,
+        3.4
+      ],
+      "k": 0.6
+    }
+  ],
   "mapa": [
     "#############",
     "#...D...Q.g.#",

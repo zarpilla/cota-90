@@ -38,6 +38,30 @@
     "dificultat": 4,
     "punts": "3 palanques + caixa + clau (altura del sortint) + on han de ser elles = 6"
   },
+  "vida": [
+    {
+      "que": "gotes",
+      "a": [
+        18.8,
+        2.4
+      ]
+    },
+    {
+      "que": "eina",
+      "a": [
+        17.6,
+        5.4
+      ],
+      "k": 0.6
+    },
+    {
+      "que": "nau",
+      "a": [
+        5.5,
+        3.5
+      ]
+    }
+  ],
   "mapa": [
     "##############v######",
     "#..g................#",

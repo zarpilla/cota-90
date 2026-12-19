@@ -27,6 +27,24 @@
     "dificultat": 4,
     "punts": "2 palanques + caixa (fins a la boca i a la placa) + tub + l'altra (empeny la caixa a dins) + clau (la columna de la boca) = 6"
   },
+  "vida": [
+    {
+      "que": "cable",
+      "a": [
+        5.4,
+        2.4
+      ],
+      "k": 1.2
+    },
+    {
+      "que": "pantalla",
+      "a": [
+        3.4,
+        6.2
+      ],
+      "k": 0.8
+    }
+  ],
   "mapa": [
     "#######U#######u###",
     "#.........g..#....#",

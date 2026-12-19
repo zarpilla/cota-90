@@ -35,6 +35,23 @@
     "Amunt, empeny la caixa del mig fins a sobre de la lleixa. Avall, hi caurà; l'altra caixa, al peu de la lleixa, i amunt d'un en un."
   ],
   "nota": "Una escala de caixes: una a terra, al peu de la lleixa, i l'altra a sobre de la lleixa, al peu de la paret. La de dalt s'hi posa pel sostre: es gira la gravetat, s'empeny al sostre fins a sobre de la lleixa, i en tornar avall hi cau.",
+  "vida": [
+    {
+      "que": "cable",
+      "a": [
+        6.0,
+        3.8
+      ],
+      "k": 1.2
+    },
+    {
+      "que": "satellit",
+      "a": [
+        3.5,
+        3.5
+      ]
+    }
+  ],
   "mapa": [
     "#################",
     "#....g..........#",

@@ -10,7 +10,8 @@ R = Resclosa 90 (`src/`), O = Orbital Aqua (`orbita-aqua/src/`). Llista feta el 
 
 ## Ja comú
 
-- La persona (`persona.ts`), el so (`so.ts`), l'activador de la gravetat (`activador.ts`), el primer pla (`davant.ts`).
+- La persona (`persona.ts`), el so (`so.ts`), l'activador de la gravetat (`activador.ts`), el ventilador i la pantalla de paret (`ginys.ts`).
+- El primer pla (`davant.ts`) només és a R: a O es va treure el 2026-12-19, perquè amb el mapa continu les siluetes es veien tallades. El que es mou sol a cada sala (`vida`), als dos, cadascun amb el seu `vida.ts`: a O va amb la gravetat.
 - La marca de qui es porta quan són dues (`marca.ts`), des del 2026-12-18. Abans només la tenia R.
 - Les tecles (`control.ts`), des del 2026-12-18: una sola taula per `ev.code` (fletxes o WASD, Espai, E o Enter, Tab, Z o Retrocés, R, M). Cada joc decideix què fa cada acció: a R, ↑ salta i ↓ s'ajup; a O, ↑ i ↓ caminen per les parets. Abans R canviava de persona amb la Q i O amb la C; ara tots dos amb el Tab.
 - Fletxes i WS per moure's pels menús (`mouMenu`); M també a la portada d'O.
