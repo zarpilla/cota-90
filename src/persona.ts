@@ -101,7 +101,7 @@ export class Persona {
   private cos = new THREE.Group();
   private ossos = new Map<string, Os>();
   private fase = 0; private t = 0; private gir = Math.PI / 2; private cap = 0; private quieta = 0;
-  private corre = 0; private gambada = 0; private push = 0; private aire = 0; private cau = 0; private ajup = 0; private balanc = 0; private ma = 0; private salta = 0; private ofega = 0; private agen = 0; private allarga = 0; private alto = 0; private vora = 0;
+  private corre = 0; private gambada = 0; private push = 0; private aire = 0; private cau = 0; /** Quanta estona fa que és a l'aire. */ private enAire = 0; private ajup = 0; private balanc = 0; private ma = 0; private salta = 0; private ofega = 0; private agen = 0; private allarga = 0; private alto = 0; private vora = 0;
   private xAbans = 0; private zAbans = 0; private vel = 0; private terraAbans = true; private vyAbans = 0;
   private prep = 0; private puja = 0; private esforc = 0; private acc = 0; private ultimaPuja: Gest['puja'] = null; private buit = { s: 1, d: 0.14 }; private voraT = 0;
   /** Quant s'ha fet enrere per no caure: el dibuix es mou cap al cantell, i les regles no ho saben. */
@@ -181,6 +181,8 @@ export class Persona {
     const a = (k: 'prep' | 'puja' | 'esforc' | 'g' | 'corre' | 'gambada' | 'push' | 'aire' | 'cau' | 'balanc' | 'ma' | 'ofega' | 'alto' | 'vora' | 'penja' | 'agen' | 'allarga' | 'esc' | 'neda' | 'crol', meta: number, r = 16) => { this[k] = suau(this[k], meta, r, dt); return this[k]; };
     const corre = a('corre', mou && !g.empeny ? Math.min(1, v / 2.6) : 0), gambada = a('gambada', mou && !g.empeny ? Math.sqrt(Math.min(1, v / 2.6)) : 0), push = a('push', g.empeny ? 1 : 0, 13);
     const penja = this.pesa(g, velAbans, dt), esc = a('esc', g.escala !== undefined ? 1 : 0, 14), aire = a('aire', g.terra || g.puja || g.penja || g.escala !== undefined ? 0 : 1, 20), cau = a('cau', !g.terra && !g.puja && !g.penja && g.escala === undefined && g.vy < -1 ? 1 : 0, 9), ofega = a('ofega', g.mal === 'aigua' ? 1 : 0, 6), alto = a('alto', g.mal === 'vista' ? 1 : 0, 14);
+    // Caient d'alt: passat mig segon, cames i braços es mouen, buscant l'equilibri (els salts no hi arriben)
+    this.enAire = g.terra || g.puja || g.penja || g.escala !== undefined || g.neda !== undefined ? 0 : this.enAire + dt; const vola = THREE.MathUtils.smoothstep(this.enAire, 0.4, 0.8) * cau * aire, vf = this.enAire * 6.5;
     // Nedant: el crol va amb el que avança (en arrencar, una mà ja és al davant); quieta, pedala i rema amb les mans
     const neda = a('neda', g.neda !== undefined ? 1 : 0, 10), crol = a('crol', g.neda ?? 0, 7), flota = neda * (1 - crol); this.brac = crol < 0.04 ? 0.02 : (this.brac + (v * dt) / 1.75) % 1;
     const ma = a('ma', g.toca && g.terra ? 1 : 0, 14), vora = a('vora', g.vora && !g.ajupida ? 1 : 0, 10), agen = a('agen', g.ajupida ? 1 : 0, g.ajupida ? 13 : 10), allarga = a('allarga', g.ajupida === 'ma' ? 1 : 0, 10);
@@ -208,7 +210,7 @@ export class Persona {
     // --- Maluc: puja i baixa amb el pas, s'ajup en caure a terra ---
     const baixa = corre * (0.032 + 0.022 * Math.cos(f * 2 + 0.6)) + push * 0.055 + this.ajup * 0.13 + aire * 0.01 + repos * (0.006 + 0.003 * respira) + vora * (0.008 + 0.022 * nervis) + alto * 0.02
       + prep * 0.10 + esforc * push * 0.035 + seu * 0.405 - puntes * 0.035 + puja * this.enPuja(0.62, 1) * 0.12 * (1 - seu) + this.cedeix * penja + agen * 0.235;
-    const inclina = corre * 0.2 + push * 0.34 + tomba2 + this.ajup * 0.4 + aire * (0.12 - cau * 0.2) - alto * 0.08 + ma * 0.12
+    const inclina = corre * 0.2 + push * 0.34 + tomba2 + this.ajup * 0.4 + aire * (0.12 - cau * 0.2) + vola * sin(vf * 0.5) * 0.07 - alto * 0.08 + ma * 0.12
       + THREE.MathUtils.clamp(this.acc * 0.013, -0.2, 0.2) * (1 - push) + prep * 0.5 + esforc * push * 0.17 + puja * (0.25 + 0.75 * this.enPuja(0.3, 0.8)) + seu * 0.1 - gg * (P.tronc?.[0] ?? 0) + agen * 1.12 - tira * 0.8 + abocada * 0.3;
     this.grup.position.set(g.x, g.y, 0);
     // (penjada, tot el cos fa de pèndol, agafat per les mans)
@@ -228,6 +230,7 @@ export class Persona {
       x += (pf - x) * push; y += (ph - y) * push; r += (-0.25 - r) * push;
       x += ((n === 'E' ? peuE : peuD) - x) * vora; y *= 1 - vora; y += passet * (n === 'E' ? 0.05 : 0.02);
       x += (ax - x) * aire; y += (ah - y) * aire; r += (-0.5 - r) * aire;
+      if (vola > 0.01) { const q = vf + (davant ? 0 : PI); x += (sin(q) * 0.13 + (davant ? 0.02 : 0.1)) * vola; y += (0.05 + cos(q) * 0.05) * vola; r += sin(q) * 0.2 * vola; }
       // ajupida per saltar, asseguda, de puntetes, o marcant el compàs amb un peu
       r += (n === 'D' ? gg * (P.taloneja ?? 0) : 0) - puntes * 0.55; if (puntes) y += puntes * 0.035;
       const est = gg * (P.peus?.[n === 'E' ? 0 : 1] ?? 0);
@@ -277,6 +280,7 @@ export class Persona {
       let b = repos * 0.03 * respira + 0.03 + corre * (osc * 0.75 - 0.1), c = 0.16 + corre * (1.25 + osc * 0.3), o = 0.07 + corre * 0.07;
       const mescla = (k: number, B: number, C: number, O: number) => { b += (B - b) * k; c += (C - c) * k; o += (O - o) * k; };
       mescla(aire, 0.75 + cau * 0.9 + s * 0.25, 0.85 - cau * 0.35, 0.3 + cau * 0.45);
+      if (vola > 0.01) { const q = vf * 0.85 + s * 1.4; b += (sin(q) * 0.5 - 0.15) * vola; c += (0.2 + cos(q) * 0.25) * vola; o += cos(q) * 0.3 * vola; }
       mescla(Math.min(1, this.ajup), 0.35 + max(0, this.ajup - 0.8) * 0.5, 0.9 - max(0, this.ajup - 0.8) * 0.7, 0.3);
       mescla(prep, -0.75, 0.25, 0.12);                              // braços enrere, per agafar embranzida
       mescla(max(0, -this.acc / 22) * corre * 0.6, 0.25, 0.8, 0.35);
