@@ -60,7 +60,7 @@ export class Vista {
   /** Al pròxim frame, la càmera hi va de cop, sense lliscar (en obrir el joc). */ deCop = false;
   private portK = 0; private ratoli = [0, 0]; private gir = [0, 0]; private port = { x: 0, y: 0 };
   trepitja: (k: number) => void = () => {};
-  private m!: Mon; private cossos = {} as Record<Qui, { p: Persona; suport: THREE.Group; s: number; ant: { x: number; y: number }; man: Manera; z: number; inclina: number; /** A fora: com està de tombada. */ gir?: number }>; private angle = 0; private t = 0; private mapaK = 0; private tremola = 0;
+  private m!: Mon; private cossos = {} as Record<Qui, { p: Persona; suport: THREE.Group; s: number; ant: { x: number; y: number }; man: Manera; z: number; sep: number; inclina: number; /** A fora: com està de tombada. */ gir?: number }>; private angle = 0; private t = 0; private mapaK = 0; private tremola = 0;
   /** El gest d'estirar una palanca o d'agafar un fusible: qui el fa, què toca, on era (dibuixada) i com estava. Les regles no l'esperen: només
    *  el dibuix, que s'hi queda un moment i després l'atrapa. */
   private toc: { qui: Qui; x: number; y: number; z: number; de: [number, number]; manera: Manera; t: number; fus: number } | null = null;
@@ -69,6 +69,8 @@ export class Vista {
   /** Qui (o quina caixa) passa per un tub ara: el dibuix l'encongeix cap a la boca que xucla, una claror corre pel tub i surt creixent per l'altra. */
   private passen: { qui?: Qui; bloc?: number; de: [number, number]; a: [number, number]; on: [number, number]; t: number; i: number; k: number }[] = [];
   private tubsV: { i: number; k: number; punts: [number, number][]; llum: THREE.Sprite }[] = []; /** La càmera corre (acaba de sortir per l'altra punta d'un tub). */ private corre = 0;
+  /** Quant se separa l'altra (de costat i cap al fons) si són al mateix lloc, i qui era. */
+  private sep = 0; private sepZ = 0;
   /** Cap on anava la càmera al fotograma d'abans. */ private fita = [0, 0];
   private ull = { x: 0, y: 0, alt: 10, ix: -0.16, iy: 0.16 }; private cel = new THREE.Group();
   private u = { uU: { value: new THREE.Vector2(0, 1) }, uRect: { value: new THREE.Vector4() }, uK: { value: 1 }, t: { value: 0 } };
@@ -365,7 +367,7 @@ export class Vista {
     this.bufs = []; for (let i = 0; i < 24; i++) { const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: halo, color: '#ddd5c6', transparent: true, opacity: 0, depthWrite: false })); o.visible = false; o.renderOrder = 7; E.add(o); this.bufs.push({ o, vx: 0, vy: 0, k: 1, dura: 1, mida: 0.3, op: 0.2 }); }      // (la pols que aixequen els peus, com a la 90)
     this.cami = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshBasicMaterial({ color: '#ffb04a', toneMapped: false, depthTest: false, transparent: true }), 6000); this.cami.count = 0; this.cami.frustumCulled = false; this.cami.renderOrder = 11; E.add(this.cami);
     this.ajunta(marc);
-    for (const [q, p] of [['vet', persona], ['iri', iri]] as const) { const suport = new THREE.Group(); p.realca(0.9); p.trepitja = (k) => { if (this.m.e.jo.qui === q) this.trepitja(k); }; suport.add(p.grup); E.add(suport); this.cossos[q] = { p, suport, s: 0, ant: { x: 0, y: 0 }, man: 'terra', z: 0, inclina: 0 }; }
+    for (const [q, p] of [['vet', persona], ['iri', iri]] as const) { const suport = new THREE.Group(); p.realca(0.9); p.trepitja = (k) => { if (this.m.e.jo.qui === q) this.trepitja(k); }; suport.add(p.grup); E.add(suport); this.cossos[q] = { p, suport, s: 0, ant: { x: 0, y: 0 }, man: 'terra', z: 0, sep: 0, inclina: 0 }; }
     const TF = m.trams.find((T) => T.roda); if (TF) { this.aixeta = new Aixeta(TF, { ferro: this.mats.ferroC, acer: llis('#6f7b85', 0.42, 0.85), bronze: new THREE.MeshStandardMaterial({ color: '#c9913f', normalMap: ferro.normalMap, normalScale: new THREE.Vector2(0.5, 0.5), roughness: 0.38, metalness: 0.75, emissive: '#5a2c08', emissiveIntensity: 0.35 }), fosc, groc, panell, blanc: llis('#cfd3d2', 0.55, 0.25), caixa: caixaA, brilla, llum }, { vet: persona.grup, iri: iri.grup }); E.add(this.aixeta.grup); }
   }
   /** La sala de fora: la mànega, la roda i l'escena del final. */ aixeta: Aixeta | null = null; /** Una gota s'ha desprès, o la nau n'ha begut una. */ sona: (que: 'gota' | 'xarrup') => void = () => {}; private foraK = 0;
@@ -452,9 +454,13 @@ export class Vista {
     if (this.toc && (this.toc.t += dt) > MA_FI) this.toc = null; const toc = this.toc, aguanta = !!toc && !toc.fus && toc.t < MA_FINS;
     if (!aguanta) { const meta = g < 0 ? this.angle - j.vt * dt * 0.35 + sin(t * 0.5) * dt * 0.12 : g * (PI / 2); if (g < 0) this.angle = meta; else { let d = (meta - this.angle) % (2 * PI); if (d > PI) d -= 2 * PI; if (d < -PI) d += 2 * PI; this.angle += d * pas(11); } }
     const R = COSTAT[max(0, g)], hiSon = this.m.cossos();
+    // (si són al mateix lloc, només al dibuix: l'altra queda més endins i, si estan quietes, fa un pas al costat, cap on té lloc)
+    let sep = 0, sepZ = 0; if (e.altra && !e.altra.amb && !T.d.fora && m.gDe(e.altra) === g && j.manera !== 'fora' && e.altra.manera !== 'fora') { const al = e.altra, d = (al.x - j.x) * R[0] + (al.y - j.y) * R[1], n = abs((al.x - j.x) * R[1]) + abs((al.y - j.y) * R[0]);
+      if (abs(d) < 0.5 && n < 0.75) { sepZ = -0.42; if (abs(j.vt) < 0.5 && abs(j.vn) < 1 && abs(al.vn) < 1) { const falta = 0.46 - abs(d), pot = (s: number) => { const x = al.x + R[0] * s * (falta + 0.15), y = al.y + R[1] * s * (falta + 0.15); return !m.ple(Math.floor(x), Math.floor(y)) && !e.blocs.some((b) => abs(b.x - x) < 0.5 && abs(b.y - y) < 0.5); }, s = abs(d) < 0.03 ? -j.cara : Math.sign(d); if (falta > 0) sep = pot(s) ? s * falta : abs(d) < 0.2 && pot(-s) ? -s * (falta + 2 * abs(d)) : s * 0.14; } } }
+    this.sep += (sep - this.sep) * pas(7); this.sepZ += (sepZ - this.sepZ) * pas(7);
     for (const q of ['vet', 'iri'] as const) { const c = this.cossos[q], k = hiSon.find((o) => o.qui === q); c.suport.visible = !!k; if (!k) continue;
       const dx = k.x - c.ant.x, dy = k.y - c.ant.y; c.ant = { x: k.x, y: k.y }; if (k.manera === 'terra' || k.manera === 'neda' || k.manera === 'penja') { const d = dx * R[0] + dy * R[1]; if (abs(d) < 0.3) c.s += d; } c.man = k.manera;
-      c.p.anima(this.gest(k), dt); c.p.grup.position.set(0, -RY, 0); c.z += ((this.sostre(k) ? 0.34 : 0) - c.z) * pas(9); c.suport.position.set(k.x, k.y, c.z); if (toc?.qui === q) { const f = 1 - THREE.MathUtils.smoothstep(toc.t, MA_FINS, MA_FI), va = f * THREE.MathUtils.smoothstep(toc.t, 0, 0.08), lx = toc.x - toc.de[0], ly = toc.y - toc.de[1], R0 = [cos(this.angle), sin(this.angle)], al = lx * R0[0] + ly * R0[1], prop = Math.sign(al) * max(0, abs(al) - 0.42) * va;          /* (si la té lluny, s'hi acosta un pas) */ c.suport.position.set(k.x + (toc.de[0] - k.x) * f + R0[0] * prop, k.y + (toc.de[1] - k.y) * f + R0[1] * prop, c.z + (-0.24 - c.z) * va); } const neda = k.manera === 'neda'; const nd = neda ? this.avanca(k) : 0; c.inclina += ((neda ? (0.16 + nd * 1.12) * -k.cara : 0) - c.inclina) * pas(6); const gk = this.m.gDe(k);
+      c.p.anima(this.gest(k), dt); c.p.grup.position.set(0, -RY, 0); c.z += ((this.sostre(k) ? 0.34 : 0) - c.z) * pas(9); const sp = k === e.altra ? this.sep : 0; if (sp !== c.sep) { if (abs(sp - c.sep) < 0.1) c.s += sp - c.sep; c.sep = sp; } c.suport.position.set(k.x + R[0] * sp, k.y + R[1] * sp, c.z + (k === e.altra ? this.sepZ : 0)); if (toc?.qui === q) { const f = 1 - THREE.MathUtils.smoothstep(toc.t, MA_FINS, MA_FI), va = f * THREE.MathUtils.smoothstep(toc.t, 0, 0.08), lx = toc.x - toc.de[0], ly = toc.y - toc.de[1], R0 = [cos(this.angle), sin(this.angle)], al = lx * R0[0] + ly * R0[1], prop = Math.sign(al) * max(0, abs(al) - 0.42) * va;          /* (si la té lluny, s'hi acosta un pas) */ c.suport.position.set(k.x + (toc.de[0] - k.x) * f + R0[0] * prop, k.y + (toc.de[1] - k.y) * f + R0[1] * prop, c.z + (-0.24 - c.z) * va); } const neda = k.manera === 'neda'; const nd = neda ? this.avanca(k) : 0; c.inclina += ((neda ? (0.16 + nd * 1.12) * -k.cara : 0) - c.inclina) * pas(6); const gk = this.m.gDe(k);
       { const p = this.passen.find((o) => o.qui === q), [f, x, y] = p ? this.pelTub(p, k.x, k.y) : [1, 0, 0]; c.suport.scale.setScalar(f); if (p) c.suport.position.set(x, y, c.suport.position.z); }
       if (this.tocada?.qui === q) { const to = this.tocada, D = AVALL[max(0, gk)], Q = COSTAT[max(0, gk)], S = THREE.MathUtils.smoothstep, en = -to.cap * to.enrere * S(to.t, 0, 0.3), ajegut = S(to.t, 0.12, 0.5), b = min(to.terra + 0.35 * ajegut, 13 * max(0, to.t - 0.1) ** 2) - sin(PI * min(1, to.t / 0.3)) * 0.16;          // (fa un bot enrere i queda estirada a terra)
         c.inclina = to.cap * (0.35 * S(to.t, 0, 0.12) + 1.05 * ajegut); c.suport.position.x += Q[0] * en + D[0] * b; c.suport.position.y += Q[1] * en + D[1] * b; }
@@ -517,6 +523,6 @@ export class Vista {
   }
   private marca!: Marca; private dues = false;      // (dues: ja hi havia l'Iri al fotograma d'abans; quan arriba, la marca s'encén)
   /** S'ha passat a moure l'altra: la marca s'encén. */
-  haCanviat(): void { encenMarca(this.marca); }
+  haCanviat(): void { this.sep = -this.sep; this.sepZ = 0; encenMarca(this.marca); }
   private prop!: THREE.PointLight;      // (prop: una mica de claror que va amb ella, perquè es trobi de seguida)
 }
