@@ -286,7 +286,7 @@ export class Persona {
       if (penja > 0.01) {                                           // una mà aguanta mentre l'altra busca el lloc següent
         const p = (this.mans + (n === 'E' ? 0 : 0.5)) % 1, k = min(1, v / 0.8), q = p < 0.58 ? 0.5 - p / 0.58 : (p - 0.58) / 0.42 - 0.5, alt = p < 0.58 ? 0 : sin((PI * (p - 0.58)) / 0.42) * 0.045;
         const on = q * PASSA_MANS * k + (n === 'E' ? 0.05 : -0.05) * (1 - k);
-        const [B, C] = dosOssos(on, espatlla - this.barra / ESCALA - this.cedeix * penja + alt * k, BRAC, AVANT, -1); mescla(penja, B + inclina, C, 0.03);
+        const [B, C] = dosOssos(on, espatlla - this.barra / ESCALA - this.cedeix * penja + alt * k, BRAC, AVANT, -1); mescla(penja * (n === 'D' ? 1 - ma : 1), B + inclina, C, 0.03);          // (si amb la dreta toca una palanca, aguanta amb l'altra)
       }
       if (esc > 0.01) { const [B, C] = dosOssos(0.27, espatlla - (this.esglao(n === 'E' ? 1 : 0) + 3 * ESGLAO) / ESCALA, BRAC, AVANT, -1); mescla(esc, B + inclina, C, 0.1); }      // (i cada mà, tres esglaons més amunt, amb el peu de l'altre costat)
       if (neda > 0.01) {                                            // (la mà entra al davant, tira per sota fins al maluc i torna per fora de l'aigua; amb el fusible, aquell braç el porta al davant)
