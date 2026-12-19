@@ -26,6 +26,7 @@ export interface Dades {
   /** Com és de difícil, de 1 a 5 (només per fer-les anar pujant; el joc no ho fa servir). */ valoracio?: { dificultat: number };
   /** De dalt a baix i d'esquerra a dreta, com al mapa: entre quines dues gravetats canvia cada palanca (`g`). */ palanques: [NomG, NomG][];
   /** Finestres a la paret del fons: [columna, fila, amplada, alçada]. */ finestres?: [number, number, number, number][];
+  /** On va el número pintat a la paret del fons (el mig, en [columna, fila], i la mida, d'1 avall), si el lloc que es tria sol no es veu bé. */ numero?: [number, number, number];
   aigua?: { de: [number, number]; a: [number, number]; gruix: number };
   /** La sala de fora (91): quantes files, des de dalt, són a l'espai. Van lligades amb una corda (l'altra segueix la que es mou) i no se'n poden allunyar. */ fora?: number; /** La roda de la mànega, [columna, fila] del mig: s'hi agafen totes dues i gira. És el final. */ roda?: [number, number];
   /** Les caixes de fusible (`q` buida, `Q` plena), de dalt a baix i d'esquerra a dreta: quins raigs alimenten (els emissors, en el mateix ordre), quins apaguen quan són plenes (un tallacircuits) i si obren la porta. Un raig que no té cap caixa sempre és encès. */
