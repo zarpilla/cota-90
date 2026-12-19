@@ -229,7 +229,7 @@ export class Mon {
   /** L'altra (la que no es mou) no surt mai sola per la porta del tram: si la gravetat la hi porta, s'hi queda a tocar. */
   private reten(q: Jo): void {
     const T = this.trams[this.e.t], [cx, cy] = T.cap, [sx, sy] = T.sortida, al = (q.x - sx - 0.5) * cx + (q.y - sy - 0.5) * cy, de = Math.abs((q.x - sx - 0.5) * cy) + Math.abs((q.y - sy - 0.5) * cx);
-    if (de < 0.6 && al > -0.02) { q.x -= cx * (al + 0.02); q.y -= cy * (al + 0.02); const g = this.gDe(q); if (g >= 0 && AVALL[g][0] * cx + AVALL[g][1] * cy > 0) q.vn = Math.max(q.vn, 0); else if ((COSTAT[max0(g)][0] * cx + COSTAT[max0(g)][1] * cy) * q.vt > 0) q.vt = 0; }
+    if (de < 0.6 && al > -0.02) { q.x -= cx * (al + 0.02); q.y -= cy * (al + 0.02); const g = this.gDe(q); if (g >= 0 && AVALL[g][0] * cx + AVALL[g][1] * cy > 0) { q.vn = Math.max(q.vn, 0); if (q.manera === 'aire') q.manera = 'terra'; }          /* (la comporta tancada li fa de terra: si no, l'altra no la tindria mai a punt per sortir) */ else if ((COSTAT[max0(g)][0] * cx + COSTAT[max0(g)][1] * cy) * q.vt > 0) q.vt = 0; }
   }
   /** El que fa una de les dues, la que és a `e.jo` ara: caminar, penjar-se, enfilar-se, nedar... i si la toca un raig o cau a fora. */
   private mouCos(dt: number, ent: Entrada): void {
