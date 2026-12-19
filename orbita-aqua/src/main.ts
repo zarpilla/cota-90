@@ -30,10 +30,10 @@ function tornaTram(): void { if (acabat) obre(0); else { agafa(); ajudada = fals
 function obre(i: number): void { guio = null; ajudada = false; $('mostrada').hidden = true; $('fi').hidden = true; vista.aixeta?.para(); m.comenca(i); guarda(); enrere = []; cami.length = 0; inici = estable = desat(); vist = -1; acabat = false; avis(''); vista.posa(); vista.sala = 3.5; titol(); }
 
 let fraseT = 0, pistaDe = -1, enrereFins = 0;
-function frase(t: string): void { const e = $('frase'), b = document.createElement('b'); b.textContent = NOM(m.e.jo.qui); b.className = m.e.jo.qui; e.replaceChildren(b, ' ' + t);      // (el color del nom, comú amb la 90)
+function frase(t: string, qui = m.e.jo.qui): void { const e = $('frase'), b = document.createElement('b'); b.textContent = NOM(qui); b.className = qui; e.replaceChildren(b, ' ' + t);      // (el color del nom, comú amb la 90)
   e.classList.add('si'); document.body.classList.add('parlen'); clearTimeout(fraseT); fraseT = window.setTimeout(() => { e.classList.remove('si'); document.body.classList.remove('parlen'); }, 4500); }      // (mentre parlen, la barra d'ajuda s'amaga, com a la 90)
 function avis(t: string): void { $('avis').textContent = t; $('avis').classList.toggle('si', !!t); }
-function titol(): void { const T = m.trams[m.e.t]; if (pistaDe !== m.e.t) { pistaDe = m.e.t; posaPistes(); } $('nom').textContent = T.num ? `${omple(TX.tram, { n: T.num, m: PUZLES })} · ${T.d.nom}` : T.d.nom; if (!enPortada && vist < m.e.t) { vist = m.e.t; if (T.d.frases?.[0]) frase(T.d.frases[0]); } so.posaMusica(T.d.musica); }
+function titol(): void { const T = m.trams[m.e.t]; if (pistaDe !== m.e.t) { pistaDe = m.e.t; posaPistes(); } $('nom').textContent = T.num ? `${omple(TX.tram, { n: T.num, m: PUZLES })} · ${T.d.nom}` : T.d.nom; if (!enPortada && vist < m.e.t) { vist = m.e.t; if (T.d.frases?.[0]) frase(T.d.frases[0], T.d.parla); } so.posaMusica(T.d.musica); }
 
 const premudes = new Set<Accio>(); let salta = false, usa = false, canvia = false;
 /** Una acció comuna (de tecla o de botó tàctil). Les fletxes es mantenen premudes; la resta, un cop. Z es pot mantenir (es va repetint). */
