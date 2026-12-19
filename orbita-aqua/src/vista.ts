@@ -375,14 +375,14 @@ export class Vista {
     this.marca = fesMarca(); E.add(this.marca.o);      // (la marca de qui es porta quan són dues: la del mòdul comú, igual que a la 90)
     // --- Pols que cau cap on cau tot, gotes, espurnes i el camí fet ---
     { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(220 * 3), 3)); this.motes = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.06, map: halo, color: '#a8dcff', transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending })); this.motes.frustumCulled = false; E.add(this.motes); }
-    this.gotes = new Gotes(500, '#bfe6ee', halo); this.pols = new Gotes(160, '#9aa2a6', halo); this.espurnes = new Gotes(120, '#ffc46a', halo, true); E.add(this.gotes.punts, this.pols.punts, this.espurnes.punts);
+    this.gotes = new Gotes(500, '#bfe6ee', halo); this.pols = new Gotes(160, '#cccbc8', halo); this.espurnes = new Gotes(120, '#ffc46a', halo, true); E.add(this.gotes.punts, this.pols.punts, this.espurnes.punts);
     // (el primer pla, com a la 90: siluetes fosques i desenfocades entre la càmera i el tram; aquí, amb el pla continu, es mouen soles en seguir-la)
     for (const T of m.trams) for (const s of T.d.davant ?? []) {
       const mir = !!T.d.mirall, on = ([c, f]: [number, number]): [number, number] => [T.ox + (mir ? T.W - c : c), T.oy + T.H - f], q = { ...s } as Silueta & { a?: [number, number]; cap?: number };
       q.de = on(s.de); if (q.a) q.a = on(q.a); if (mir && q.cap) q.cap = -q.cap as 1 | -1;
       this.davants.push(this.davant.posa(q, E, '#7d8c96', 1e6, (p) => p));
     }
-    this.bufs = []; for (let i = 0; i < 24; i++) { const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: halo, color: '#ddd5c6', transparent: true, opacity: 0, depthWrite: false })); o.visible = false; o.renderOrder = 7; E.add(o); this.bufs.push({ o, vx: 0, vy: 0, k: 1, dura: 1, mida: 0.3, op: 0.2 }); }      // (la pols que aixequen els peus, com a la 90)
+    this.bufs = []; for (let i = 0; i < 24; i++) { const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: halo, color: '#9c968b', transparent: true, opacity: 0, depthWrite: false })); o.visible = false; o.renderOrder = 7; E.add(o); this.bufs.push({ o, vx: 0, vy: 0, k: 1, dura: 1, mida: 0.3, op: 0.2 }); }      // (la pols que aixequen els peus, com a la 90)
     this.cami = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshBasicMaterial({ color: '#ffb04a', toneMapped: false, depthTest: false, transparent: true }), 6000); this.cami.count = 0; this.cami.frustumCulled = false; this.cami.renderOrder = 11; E.add(this.cami);
     this.ajunta(marc);
     for (const [q, p] of [['vet', persona], ['iri', iri]] as const) { const suport = new THREE.Group(); p.realca(0.9); p.trepitja = (k) => { if (this.m.e.jo.qui === q) this.trepitja(k); }; suport.add(p.grup); E.add(suport); this.cossos[q] = { p, suport, s: 0, ant: { x: 0, y: 0 }, man: 'terra', z: 0, sep: 0, inclina: 0 }; }
@@ -415,7 +415,7 @@ export class Vista {
     const g = max(0, this.m.g), D = AVALL[g], R = COSTAT[g], a = Math.random;
     for (let i = 0; i < Math.ceil(2 + quant * 5); i++) {
       const b = this.bufs.find((q) => q.k >= 1); if (!b) return; const s = a() < 0.5 ? -1 : 1, sv = s * (0.3 + a() * 0.9) * (0.4 + quant), uv = 0.1 + a() * 0.35 * quant, d = s * ample * a();
-      b.k = 0; b.dura = 0.5 + a() * 0.5; b.mida = 0.34 + quant * 0.5; b.op = 0.3 + quant * 0.4; b.vx = R[0] * sv - D[0] * uv; b.vy = R[1] * sv - D[1] * uv; b.o.visible = true;
+      b.k = 0; b.dura = 0.5 + a() * 0.5; b.mida = 0.34 + quant * 0.5; b.op = 0.2 + quant * 0.14; b.vx = R[0] * sv - D[0] * uv; b.vy = R[1] * sv - D[1] * uv; b.o.visible = true;
       b.o.position.set(x + D[0] * 0.44 + R[0] * d, y + D[1] * 0.44 + R[1] * d, -0.3 + a() * 0.9); b.o.material.opacity = 0;
     }
   }
