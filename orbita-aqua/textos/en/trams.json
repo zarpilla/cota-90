@@ -196,7 +196,7 @@
     "Amunt, empeny-la cap a la dreta fins que toqui la paret que penja. Avall, caurà just on la vols.": "Up: push it right until it touches the hanging wall. Down: it'll drop just where you want it."
   },
   "225-escala": {
-    "Escala": "Stairs"
+    "Ascensor": "Lift"
   },
   "230-el-pou-i-la-trapa": {
     "El pou i la trapa": "The pit and the hatch",
@@ -294,7 +294,7 @@
     "La Vet empeny la caixa cap a l'esquerra, fins a tocar de la paret que penja. L'Iri torna la gravetat avall i la caixa cau davant del raig.": "Vet pushes the crate left until it touches the hanging wall. Iri turns gravity back down and the crate falls in front of the beam."
   },
   "325-escala": {
-    "Escala": "Stairs"
+    "Ascensor": "Lift"
   },
   "330-la-porta-oberta": {
     "La porta oberta": "Holding the door",
@@ -304,7 +304,7 @@
     "Una s'està a la placa de terra i l'altra es posa a la porta. Mentre hi hagi algú a la porta, no es tanca.": "One stands on the floor plate and the other goes into the doorway. While someone is there, the door won't close."
   },
   "335-escala": {
-    "Escala": "Stairs"
+    "Ascensor": "Lift"
   },
   "340-pel-sostre-penjada": {
     "Pel sostre, penjada": "Hanging from the ceiling",
@@ -314,7 +314,7 @@
     "Amunt, l'Iri s'agafa a les barres i passa per sota del raig. A l'esquerra, torna la gravetat avall i es posa a la placa; la Vet deixa la caixa a l'altra.": "Up, Iri grabs the bars and passes below the beam. On the left, she brings gravity back down and stands on the plate; Vet leaves the crate on the other one."
   },
   "345-escala": {
-    "Escala": "Stairs"
+    "Ascensor": "Lift"
   },
   "350-el-fusible": {
     "El fusible": "The fuse",
@@ -324,7 +324,7 @@
     "Amb el fusible a la mà, la Vet s'espera a terra, a l'esquerra de la paret. L'Iri gira la palanca de la dreta.": "With the fuse in hand, Vet waits on the floor, left of the wall. Iri pulls the lever on the right."
   },
   "355-escala": {
-    "Escala": "Stairs"
+    "Ascensor": "Lift"
   },
   "360-un-fusible-dues-coses": {
     "Un fusible, dues coses": "One fuse, two jobs",
@@ -334,7 +334,7 @@
     "L'Iri es queda a la porta, la Vet treu el fusible i passa. Amunt, i el fusible a la caixa del sostre, que apaga el raig de la sortida.": "Iri stays in the doorway while Vet pulls the fuse and goes through. Up, and the fuse goes in the ceiling box, which turns off the beam by the exit."
   },
   "365-escala": {
-    "Escala": "Stairs"
+    "Ascensor": "Lift"
   },
   "370-la-barra-i-el-fusible": {
     "La barra i el fusible": "The bar and the fuse",

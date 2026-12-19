@@ -1,5 +1,5 @@
 {
-  "nom": "Escala",
+  "nom": "Ascensor",
   "pas": true,
   "g": "avall",
   "musica": "nucli",
@@ -8,9 +8,9 @@
   "mapa": [
     "###",
     "#.#",
-    "S.#",
+    "Sa#",
     "#.#",
-    "#.X",
+    "#AX",
     "###"
   ]
 }
