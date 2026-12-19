@@ -7,16 +7,16 @@
 import { Mon, type Dades, type Entrada, type Estat } from './mon.ts';
 import { DURA } from './aixeta.ts';
 import { Vista } from './vista.ts';
-import { So, TECLES, accioDe, botoTactil, hiHaNova, mouMenu, preparaMobil, recarrega, statsFeta, statsJoc, statsJuga, statsSala, tactil, veDeRecarrega, versioJoc, vigila, type Accio } from '@resclosa/comu.ts';
+import { So, TECLES, accioDe, botoTactil, hiHaNova, llegint, mouMenu, posaHistoria, preparaMobil, recarrega, statsFeta, statsJoc, statsJuga, statsSala, tactil, veDeRecarrega, versioJoc, vigila, type Accio } from '@resclosa/comu.ts';
 import { comodins, nComodins, ofereix } from '@resclosa/comodi.ts';
 import { DT } from './cerca.ts';
 import { demostra, type Pas } from './demostra.ts';
 import { fesPla } from './estacio/pla.ts';
-import { ALTRE, T as TX, canviaIdioma, omple, posaText, posaTextos, tramEn } from './text.ts';
+import { ALTRE, IDIOMA, T as TX, canviaIdioma, omple, posaText, posaTextos, tramEn } from './text.ts';
 
 const $ = (id: string) => document.getElementById(id)!, par = new URLSearchParams(location.search), NOM = (q: 'vet' | 'iri') => (q === 'iri' ? 'Iri' : 'Vet');
 const PROTO = par.has('prototip'), fitxers = (PROTO ? import.meta.glob('../trams/prototip/*.json', { eager: true, import: 'default' }) : import.meta.glob('../trams/*.json', { eager: true, import: 'default' })) as Record<string, Dades>;
-posaTextos(); statsJoc('orbital-aqua'); versioJoc('orbital-aqua');      // (les estadístiques i l'avís de versió nova, comuns amb la 90)
+posaTextos(); posaHistoria('orbital-aqua', IDIOMA); statsJoc('orbital-aqua'); versioJoc('orbital-aqua');      // (les estadístiques i l'avís de versió nova, comuns amb la 90)
 const IDS = Object.keys(fitxers).sort((a, b) => a.localeCompare(b)).map((f) => f.replace(/^.*\/|\.json$/g, ''));      // (el nom del fitxer de cada tram: no canvia si se n'hi afegeixen)
 const m = new Mon(Object.entries(fitxers).sort(([a], [b]) => a.localeCompare(b)).map(([f, d]) => tramEn(f.replace(/^.*\/|\.json$/g, ''), d))), so = new So('orbita.so', ['pas_pedra_0', 'pas_pedra_1', 'pas_pedra_2', 'pas_pedra_3', 'salt', 'enfila', 'terra', 'terra_fort', 'palanca', 'gravetat', 'cop_metall', 'cop_pedra', 'surt', 'xap', 'reixa', 'canvi', 'enrere_bucle', 'aigua_bucle', 'arrossega_metall_bucle']), vista = new Vista(), PUZLES = m.trams.filter((T) => T.num).length;
 type Desat = { e: Estat; cami: number };
@@ -216,5 +216,5 @@ function bucle(t: number): void { const dt = Math.min(0.05, (t - abans) / 1000);
 await document.fonts.load('400 40px "Saira Stencil One"'); await document.fonts.load('700 20px "Pixelify Sans"'); await document.fonts.load('700 20px "Saira Condensed"');
 vista.trepitja = (k) => { const j = m.e.jo; if (j.manera !== 'terra') return; so.pas('pedra', k, 10); if (k < 0.7) vista.polseguera(j.x, j.y, 0, 0.1); };      // (i una mica de pols a cada pas, com a la 90)      // (els passos de la 90: els de ferro sonaven malament)
 await vista.carrega(m, PLA); $('carrega').hidden = true; if (par.has('tram')) comenca(Math.max(0, m.trams.findIndex((T) => T.num === Number(par.get('tram'))))); else if (!PROTO && veDeRecarrega()) comenca(partida.t); else { mostraPortada(); vista.deCop = true; } requestAnimationFrame(bucle);
-vigila(() => { if (enPortada && $('sales').hidden) recarrega(); });      // (versió nova: a la portada, es recarrega de seguida; jugant, en passar de sala)
+vigila(() => { if (enPortada && $('sales').hidden && !llegint()) recarrega(); });      // (versió nova: a la portada, es recarrega de seguida; jugant, en passar de sala)
 if (import.meta.env.DEV) (window as unknown as { joc: unknown }).joc = { m, vista, premudes, obre, cami, juga, get guio() { return guio; }, usa: () => (usa = true), comenca, mostraPortada };

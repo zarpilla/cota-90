@@ -27,5 +27,9 @@ const ca = new Map(claus(llegeix('textos/ca/joc.json'))), en = new Map(claus(lle
 for (const k of new Set([...ca.keys(), ...en.keys()])) if (!ca.get(k) || !en.get(k)) mals.push(`joc.json: ${k} no és als dos idiomes`); else if (ca.get(k)!.includes('{n}') !== en.get(k)!.includes('{n}')) mals.push(`joc.json: ${k} té {n} només en un idioma`);
 for (const [, k] of readFileSync(arrel + 'index.html', 'utf8').matchAll(/data-(?:t|nom)="([^"]+)"/g)) if (!ca.has(k)) mals.push(`index.html: no hi ha cap text ${k}`);
 
+// «Història» (comuna amb l'Orbital Aqua): les mateixes claus i els mateixos paràgrafs
+const mon = llegeix('textos/mon.json') as Record<'ca' | 'en', object>, monCa = new Map(claus(mon.ca)), monEn = new Map(claus(mon.en)); quantes += monCa.size;
+for (const k of new Set([...monCa.keys(), ...monEn.keys()])) if (!monCa.has(k) || !monEn.has(k) || !monCa.get(k) !== !monEn.get(k)) mals.push(`mon.json: ${k} no és als dos idiomes`);
+
 console.log(mals.length ? `✗ ${mals.length} per repassar:\n  ${mals.join('\n  ')}` : `✓ ${quantes} textos, tots en català i en anglès`);
 if (mals.length) process.exitCode = 1;

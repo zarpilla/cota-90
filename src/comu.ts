@@ -13,6 +13,7 @@ export { fesActivador, animaActivador, type Activador } from './activador.ts';
 export { fesMarca, encenMarca, animaMarca, type Marca } from './marca.ts';
 export { Davant } from './davant.ts';
 export { CANVIA, TECLES, accioDe, botoTactil, mouMenu, type Accio } from './control.ts';
+export { llegint, posaHistoria } from './mon-vesper.ts';
 export { moviment, preparaMobil, tactil } from './pantalla.ts';
 export { statsFeta, statsJoc, statsJuga, statsSala } from './estadistiques.ts';
 export { hiHaNova, recarrega, veDeRecarrega, versioJoc, vigila } from './versio.ts';

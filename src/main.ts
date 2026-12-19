@@ -3,16 +3,16 @@ import { DT, Mon, NOTES, type Entrada, type Estat, type Sala } from './sim.ts';
 import { Vista } from './vista.ts';
 import type { NomActe } from './portada.ts';
 import { So } from './so.ts';
-import { TECLES as COMUNES, botoTactil, mouMenu, preparaMobil, type Accio } from './comu.ts';
+import { TECLES as COMUNES, botoTactil, llegint, mouMenu, posaHistoria, preparaMobil, type Accio } from './comu.ts';
 import { MATERIALS, type Cos } from './sim.ts';
 import { CAPITOLS, Escena, calla, cartell, diu } from './historia.ts';
 import { comodins, nComodins, ofereix } from './comodi.ts';
 import { statsFeta, statsJuga, statsSala } from './estadistiques.ts';
 import { hiHaNova, recarrega, veDeRecarrega, vigila } from './versio.ts';
-import { ALTRE, T, canviaIdioma, compta, omple, posaText, posaTextos, salaEn } from './text.ts';
+import { ALTRE, IDIOMA, T, canviaIdioma, compta, omple, posaText, posaTextos, salaEn } from './text.ts';
 
 const llegides = Object.entries(import.meta.glob<Sala>('../sales/*.json', { eager: true, import: 'default' })).sort(([a], [b]) => a.localeCompare(b));
-posaTextos(); preparaMobil();
+posaTextos(); posaHistoria('resclosa-90', IDIOMA); preparaMobil();
 const sales = llegides.map(([f, s]) => salaEn(f.split('/').pop()!.slice(0, 4), s)), fitxers = llegides.map(([f]) => f.split('/').pop()!);
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const vista = new Vista($<HTMLCanvasElement>('c'));
@@ -403,6 +403,6 @@ if (provada || demo || segueix) await obre(num); else portada();
 if (ambEscenes && !provada && !demo) { const a = ACTES.find((x) => x.id === params.get('escenes')); if (a) void veuActe(a); else llistaEscenes(); }
 $('carrega').hidden = true;
 requestAnimationFrame(volta); if (provada || demo || segueix) void entra();
-vigila(() => { if (mode === 'portada' && !escena && $('sales').hidden && $('fi').hidden) recarrega(); });
+vigila(() => { if (mode === 'portada' && !escena && $('sales').hidden && $('fi').hidden && !llegint()) recarrega(); });
 Object.assign(window, { joc: { get e() { return mon.e; }, get sala() { return ID[num]; }, get mode() { return mode; }, guia(g: number[][]) { guio = g; }, get mon() { return mon; }, vista,
   fes(n: number, t: Partial<Entrada> = {}) { aturat = true; if (!mon.e.fet && vista.creuant) { vista.jaHiSon(mon); canviant = false; } for (let i = 0; i < n; i++) { prova = { dir: 0, salta: false, usa: false, ...t }; pas(); vista.pinta(mon, DT); } prova = null; } } });   // per a les proves
