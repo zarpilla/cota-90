@@ -467,14 +467,14 @@
   },
   "500-l-aigua": {
     "L'aigua": "The water",
-    "L'aigua és al dipòsit. La resclosa no s'obre si l'aigua la toca.": "The water is in the tank. The airlock won't open if the water touches it.",
-    "La resclosa no s'obre si l'aigua la toca. Amb l'aigua a baix, no hi ha manera.": "The airlock won't open while water touches it. With the water at the bottom, there's no way in.",
-    "Gira la gravetat cap a l'esquerra: l'aigua se'n va a l'altra paret i pots entrar.": "Turn gravity to the left: the water goes to the far wall and you can get in.",
-    "A dins, torna-la avall amb l'altra palanca. Neda per la superfície fins a la resclosa de l'altra banda.": "Inside, bring it back down with the other lever. Swim along the surface to the airlock on the other side."
+    "Espera. Aquí sota se sent aigua.": "Wait. I can hear water down there.",
+    "L'aigua no fa res: s'hi neda. I cau cap on mana la gravetat, com tot.": "The water is harmless: you can swim in it. And it falls wherever gravity says, like everything else.",
+    "Des d'aquí la resclosa de la paret és massa amunt. Si l'aigua hi pugés...": "From down here, the airlock in the wall is too high. If only the water could rise to it...",
+    "Neda fins a la palanca i gira la gravetat amunt. Al sostre, neda fins a la resclosa de l'esquerra. Quan hagueu sortit totes dues, l'altra palanca us torna avall.": "Swim to the lever and turn gravity up. On the ceiling, swim to the airlock on the left. Once you're both out, the other lever brings you back down."
   },
   "510-dues-caixes": {
     "Dues caixes": "Two crates",
-    "Dues caixes que suren, i dues plaques a flor d'aigua.": "Two crates that float, and two plates just above the water.",
+    "La resclosa no s'obre si l'aigua la toca. I les caixes suren.": "The airlock won't open if the water touches it. And crates float.",
     "Les plaques són a l'altura on suren les caixes. Només han de quedar una a cada banda del pilar.": "The plates are right where the crates float. They just have to end up one on each side of the pillar.",
     "Si gires cap a l'esquerra des de baix, les caixes corren juntes. Puja-les abans.": "If you turn left from below, the crates slide together. Take them up first.",
     "Amunt, i després cap a l'esquerra: el pilar n'atura una i l'altra passa. Entra-hi i torna la gravetat avall.": "Up, then to the left: the pillar stops one and the other gets past. Go in and bring gravity back down."

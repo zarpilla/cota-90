@@ -42,7 +42,7 @@ export function fesPla(): Pla {
   // 4. La tija: una sala per pis, fent ziga-zaga, i una mica torta
   cap = 3; const T: Tipus[] = ['ascensor', 'escalav', 'plataforma', 'pou', 'escala', 'escalav', 'ascensor', 'pou', 'plataforma', 'escalav', 'escala'];
   gira('ascensor', 11); for (let i = 0; i < 11; i++) { const vinc = Math.round(Math.sin(i * 0.55) * 4), fins = i === 10 ? 12 : dir > 0 ? 12 + vinc : -10 + vinc; sala(Math.abs(fins - x), 10); if (i < 10) gira(T[i + 1], 10); }
-  gira('ascensor', 34);                                                                                 // (el de vidre, per fora)
+  gira('ascensor', 34); passos[passos.length - 1].h += 8;          // (el de vidre, per fora; puja vuit caselles més: a la 50 s'hi entra per dalt, i es cau a l'aigua)
   // 5. La flor, per sota. `c`: el centre; el dipòsit fa 48 de diàmetre
   const R = 66, yf = y, cy = yf + 66; cap = 4;
   fila(-35, 3, 14); gira('escalav', 14); fila(49, 5, 14); gira('plataforma', 14); fila(-56, 6, 14); gira('ascensor', 14);
