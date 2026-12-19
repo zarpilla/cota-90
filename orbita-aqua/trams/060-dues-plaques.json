@@ -20,6 +20,11 @@
   "frases": [
     "Dues plaques: totes dues han de tenir pes alhora."
   ],
+  "pistes": [
+    "Dues plaques i una sola caixa. Busca una altra cosa que pesi.",
+    "La caixa, a la primera placa. Per a la segona, puja per l'escala.",
+    "Trepitja la plataforma de dalt i surt-ne: cau just a la segona placa."
+  ],
   "nota": "La caixa a la primera placa; per l'escala vertical, a la plataforma que cau a la segona.",
   "davant": [
     {

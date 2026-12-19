@@ -23,6 +23,11 @@
   "frases": [
     "La placa és a la paret. Qui s'hi posa?"
   ],
+  "pistes": [
+    "Amb la gravetat cap a la dreta, la paret del mig és el terra.",
+    "Una camina per la paret fins a la placa. L'altra, a la porta.",
+    "La que cau dins de la porta l'aguanta oberta. La de la placa ja pot venir, passar i girar la palanca de la dreta."
+  ],
   "nota": "Amb la gravetat cap a la dreta, la paret del mig és el terra: una camina fins a la placa, i la porta s'obre; l'altra cau a dins de la porta i s'hi queda, aturada pel sortint, i l'aguanta. La de la placa ja pot baixar i passar per la porta, fins a l'altra paret, on hi ha la palanca per tornar la gravetat avall.",
   "valoracio": {
     "dificultat": 2,

@@ -23,6 +23,11 @@
   "frases": [
     "El raig ve del sostre. Si alguna cosa li tapa la boca..."
   ],
+  "pistes": [
+    "El raig surt del sostre. Què passa si hi ha alguna cosa a la boca?",
+    "Posa la caixa a terra, a sota del raig, i gira la gravetat.",
+    "La caixa tapa el raig: passa-hi per sobre, pel sostre. A l'altra banda, la palanca la fa caure a la placa."
+  ],
   "nota": "La caixa, a la columna del raig: tapa la placa, però el raig passa per sobre. Amb la gravetat amunt, la caixa puja fins a la boca del raig i el tapa tot; s'hi passa per sobre, pel sostre. A l'altra banda, en tornar-la avall, la caixa cau a la placa.",
   "valoracio": {
     "dificultat": 2,

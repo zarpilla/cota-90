@@ -23,6 +23,11 @@
   "frases": [
     "Dos raigs i un sol fusible que en talla un o l'altre."
   ],
+  "pistes": [
+    "El fusible apaga un raig o l'altre, segons on sigui.",
+    "El raig de terra no arriba al sostre: una llosa l'atura. Pel sostre s'hi passa amb el raig encès.",
+    "La Vet agafa el fusible de la dreta, gira la gravetat, passa pel sostre i el posa a la caixa del mig. Ara, avall i cap a l'esquerra."
+  ],
   "nota": "El fusible és a la caixa que talla el raig de terra de la dreta: s'hi passa. El de l'esquerra, però, només el talla la caixa del sostre del mig. La Vet torna a buscar el fusible (el raig de la dreta s'encén), gira la gravetat i hi passa pel sostre, per sobre de la llosa que el para. Al sostre del mig, el fusible a l'altra caixa, i avall.",
   "valoracio": {
     "dificultat": 3,

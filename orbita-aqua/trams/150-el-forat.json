@@ -29,6 +29,11 @@
   "frases": [
     "La placa és a dalt, i la caixa a baix."
   ],
+  "pistes": [
+    "Entre baix i dalt només hi ha un forat prou ample.",
+    "Posa la caixa just a sota del forat i puja per l'escala.",
+    "Gira la palanca de dalt: la caixa puja pel forat fins al sostre. Empeny-la fins a sobre de la placa, i avall."
+  ],
   "nota": "La caixa, sota el forat; de dalt estant, es gira la gravetat i la caixa puja pel forat fins al sostre. Pel sostre, fins sobre la placa, i avall.",
   "mapa": [
     "################",

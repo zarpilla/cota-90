@@ -1,319 +1,466 @@
 {
   "010-arribar": {
     "Arribar": "Arrival",
-    "Hi som. La porta és a l'altra banda d'aquesta paret.": "We're here. The door is on the other side of this wall."
+    "Hi som. La porta és a l'altra banda d'aquesta paret.": "We're here. The door is on the other side of this wall.",
+    "La paret fa dues caselles: d'un salt no hi arribes.": "The wall is two squares high: too much for one jump.",
+    "Empeny la caixa fins al peu de la paret i puja-hi.": "Push the crate to the foot of the wall and climb on it."
   },
   "015-escala-vertical": {
     "Escala vertical": "Ladder"
   },
   "020-ja-no-torna": {
     "Ja no torna": "No going back",
-    "Aquesta plataforma no aguanta gaire.": "This platform won't hold for long."
+    "Aquesta plataforma no aguanta gaire.": "This platform won't hold for long.",
+    "Mira què passa quan deixes la plataforma.": "Watch what happens when you leave the platform.",
+    "Trepitja-la i surt-ne: cau a terra i ja tens un graó.": "Step on it and off again: it drops to the floor, and there's your step."
   },
   "030-la-placa": {
     "La placa": "The plate",
-    "Una placa a terra, i una porta que no s'obre.": "A plate on the floor, and a door that won't open."
+    "Una placa a terra, i una porta que no s'obre.": "A plate on the floor, and a door that won't open.",
+    "Alguna cosa ha de pesar damunt de la placa.": "Something has to weigh down the plate.",
+    "Fes caure la caixa del lleixó.": "Push the crate off the ledge.",
+    "Baixa pel forat, passa per sota i empeny la caixa des de darrere, fins a la placa.": "Go down the gap, pass underneath and push the crate from behind, onto the plate."
   },
   "035-escala": {
     "Ascensor": "Lift"
   },
   "040-l-ordre": {
     "L'ordre": "In order",
-    "Dues caixes. Una per a la placa i una per pujar.": "Two crates. One for the plate and one to climb on."
+    "Dues caixes. Una per a la placa i una per pujar.": "Two crates. One for the plate and one to climb on.",
+    "La placa és al fons del forat. La paret del final també demana alguna cosa.": "The plate is at the bottom of the hole. The wall at the end needs something too.",
+    "Amb una caixa dins del forat, l'altra hi pot passar per sobre.": "With one crate in the hole, the other can slide across it.",
+    "Salta la primera caixa i empeny abans la de la dreta, fins al forat. Després, la de l'esquerra, fins a la paret.": "Jump over the first crate and push the right-hand one first, into the hole. Then push the left-hand one to the wall."
   },
   "050-cau-a-la-placa": {
     "Cau a la placa": "Drop on the plate",
-    "Si la caixa no hi arriba, potser hi arriba una altra cosa.": "If the crate can't get there, maybe something else can."
+    "Si la caixa no hi arriba, potser hi arriba una altra cosa.": "If the crate can't get there, maybe something else can.",
+    "La caixa no passarà a l'altra banda. Però et pot ajudar a pujar.": "The crate won't get to the other side. But it can help you climb.",
+    "La plataforma que no aguanta és just a sobre de la placa.": "The platform that won't hold is right above the plate.",
+    "Empeny la caixa fins al lleixó, puja-hi, trepitja la plataforma i surt-ne: cau a la placa.": "Push the crate to the ledge, climb up, step on the platform and off again: it drops onto the plate."
   },
   "060-dues-plaques": {
     "Dues plaques": "Two plates",
-    "Dues plaques: totes dues han de tenir pes alhora.": "Two plates: both need weight on them at once."
+    "Dues plaques: totes dues han de tenir pes alhora.": "Two plates: both need weight on them at once.",
+    "Dues plaques i una sola caixa. Busca una altra cosa que pesi.": "Two plates and only one crate. Look for something else with weight.",
+    "La caixa, a la primera placa. Per a la segona, puja per l'escala.": "The crate goes on the first plate. For the second one, climb the ladder.",
+    "Trepitja la plataforma de dalt i surt-ne: cau just a la segona placa.": "Step on the platform up there and off again: it drops right onto the second plate."
   },
   "065-ascensor": {
     "Ascensor": "Lift"
   },
   "070-cap-amunt": {
     "Cap amunt": "Upwards",
-    "Aquesta palanca mana la gravetat. Tota la sala li fa cas.": "This lever runs the gravity. The whole room listens to it."
+    "Aquesta palanca mana la gravetat. Tota la sala li fa cas.": "This lever runs the gravity. The whole room listens to it.",
+    "Per terra no hi ha pas. Mira el sostre.": "There's no way through on the floor. Look at the ceiling.",
+    "Gira la palanca i camina pel sostre fins a l'altra.": "Pull the lever and walk along the ceiling to the other one."
   },
   "080-cau-amunt": {
     "Cau amunt": "Falling up",
-    "Ja no torna. Però cap on cau, això sí que ho triem.": "It's not coming back. But which way it falls, that we get to choose."
+    "Ja no torna. Però cap on cau, això sí que ho triem.": "It's not coming back. But which way it falls, that we get to choose.",
+    "Al sostre també hi ha una paret. Et caldrà un graó.": "There's a wall on the ceiling too. You'll need a step.",
+    "Quan la plataforma ja no està enganxada, cau cap on mana la gravetat.": "Once the platform has come loose, it falls whichever way gravity pulls.",
+    "Trepitja la plataforma perquè es desprengui, torna a la palanca i gira-la: la tindràs al sostre, fent de graó.": "Step on the platform so it comes loose, go back to the lever and pull it: you'll have your step on the ceiling."
   },
   "090-la-caixa-al-sostre": {
     "La caixa al sostre": "The crate on the ceiling",
-    "La placa és al sostre.": "The plate is on the ceiling."
+    "La placa és al sostre.": "The plate is on the ceiling.",
+    "Les caixes també cauen amunt.": "Crates fall upwards too.",
+    "Abans de girar la palanca, posa la caixa just a sota de la placa.": "Before you pull the lever, put the crate right below the plate.",
+    "Amb la porta oberta, passa pel sostre. A l'altra banda tens una palanca per tornar a terra.": "With the door open, cross along the ceiling. There's a lever on the other side to get back down."
   },
   "100-la-xemeneia": {
     "La xemeneia": "The chimney",
-    "El passadís és just per a una.": "The passage only fits one."
+    "El passadís és just per a una.": "The passage only fits one.",
+    "La caixa tapa el passadís, i tu no hi caps. Busca on ficar-la.": "The crate blocks the corridor and you can't get past. Find somewhere to put it.",
+    "Hi ha un forat al sostre, a l'esquerra de la palanca.": "There's a hole in the ceiling, to the left of the lever.",
+    "Empeny la caixa fins a sota del forat, ni un pas més, i gira la palanca.": "Push the crate until it's under the hole, not a step further, and pull the lever."
   },
   "105-escala": {
     "Ascensor": "Lift"
   },
   "110-pel-sostre": {
     "Pel sostre": "Across the ceiling",
-    "La caixa no passa la paret. Per dalt, potser sí.": "The crate won't get past the wall. Over the top, maybe."
+    "La caixa no passa la paret. Per dalt, potser sí.": "The crate won't get past the wall. Over the top, maybe.",
+    "La paret no arriba al sostre.": "The wall doesn't reach the ceiling.",
+    "Amb la gravetat amunt, la caixa també es pot empènyer pel sostre.": "With gravity up, you can push the crate along the ceiling too.",
+    "Empeny-la pel sostre fins a sobre de la placa, i gira la palanca de dalt: hi caurà.": "Push it along the ceiling until it's above the plate, then pull the lever up there: it'll drop onto it."
   },
   "115-escala": {
     "Ascensor": "Lift"
   },
   "120-a-terra-i-al-sostre": {
     "A terra i al sostre": "Floor and ceiling",
-    "Una placa a terra i una al sostre. I la gravetat només va cap a una banda.": "One plate on the floor and one on the ceiling. And gravity only goes one way."
+    "Una placa a terra i una al sostre. I la gravetat només va cap a una banda.": "One plate on the floor and one on the ceiling. And gravity only goes one way.",
+    "Quan gires la gravetat, totes dues caixes se'n van al sostre. O no?": "When you flip gravity, both crates go to the ceiling. Or do they?",
+    "El voladís de damunt de la placa de terra pot aguantar una caixa a lloc.": "The overhang above the floor plate can hold a crate in place.",
+    "Una caixa a la placa de terra, sota el voladís. L'altra, a terra just a sota de la placa del sostre. Llavors, gira la palanca i passa pel sostre.": "One crate on the floor plate, under the overhang. The other on the floor, right below the ceiling plate. Then pull the lever and cross along the ceiling."
   },
   "125-escala": {
     "Ascensor": "Lift"
   },
   "130-encallada-al-sostre": {
     "Encallada al sostre": "Stuck to the ceiling",
-    "Una placa al sostre, i una sota el voladís que la hi aguantaria.": "A plate on the ceiling, and a ledge under it that would hold something there."
+    "Una placa al sostre, i una sota el voladís que la hi aguantaria.": "A plate on the ceiling, and a ledge under it that would hold something there.",
+    "Una caixa s'ha de quedar a dalt quan tot torni a caure.": "One crate has to stay up there when everything falls back down.",
+    "Al sostre hi ha un racó amb un voladís a sota. El que hi entra ja no cau.": "There's a nook on the ceiling with a ledge beneath it. Whatever goes in doesn't fall out.",
+    "Amunt: empeny la caixa de l'esquerra fins al racó. Avall: empeny l'altra a la placa de terra.": "Up: push the left-hand crate into the nook. Down: push the other onto the floor plate."
   },
   "135-escala": {
     "Ascensor": "Lift"
   },
   "140-la-bastida": {
     "La bastida": "The scaffold",
-    "Aquesta plataforma només cau un cop. Que caigui on toca.": "This platform only falls once. Better make it fall the right way."
+    "Aquesta plataforma només cau un cop. Que caigui on toca.": "This platform only falls once. Better make it fall the right way.",
+    "Dues plaques al sostre, una caixa i una plataforma.": "Two plates on the ceiling, one crate and one platform.",
+    "Posa la caixa a sota de la placa de la dreta abans de pujar per l'escala.": "Put the crate below the right-hand plate before you climb the ladder.",
+    "Passa per la plataforma fins a la palanca de dalt i gira-la: la plataforma i la caixa cauen amunt, cadascuna a la seva placa.": "Cross the platform to the upper lever and pull it: the platform and the crate fall upwards, each onto its own plate."
   },
   "145-escala": {
     "Ascensor": "Lift"
   },
   "150-el-forat": {
     "El forat": "The hole",
-    "La placa és a dalt, i la caixa a baix.": "The plate is upstairs, and the crate is downstairs."
+    "La placa és a dalt, i la caixa a baix.": "The plate is upstairs, and the crate is downstairs.",
+    "Entre baix i dalt només hi ha un forat prou ample.": "There's only one wide enough gap between below and above.",
+    "Posa la caixa just a sota del forat i puja per l'escala.": "Put the crate right under the gap and climb the ladder.",
+    "Gira la palanca de dalt: la caixa puja pel forat fins al sostre. Empeny-la fins a sobre de la placa, i avall.": "Pull the upper lever: the crate rises through the gap to the ceiling. Push it until it's above the plate, then back down."
   },
   "155-escala-vertical": {
     "Escala vertical": "Ladder"
   },
   "160-una-a-dalt-i-una-a-baix": {
     "Una a dalt i una a baix": "One up, one down",
-    "Dues caixes: una ha de quedar a baix, i l'altra a dalt.": "Two crates: one has to stay down, and the other up."
+    "Dues caixes: una ha de quedar a baix, i l'altra a dalt.": "Two crates: one has to stay down, and the other up.",
+    "Cada placa té un racó que aguanta la caixa quan la gravetat canvia.": "Each plate has a nook that holds its crate when gravity changes.",
+    "La caixa de l'esquerra, a la placa de terra, sota el voladís. L'altra ha d'entrar al racó del sostre per l'esquerra.": "The left-hand crate goes on the floor plate, under the overhang. The other has to enter the ceiling nook from the left.",
+    "Deixa la segona caixa a terra, tocant al voladís per la dreta. Gira la gravetat i empeny-la pel sostre cap a la dreta, fins al racó.": "Leave the second crate on the floor, just to the right of the overhang. Flip gravity and push it right along the ceiling, into the nook."
   },
   "165-plataforma": {
     "Plataforma": "Platform"
   },
   "170-els-graons": {
     "Els graons": "The steps",
-    "Quatre d'alçada. D'un en un, s'hi arriba.": "Four high. One at a time, you get there."
+    "Quatre d'alçada. D'un en un, s'hi arriba.": "Four high. One at a time, you get there.",
+    "Et calen dos graons: un per pujar a la lleixa i un altre a sobre.": "You need two steps: one to get onto the ledge and another on top of it.",
+    "La caixa del mig no pot sortir del clot per terra. Pel sostre, sí.": "The middle crate can't leave the pit along the floor. Along the ceiling it can.",
+    "Amunt, empeny la caixa del mig fins a sobre de la lleixa. Avall, hi caurà; l'altra caixa, al peu de la lleixa, i amunt d'un en un.": "Up: push the middle crate until it's above the ledge. Down: it lands there. Put the other crate at the foot of the ledge and climb one at a time."
   },
   "175-escala": {
     "Ascensor": "Lift"
   },
   "180-un-grao-al-sostre": {
     "Un graó al sostre": "A step on the ceiling",
-    "Una placa a terra i una al sostre. I al sostre, una paret.": "One plate on the floor and one on the ceiling. And on the ceiling, a wall."
+    "Una placa a terra i una al sostre. I al sostre, una paret.": "One plate on the floor and one on the ceiling. And on the ceiling, a wall.",
+    "Al sostre hi ha una paret massa alta. Cal un graó, també allà dalt.": "The wall on the ceiling is too high. You need a step up there too.",
+    "Una caixa fa de graó al sostre i l'altra ha d'entrar al racó de la placa de dalt.": "One crate is your step on the ceiling, and the other has to go into the nook with the upper plate.",
+    "Amunt, amb la caixa de l'esquerra tocant a la paret, puja-hi i passa. Empeny l'altra fins al racó. Avall, la del graó encara serveix per a la placa de terra.": "Up, with the left-hand crate against the wall, climb over it. Push the other into the nook. Back down, the step crate can still go on the floor plate."
   },
   "185-escala-vertical": {
     "Escala vertical": "Ladder"
   },
   "190-el-tunel": {
     "El túnel": "The tunnel",
-    "Les caixes passen pel túnel. Però només d'una en una, i només cap on les empenys.": "The crates go through the tunnel. But only one at a time, and only the way you push them."
+    "Les caixes passen pel túnel. Però només d'una en una, i només cap on les empenys.": "The crates go through the tunnel. But only one at a time, and only the way you push them.",
+    "Totes dues caixes fan falta a l'altra banda del túnel.": "Both crates are needed on the other side of the tunnel.",
+    "Al sostre hi ha un forat amb la placa, i abans una paret. Pensa quina caixa va sota de cada cosa.": "On the ceiling there's a hole with the plate, and a wall before it. Think about which crate goes below which.",
+    "La primera, fins a sota de l'entrada del forat; la segona, fins al peu de la paret del sostre, per fer de graó. Quan tornis avall, aquesta torna pel túnel fins a la placa de terra.": "The first goes below the entrance to the hole; the second, next to the ceiling wall, as a step. Once you're back down, that one goes back through the tunnel to the floor plate."
   },
   "195-escala": {
     "Ascensor": "Lift"
   },
   "200-el-pou-del-sostre": {
     "El pou del sostre": "The ceiling pit",
-    "Un pou, però cap amunt.": "A pit, but upwards."
+    "Un pou, però cap amunt.": "A pit, but upwards.",
+    "Pel sostre hi ha pas, però també un pou.": "There's a way along the ceiling, but there's a pit in it.",
+    "Si la caixa cau dins del pou, ja no serà tan fondo.": "If the crate falls into the pit, it won't be as deep.",
+    "Gira la gravetat, empeny la caixa pel sostre fins que caigui al pou i passa-hi per sobre.": "Flip gravity, push the crate along the ceiling until it falls into the pit, and cross over it."
   },
   "205-escala": {
     "Ascensor": "Lift"
   },
   "210-la-ziga-zaga": {
     "La ziga-zaga": "Zigzag",
-    "Parets de terra i parets de sostre. La caixa haurà d'anar per baix i per dalt.": "Floor walls and ceiling walls. The crate will have to go under and over."
+    "Parets de terra i parets de sostre. La caixa haurà d'anar per baix i per dalt.": "Floor walls and ceiling walls. The crate will have to go under and over.",
+    "Cada paret deixa un sol pas: unes a dalt, les altres a baix.": "Each wall leaves a single way past: some at the top, some at the bottom.",
+    "Empeny la caixa fins a tocar de la paret i llavors gira la gravetat.": "Push the crate up to the wall, and then flip gravity.",
+    "Sempre igual: la caixa passa la paret, la segueixes, i la palanca del tros següent la porta a l'altre costat. Alterna sostre i terra fins a la placa.": "It's always the same: the crate gets past the wall, you follow, and the next lever sends it to the other side. Alternate ceiling and floor until the plate."
   },
   "215-escala": {
     "Ascensor": "Lift"
   },
   "220-el-grao": {
     "El graó": "The step",
-    "Dues caselles d'alçada. Amb un graó n'hi hauria prou.": "Two cells high. A step would do."
+    "Dues caselles d'alçada. Amb un graó n'hi hauria prou.": "Two cells high. A step would do.",
+    "Et cal un graó al peu de la paret de terra, a la dreta.": "You need a step at the foot of the floor wall, on the right.",
+    "La caixa és en un racó del sostre, i només en surt pel sostre.": "The crate is in a ceiling nook, and it only comes out along the ceiling.",
+    "Amunt, empeny-la cap a la dreta fins que toqui la paret que penja. Avall, caurà just on la vols.": "Up: push it right until it touches the hanging wall. Down: it'll drop just where you want it."
   },
   "225-escala": {
     "Escala": "Stairs"
   },
   "230-el-pou-i-la-trapa": {
     "El pou i la trapa": "The pit and the hatch",
-    "Un pou i una trapa. Dues caixes, i cadascuna té la seva feina.": "A pit and a hatch. Two crates, and each has its own job."
+    "Un pou i una trapa. Dues caixes, i cadascuna té la seva feina.": "A pit and a hatch. Two crates, and each has its own job.",
+    "Són dues sales en una. Comença pel pou de terra.": "It's two rooms in one. Start with the pit in the floor.",
+    "Treu la caixa del racó del sostre, deixa-la caure i empeny-la al pou. A l'altra banda, la trapa vol pes a la placa.": "Get the crate out of the ceiling nook, let it drop and push it into the pit. On the other side, the trapdoor wants weight on its plate.",
+    "L'altra caixa, a la placa, sota el voladís: no se'n mourà. Gira la gravetat i puja per la trapa.": "The other crate goes on the plate, under the overhang: it won't budge. Flip gravity and rise through the trapdoor."
   },
   "235-plataforma": {
     "Plataforma": "Platform"
   },
   "240-la-gran-ziga-zaga": {
     "La gran ziga-zaga": "The long zigzag",
-    "Cinc parets. La caixa ha de fer tot el camí.": "Five walls. The crate has to go all the way."
+    "Cinc parets. La caixa ha de fer tot el camí.": "Five walls. The crate has to go all the way.",
+    "Ja ho has fet abans. Ara és més llarg.": "You've done this before. It's just longer now.",
+    "Les parets que pengen, per sota. Les de terra, per sobre. La caixa, sempre davant teu.": "Pass below the hanging walls and above the floor ones. Keep the crate ahead of you.",
+    "Abans de cada palanca, deixa la caixa tocant a la paret següent. I no t'aturis a la porta: la placa és una mica abans.": "Before each lever, leave the crate touching the next wall. And don't go as far as the door: the plate is a bit before it."
   },
   "245-escala": {
     "Ascensor": "Lift"
   },
   "250-el-tap": {
     "El tap": "The plug",
-    "Tot el que cau, cau cap on mana la gravetat. També això.": "Whatever falls, falls the way gravity says. This too."
+    "Tot el que cau, cau cap on mana la gravetat. També això.": "Whatever falls, falls the way gravity says. This too.",
+    "Busca la placa: és amagada darrere d'una cosa que ja coneixes.": "Look for the plate: it's hidden behind something you already know.",
+    "La plataforma tapa el pou del sostre. Si es desprèn amb la gravetat amunt, cau cap endins.": "The platform covers the pit in the ceiling. If it comes loose with gravity up, it falls inwards.",
+    "Gira la gravetat, passa per sobre de la plataforma i deixa-la enrere: cau a la placa.": "Flip gravity, walk over the platform and leave it behind: it falls onto the plate."
   },
   "255-escala": {
     "Ascensor": "Lift"
   },
   "260-la-plataforma-i-la-caixa": {
     "La plataforma i la caixa": "The platform and the crate",
-    "Una placa al sostre i una a terra. Una caixa i una plataforma.": "A plate on the ceiling and one on the floor. A crate and a platform."
+    "Una placa al sostre i una a terra. Una caixa i una plataforma.": "A plate on the ceiling and one on the floor. A crate and a platform.",
+    "Una cosa per a cada placa: la caixa i la plataforma.": "One thing for each plate: the crate and the platform.",
+    "La plataforma és just a sobre d'una placa. La caixa té un racó al sostre, a la dreta.": "The platform is right above one plate. The crate has a nook on the ceiling, to the right.",
+    "Amunt, empeny la caixa pel sostre fins al racó. Avall, trepitja la plataforma i surt-ne.": "Up: push the crate along the ceiling into the nook. Down: step on the platform and off again."
   },
   "265-escala": {
     "Ascensor": "Lift"
   },
   "270-el-raig": {
     "El raig": "The beam",
-    "Un raig de punta a punta. No el toquis.": "A beam from wall to wall. Don't touch it."
+    "Un raig de punta a punta. No el toquis.": "A beam from wall to wall. Don't touch it.",
+    "Al raig no s'hi pot passar, però una caixa el talla.": "You can't cross the beam, but a crate cuts it off.",
+    "La caixa puja massa amunt. Mira la llosa petita que hi ha prop del raig.": "The crate rises too far. Look at the small slab near the beam.",
+    "Salta la caixa i empeny-la cap a l'esquerra, fins a sota de la llosa. Torna a la palanca: en pujar, s'hi quedarà, just al raig.": "Jump over the crate and push it left until it's below the slab. Go back to the lever: when it rises, it'll stop there, right in the beam.",
+    "Quan caiguis amunt, fes-ho a la dreta de la caixa: allà el raig ja no hi arriba.": "When you fall upwards, do it to the right of the crate: the beam doesn't reach there."
   },
   "275-escala": {
     "Ascensor": "Lift"
   },
   "280-la-caixa-al-raig": {
     "La caixa al raig": "The crate in the beam",
-    "El raig ve del sostre. Si alguna cosa li tapa la boca...": "The beam comes from the ceiling. If something blocked its mouth..."
+    "El raig ve del sostre. Si alguna cosa li tapa la boca...": "The beam comes from the ceiling. If something blocked its mouth...",
+    "El raig surt del sostre. Què passa si hi ha alguna cosa a la boca?": "The beam comes from the ceiling. What if something covers its mouth?",
+    "Posa la caixa a terra, a sota del raig, i gira la gravetat.": "Put the crate on the floor, under the beam, and flip gravity.",
+    "La caixa tapa el raig: passa-hi per sobre, pel sostre. A l'altra banda, la palanca la fa caure a la placa.": "The crate plugs the beam: cross over it along the ceiling. On the other side, the lever drops it onto the plate."
   },
   "285-escala": {
     "Escala vertical": "Ladder"
   },
   "290-la-butxaca": {
     "La butxaca": "The pocket",
-    "Hi ha un forat a la paret, just davant del raig.": "There's a hole in the wall, right in front of the beam."
+    "Hi ha un forat a la paret, just davant del raig.": "There's a hole in the wall, right in front of the beam.",
+    "Aquest raig talla l'escala per on has de passar.": "This beam cuts across the way up.",
+    "Puja al replà: la caixa pot tapar el raig, però en girar la gravetat no s'ha de moure.": "Climb to the landing: the crate can block the beam, but it mustn't move when gravity flips.",
+    "Empeny-la cap a l'esquerra fins al fons del forat. Allà no puja ni baixa. Torna a la palanca i cau amunt per on hi ha l'escala.": "Push it left, right into the hole. It can't rise or fall there. Go back to the lever and fall upwards where the ladder is."
   },
   "295-esglao": {
     "Esglaó": "Step"
   },
   "300-dos-raigs": {
     "Dos raigs": "Two beams",
-    "Un raig puja de terra i l'altre baixa del sostre.": "One beam rises from the floor and the other comes down from the ceiling."
+    "Un raig puja de terra i l'altre baixa del sostre.": "One beam rises from the floor and the other comes down from the ceiling.",
+    "Dos raigs i dues caixes.": "Two beams, two crates.",
+    "El raig de terra es tapa amb la gravetat avall. El del sostre, amb la gravetat amunt.": "The floor beam gets plugged with gravity down. The ceiling one, with gravity up.",
+    "La primera caixa, a la boca del raig de terra, i passa-hi. La segona, a la placa, i gira la palanca: puja i tapa l'altre raig. Passa pel sostre i torna-la avall.": "Put the first crate on the mouth of the floor beam and cross. Put the second on the plate and pull the lever: it rises and plugs the other beam. Cross along the ceiling and bring it back down."
   },
   "305-pou": {
     "Ascensor": "Lift"
   },
   "310-la-resclosa": {
     "La resclosa": "The airlock",
-    "Vet! Per aquí. Jo passo per dalt.": "Vet! Over here. I'll go over the top."
+    "Vet! Per aquí. Jo passo per dalt.": "Vet! Over here. I'll go over the top.",
+    "L'Iri s'agafa a les barres. La Vet, no.": "Iri can hang from the bars. Vet can't.",
+    "La porta no arriba a dalt de tot: l'Iri hi passa per sobre, penjada.": "The door doesn't reach the top: Iri can go over it, hanging.",
+    "A l'altra banda, l'Iri es posa a la placa i la porta s'obre per a la Vet.": "On the other side, Iri stands on the plate and the door opens for Vet."
   },
   "320-per-sobre-del-raig": {
     "Per sobre del raig": "Over the beam",
-    "Jo hi passo penjada. Tu, pel sostre.": "I'll hang across. You take the ceiling."
+    "Jo hi passo penjada. Tu, pel sostre.": "I'll hang across. You take the ceiling.",
+    "L'Iri pot passar el raig per dalt. La Vet necessita que algú l'hi tapi.": "Iri can get over the beam. Vet needs something to plug it.",
+    "L'Iri gira la gravetat des de l'altra banda. La caixa i la Vet cauen al sostre, i la Vet la pot empènyer.": "Iri flips gravity from the other side. The crate and Vet fall to the ceiling, and Vet can push it.",
+    "La Vet empeny la caixa cap a l'esquerra, fins a tocar de la paret que penja. L'Iri torna la gravetat avall i la caixa cau davant del raig.": "Vet pushes the crate left until it touches the hanging wall. Iri turns gravity back down and the crate falls in front of the beam."
   },
   "325-escala": {
     "Escala": "Stairs"
   },
   "330-la-porta-oberta": {
     "La porta oberta": "Holding the door",
-    "Dues plaques, i la porta es tanca si no hi ha ningú.": "Two plates, and the door shuts if nobody's there."
+    "Dues plaques, i la porta es tanca si no hi ha ningú.": "Two plates, and the door shuts if nobody's there.",
+    "Dues plaques, una caixa i vosaltres dues.": "Two plates, one crate and the two of you.",
+    "La caixa pot quedar-se a la placa del sostre: allà hi ha un sortint que l'aguanta.": "The crate can stay on the ceiling plate: there's a ledge there to hold it.",
+    "Una s'està a la placa de terra i l'altra es posa a la porta. Mentre hi hagi algú a la porta, no es tanca.": "One stands on the floor plate and the other goes into the doorway. While someone is there, the door won't close."
   },
   "335-escala": {
     "Escala": "Stairs"
   },
   "340-pel-sostre-penjada": {
     "Pel sostre, penjada": "Hanging from the ceiling",
-    "El raig és al sostre. Les barres, just a sota.": "The beam is on the ceiling. The bars are just below it."
+    "El raig és al sostre. Les barres, just a sota.": "The beam is on the ceiling. The bars are just below it.",
+    "Dues plaques, una a cada banda de la porta.": "Two plates, one on each side of the door.",
+    "La caixa, a la placa de la dreta, però la Vet és qui la pot aguantar allà. L'Iri passa a l'altra banda pel sostre.": "The crate belongs on the right-hand plate, and Vet can see to that. Iri gets across along the ceiling.",
+    "Amunt, l'Iri s'agafa a les barres i passa per sota del raig. A l'esquerra, torna la gravetat avall i es posa a la placa; la Vet deixa la caixa a l'altra.": "Up, Iri grabs the bars and passes below the beam. On the left, she brings gravity back down and stands on the plate; Vet leaves the crate on the other one."
   },
   "345-escala": {
     "Escala": "Stairs"
   },
   "350-el-fusible": {
     "El fusible": "The fuse",
-    "Aquest raig té un fusible. I la porta, una caixa buida.": "This beam has a fuse. And the door has an empty box."
+    "Aquest raig té un fusible. I la porta, una caixa buida.": "This beam has a fuse. And the door has an empty box.",
+    "La Vet sap treure els fusibles. Aquest raig en té un.": "Vet knows how to pull fuses. This beam has one.",
+    "La caixa buida de la porta és al sostre, i la paret que penja talla el camí. La Vet ha de pujar ja des de l'altra banda.": "The door's empty box is on the ceiling, and the hanging wall blocks the way. Vet has to go up already on the far side.",
+    "Amb el fusible a la mà, la Vet s'espera a terra, a l'esquerra de la paret. L'Iri gira la palanca de la dreta.": "With the fuse in hand, Vet waits on the floor, left of the wall. Iri pulls the lever on the right."
   },
   "355-escala": {
     "Escala": "Stairs"
   },
   "360-un-fusible-dues-coses": {
     "Un fusible, dues coses": "One fuse, two jobs",
-    "Un sol fusible. Aguanta'm la porta.": "Just one fuse. Hold the door for me."
+    "Un sol fusible. Aguanta'm la porta.": "Just one fuse. Hold the door for me.",
+    "El fusible fa falta en dos llocs. La porta del mig es pot aguantar d'una altra manera.": "The fuse is needed in two places. The middle door can be held another way.",
+    "Una porta no es tanca mentre hi ha algú a tocar.": "A door won't close while someone is next to it.",
+    "L'Iri es queda a la porta, la Vet treu el fusible i passa. Amunt, i el fusible a la caixa del sostre, que apaga el raig de la sortida.": "Iri stays in the doorway while Vet pulls the fuse and goes through. Up, and the fuse goes in the ceiling box, which turns off the beam by the exit."
   },
   "365-escala": {
     "Escala": "Stairs"
   },
   "370-la-barra-i-el-fusible": {
     "La barra i el fusible": "The bar and the fuse",
-    "Jo passo per les barres. El fusible, el portes tu.": "I'll take the bars. You carry the fuse."
+    "Jo passo per les barres. El fusible, el portes tu.": "I'll take the bars. You carry the fuse.",
+    "L'Iri va per les barres i la Vet porta el fusible. La porta, però, vol dues coses.": "Iri takes the bars and Vet carries the fuse. But the door wants two things.",
+    "L'Iri gira la gravetat des de l'esquerra. La Vet passa pel sostre i posa el fusible a la caixa de la porta.": "Iri flips gravity from the left. Vet crosses along the ceiling and puts the fuse in the door's box.",
+    "L'Iri pesa a la placa del sostre mentre la Vet es posa a la porta. Llavors la porta ja no es tanca, i l'Iri pot anar a la palanca.": "Iri weighs down the ceiling plate while Vet gets into the doorway. Then the door won't close, and Iri can go to the lever."
   },
   "380-el-tallacircuits": {
     "El tallacircuits": "The breaker",
-    "Dos raigs i un sol fusible que en talla un o l'altre.": "Two beams and a single fuse that cuts one or the other."
+    "Dos raigs i un sol fusible que en talla un o l'altre.": "Two beams and a single fuse that cuts one or the other.",
+    "El fusible apaga un raig o l'altre, segons on sigui.": "The fuse turns off one beam or the other, depending on where it is.",
+    "El raig de terra no arriba al sostre: una llosa l'atura. Pel sostre s'hi passa amb el raig encès.": "The floor beam doesn't reach the ceiling: a slab stops it. You can cross along the ceiling with the beam on.",
+    "La Vet agafa el fusible de la dreta, gira la gravetat, passa pel sostre i el posa a la caixa del mig. Ara, avall i cap a l'esquerra.": "Vet takes the fuse on the right, flips gravity, crosses along the ceiling and puts it in the middle box. Now down, and head left."
   },
   "385-ascensor": {
     "Ascensor": "Lift"
   },
   "390-la-paret": {
     "La paret": "The wall",
-    "I si la paret fos el terra?": "What if the wall were the floor?"
+    "I si la paret fos el terra?": "What if the wall were the floor?",
+    "Aquesta palanca no tira amunt: tira de costat. La paret serà el terra.": "This lever doesn't pull up: it pulls sideways. The wall becomes the floor.",
+    "La caixa també cau cap a la paret. Empeny-la paret amunt fins al forat de dalt.": "The crate falls towards the wall too. Push it up the wall to the gap at the top.",
+    "A l'altra banda, la caixa s'atura al sortint. Gira la palanca d'allà: la caixa cau a terra.": "On the other side, the crate stops at the ledge. Pull the lever there: the crate falls to the floor.",
+    "Empeny-la fins a la boca del raig, ni un pas més, i passa-hi per sobre.": "Push it onto the mouth of the beam, not a step further, and climb over it."
   },
   "395-escala-vertical": {
     "Escala vertical": "Ladder"
   },
   "400-tres-palanques": {
     "Tres palanques": "Three levers",
-    "La caixa ha de passar pel forat de dalt.": "The crate has to go through the gap at the top."
+    "La caixa ha de passar pel forat de dalt.": "The crate has to go through the gap at the top.",
+    "Tres palanques: amunt, esquerra i avall. La caixa ha de seguir el mateix camí que vosaltres.": "Three levers: up, left and down. The crate has to take the same way as you.",
+    "Amunt, la caixa és al sostre. Fixa't on la deixes abans de girar cap a l'esquerra.": "Once up, the crate is on the ceiling. Mind where you leave it before gravity goes left.",
+    "Al sostre, empeny-la cap a l'esquerra, més enllà de la palanca. Així no us caurà a sobre. Esquerra, i després avall: cau a la placa.": "On the ceiling, push it left, past the lever. That way it won't fall on you. Left, then down: it drops onto the plate."
   },
   "405-plataforma": {
     "Plataforma": "Platform"
   },
   "410-la-placa-de-la-paret": {
     "La placa de la paret": "The plate on the wall",
-    "La placa és a la paret. Qui s'hi posa?": "The plate is on the wall. Who's standing on it?"
+    "La placa és a la paret. Qui s'hi posa?": "The plate is on the wall. Who's standing on it?",
+    "Amb la gravetat cap a la dreta, la paret del mig és el terra.": "With gravity to the right, the middle wall is the floor.",
+    "Una camina per la paret fins a la placa. L'altra, a la porta.": "One walks along the wall to the plate. The other goes to the door.",
+    "La que cau dins de la porta l'aguanta oberta. La de la placa ja pot venir, passar i girar la palanca de la dreta.": "The one who falls into the doorway keeps it open. The other can now leave the plate, go through and pull the lever on the right."
   },
   "415-pou": {
     "Ascensor": "Lift"
   },
   "420-la-barra-de-la-paret": {
     "La barra de la paret": "The bar on the wall",
-    "Les barres fan de sostre, si la paret és el terra.": "The bars become the ceiling when the wall is the floor."
+    "Les barres fan de sostre, si la paret és el terra.": "The bars become the ceiling when the wall is the floor.",
+    "Si la paret és el terra, les barres són el sostre.": "If the wall is the floor, the bars are the ceiling.",
+    "Amb la gravetat cap a l'esquerra, l'Iri puja al sortint i s'hi agafa per passar per sobre del raig.": "With gravity to the left, Iri climbs the ledge and grabs the bars to get over the beam.",
+    "Més enllà del raig, l'Iri cau pel forat de dalt fins a la paret de fora. Allà hi ha la placa que obre la porta a la Vet.": "Past the beam, Iri falls through the gap at the top to the outer wall. The plate that opens the door for Vet is there."
   },
   "425-escala": {
     "Ascensor": "Lift"
   },
   "430-la-caixa-de-costat": {
     "La caixa de costat": "The crate on its side",
-    "El raig no té fusible. Però la caixa li fa d'escut.": "The beam has no fuse. But the crate can shield it."
+    "El raig no té fusible. Però la caixa li fa d'escut.": "The beam has no fuse. But the crate can shield it.",
+    "Aquest raig no té fusible. Cal una cosa que el tapi.": "This beam has no fuse. You need something to block it.",
+    "De la paret de la dreta en surt un sortint, just al camí del raig. La caixa hi hauria d'arribar de costat.": "There's a ledge right in the path of the beam. The crate should get there sideways.",
+    "Amunt, empeny la caixa pel sostre fins a sobre del prestatge. Avall, hi cau.": "Up: push the crate along the ceiling until it's above the shelf. Down: it lands on it.",
+    "Baixeu totes dues a terra i gireu la palanca: la caixa corre fins al sortint i vosaltres passeu per sota.": "Both get down to the floor and pull the lever: the crate slides to the ledge and you pass underneath."
   },
   "435-escala-vertical": {
     "Escala vertical": "Ladder"
   },
   "440-el-fusible-i-la-placa": {
     "El fusible i la placa": "The fuse and the plate",
-    "La porta vol el fusible i la placa. Totes dues coses.": "The door needs the fuse and the plate. Both."
+    "La porta vol el fusible i la placa. Totes dues coses.": "The door needs the fuse and the plate. Both.",
+    "La porta vol dues coses alhora: el fusible a la caixa del sostre i pes a la placa de la paret.": "The door wants two things at once: the fuse in the ceiling box and weight on the wall plate.",
+    "Amunt, la Vet hi posa el fusible. Després, la gravetat cap a l'esquerra us porta a la placa i a la porta.": "Up, Vet puts the fuse in. Then gravity to the left takes you to the plate and the door.",
+    "Una a la placa i l'altra dins de la porta, que així no es tanca. La de la placa baixa i passa fins a la palanca del racó.": "One on the plate and the other in the doorway, so it doesn't close. The one on the plate comes down and goes through to the lever in the corner."
   },
   "445-ascensor": {
     "Ascensor": "Lift"
   },
   "450-el-carril": {
     "El carril": "The rail",
-    "Aquesta plataforma només va pel carril. I on la deixes, s'hi queda.": "This platform only moves along its rail. And wherever you leave it, it stays."
+    "Aquesta plataforma només va pel carril. I on la deixes, s'hi queda.": "This platform only moves along its rail. And wherever you leave it, it stays.",
+    "La placa és a l'aire, al final del carril. Només hi pot arribar la plataforma.": "The plate is in mid-air, at the end of the rail. Only the platform can get there.",
+    "La plataforma es mou si la gravetat va al llarg del carril. Si va de través, es queda on és.": "The platform moves when gravity runs along its rail. If it runs across, it stays put.",
+    "Gravetat cap a la dreta: la plataforma va a la placa i la trapa s'obre. Enfileu-vos per la paret fins a la palanca de dalt, i avall per la trapa.": "Gravity to the right: the platform reaches the plate and the trapdoor opens. Climb along the wall to the upper lever, then down through the trapdoor."
   },
   "455-pou": {
     "Ascensor": "Lift"
   },
   "460-la-tapa": {
     "La tapa": "The lid",
-    "Una placa al sostre i una a terra. I la caixa, que no vol quedar-s'hi.": "One plate on the ceiling and one on the floor. And the crate won't stay put."
+    "Una placa al sostre i una a terra. I la caixa, que no vol quedar-s'hi.": "One plate on the ceiling and one on the floor. And the crate won't stay put.",
+    "La caixa se'n va de la placa quan gireu amunt. Alguna cosa l'hi ha d'aguantar.": "The crate leaves its plate when you flip up. Something has to hold it there.",
+    "La plataforma del carril de baix pot fer de tapa, i l'altra pot pujar fins a la placa del sostre.": "The platform on the lower rail can be a lid, and the other can rise to the ceiling plate.",
+    "Primer, cap a la dreta: la caixa va a la placa i la plataforma s'hi posa a sobre. Després, amunt, i pel sostre cap a l'esquerra.": "First, to the right: the crate goes to the plate and the platform covers it. Then up, and left along the ceiling."
   },
   "465-plataforma": {
     "Plataforma": "Platform"
   },
   "470-el-tap": {
     "El tap": "The plug",
-    "Un raig de dalt a baix. Però al sostre hi ha un carril.": "A beam from top to bottom. But there's a rail on the ceiling."
+    "Un raig de dalt a baix. Però al sostre hi ha un carril.": "A beam from top to bottom. But there's a rail on the ceiling.",
+    "El raig va de dalt a baix. Mira què hi ha al sostre, a tocar de la boca.": "The beam goes from top to bottom. See what's on the ceiling, near its mouth.",
+    "Gravetat cap a la dreta: la plataforma corre pel carril i tapa el raig.": "Gravity to the right: the platform runs along its rail and plugs the beam.",
+    "Després, amunt i pel sostre. Però la porta vol un fusible: la Vet l'ha d'agafar a l'entrada abans de marxar.": "Then up and across the ceiling. But the door wants a fuse: Vet has to take it from the entrance before leaving."
   },
   "475-escala-vertical": {
     "Escala vertical": "Ladder"
   },
   "480-tap-i-tapa": {
     "Tap i tapa": "Plug and lid",
-    "Un sol cop de gravetat, i tres coses que es mouen.": "One turn of gravity, and three things move."
+    "Un sol cop de gravetat, i tres coses que es mouen.": "One turn of gravity, and three things move.",
+    "La caixa ha de ser a la placa i quedar-s'hi quan gireu amunt. I el raig s'ha de tapar.": "The crate has to be on the plate and stay there when you flip up. And the beam needs plugging.",
+    "No cal empènyer res. Mira què es mou quan la gravetat va cap a l'esquerra.": "There's no need to push anything. See what moves when gravity goes left.",
+    "Esquerra: la caixa va a la placa, una plataforma la tapa i l'altra tapa el raig. Ara, amunt, i pel sostre fins a l'altra banda.": "Left: the crate goes to the plate, one platform covers it and the other plugs the beam. Now up, and along the ceiling to the other side."
   },
   "485-escala": {
     "Ascensor": "Lift"
   },
   "490-tot-el-carril": {
     "Tot el carril": "All along the rail",
-    "La placa del sostre, el fusible i la palanca de l'altra banda del raig.": "The ceiling plate, the fuse, and the lever on the far side of the beam."
+    "La placa del sostre, el fusible i la palanca de l'altra banda del raig.": "The ceiling plate, the fuse, and the lever on the far side of the beam.",
+    "Hi ha feina per a totes dues: la Vet porta el fusible i l'Iri passa per les barres.": "There's work for both: Vet carries the fuse and Iri takes the bars.",
+    "Cap a la dreta, una plataforma tapa el raig gran. Amunt, l'altra puja a la placa del sostre. La Vet agafa el fusible del sostre de l'entrada.": "To the right, one platform plugs the big beam. Up, the other rises to the ceiling plate. Vet takes the fuse from the ceiling by the entrance.",
+    "L'Iri passa el raig petit per les barres i gira la gravetat cap a la dreta. La plataforma no es mou de la placa, i la Vet cau fins a la porta, on posa el fusible.": "Iri takes the bars past the small beam and turns gravity to the right. The platform stays on its plate, and Vet falls to the door, where she puts in the fuse."
   },
   "495-ascensor": {
     "Ascensor": "Lift"
@@ -376,9 +523,9 @@
     "El fusible i el tub": "The fuse and the tube",
     "El tub surt davant del raig.": "The tube comes out in front of the beam."
   },
-  "630-tot-pel-tub": {
-    "Tot pel tub": "All through the tube",
-    "La caixa per un tub, i elles per un altre.": "The crate through one tube, and them through another."
+  "630-un-tub-per-a-cada-cosa": {
+    "Un tub per a cada cosa": "A tube for each thing",
+    "Un tub al sostre i un altre a terra. La caixa, pel que toca.": "One tube on the ceiling, another on the floor. The crate goes through the right one."
   },
   "635-ascensor": {
     "Ascensor": "Lift"

@@ -1,5 +1,5 @@
 /**
- * Mira que no falti cap traducció: noms i frases de trams sense anglès, traduccions de frases que ja no hi són, i claus de
+ * Mira que no falti cap traducció: noms, frases i pistes de trams sense anglès, traduccions de frases que ja no hi són, i claus de
  * textos/<idioma>/joc.json que no quadren entre idiomes o amb index.html. Com a Resclosa 90.   npm run textos
  */
 import { readdirSync, readFileSync } from 'node:fs';
@@ -9,7 +9,7 @@ const arrel = new URL('../', import.meta.url).pathname, llegeix = (f: string) =>
 const mals: string[] = []; let quantes = 0;
 const enTrams = llegeix('textos/en/trams.json') as Record<string, Record<string, string>>, ids = new Set<string>();
 for (const f of readdirSync(arrel + 'trams').filter((f) => f.endsWith('.json')).sort()) {
-  const d = llegeix('trams/' + f) as Dades, id = f.replace(/\.json$/, ''), s = new Set([d.nom, ...(d.frases ?? [])].filter(Boolean)), en = enTrams[id] ?? {}; ids.add(id); quantes += s.size;
+  const d = llegeix('trams/' + f) as Dades, id = f.replace(/\.json$/, ''), s = new Set([d.nom, ...(d.frases ?? []), ...(d.pistes ?? [])].filter(Boolean)), en = enTrams[id] ?? {}; ids.add(id); quantes += s.size;
   for (const t of s) if (!en[t]) mals.push(`${id}: falta «${t}»`);
   for (const t of Object.keys(en)) if (!s.has(t)) mals.push(`${id}: sobra «${t}» (ha canviat o ja no hi és)`);
 }

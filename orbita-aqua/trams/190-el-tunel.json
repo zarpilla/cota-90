@@ -29,6 +29,11 @@
   "frases": [
     "Les caixes passen pel túnel. Però només d'una en una, i només cap on les empenys."
   ],
+  "pistes": [
+    "Totes dues caixes fan falta a l'altra banda del túnel.",
+    "Al sostre hi ha un forat amb la placa, i abans una paret. Pensa quina caixa va sota de cada cosa.",
+    "La primera, fins a sota de l'entrada del forat; la segona, fins al peu de la paret del sostre, per fer de graó. Quan tornis avall, aquesta torna pel túnel fins a la placa de terra."
+  ],
   "nota": "Les dues caixes, pel túnel, a l'altra banda: la primera fins al peu del forat del sostre, la segona fins al peu de la paret del sostre. Amunt: la segona fa de graó, i la primera entra al forat, a la placa. Avall, i la del graó torna pel túnel fins a la placa de terra.",
   "mapa": [
     "###################",

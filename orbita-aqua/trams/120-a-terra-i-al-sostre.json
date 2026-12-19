@@ -42,6 +42,11 @@
     "X..D..p..b...b.g.S",
     "##################"
   ],
+  "pistes": [
+    "Quan gires la gravetat, totes dues caixes se'n van al sostre. O no?",
+    "El voladís de damunt de la placa de terra pot aguantar una caixa a lloc.",
+    "Una caixa a la placa de terra, sota el voladís. L'altra, a terra just a sota de la placa del sostre. Llavors, gira la palanca i passa pel sostre."
+  ],
   "nota": "Una caixa a la placa de sota el voladís, que la hi aguanta quan la gravetat va amunt, i l'altra sota la placa del sostre. Es passa la porta pel sostre.",
   "valoracio": {
     "dificultat": 3,

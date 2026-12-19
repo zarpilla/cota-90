@@ -40,9 +40,9 @@ export function rejuga(m: Mon, e: Estat, cami: string[]): Estat | null {
   return null;
 }
 
-/** La busca per amplada des de `inici`, fins a sortir del tram. Si prova més de `max` estats, ho deixa (i `estats` > `max`). */
-export function resol(m: Mon, inici: Estat, no: Prohibit = {}, max = 60000): { cami: string[] | null; e: Estat; estats: number } {
-  const T = inici.t, v = (n: number) => Math.round(n * 0.8), q = inici.g[T] < 0 ? 1.6 : 5;
+/** La busca per amplada des de `inici`, fins a sortir del tram. Si prova més de `max` estats, ho deixa (i `estats` > `max`). `gra`: en quantes parts es mira cada casella (menys, més de pressa, però se li pot escapar una solució). */
+export function resol(m: Mon, inici: Estat, no: Prohibit = {}, max = 60000, gra = 5): { cami: string[] | null; e: Estat; estats: number } {
+  const T = inici.t, v = (n: number) => Math.round(n * 0.8), q = inici.g[T] < 0 ? 1.6 : gra;
   const cos = (j: Estat['jo'] | null) => (j ? `${j.qui[0]}${Math.round(j.x * q)},${Math.round(j.y * q)},${j.manera.slice(0, 2)}${j.fus ? 'f' : ''}${j.amb ? 'a' : ''}${j.g ?? ''}` : '');
   const clau = (e: Estat) => `${cos(e.jo)}/${cos(e.altra)}/${e.fusibles.map(Number).join('')}${e.portes[T] ? 'D' : ''},${e.g[T]},${e.asc[T].y.toFixed(1)}|${e.blocs.filter((b) => b.t === T).map((b) => `${b.id}:${b.c}`).sort().join(';')}|${e.fora}|${e.jo.trepitja}${e.g[T] < 0 ? `|${v(e.jo.vt)},${v(e.jo.vn)}` : ''}`;
   const vistos = new Set([clau(inici)]), caixes = (e: Estat) => JSON.stringify(e.blocs.filter((b) => !b.o && b.t === T).map((b) => b.c)), caixes0 = caixes(inici); const mapaT = m.trams[T].mapa.join(''), accions = [...(inici.g[T] < 0 ? SURA : /[H=]/.test(mapaT) ? [...ACCIONS, ...ESCALA] : ACCIONS), ...(inici.altra && !inici.altra.amb ? [CANVIA] : [])]; let cua: { e: Estat; cami: string[] }[] = [{ e: inici, cami: [] }], estats = 0;

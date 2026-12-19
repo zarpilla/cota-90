@@ -20,6 +20,11 @@
   "frases": [
     "Si la caixa no hi arriba, potser hi arriba una altra cosa."
   ],
+  "pistes": [
+    "La caixa no passarà a l'altra banda. Però et pot ajudar a pujar.",
+    "La plataforma que no aguanta és just a sobre de la placa.",
+    "Empeny la caixa fins al lleixó, puja-hi, trepitja la plataforma i surt-ne: cau a la placa."
+  ],
   "nota": "La caixa no pot passar el lleixó: fa de graó per pujar-hi. La plataforma, en deixar-la, cau a la placa.",
   "mapa": [
     "#################",

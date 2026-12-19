@@ -23,6 +23,11 @@
   "frases": [
     "Aquesta plataforma només va pel carril. I on la deixes, s'hi queda."
   ],
+  "pistes": [
+    "La placa és a l'aire, al final del carril. Només hi pot arribar la plataforma.",
+    "La plataforma es mou si la gravetat va al llarg del carril. Si va de través, es queda on és.",
+    "Gravetat cap a la dreta: la plataforma va a la placa i la trapa s'obre. Enfileu-vos per la paret fins a la palanca de dalt, i avall per la trapa."
+  ],
   "nota": "La plataforma de carril cau cap on mana la gravetat, però només al llarg del carril; si la gravetat va de través, no es mou. La placa és a l'aire, al final del carril: amb la gravetat cap a la dreta, la plataforma hi arriba, i quan torna avall s'hi queda. Elles cauen a la dreta, s'enfilen per damunt de la paret de baix i ja són a l'altra banda de la trapa, oberta.",
   "valoracio": {
     "dificultat": 2,

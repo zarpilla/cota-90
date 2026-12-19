@@ -37,6 +37,11 @@
   "frases": [
     "Parets de terra i parets de sostre. La caixa haurà d'anar per baix i per dalt."
   ],
+  "pistes": [
+    "Cada paret deixa un sol pas: unes a dalt, les altres a baix.",
+    "Empeny la caixa fins a tocar de la paret i llavors gira la gravetat.",
+    "Sempre igual: la caixa passa la paret, la segueixes, i la palanca del tros següent la porta a l'altre costat. Alterna sostre i terra fins a la placa."
+  ],
   "nota": "Cada paret deixa un pas just: les de terra, a dalt; la del sostre, a baix. La caixa hi passa alternant la gravetat, i ella al darrere.",
   "mapa": [
     "####################",

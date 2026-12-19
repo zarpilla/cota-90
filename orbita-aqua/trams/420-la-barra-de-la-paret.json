@@ -19,6 +19,11 @@
   "frases": [
     "Les barres fan de sostre, si la paret és el terra."
   ],
+  "pistes": [
+    "Si la paret és el terra, les barres són el sostre.",
+    "Amb la gravetat cap a l'esquerra, l'Iri puja al sortint i s'hi agafa per passar per sobre del raig.",
+    "Més enllà del raig, l'Iri cau pel forat de dalt fins a la paret de fora. Allà hi ha la placa que obre la porta a la Vet."
+  ],
   "nota": "Amb la gravetat cap a l'esquerra, la paret del mig és el terra, i un raig n'ocupa un tros. L'Iri puja al sortint i s'agafa a les barres, que ara fan de sostre: hi passa per sobre del raig i, des de dalt de l'emissor, cau pel forat de dalt fins a la paret de fora. Allà hi ha la placa: la porta s'obre i la Vet hi cau.",
   "valoracio": {
     "dificultat": 2,

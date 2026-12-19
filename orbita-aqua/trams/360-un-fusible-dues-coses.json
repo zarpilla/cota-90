@@ -23,6 +23,11 @@
   "frases": [
     "Un sol fusible. Aguanta'm la porta."
   ],
+  "pistes": [
+    "El fusible fa falta en dos llocs. La porta del mig es pot aguantar d'una altra manera.",
+    "Una porta no es tanca mentre hi ha algú a tocar.",
+    "L'Iri es queda a la porta, la Vet treu el fusible i passa. Amunt, i el fusible a la caixa del sostre, que apaga el raig de la sortida."
+  ],
   "nota": "El fusible obre la porta del mig, però també fa falta a l'altra banda: la caixa del sostre talla el raig de la sortida. L'Iri passa i es queda a la porta, que així no es tanca; la Vet treu el fusible i passa. Amunt, el fusible a la caixa del sostre, i avall.",
   "valoracio": {
     "dificultat": 3,

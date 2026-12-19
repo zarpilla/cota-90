@@ -29,6 +29,10 @@
   "frases": [
     "Aquesta palanca mana la gravetat. Tota la sala li fa cas."
   ],
+  "pistes": [
+    "Per terra no hi ha pas. Mira el sostre.",
+    "Gira la palanca i camina pel sostre fins a l'altra."
+  ],
   "nota": "La primera palanca: la paret no es pot saltar, però pel sostre s'hi passa.",
   "mapa": [
     "####################",

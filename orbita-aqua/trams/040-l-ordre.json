@@ -14,6 +14,11 @@
   "frases": [
     "Dues caixes. Una per a la placa i una per pujar."
   ],
+  "pistes": [
+    "La placa és al fons del forat. La paret del final també demana alguna cosa.",
+    "Amb una caixa dins del forat, l'altra hi pot passar per sobre.",
+    "Salta la primera caixa i empeny abans la de la dreta, fins al forat. Després, la de l'esquerra, fins a la paret."
+  ],
   "nota": "Primer la caixa de la dreta al forat de la placa; si s'empeny abans la de l'esquerra, es queda encallada.",
   "mapa": [
     "###############",

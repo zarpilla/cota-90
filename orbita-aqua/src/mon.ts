@@ -222,7 +222,7 @@ export class Mon {
   private mouCos(dt: number, ent: Entrada): void {
     const e = this.e, j = e.jo, g = this.g; if (j.manera === 'fora') return; j.solta = Math.max(0, j.solta - dt);
     if (g < 0) this.flota(dt, ent); else if (j.manera === 'enfila') this.enfilant(dt, g as 0); else if (j.manera === 'escala') this.escalant(dt, ent, g as 0); else if (j.manera === 'penja') this.penjant(dt, ent, g as 0); else this.camina(dt, ent, g as 0);
-    const tb = j.manera === 'terra' || j.manera === 'aire' || j.manera === 'neda' ? this.trams[e.t].tubs.find((q) => this.xuclada(q.de, j.x, j.y) && !e.blocs.some((b) => b.c[0] === q.a[0] && b.c[1] === q.a[1])) : undefined; if (tb) this.xucla(j, tb.a);          // (si hi ha una caixa a la boca de sortida, el tub és embussat)
+    const tb = j.manera === 'terra' || j.manera === 'aire' || j.manera === 'neda' ? this.trams[e.t].tubs.find((q) => this.xuclada(q.de, j.x, j.y) && !e.blocs.some((b) => (b.c[0] === q.a[0] && b.c[1] === q.a[1]) || (b.c[0] === q.de[0] && b.c[1] === q.de[1]))) : undefined; if (tb) this.xucla(j, tb.a);          // (si hi ha una caixa a la boca de sortida, el tub és embussat)
     if ((j.manera as Manera) !== 'fora' && this.trams[e.t].emissors.length && this.tocaRaig()) { j.manera = 'fora'; this.fets.push({ que: 'raig', x: j.x, y: j.y, f: 1 }); return; }
     const T = this.trams[e.t]; if ((j.manera as Manera) !== 'fora' && (j.x < T.ox - 3 || j.x > T.ox + T.W + 3 || j.y < T.oy - 2.5 || j.y > T.oy + T.H + 2.5)) { j.manera = 'fora'; this.fets.push({ que: 'fora', x: j.x, y: j.y, f: 1 }); }
   }
@@ -297,7 +297,8 @@ export class Mon {
       if (b.emp) { b.vp = Math.min(EMPENTA, b.vp + ARRENCA * dt); const p = b.vp * dt; if (d <= p) { b.x = mx; b.y = my; b.emp = 0; } else { b.x += Math.sign(dx) * p; b.y += Math.sign(dy) * p; } continue; }
       if (e.jo.duu !== b.id) b.vp = 0;
       const tb = b.eix === undefined && d < 0.05 ? this.trams[b.t].tubs.find((q) => q.de[0] === b.c[0] && q.de[1] === b.c[1] && !e.blocs.some((r) => r.c[0] === q.a[0] && r.c[1] === q.a[1])) : undefined;
-      if (tb) { const [bx, by] = this.boca(...tb.a), fx = tb.a[0] + bx, fy = tb.a[1] + by, lliure = !this.tapat(fx, fy) && !e.blocs.some((r) => r.c[0] === fx && r.c[1] === fy) && !cs.some((q) => Math.abs(q.x - fx - 0.5) < 0.9 && Math.abs(q.y - fy - 0.5) < 0.9), [cx, cy] = lliure ? [fx, fy] : tb.a; b.c = [cx, cy]; b.x = cx + 0.5; b.y = cy + 0.5; b.v = 0; this.fets.push({ que: 'tub', x: b.x, y: b.y, f: 1 }); continue; }          // (la caixa també hi entra: el tub l'escup una casella enfora, si hi cap; si no, es queda a la boca)
+      // (surt una casella enfora de la boca; si allà hi ha algú o alguna cosa, s'espera a l'entrada)
+      if (tb) { const [bx, by] = this.boca(...tb.a), fx = tb.a[0] + bx, fy = tb.a[1] + by, lliure = !this.tapat(fx, fy) && !e.blocs.some((r) => r.c[0] === fx && r.c[1] === fy) && !cs.some((q) => Math.abs(q.x - fx - 0.5) < 0.9 && Math.abs(q.y - fy - 0.5) < 0.9); if (lliure) { b.c = [fx, fy]; b.x = fx + 0.5; b.y = fy + 0.5; b.v = 0; this.fets.push({ que: 'tub', x: b.x, y: b.y, f: 1 }); } continue; }
       if (g < 0) continue;
       const sura = b.eix === undefined && this.mullada(b.t, b.c[0], b.c[1]);          // (una caixa sura: si l'aigua l'agafa, puja fins a la superfície; i no hi entra)
       const [ax, ay] = AVALL[g], gx = (b.eix === 1 ? 0 : ax) * (sura ? -1 : 1), gy = (b.eix === 0 ? 0 : ay) * (sura ? -1 : 1); if (!gx && !gy) { b.v = 0; continue; }          // (la plataforma de carril, si la gravetat no va pel carril, no es mou)

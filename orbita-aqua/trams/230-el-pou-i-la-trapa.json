@@ -31,6 +31,11 @@
   "frases": [
     "Un pou i una trapa. Dues caixes, i cadascuna té la seva feina."
   ],
+  "pistes": [
+    "Són dues sales en una. Comença pel pou de terra.",
+    "Treu la caixa del racó del sostre, deixa-la caure i empeny-la al pou. A l'altra banda, la trapa vol pes a la placa.",
+    "L'altra caixa, a la placa, sota el voladís: no se'n mourà. Gira la gravetat i puja per la trapa."
+  ],
   "nota": "Primer el pou, amb la caixa del racó del sostre, com a «El pou». Després la trapa: l'altra caixa a la placa de sota el voladís, i amunt per la trapa.",
   "mapa": [
     "###########################",

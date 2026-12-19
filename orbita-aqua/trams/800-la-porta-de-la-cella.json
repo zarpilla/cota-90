@@ -16,14 +16,14 @@
   "frases": [
     "La sortida és a la cel·la de l'Iri. I el raig la parteix."
   ],
-  "nota": "La sortida és dins la cel·la de l'Iri, i un raig la parteix: l'Iri, a la banda de la sortida; la porta, a l'altra. Cadascuna té la seva gravetat. La Vet amunt (15,10): treu el fusible del sostre (13,1), i el raig s'apaga. Es posa a la placa del sostre (9,1): la porta s'obre, i l'Iri hi entra i s'hi queda, que no es tanqui. La Vet passa pel sostre, dins la cel·la avall (4,1), i fora juntes.",
+  "nota": "La sortida és dins la cel·la de l'Iri, i un raig la parteix: l'Iri, a la banda de la sortida; la porta, a l'altra. Cadascuna té la seva gravetat. La Vet amunt (15,10): treu el fusible del sostre (13,1), i el raig s'apaga. Es posa a la placa del sostre (9,1): la porta s'obre, i l'Iri hi entra i s'hi queda, que no es tanqui. La Vet passa pel sostre, dins la cel·la avall (5,1), i fora juntes.",
   "valoracio": {
     "dificultat": 4,
     "punts": "2 palanques + fusible (el raig) + placa (la Vet fa de pes) + truc de la porta (l'Iri) + ordre (primer el fusible, l'Iri a la porta abans que la Vet baixi de la placa) = 6"
   },
   "mapa": [
     "##################",
-    "#...g.D..p...Q...#",
+    "#....gD..p...Q...#",
     "#.....D..........#",
     "#.....D..........#",
     "#.....D..........#",
@@ -32,8 +32,8 @@
     "#.....D..........#",
     "#.....D..........#",
     "#.....D..........#",
-    "X#I...D........g.S",
-    "###^##############"
+    "X.#I..D........g.S",
+    "####^#############"
   ],
   "dues": true,
   "fusibles": [

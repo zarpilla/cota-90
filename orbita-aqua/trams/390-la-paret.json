@@ -23,21 +23,27 @@
   "frases": [
     "I si la paret fos el terra?"
   ],
-  "nota": "Una paret al mig que no se salta. Amb la gravetat cap a la dreta, tot cau cap a la paret i s'hi camina per damunt fins al forat de dalt: d'allà es cau fins a l'altra banda. La caixa és al prestatge: cap a la dreta cau fins a la paret, i s'ha d'empènyer paret amunt fins al forat, per on cau a l'altra banda i s'atura al sortint. Avall, cau al costat de la placa, i s'hi empeny.",
+  "pistes": [
+    "Aquesta palanca no tira amunt: tira de costat. La paret serà el terra.",
+    "La caixa també cau cap a la paret. Empeny-la paret amunt fins al forat de dalt.",
+    "A l'altra banda, la caixa s'atura al sortint. Gira la palanca d'allà: la caixa cau a terra.",
+    "Empeny-la fins a la boca del raig, ni un pas més, i passa-hi per sobre."
+  ],
+  "nota": "Una paret al mig que no se salta, i a l'altra banda un raig de terra a sostre. Amb la gravetat cap a la dreta, tot cau cap a la paret i s'hi camina per damunt fins al forat de dalt: d'allà es cau fins al sortint del sostre. La caixa és al prestatge: cap a la dreta cau fins a la paret, i s'ha d'empènyer paret amunt fins al forat, per on cau a l'altra banda i s'atura al sortint. Al sortint, la palanca, al costat de la caixa (no a sota: avall, la caixa cau). Avall, la caixa cau a terra i s'empeny fins a la boca del raig, que el tapa sencer, i no més enllà: el raig tornaria. Per damunt de la caixa, a la sortida.",
   "valoracio": {
-    "dificultat": 3,
-    "punts": "2 palanques + caixa + clau (caminar per la paret) + clau (la caixa, paret amunt fins al forat) = 5"
+    "dificultat": 4,
+    "punts": "2 palanques + caixa + clau (caminar per la paret) + clau (la caixa, paret amunt fins al forat) + trampa (si passa de la boca del raig, ja no es torna) = 6"
   },
   "mapa": [
     "######################",
-    "#...............#...D#",
-    "#..........#........D#",
-    "#..........#........D#",
-    "#.....b....#........D#",
-    "#.....#....#.......gD#",
-    "#..........#........D#",
-    "#..........#........D#",
-    "S..g.......#......p.DX",
-    "######################"
+    "#.............g.#....#",
+    "#..........#....#....#",
+    "#..........#....#....#",
+    "#.....b....#....#....#",
+    "#.....#....#.........#",
+    "#..........#.........#",
+    "#..........#.........#",
+    "S..g.......#.........X",
+    "##################^###"
   ]
 }

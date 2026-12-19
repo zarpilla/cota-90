@@ -29,6 +29,11 @@
   "frases": [
     "La placa és al sostre."
   ],
+  "pistes": [
+    "Les caixes també cauen amunt.",
+    "Abans de girar la palanca, posa la caixa just a sota de la placa.",
+    "Amb la porta oberta, passa pel sostre. A l'altra banda tens una palanca per tornar a terra."
+  ],
   "nota": "La caixa sota la placa i la gravetat amunt: la caixa hi cau. A l'altra banda de la porta, una altra palanca per tornar a terra.",
   "mapa": [
     "##################",

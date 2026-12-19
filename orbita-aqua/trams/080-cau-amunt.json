@@ -26,6 +26,11 @@
   "frases": [
     "Ja no torna. Però cap on cau, això sí que ho triem."
   ],
+  "pistes": [
+    "Al sostre també hi ha una paret. Et caldrà un graó.",
+    "Quan la plataforma ja no està enganxada, cau cap on mana la gravetat.",
+    "Trepitja la plataforma perquè es desprengui, torna a la palanca i gira-la: la tindràs al sostre, fent de graó."
+  ],
   "nota": "La plataforma que cau, en girar la gravetat, cau amunt i fa de graó.",
   "mapa": [
     "##################",

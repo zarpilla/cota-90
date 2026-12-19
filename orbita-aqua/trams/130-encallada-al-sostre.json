@@ -29,6 +29,11 @@
   "frases": [
     "Una placa al sostre, i una sota el voladís que la hi aguantaria."
   ],
+  "pistes": [
+    "Una caixa s'ha de quedar a dalt quan tot torni a caure.",
+    "Al sostre hi ha un racó amb un voladís a sota. El que hi entra ja no cau.",
+    "Amunt: empeny la caixa de l'esquerra fins al racó. Avall: empeny l'altra a la placa de terra."
+  ],
   "nota": "Al revés de l'anterior: una caixa al racó del sostre, on el voladís l'aguanta quan la gravetat torna avall, i l'altra a la placa de terra.",
   "mapa": [
     "##################",

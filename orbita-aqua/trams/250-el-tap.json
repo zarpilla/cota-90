@@ -29,6 +29,11 @@
   "frases": [
     "Tot el que cau, cau cap on mana la gravetat. També això."
   ],
+  "pistes": [
+    "Busca la placa: és amagada darrere d'una cosa que ja coneixes.",
+    "La plataforma tapa el pou del sostre. Si es desprèn amb la gravetat amunt, cau cap endins.",
+    "Gira la gravetat, passa per sobre de la plataforma i deixa-la enrere: cau a la placa."
+  ],
   "nota": "La plataforma tapa el pou del sostre. Si s'hi passa per sobre amb la gravetat amunt, en deixar-la cau amunt, a la placa. Es passa la porta pel sostre.",
   "mapa": [
     "###################",

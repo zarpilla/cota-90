@@ -4,16 +4,16 @@
   "musica": "nucli",
   "palanques": [
     [
-      "avall",
-      "dreta"
-    ],
-    [
       "dreta",
       "esquerra"
     ],
     [
       "esquerra",
       "avall"
+    ],
+    [
+      "avall",
+      "dreta"
     ]
   ],
   "finestres": [],

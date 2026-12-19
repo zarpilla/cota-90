@@ -23,6 +23,11 @@
   "frases": [
     "Hi ha un forat a la paret, just davant del raig."
   ],
+  "pistes": [
+    "Aquest raig talla l'escala per on has de passar.",
+    "Puja al replà: la caixa pot tapar el raig, però en girar la gravetat no s'ha de moure.",
+    "Empeny-la cap a l'esquerra fins al fons del forat. Allà no puja ni baixa. Torna a la palanca i cau amunt per on hi ha l'escala."
+  ],
   "nota": "Amunt per l'escala, i al replà la caixa fa d'escut: s'empeny fins a la butxaca, davant mateix del raig, on no cau ni amunt ni avall. La palanca és a sota del replà: girant-la, s'hi queda penjada, i ha de sortir a caure amunt per l'escala, que és on passa el raig si la caixa no és a la butxaca.",
   "valoracio": {
     "dificultat": 3,

@@ -23,6 +23,12 @@
   "frases": [
     "Un raig de punta a punta. No el toquis."
   ],
+  "pistes": [
+    "Al raig no s'hi pot passar, però una caixa el talla.",
+    "La caixa puja massa amunt. Mira la llosa petita que hi ha prop del raig.",
+    "Salta la caixa i empeny-la cap a l'esquerra, fins a sota de la llosa. Torna a la palanca: en pujar, s'hi quedarà, just al raig.",
+    "Quan caiguis amunt, fes-ho a la dreta de la caixa: allà el raig ja no hi arriba."
+  ],
   "nota": "El raig travessa la sala per sobre de la paret. La llosa fa de sostret, però la caixa és una casella massa a la dreta: si es gira la gravetat així, puja fins al sostre i el raig passa. S'ha de saltar per sobre de la caixa, empènyer-la cap a l'esquerra fins a sota la llosa (si s'empeny cap a la dreta, s'encalla a la paret) i tornar a la palanca. Amunt, la caixa tapa el raig d'allà endavant: s'ha de caure amunt a la dreta de la caixa, no abans.",
   "valoracio": {
     "dificultat": 2,

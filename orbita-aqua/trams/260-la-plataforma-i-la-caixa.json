@@ -23,6 +23,11 @@
   "frases": [
     "Una placa al sostre i una a terra. Una caixa i una plataforma."
   ],
+  "pistes": [
+    "Una cosa per a cada placa: la caixa i la plataforma.",
+    "La plataforma és just a sobre d'una placa. La caixa té un racó al sostre, a la dreta.",
+    "Amunt, empeny la caixa pel sostre fins al racó. Avall, trepitja la plataforma i surt-ne."
+  ],
   "nota": "La caixa, del racó del sostre al racó de la placa, pel sostre. La plataforma, en deixar-la, cau al clot de la placa de terra. Quan la gravetat torna avall, totes dues s'hi queden.",
   "mapa": [
     "##################",

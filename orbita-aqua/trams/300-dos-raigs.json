@@ -23,6 +23,11 @@
   "frases": [
     "Un raig puja de terra i l'altre baixa del sostre."
   ],
+  "pistes": [
+    "Dos raigs i dues caixes.",
+    "El raig de terra es tapa amb la gravetat avall. El del sostre, amb la gravetat amunt.",
+    "La primera caixa, a la boca del raig de terra, i passa-hi. La segona, a la placa, i gira la palanca: puja i tapa l'altre raig. Passa pel sostre i torna-la avall."
+  ],
   "nota": "Una caixa per a cada raig. La de terra tapa el raig de terra amb la gravetat avall; la del mig, el del sostre amb la gravetat amunt, i en tornar-la avall cau a la placa de la porta.",
   "valoracio": {
     "dificultat": 3,

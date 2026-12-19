@@ -23,7 +23,7 @@
   "frases": [
     "El tub surt just a sobre del raig."
   ],
-  "nota": "Un raig de terra a sostre tanca la sala. La boca de sortida del tub és al sostre, a la columna del raig: una caixa que hi surt, avall, cau a la boca del raig i el tapa, i s'hi passa per sobre. La caixa s'ha d'empènyer una casella, fins a sota la boca d'entrada; amunt (14,11) hi cau; avall (15,2). Qui cau pel tub surt al raig.",
+  "nota": "Un raig de terra a sostre tanca la sala. La boca de sortida del tub és al sostre, a la columna del raig: una caixa que hi surt, avall, cau a la boca del raig i el tapa, i s'hi passa per sobre. La caixa s'ha d'empènyer una casella, fins a sota la boca d'entrada; amunt (14,11) hi cau; avall (15,2). Per terra no s'hi pot empènyer: hi ha un esglaó (10,11). Qui cau pel tub surt al raig.",
   "valoracio": {
     "dificultat": 3,
     "punts": "2 palanques + caixa + tub + clau (la caixa, sota la boca) = 5"
@@ -40,7 +40,7 @@
     "#...............#",
     "#...............#",
     "#...............#",
-    "X............bg.S",
+    "X.........#..bg.S",
     "########^########"
   ]
 }

@@ -19,6 +19,11 @@
   "frases": [
     "El passadís és just per a una."
   ],
+  "pistes": [
+    "La caixa tapa el passadís, i tu no hi caps. Busca on ficar-la.",
+    "Hi ha un forat al sostre, a l'esquerra de la palanca.",
+    "Empeny la caixa fins a sota del forat, ni un pas més, i gira la palanca."
+  ],
   "nota": "La caixa tapa el passadís. S'ha d'empènyer fins a sota de la xemeneia i fer-la caure amunt; si va més enllà, tapa la sortida.",
   "mapa": [
     "##############",

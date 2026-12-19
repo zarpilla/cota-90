@@ -23,6 +23,11 @@
   "frases": [
     "Aquest raig té un fusible. I la porta, una caixa buida."
   ],
+  "pistes": [
+    "La Vet sap treure els fusibles. Aquest raig en té un.",
+    "La caixa buida de la porta és al sostre, i la paret que penja talla el camí. La Vet ha de pujar ja des de l'altra banda.",
+    "Amb el fusible a la mà, la Vet s'espera a terra, a l'esquerra de la paret. L'Iri gira la palanca de la dreta."
+  ],
   "nota": "La Vet treu el fusible de la caixa del raig: s'apaga. La caixa de la porta és al sostre, darrere d'una paret que penja: pel sostre no s'hi arriba. La Vet s'espera a terra, sota la caixa, i l'Iri gira la gravetat des de la palanca de la dreta. La Vet hi posa el fusible i la porta s'obre; l'Iri torna la gravetat avall des del sostre de la dreta, i fora.",
   "valoracio": {
     "dificultat": 3,

@@ -27,6 +27,11 @@
   "frases": [
     "La porta vol el fusible i la placa. Totes dues coses."
   ],
+  "pistes": [
+    "La porta vol dues coses alhora: el fusible a la caixa del sostre i pes a la placa de la paret.",
+    "Amunt, la Vet hi posa el fusible. Després, la gravetat cap a l'esquerra us porta a la placa i a la porta.",
+    "Una a la placa i l'altra dins de la porta, que així no es tanca. La de la placa baixa i passa fins a la palanca del racó."
+  ],
   "nota": "El fusible apaga el raig quan surt, i obre la porta quan entra a la caixa del sostre; però la porta també vol la placa, que és a la paret, a tocar. Amb la gravetat cap a l'esquerra, una a la placa; l'altra cau dins de la porta, a dalt, i l'aguanta; la de la placa passa per baix fins al racó de darrere la porta, on hi ha la palanca per tornar-la avall.",
   "valoracio": {
     "dificultat": 4,

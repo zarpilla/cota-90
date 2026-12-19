@@ -27,6 +27,11 @@
   "frases": [
     "Una placa al sostre i una a terra. I la caixa, que no vol quedar-s'hi."
   ],
+  "pistes": [
+    "La caixa se'n va de la placa quan gireu amunt. Alguna cosa l'hi ha d'aguantar.",
+    "La plataforma del carril de baix pot fer de tapa, i l'altra pot pujar fins a la placa del sostre.",
+    "Primer, cap a la dreta: la caixa va a la placa i la plataforma s'hi posa a sobre. Després, amunt, i pel sostre cap a l'esquerra."
+  ],
   "nota": "La porta vol les dues plaques. Amb la gravetat cap a la dreta, la caixa corre fins a la placa de terra i la plataforma del carril de dalt hi va al damunt; amb la gravetat amunt, la plataforma fa de tapa i la caixa no se'n mou, i la plataforma del carril dret puja fins a la placa del sostre. La porta s'obre: pel sostre, cap a l'esquerra.",
   "valoracio": {
     "dificultat": 5,

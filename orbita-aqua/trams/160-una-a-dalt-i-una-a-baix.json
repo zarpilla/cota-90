@@ -23,6 +23,11 @@
   "frases": [
     "Dues caixes: una ha de quedar a baix, i l'altra a dalt."
   ],
+  "pistes": [
+    "Cada placa té un racó que aguanta la caixa quan la gravetat canvia.",
+    "La caixa de l'esquerra, a la placa de terra, sota el voladís. L'altra ha d'entrar al racó del sostre per l'esquerra.",
+    "Deixa la segona caixa a terra, tocant al voladís per la dreta. Gira la gravetat i empeny-la pel sostre cap a la dreta, fins al racó."
+  ],
   "nota": "Una caixa sota el voladís de terra i l'altra al racó del sostre: cadascuna s'hi queda encallada quan la gravetat va cap a l'altra banda.",
   "mapa": [
     "###############",

@@ -23,6 +23,11 @@
   "frases": [
     "Aquesta plataforma només cau un cop. Que caigui on toca."
   ],
+  "pistes": [
+    "Dues plaques al sostre, una caixa i una plataforma.",
+    "Posa la caixa a sota de la placa de la dreta abans de pujar per l'escala.",
+    "Passa per la plataforma fins a la palanca de dalt i gira-la: la plataforma i la caixa cauen amunt, cadascuna a la seva placa."
+  ],
   "nota": "La caixa sota la primera placa del sostre; per l'escala, a la plataforma que cau, i girar la gravetat des de dalt: la plataforma cau amunt, a la segona placa. Es passa la porta pel sostre.",
   "davant": [
     {

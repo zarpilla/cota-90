@@ -23,6 +23,11 @@
   "frases": [
     "El raig és al sostre. Les barres, just a sota."
   ],
+  "pistes": [
+    "Dues plaques, una a cada banda de la porta.",
+    "La caixa, a la placa de la dreta, però la Vet és qui la pot aguantar allà. L'Iri passa a l'altra banda pel sostre.",
+    "Amunt, l'Iri s'agafa a les barres i passa per sota del raig. A l'esquerra, torna la gravetat avall i es posa a la placa; la Vet deixa la caixa a l'altra."
+  ],
   "nota": "Per terra, la porta; pel sostre, un raig. Amb la gravetat amunt, l'Iri puja al sortint del sostre, s'agafa a les barres i hi passa per sota del raig. A l'esquerra torna la gravetat avall i es posa a la placa. La porta té dues plaques: a la dreta, la Vet hi empeny la caixa (abans, o la caixa cau al sostre amb ella). La porta s'obre per a la Vet.",
   "valoracio": {
     "dificultat": 3,

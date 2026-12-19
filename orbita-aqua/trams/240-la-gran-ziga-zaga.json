@@ -45,6 +45,11 @@
   "frases": [
     "Cinc parets. La caixa ha de fer tot el camí."
   ],
+  "pistes": [
+    "Ja ho has fet abans. Ara és més llarg.",
+    "Les parets que pengen, per sota. Les de terra, per sobre. La caixa, sempre davant teu.",
+    "Abans de cada palanca, deixa la caixa tocant a la paret següent. I no t'aturis a la porta: la placa és una mica abans."
+  ],
   "nota": "Com «La ziga-zaga», però més llarg: per sota les parets del sostre i per sobre les de terra, girant la gravetat a cada pas, fins a la placa, que és lluny de la porta (si hi fos tocant, s'hi passaria sense caixa).",
   "davant": [
     {

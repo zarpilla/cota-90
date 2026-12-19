@@ -42,6 +42,11 @@
     "X.Dp.....##...b.g.S",
     "###################"
   ],
+  "pistes": [
+    "La paret no arriba al sostre.",
+    "Amb la gravetat amunt, la caixa també es pot empènyer pel sostre.",
+    "Empeny-la pel sostre fins a sobre de la placa, i gira la palanca de dalt: hi caurà."
+  ],
   "nota": "La caixa s'ha de dur a l'altra banda de la paret pel sostre: es gira la gravetat, s'empeny la caixa per dalt i, de l'altra banda, es torna a girar perquè caigui a la placa.",
   "valoracio": {
     "dificultat": 2,

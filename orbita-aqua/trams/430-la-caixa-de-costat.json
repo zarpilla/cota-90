@@ -27,6 +27,12 @@
   "frases": [
     "El raig no té fusible. Però la caixa li fa d'escut."
   ],
+  "pistes": [
+    "Aquest raig no té fusible. Cal una cosa que el tapi.",
+    "De la paret de la dreta en surt un sortint, just al camí del raig. La caixa hi hauria d'arribar de costat.",
+    "Amunt, empeny la caixa pel sostre fins a sobre del prestatge. Avall, hi cau.",
+    "Baixeu totes dues a terra i gireu la palanca: la caixa corre fins al sortint i vosaltres passeu per sota."
+  ],
   "nota": "El raig baixa del sostre. Amb la gravetat cap a la dreta, la caixa corre fins al sortint de la paret i el tapa, però només si va a l'altura del sortint: s'ha de pujar al sostre, empènyer-la per sobre del prestatge i deixar-la-hi caure. Elles han de ser a terra, sota el prestatge: cauen a la dreta per sota de la caixa.",
   "valoracio": {
     "dificultat": 4,
