@@ -3,13 +3,15 @@
  * saber que té solució i que no hi ha dreceres: sense cap de les peces de `sense_solucio_si_falta`, la sala NO n'ha de tenir.
  *   npm run comprova                totes
  *   npm run comprova -- 16 17       només aquestes (pel número del fitxer)
- * Les sales es reparteixen entre els processadors, i les que no han canviat (ni les regles) no es tornen a jugar: els
+ *   npm run comprova -- --rapid     només torna a jugar les solucions desades (segons). NO mira si hi ha dreceres: abans de publicar, la sencera
+ * Cada cerca (la solució, i una per cada peça imprescindible) va a part, amb la prioritat més baixa, i se'n fan més o menys
+ * alhora segons el que l'ordinador tingui lliure (vegeu `hiCap`). Les sales les que no han canviat (ni les regles) no es tornen a jugar: els
  * resultats són a eines/solucions.json, que també és el que fa servir ?demo.
  */
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { cpus } from 'node:os';
+import { cpus, freemem, loadavg } from 'node:os';
 import { buildSync } from 'esbuild';
 import { davantTapa, lloc, mira, senyals } from '../src/camera.ts';
 import { Mon, NOTES, type Sala } from '../src/sim.ts';
@@ -18,24 +20,62 @@ const arrel = new URL('../', import.meta.url).pathname, dir = arrel + 'sales/', 
 interface Fet { clau: string; be: boolean; text: string; entrades: number[][] }
 const abans: Record<string, Fet> = existsSync(desat) ? JSON.parse(readFileSync(desat, 'utf8')) : {};
 const regles = ['src/sim.ts', 'src/cerca.ts', 'dades/materials.json'].map((f) => readFileSync(arrel + f, 'utf8')).join('');
-const tria = process.argv.slice(2), fitxers = readdirSync(dir).sort(), ara: Record<string, Fet> = {};
+const rapid = process.argv.includes('--rapid'), tria = process.argv.slice(2).filter((a) => !a.startsWith('--')), fitxers = readdirSync(dir).sort(), ara: Record<string, Fet> = {}, claus: Record<string, string> = {};
 mkdirSync(cau, { recursive: true });
 // (compilat i no interpretat: va dues vegades més de pressa)
 buildSync({ entryPoints: [arrel + 'eines/juga.ts'], bundle: true, platform: 'node', format: 'esm', outfile: cau + 'juga.mjs' });
 const cua = fitxers.filter((f) => {
   const s = JSON.parse(readFileSync(dir + f, 'utf8')) as Sala, { mapa, peces, basses, qui, juntes, sense_caigudes, sense_solucio_si_falta } = s;
   const clau = createHash('sha1').update(regles + JSON.stringify([mapa, peces, basses, qui, sense_caigudes, sense_solucio_si_falta, ...(juntes ? ['juntes'] : [])])).digest('hex');
+  claus[f] = clau;
   if (!s.vida?.length) { console.log(`✗ ${f}: no hi ha res que es mogui (camp «vida»)`); process.exitCode = 1; }
   ara[f] = abans[f]?.clau === clau ? abans[f] : { clau, be: false, text: 'no comprovada', entrades: [] };
+  if (rapid) return !tria.length || tria.some((t) => f.startsWith(t));
   return ara[f].clau !== abans[f]?.clau && (!tria.length || tria.some((t) => f.startsWith(t)));
 });
-console.log(`${cua.length} per jugar, ${fitxers.length - cua.length} que no han canviat`);
 const desa = () => writeFileSync(desat, JSON.stringify(Object.fromEntries(fitxers.filter((f) => ara[f].text !== 'no comprovada').map((f) => [f, ara[f]]))));
-await Promise.all([...Array(Math.max(1, Math.min(cpus().length - 2, 8)))].map(async () => {
-  for (let f = cua.shift(); f; f = cua.shift()) {
-    const g = f, t = Date.now(), r = await new Promise<string>((ok, no) => execFile('node', [cau + 'juga.mjs', dir + g], { maxBuffer: 1e8 }, (e, out, err) => (e ? no(new Error(err)) : ok(out))));
-    Object.assign(ara[g], JSON.parse(r)); console.log(`${ara[g].text}   [${((Date.now() - t) / 1000).toFixed(0)} s]`); desa();
-  }
+
+/** Es pot començar una altra cerca? Com a molt vuit, i sempre deixant dos processadors i 3 GB lliures, comptant el que hi fan els altres
+ *  programes. Si l'ordinador és ple, en queda una de sola (amb la prioritat més baixa, no destorba). */
+const MEM = 3 * 2 ** 30, lliures = cpus().length - 2; let corren = 0;
+const hiCap = () => corren === 0 || (corren < Math.min(8, lliures - Math.max(0, loadavg()[0] - corren)) && freemem() > MEM);
+type Cerca = { be: boolean; text: string; entrades: number[][] };
+const juga = (f: string, lletra: string) => new Promise<Cerca>((ok, no) => execFile('node', [cau + 'juga.mjs', dir + f, lletra], { maxBuffer: 1e8 }, (e, out, err) => (e ? no(new Error(err || e.message)) : ok(JSON.parse(out)))));
+/** Fa totes les cerques, tantes alhora com hi càpiguen. */
+async function totes(feines: (() => Promise<void>)[]): Promise<void> {
+  const fent: Promise<void>[] = [];
+  for (const f of feines) { while (!hiCap()) await new Promise((r) => setTimeout(r, 500)); corren++; fent.push(f().finally(() => { corren--; })); }
+  await Promise.all(fent);
+}
+
+if (rapid) {
+  const t = Date.now(), fallen = cua.filter((f) => {
+    const m = new Mon(JSON.parse(readFileSync(dir + f, 'utf8'))), e = abans[f]?.entrades ?? [];
+    for (const g of e) m.pas({ dir: g[0] as -1 | 0 | 1, salta: !!g[1], usa: !!g[2], canvia: !!g[3], ajup: !!g[4] });
+    return !m.e.fet;
+  });
+  console.log(`${cua.length - fallen.length} de ${cua.length} solucions desades encara van bé [${((Date.now() - t) / 1000).toFixed(1)} s]`);
+  for (const f of fitxers) if (abans[f]) ara[f] = abans[f];      // (la clau vella: la comprovació sencera les tornarà a mirar)
+  await totes(fallen.map((f) => async () => {
+    const r = await juga(f, ''); console.log(`${f}: la d'abans ja no va. ${r.text}`);
+    if (r.be) { ara[f] = { ...r, clau: 'rapid' }; desa(); } else process.exitCode = 1;
+  }));
+  const pendents = cua.filter((f) => ara[f].clau !== claus[f]).length;
+  console.log(pendents ? `Falta mirar les dreceres de ${pendents} sales amb les regles d'ara: npm run comprova` : '✓ I les dreceres ja estaven mirades amb aquestes regles');
+  process.exit();
+}
+
+// Primer les que l'última vegada van mirar més estats: si no, al final s'espera una de llarga sense fer res més
+const estats = (f: string) => [...(abans[f]?.text ?? '').matchAll(/\((\d+)(?: estats)?\)/g)].reduce((n, q) => n + Number(q[1]), 0);
+cua.sort((a, b) => estats(b) - estats(a));
+console.log(`${cua.length} per jugar, ${fitxers.length - cua.length} que no han canviat`);
+await totes(cua.flatMap((f) => {
+  const lletres = ['', ...(JSON.parse(readFileSync(dir + f, 'utf8')) as Sala).sense_solucio_si_falta], fetes: Cerca[] = []; let falten = lletres.length, t = 0;
+  return lletres.map((l, i) => async () => {
+    t ||= Date.now(); fetes[i] = await juga(f, l); if (--falten) return;
+    Object.assign(ara[f], { be: fetes.every((q) => q.be), text: fetes.map((q) => q.text).join('\n'), entrades: fetes[0].entrades });
+    console.log(`${ara[f].text}   [${((Date.now() - t) / 1000).toFixed(0)} s]`); desa();
+  });
 }));
 // Les notes de totes les sales, una al costat de l'altra: es veu si un capítol puja a poc a poc i quines sales són més fluixes.
 // (* encara només és una estimació). Els passos i els segons són els de la solució més curta.

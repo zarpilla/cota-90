@@ -16,6 +16,7 @@ només toca `orbita-aqua/` no la torna a publicar.
 npm install
 npm run dev          # http://localhost:5195  (la portada; ?sala=1-03 obre una sala; ?demo el joc es juga sol; ?escenes, la llista de les obertures i els finals de capítol, i ?escenes=4-final, només aquella (?escenes=1-2 … 7-8, les noves); ?ambient=alba la vesteix diferent)
 npm run comprova     # juga les sales que han canviat provant-ho tot: tenen solució? hi ha dreceres? (-- 1-09: només aquesta)
+npm run comprova -- --rapid   # en segons: torna a jugar les solucions desades. No mira les dreceres: abans de publicar, la sencera
 npm run build
 python3 eines/sons.py; python3 eines/musica.py     # tornen a fer els sons i la música (cal numpy i ffmpeg)
 ```
