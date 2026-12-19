@@ -20,6 +20,7 @@ export interface Gest {
   rumb: number | null;                                              // si creua una porta, cap on va (0, cap a qui juga; π, cap al fons)
   duta?: number;                                                    // quant l'ha moguda de costat el que trepitja: això no ho ha caminat
   neda?: number;                                                    // a l'aigua: 0, s'hi aguanta dreta; 1, avança estirada (el cos sencer, el tomba qui ho dibuixa)
+  sostre?: boolean;                                                 // té el sostre arran del cap: cap gest amb els braços enlaire
   espera: boolean;                                                  // és la que s'espera: fa gestos més sovint
   penja?: number;                                                   // penjada d'una barra: a quina alçada la té, des dels peus
   escala?: number;                                                  // pujant una escala de mà: on té els peus, en esglaons (un cada quart de casella; un enter, arran d'un). Ho fa servir l'Orbital Aqua
@@ -66,6 +67,8 @@ const GESTOS: Record<string, Record<string, Gestet>> = {
     creua: { dura: 9.5, fa: (s) => ({ E: CREUA_D, D: CREUA_E, cap: [-0.08 + sin(s * 0.7) * 0.12, 0.15 + sin(s * 0.5) * 0.5, -0.08], tronc: [0.06, 0] }) },
   },
 };
+/** Els gestos que passen per sobre del cap. */
+const AMUNT = new Set(['estira', 'clau', 'guaita', 'clatell']);
 GESTOS.juana = { ulleres: GESTOS.vet.ulleres, clatell: GESTOS.vet.clatell, coll: GESTOS.iri.coll, creua: GESTOS.iri.creua, guaita: GESTOS.iri.guaita };
 function cos2(s: number): number { return Math.cos(s * 2.4) * 0.35; }
 type Os = { os: THREE.Bone; repos: THREE.Quaternion; pare: THREE.Quaternion; inv: THREE.Quaternion };
@@ -365,11 +368,11 @@ export class Persona {
       this.gestT += dt;
       if (this.gestT > this.dura) {
         const seia = this.gest === SEU; this.gest = null; this.proxim = this.quieta + (seia ? 0.5 + Math.random() : 2.5 + Math.random() * 4);
-        if (seia) { this.despres = Math.random() < 0.65 ? 'estira' : 'coll'; this.seura = this.quieta + 28 + Math.random() * 30; }      // dreta una bona estona
+        if (seia) { this.despres = Math.random() < 0.65 && !g.sostre ? 'estira' : 'coll'; this.seura = this.quieta + 28 + Math.random() * 30; }      // dreta una bona estona
       }
     } else if (this.quieta > this.seura) { if (altra?.nom === 'seu' && altra.t < 4) this.seura = this.quieta + 3 + Math.random() * 4; else this.comenca('seu'); }
     else if (this.quieta > this.proxim) {
-      const noms = Object.keys(GESTOS[this.qui]).filter((n) => n !== this.gestNom && n !== altra?.nom);
+      const noms = Object.keys(GESTOS[this.qui]).filter((n) => n !== this.gestNom && n !== altra?.nom && !(g.sostre && AMUNT.has(n)));
       this.comenca(noms.includes(this.despres) ? this.despres : noms[Math.floor(Math.random() * noms.length)]); this.despres = '';
     }
     if (this.gest) Persona.fent.set(this.qui, { nom: this.gestNom, t: this.gestT }); else Persona.fent.delete(this.qui);
