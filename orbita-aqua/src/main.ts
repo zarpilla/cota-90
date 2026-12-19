@@ -85,7 +85,7 @@ function passa(): void {
 /** L'escena del final (src/aixeta.ts): mentre dura, qualsevol tecla o toc la salta. En acabar, tota l'estació i els crèdits. */
 const enEscena = (): boolean => acabat && !!vista.aixeta && vista.aixeta.t >= 0 && $('fi').hidden;
 function acabaEscena(): void { vista.mapa = true; acaba(); }
-vista.sona = (q) => { if (q === 'gota') so.toca('xap', 0.6, 10, 0.7); else so.toca('xap', 0.22, 10, 0.9 + Math.random() * 0.3); };
+vista.sona = (q) => { if (q === 'reixa') so.toca('reixa', 0.5); else if (q === 'gota') so.toca('xap', 0.6, 10, 0.7); else so.toca('xap', 0.22, 10, 0.9 + Math.random() * 0.3); };
 /** El que fa qui juga. Si l'altra va sola cap a la porta, la de la porta l'espera; una tecla que no hi vagi ho atura. */
 function entrada(): Entrada {
   const d = direccio(), [cx, cy] = m.trams[m.e.t].cap, ve = sola && !salta && !usa && !canvia && d.dx * cx + d.dy * cy >= 0 && !(d.dx * cy) && !(d.dy * cx) ? m.vaSola() : null; sola = !!ve; return ve ?? { ...d, salta, usa, canvia };

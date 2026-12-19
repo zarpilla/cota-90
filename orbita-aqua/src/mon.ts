@@ -145,7 +145,7 @@ export class Mon {
     return g === 0 ? [q.x0, q.x1, q.y0, q.y0 + q.gruix] : g === 2 ? [q.x0, q.x1, q.y1 - q.gruix, q.y1] : g === 1 ? [q.x1 - w, q.x1, q.y0, q.y1] : g === 3 ? [q.x0, q.x0 + w, q.y0, q.y1] : ara ?? [q.x0, q.x1, q.y0, q.y0 + q.gruix];
   }
   /** La placa d'un tram té alguna cosa a sobre? (totes) */
-  private premuda(i: number): boolean {
+  premuda(i: number): boolean {
     const T = this.trams[i], fs = this.endolls.map((q, k) => [q, k] as const).filter(([q]) => q.t === i && q.obre), pl = T.plaques.length ? T.plaques.every(([x, y]) => this.trepitjada(x, y)) : null, fu = fs.length ? fs.some(([, k]) => this.e.fusibles[k]) : null;
     return (pl ?? true) && (fu ?? true) && (pl !== null || fu !== null);
   }

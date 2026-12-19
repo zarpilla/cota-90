@@ -14,7 +14,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Davant, Persona, tactil, animaActivador, animaMarca, encenMarca, fesActivador, fesMarca, moviment, type Activador, type Gest, type Marca, type Silueta } from '@resclosa/comu.ts';
-import { AVALL, COSTAT, MANS, Mon, RY, es_emissor, type Fet, type G, type Jo, type Manera, type Palanca, type Qui } from './mon.ts';
+import { AVALL, COSTAT, MANS, Mon, RX, RY, es_emissor, type Fet, type G, type Jo, type Manera, type Palanca, type Qui } from './mon.ts';
 import { Aixeta } from './aixeta.ts';
 import type { Pla } from './estacio/pla.ts';
 import { T as TX } from './text.ts';
@@ -77,7 +77,7 @@ export class Vista {
   private ull = { x: 0, y: 0, alt: 10, ix: -0.16, iy: 0.16 }; private cel = new THREE.Group();
   private u = { uU: { value: new THREE.Vector2(0, 1) }, uRect: { value: new THREE.Vector4() }, uK: { value: 1 }, t: { value: 0 } };
   private pal: (Activador & { i: number; p: Palanca; /** Encesa: les de les altres sales són apagades. */ act: number; marques: THREE.Object3D[] })[] = []; private llums: { o: THREE.Group; i: number; a: number; v: number; x: number; y: number }[] = []; private focus: THREE.PointLight[] = []; private sol!: THREE.DirectionalLight;
-  private fragils = new Map<number, THREE.Object3D>(); private blocs = new Map<number, THREE.Object3D>(); private portes: { o: THREE.Object3D; i: number; r?: [number, number] }[] = []; private plaques: { m: Std; i: number; tapa: THREE.Object3D | null; x: number; y: number; fil: Std; halos: THREE.Sprite[]; pols: THREE.Sprite[]; xa: number; xb: number; k: number }[] = []; private aigues: { i: number; peces: THREE.Mesh[]; u: { t: { value: number }; r: { value: THREE.Vector4 }; ll: { value: THREE.Vector4 }; mou: { value: number } } }[] = [];
+  private fragils = new Map<number, THREE.Object3D>(); private blocs = new Map<number, THREE.Object3D>(); private portes: { o: THREE.Object3D; i: number; r?: [number, number]; /** Ja ha topat, a sobre del cap de qui hi ha a sota. */ topa?: boolean }[] = []; private plaques: { m: Std; i: number; tapa: THREE.Object3D | null; x: number; y: number; fil: Std; halos: THREE.Sprite[]; pols: THREE.Sprite[]; xa: number; xb: number; k: number }[] = []; private aigues: { i: number; peces: THREE.Mesh[]; u: { t: { value: number }; r: { value: THREE.Vector4 }; ll: { value: THREE.Vector4 }; mou: { value: number } } }[] = [];
   private etiquetes: { o: THREE.Mesh; i: number }[] = []; private cami!: THREE.InstancedMesh; private gotes!: Gotes; private pols!: Gotes; private espurnes!: Gotes; private davant = new Davant(); private davants: THREE.MeshBasicMaterial[] = []; private bufs: { o: THREE.Sprite; vx: number; vy: number; k: number; dura: number; mida: number; op: number }[] = []; private motes!: THREE.Points; private motesTram = -1;
   private mats!: Record<'ferro' | 'caixa' | 'fragil' | 'viu' | 'ferroC' | 'porta' | 'llumP', Std>;
   private ascs: { i: number; o: THREE.Group; cables: THREE.Mesh[]; dalt: number; hor: number }[] = []; private portesT: { o: THREE.Object3D; l: THREE.Mesh; i: number; x: number; y: number; vert: boolean; k: number }[] = []; private fantasma: THREE.Object3D[] = []; private caixaN: () => THREE.Group = () => new THREE.Group(); private fragilN: () => THREE.Group = () => new THREE.Group(); private plataformaN: (eix: 0 | 1) => THREE.Group = () => new THREE.Group();
@@ -389,7 +389,7 @@ export class Vista {
     const TF = m.trams.find((T) => T.roda); if (TF) { this.aixeta = new Aixeta(TF, { ferro: this.mats.ferroC, acer: llis('#6f7b85', 0.42, 0.85), bronze: new THREE.MeshStandardMaterial({ color: '#c9913f', normalMap: ferro.normalMap, normalScale: new THREE.Vector2(0.5, 0.5), roughness: 0.38, metalness: 0.75, emissive: '#5a2c08', emissiveIntensity: 0.35 }), fosc, groc, panell, blanc: llis('#cfd3d2', 0.55, 0.25), caixa: caixaA, brilla, llum }, { vet: persona.grup, iri: iri.grup }); E.add(this.aixeta.grup); }
     await this.renderer.compileAsync(E, this.cam);      // (tots els materials, ara: si no, es compilen el primer cop que es veuen i el joc fa una estrebada)
   }
-  /** La sala de fora: la mànega, la roda i l'escena del final. */ aixeta: Aixeta | null = null; /** Una gota s'ha desprès, o la nau n'ha begut una. */ sona: (que: 'gota' | 'xarrup') => void = () => {}; private foraK = 0;
+  /** La sala de fora: la mànega, la roda i l'escena del final. */ aixeta: Aixeta | null = null; /** Una gota s'ha desprès, la nau n'ha begut una, o una porta ha topat a sobre d'algú. */ sona: (que: 'gota' | 'xarrup' | 'reixa') => void = () => {}; private foraK = 0;
   private endollsV: { k: number; fu: THREE.Group; led: Std }[] = [];
   /** La claror d'on toquen els raigs. Sempre són les mateixes dues (cap sala no té més raigs): si el nombre de llums canvia, Three.js torna a compilar tots els materials i el joc es penja un o dos segons. */ private llumsR: THREE.PointLight[] = [];
   private raigG = new THREE.CylinderGeometry(1, 1, 1, 8); private raigsV: { i: number; k: number; nuclis: THREE.Mesh[]; halos: THREE.Mesh[]; punta: THREE.Sprite; lents: Std[] }[] = [];
@@ -465,6 +465,12 @@ export class Vista {
     const v = this.rastreL; this.rastreL += min(meta - v, max(3.4, (meta - v) * 5) * dt); let k = r.findIndex((p) => p.l >= this.rastreL); if (k < 0) k = r.length - 1; const b = r[k], a = r[max(0, k - 1)], f = b.l > a.l ? (this.rastreL - a.l) / (b.l - a.l) : 1; if (k > 2) r.splice(0, k - 2);
     return { ...b.q, qui: al.qui, g: b.g, fus: al.fus, amb: false, empeny: false, x: a.q.x + (b.q.x - a.q.x) * f, y: a.q.y + (b.q.y - a.q.y) * f, vn: b.q.manera === 'aire' ? b.q.vn : 0 };
   }
+  /** Una porta que s'hauria de tancar i no pot, perquè hi ha algú a sota: fins on baixa, una mica per sobre del cap (com a la 90). `k`, quina part en queda oberta; `n`, quantes caselles fa. */
+  private finsOn(i: number): { k: number; n: number } | null {
+    const ps = this.m.trams[i].portes, eix = ps.length > 1 && ps.every((p) => p[1] === ps[0][1]) ? 0 : 1, c = ps.map((p) => p[eix]), baix = min(...c), n = max(...c) + 1 - baix; let cap = -Infinity;
+    for (const q of this.m.cossos()) if (ps.some(([x, y]) => abs(q.x - x - 0.5) < 0.75 && abs(q.y - y - 0.5) < 1)) cap = max(cap, (eix ? q.y : q.x) + ((this.m.gDe(q) % 2 === 0) === !!eix ? RY : RX));
+    return cap === -Infinity ? null : { k: max(0, min(1, (cap + 0.15 - baix) / n)), n };
+  }
   private gest(j: Jo): Gest {
     const e = j.enf, s0 = this.cossos[j.qui].s; const fet = e ? abs((j.x - e.de[0]) * COSTAT[max(0, this.m.g)][0] + (j.y - e.de[1]) * COSTAT[max(0, this.m.g)][1]) : 0, pujat = e ? abs((j.x - e.de[0]) * AVALL[max(0, this.m.g)][0] + (j.y - e.de[1]) * AVALL[max(0, this.m.g)][1]) : 0;
     const esc = j.manera === 'escala', tc = this.toc?.qui === j.qui ? this.toc : null, ma = tc && tc.t < MA_FINS ? tc : null;
@@ -518,7 +524,10 @@ export class Vista {
     for (const p of this.plaques) { const on = m.oberta(p.i), pes = m.trepitjada(p.x, p.y); p.m.emissive.set(on ? '#5dffa0' : pes ? '#ffd25a' : '#ff8a3c'); if (p.tapa) p.tapa.position.y += ((pes ? -0.475 : -0.44) - p.tapa.position.y) * pas(14);
       p.k += ((pes || on ? 1 : 0) - p.k) * pas(pes || on ? 10 : 4); const viu = p.k * (0.9 + sin(t * 23 + p.x) * 0.06 + sin(t * 7.3) * 0.04);      // (com a la 90: amb pes, el cable s'encén i tremola una mica)
       p.fil.emissiveIntensity = 0.08 + viu * 1.6; p.halos.forEach((h, n) => { h.material.opacity = viu * (0.32 + sin(t * 5 - n * 0.9) * 0.08); });
-      p.pols.forEach((h, n) => { const f = (t * 0.9 + n / 3) % 1; h.position.x = p.xa + (p.xb - p.xa) * f; h.material.opacity = (pes ? p.k : 0) * sin(f * PI) * 0.9; }); } for (const p of this.portes) { const k = (p.o.userData.k = (p.o.userData.k ?? 0) + (((p.r ? m.resclosa(p.i, ...p.r) : m.oberta(p.i)) ? 1 : 0) - (p.o.userData.k ?? 0)) * pas(8)); for (const c of p.o.children) c.position.y = c.userData.y + k * c.userData.d; }
+      p.pols.forEach((h, n) => { const f = (t * 0.9 + n / 3) % 1; h.position.x = p.xa + (p.xb - p.xa) * f; h.material.opacity = (pes ? p.k : 0) * sin(f * PI) * 0.9; }); } for (const p of this.portes) { const d = p.o.userData as { k?: number }, ob = p.r ? m.resclosa(p.i, ...p.r) : m.oberta(p.i), fins = ob && !p.r && p.i === e.t && !m.premuda(p.i) ? this.finsOn(p.i) : null; let k = d.k ?? 0;
+      if (fins !== null && k > fins.k) { k = max(fins.k, k - (5 * dt) / fins.n); if (k === fins.k && !p.topa) { p.topa = true; this.sona('reixa'); this.tremola = max(this.tremola, 0.12); } }      // (baixa de cop i hi topa, com a la 90)
+      else { k += ((fins ? fins.k : ob ? 1 : 0) - k) * pas(8); if (!fins) p.topa = false; }
+      d.k = k; for (const c of p.o.children) c.position.y = c.userData.y + k * c.userData.d; }
     // ascensors i portes
     for (const a of this.ascs) { const y = e.asc[a.i].y; if (a.hor) { a.o.position.x = y + a.hor / 2; continue; } a.o.position.y = y; for (const c of a.cables) { const l = max(0.1, a.dalt - y); c.scale.y = l; c.position.y = l / 2; } }
     // (la que acaben de passar no es tanca fins que l'altra, que hi entra darrere, també és a l'altra banda)
