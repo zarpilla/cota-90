@@ -220,6 +220,11 @@ export class Mon {
     }
   }
   private espera = 0;
+  /** Les que són a la porta del tram i no en surten perquè han d'esperar l'altra. */
+  esperantSe(): Jo[] {
+    const { jo: j, altra: al, t } = this.e, T = this.trams[t], [cx, cy] = T.cap, r: Jo[] = []; if (this.espera) r.push(j);
+    if (al && !al.amb && Math.abs((al.x - T.sortida[0] - 0.5) * cx + (al.y - T.sortida[1] - 0.5) * cy + 0.02) < 0.01 && Math.abs((al.x - T.sortida[0] - 0.5) * cy) + Math.abs((al.y - T.sortida[1] - 0.5) * cx) < 0.6) r.push(al); return r;
+  }
   /** L'altra (la que no es mou) no surt mai sola per la porta del tram: si la gravetat la hi porta, s'hi queda a tocar. */
   private reten(q: Jo): void {
     const T = this.trams[this.e.t], [cx, cy] = T.cap, [sx, sy] = T.sortida, al = (q.x - sx - 0.5) * cx + (q.y - sy - 0.5) * cy, de = Math.abs((q.x - sx - 0.5) * cy) + Math.abs((q.y - sy - 0.5) * cx);
