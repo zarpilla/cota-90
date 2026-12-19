@@ -29,6 +29,7 @@ R = Resclosa 90 (`src/`), O = Orbital Aqua (`orbita-aqua/src/`). Llista feta el 
 - El botó de pistes (💡), amb les pistes de cada sala (`pistes` al JSON). A O, el camp ja hi és (`pistes` del tram, traduïble a textos/en/trams.json), però **encara no hi ha cap pista escrita**: sense pistes, el botó no es veu.
 - Els comodins (`comodi.ts`, `#mostrada` a `comu.css`), des del 2026-12-19: un per començar i un cada deu sales; després de l'última pista, el joc fa la sala sol. Cada joc juga la solució a la seva manera: R té les tecles desades (`eines/solucions.json`); O té accions, i `demostra.ts` les passa a tecles i comprova que encara guanyen.
 - Accessibilitat a O: `aria-live` a `#frase`, `role="status"` a `#avis` i `data-nom` a les sales. O també té una icona pròpia.
+- Quan una ja és a la sortida i a l'altra només li cal caminar pel mateix pla, hi va sola (`vaSola` i `potAnarSola`, a `sim.ts` i a `mon.ts`), a R des del 2026-12-19. Cada joc ho prova amb les seves regles; qualsevol tecla ho atura.
 
 ## Per fer
 

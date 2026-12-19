@@ -95,7 +95,7 @@ export interface Sala {
   valoracio?: Valoracio;
   sense_solucio_si_falta: string[];   // peces imprescindibles: ho comprova eines/comprova.ts
 }
-export interface Entrada { dir: -1 | 0 | 1; salta: boolean; usa: boolean; canvia?: boolean; ajup?: boolean }
+export interface Entrada { dir: -1 | 0 | 1; salta: boolean; usa: boolean; canvia?: boolean; ajup?: boolean; /** Cap on va l'altra tota sola (`vaSola`). */ altra?: -1 | 0 | 1 }
 export interface Bloc { material: Material; x: number; y: number; vx: number; vy: number; desti: number | null }
 /** Enfilar-se a una vora: d'on surt, on va (si és un bloc, respecte del bloc) i quina part n'ha fet. */
 export interface Puja { x0: number; y0: number; x1: number; y1: number; bloc: number; k: number; temps: number; xm?: number; ajuda?: boolean }   // xm: on és la que li fa d'escala; primer hi posa el peu; ajuda: l'altra l'ajuda (i en acabar s'aixeca)
@@ -661,7 +661,8 @@ export class Mon {
     for (const f of this.fixes) { const p = this.sala.peces[f.lletra]; if ((p.tipus === 'motor' || p.tipus === 'fusible') && p.buida && this.activa(f, corrent, raigs)) this.obreComporta(p.buida); }
     // 4 · Cadascuna
     this.mouCos(t, raigs);
-    if (e.altra && !this.reposa(e.altra, raigs)) { this.canvia(); this.mouCos({ dir: 0, salta: false, usa: false }, raigs); this.canvia(); }
+    const va = t.altra ?? 0; if (va && e.altra) { e.altra.ajupida = false; if (e.altra.aguanta) { e.altra.aguanta = false; this.succeeix('volant'); } }
+    if (e.altra && (va || !this.reposa(e.altra, raigs))) { this.canvia(); this.mouCos({ dir: va, salta: false, usa: false }, raigs); this.canvia(); }
     if (e.juana && (e.juana.meta !== null || !this.reposa(e.juana, raigs))) { const dir = this.camiJuana(e.juana); this.canvia(e.juana); this.mouCos({ dir, salta: false, usa: false }, raigs); this.canvia(e.juana); }
     if (this.carros.length) this.copien();
     e.fet = !e.mal && this.cossos().every((o) => this.aLaSortida(o));
@@ -697,6 +698,27 @@ export class Mon {
     return raigs.some((r) => r.mena === 'camera' && r.trams.some((s) => Math.min(s.x0, s.x1) < x1 && Math.max(s.x0, s.x1) > x0 && Math.min(s.y0, s.y1) < y1 && Math.max(s.y0, s.y1) > y0));
   }
   aLaSortida(o: Cos): boolean { return o.terra && (!this.gabies.includes(o.sobre) || this.carrosQuiets()) && this.sortides.some(([x, y]) => Math.abs(o.x - x - 0.5) < 0.3 && Math.abs(o.y - this.mon(y, 1)) < 0.1); }
+
+  /** L'altra va sola cap a la sortida, on ja l'esperen: cap on ha de caminar en aquest pas, o null si no pot (no és al mateix pla, o ja hi és). */
+  vaSola(): -1 | 0 | 1 | null {
+    const e = this.e, o = e.altra; if (!o || !o.terra || o.puja || o.penja || e.mal || e.fet || !this.aLaSortida(e)) return null;
+    const ds = this.sortides.filter(([, y]) => Math.abs(o.y - this.mon(y, 1)) < 0.1).map(([x]) => x + 0.5 - o.x).sort((a, b) => Math.abs(a) - Math.abs(b)); if (!ds.length) return null;
+    return Math.abs(ds[0]) < 0.1 ? 0 : (Math.sign(ds[0]) as -1 | 1);
+  }
+  /** Hi arribaria i s'acabaria la sala, sortint de com està tot ara? Ho prova amb les regles de debò, sense deixar-ne rastre: caminant recte, sense empènyer res ni moure cap carro. */
+  potAnarSola(): boolean {
+    if (!this.vaSola()) return false;
+    const abans = this.e, sona = this.succeeix; let be = false, toca = false, parada = 0;
+    this.e = this.copia(); this.succeeix = (s) => { if (s === 'empeny' || s === 'copia' || s === 'topa') toca = true; };
+    for (let k = 0; k < 900 && parada < 20; k++) {
+      const altra = this.vaSola(); if (altra === null) break;
+      const { x } = this.e.altra!; this.pas({ dir: 0, salta: false, usa: false, altra });
+      if (this.e.fet) { be = !toca; break; }
+      if (toca || this.e.mal) break;
+      parada = Math.abs(this.e.altra!.x - x) > 0.005 || (this.e.juana && this.e.juana.meta !== null && this.aLaSortida(this.e.altra!)) ? 0 : parada + 1;      // (si ja hi és i la Juana encara ve, s'espera)
+    }
+    this.e = abans; this.succeeix = sona; return be;
+  }
 
   /** La vora on es pot agafar, cap aquí i no més amunt que això: on posarà els peus, i de quin bloc és (o -1). */
   private vora(dir: number, abast: number): { x: number; y: number; bloc: number } | null {

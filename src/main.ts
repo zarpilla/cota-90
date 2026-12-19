@@ -114,7 +114,7 @@ async function obre(n: number, torna = false): Promise<void> {
   const amb = params.get('ambient') ?? sales[n].ambient;
   canviant = true; await vista.vesteix(amb, !!sales[n].casa); canviant = false;
   num = n; mon = new Mon(sales[n]); passat = []; darrera = ''; passos = 0; mal = 0; tornant = false; pista = -1; espera = true; salta = ajup = 0; usa = canvia = false;      // (una tecla que ja estava premuda no compta fins que es deixa anar)
-  quieta = 0; trobades = false; ensenyar = sales[n].ensenya ? 0 : -1;
+  quieta = 0; anantHi = false; aPorta = 0; trobades = false; ensenyar = sales[n].ensenya ? 0 : -1;
   avisa(null); $('mal').hidden = true; demanada++; mostraPista(); $('nom').textContent = `${numero(n)} · ${sales[n].nom} · ${quines(n)}`;
   vista.munta(mon, numero(n) - 1); document.body.classList.toggle('dues', !!mon.e.altra); document.body.classList.toggle('barres', mon.barres.length > 0); document.body.classList.toggle('juntes', !!mon.sala.juntes); $('a-usa').textContent = mon.e.juana ? T.ajuda.usa_juana : mon.caixes.length ? T.ajuda.usa_fusible : T.ajuda.usa;
   mon.succeeix = passa; so.posaMusica(amb); mode = 'joc'; document.body.classList.add('joc'); vista.mida();
@@ -331,9 +331,11 @@ async function esTroben(fs: Parameters<typeof diu>[0]): Promise<void> {
   canviant = true; await diu(fs); if (num === n && mode === 'joc' && mon.e.fet) void seguent();
 }
 let tocava = false;                                   // (el comodí: el pas d'abans ja tocava alguna cosa)
+let anantHi = false, aPorta = 0;                         // l'altra va sola cap a la sortida; quants passos fa que qui es porta s'hi espera, quieta
 let prova: Entrada | null = null, aturat = false;      // (proves: window.joc.fes avança pas a pas amb aquestes tecles)
 function pas(): void {
   if (canviant) return;
+  if (mal > 0 || tornant || premut.has('enr')) { anantHi = false; aPorta = 0; }
   if (mal > 0) {                                      // s'ha fet mal: un moment, i enrere fins a l'últim lloc segur
     mal -= DT; if (mal > 0) return;
     tornant = true;
@@ -357,6 +359,10 @@ function pas(): void {
     tocava = toca;
   }
   if (guio) { const g = guio.shift(); t = g ? { dir: g[0] as Entrada['dir'], salta: !!g[1], usa: !!g[2], canvia: !!g[3], ajup: !!g[4] } : { dir: 0, salta: false, usa: false }; }
+  // Una ja és a la sortida i a l'altra només li cal caminar: hi va sola (com a l'Orbital Aqua). Qualsevol tecla ho atura
+  if (guio || mostrant || t.dir || t.salta || t.usa || t.canvia || t.ajup || !mon.e.altra || mon.e.vx || !mon.aLaSortida(mon.e)) { anantHi = false; aPorta = 0; }
+  else if (!anantHi && ++aPorta % 30 === 15) anantHi = mon.potAnarSola();      // (de seguida que s'hi atura, i cada mig segon per si ha canviat res)
+  if (anantHi) { const altra = mon.vaSola(); if (altra === null) anantHi = false; else t.altra = altra; }
   if (salta > 0) salta--;
   usa = canvia = false;
   if (passos++ % 6 === 0) {                           // (si no s'ha mogut res des de l'última foto, no se'n fa cap altra: anar enrere no ha de desfer l'estona quieta)
@@ -366,7 +372,7 @@ function pas(): void {
   const vy = mon.e.vy;
   const dreta = !mon.e.ajupida; mon.pas(t); if (ajup > 0) ajup = mon.e.ajupida === dreta ? 0 : ajup - 1;
   if ((mon.e.vy > 0 && vy <= 0) || mon.e.prepara > 0 || mon.e.puja) salta = 0;
-  quieta = !t.dir && !t.salta && mon.e.terra && mon.quiet() ? quieta + 1 : 0;
+  quieta = !t.dir && !t.salta && !anantHi && mon.e.terra && mon.quiet() ? quieta + 1 : 0;
   if (!quieta) demanada++;
   if (quieta === 60 && !guio) avisa(atrapada(sales[num], mon.copia()) ? 'atrapada' : null);
   if (quieta === 180 && !guio && $('avis').hidden && !mon.e.fet) miraSortida();
