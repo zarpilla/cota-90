@@ -18,6 +18,7 @@ npm run dev          # http://localhost:5195  (la portada; ?sala=1-03 obre una s
 npm run comprova     # juga les sales que han canviat provant-ho tot: tenen solució? hi ha dreceres? (-- 1-09: només aquesta)
 npm run comprova -- --rapid   # en segons: torna a jugar les solucions desades. No mira les dreceres: abans de publicar, la sencera
 npm run build
+npm run build:itch   # el ZIP per a itch.io, a itch/releases/ (la resta de la pàgina, a itch/page-fields.md)
 python3 eines/sons.py; python3 eines/musica.py     # tornen a fer els sons i la música (cal numpy i ffmpeg)
 ```
 

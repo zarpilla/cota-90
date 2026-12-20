@@ -35,9 +35,18 @@ async function pantallaCompleta(): Promise<void> {
   } catch { /* sense permís, o sense bloqueig d'orientació: es juga igual */ }
 }
 
-/** A partir d'ara, cada toc demana la pantalla completa si no s'hi és, i amb el mòbil dret surt l'avís de girar-lo. */
+/** Al mòbil, a partir d'ara, cada toc demana la pantalla completa si no s'hi és, i amb el mòbil dret surt l'avís de girar-lo. */
 export function preparaMobil(): void {
+  recuperaTeclat();
   if (!tactil) return;
   document.getElementById('gira')!.classList.toggle('ma', !disponible());
   addEventListener('click', () => void pantallaCompleta(), true);
+}
+
+/** Dins d'un marc (itch.io), el botó de pantalla completa de la pàgina es queda el focus i les tecles no arriben al joc: en moure el ratolí, tocar o canviar de mida, el joc el recupera. Com a Vesper. */
+function recuperaTeclat(): void {
+  if (!enMarc) return;
+  const agafa = () => { if (!document.hasFocus()) window.focus(); };
+  for (const t of ['pointermove', 'pointerdown']) addEventListener(t, agafa, { capture: true, passive: true });
+  addEventListener('resize', () => setTimeout(agafa, 100));
 }

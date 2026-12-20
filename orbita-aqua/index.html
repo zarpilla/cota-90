@@ -6,6 +6,10 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>
+/* Dins d'un marc d'un altre web (itch.io), si el navegador bloqueja les galetes de tercers, només llegir localStorage ja fa petar el joc. Llavors es desa a la memòria: es juga igual, però la partida es perd en tancar. */
+for (const k of ['localStorage', 'sessionStorage']) try { window[k].length; } catch { const m = new Map(); Object.defineProperty(window, k, { configurable: true, value: { getItem: (c) => m.get(c) ?? null, setItem: (c, v) => void m.set(c, String(v)), removeItem: (c) => void m.delete(c) } }); }
+</script>
 <title>Orbital Aqua</title>
 <style>
   @font-face{font-family:"Saira Condensed";font-weight:500;src:url(/src/fonts/saira-condensed-latin-500-normal.woff2) format("woff2")}
