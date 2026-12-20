@@ -173,7 +173,8 @@ Les plataformes que van soles tenen un llum a cada punta: fa pampallugues a la p
 de sortir. No surten si algú hi empeny una caixa o s'hi enfila, i s'aturen si alguna cosa els barra el pas: no aixafen ningú. Han
 d'esperar-se prou estona (3 segons) perquè no calgui ser ràpid.
 
-Amb dues a la sala: una reixa no es tanca mai a sobre de ningú, i per tant qui és al pas l'aguanta oberta per a l'altra. Si no
+Amb dues a la sala: una reixa no es tanca mai a sobre de ningú, i per tant qui és al pas l'aguanta oberta per a l'altra. Es veu
+que baixa, el toca, es posa vermella i torna a pujar, i el llum del motor fa pampallugues (només és dibuix: per a les regles, no s'ha mogut). Si no
 ha de poder ser, calen dues reixes seguides amb lletres diferents (vegeu `7-06-juntes`).
 
 ## Volants, comportes i la Juana
