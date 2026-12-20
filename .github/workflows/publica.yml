@@ -39,10 +39,10 @@ jobs:
           npm run build
           test -s dist/index.html
 
-      # Passa per tot el joc, escenes incloses (uns 15-20 min). Amb [rapid] al missatge del commit, se salta: només per a urgències
+      # Passa per tot el joc, escenes incloses (uns 2 min: només es dibuixen les fotos). Amb [rapid] al missatge del commit, se salta: només per a urgències
       - name: Comprova que a cada sala s'hi vegi tothom
         if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[rapid]')
-        timeout-minutes: 40
+        timeout-minutes: 15
         run: CHROME=$(command -v google-chrome) npm run prova:entrades
 
       - name: Configura SSH
