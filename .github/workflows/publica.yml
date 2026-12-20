@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: publica
+  group: publica-cota-90
   cancel-in-progress: false
 
 jobs:

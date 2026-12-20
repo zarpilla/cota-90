@@ -16,7 +16,7 @@ permissions:
 
 # El mateix grup que la 90: les dues CI no pugen alhora.
 concurrency:
-  group: publica
+  group: publica-orbital-aqua
   cancel-in-progress: false
 
 jobs:
