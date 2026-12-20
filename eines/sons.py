@@ -62,6 +62,7 @@ def roba(d=0.22, f=1.0): return band(soroll(d), 700 * f, 4500 * f) * env(d, d * 
 def salt(): return sala(suma(roba(0.2) * 0.5, (sord(0.16, 80, 500, 0.03) * 0.8, 0.02), (band(soroll(0.16), 500, 1800) * env(0.16, 0.05, None, 0.09) * 0.25, 0.05)), 0.4, 0.2)
 def enfila(): return sala(suma(sord(0.14, 120, 900, 0.025), (roba(0.3) * 0.45, 0.06), (band(soroll(0.22), 400, 1500) * env(0.22, 0.08, None, 0.12) * 0.35, 0.16), (sord(0.14, 80, 500, 0.03) * 0.7, 0.42)), 0.4, 0.2)
 def terra(): return sala(suma(sord(0.22, 45, 320, 0.05), (sord(0.18, 60, 420, 0.04) * 0.7, 0.045), (roba(0.12) * 0.25, 0.02)), 0.5, 0.25)
+def terra_altre(): f = rng.uniform(0.85, 1.18); return sala(suma(sord(0.22, 45 * f, 320 * f, 0.05), (sord(0.18, 60 * f, 420 * f, 0.04) * rng.uniform(0.5, 0.9), rng.uniform(0.03, 0.075)), (roba(0.12) * 0.25, 0.02)), 0.5, 0.25)
 def terra_fort(): return sala(suma(sord(0.4, 35, 260, 0.09) * 1.3, (sord(0.25, 60, 500, 0.05) * 0.8, 0.05), (roba(0.22) * 0.4, 0.04), (cruix(0.4, 22, 1200, 6000) * 0.3, 0.05), (band(soroll(0.2), 300, 1100) * env(0.2, 0.03, None, 0.12) * 0.4, 0.07)), 0.8, 0.35)
 # --- Les caixes ---
 def arrossega(m):
@@ -70,10 +71,18 @@ def arrossega(m):
     elif m == 'pedra': x = band(soroll(d), 45, 480) * lent * 1.4 + cruix(d, 260, 500, 3800) * 0.6
     else: x = band(soroll(d), 300, 2600) * lent * 0.7 + band(osc(412 + 9 * lent, d, 'saw'), 700, 3200) * np.clip(lent - 0.7, 0, 1) * 0.14 + band(soroll(d), 60, 300) * 0.7
     return bucle(x)
-def cop(m):
+def cop(m, i=0):
+    """`i`: quina versió. La 0 és la de sempre; les altres cauen d'un altre costat: un altre to i una altra mena de rebot."""
+    if i: return cop_altre(m)
     if m == 'fusta': x = suma(sord(0.4, 60, 500, 0.07), osc(118, 0.3) * env(0.3, 0.001, 0.06) * 0.9, (cruix(0.3, 16, 400, 2500) * 0.5, 0.02))
     elif m == 'pedra': x = suma(sord(0.7, 28, 220, 0.14) * 1.5, (cruix(0.7, 60, 700, 5000) * 0.55, 0.02), osc(rampa(70, 42, 0.5), 0.5) * env(0.5, 0.002, 0.12))
     else: x = suma(sord(0.4, 50, 350, 0.08), ferro(196, 1.2, 0.3) * 0.6, ferro(287, 1.0, 0.2) * 0.3)
+    return sala(x, 1.1, 0.45)
+def cop_altre(m):
+    f = rng.uniform(0.82, 1.2); s = rng.uniform(0.05, 0.13); k = rng.uniform(0.25, 0.55)      # (s, k: quan i com de fort hi torna a tocar, l'altra vora)
+    if m == 'fusta': x = suma(sord(0.4, 60 * f, 500 * f, 0.07), osc(118 * f, 0.3) * env(0.3, 0.001, 0.06) * 0.9, (cruix(0.3, 16, 400, 2500) * 0.5, 0.02), (sord(0.25, 90 * f, 700, 0.04) * k, s), (osc(171 * f, 0.2) * env(0.2, 0.001, 0.04) * k * 0.7, s))
+    elif m == 'pedra': x = suma(sord(0.7, 28, 220 * f, 0.14) * 1.5, (cruix(0.7, 60, 700, 5000) * 0.55, 0.02), osc(rampa(70 * f, 42 * f, 0.5), 0.5) * env(0.5, 0.002, 0.12), (sord(0.4, 50, 400, 0.07) * k * 1.2, s * 1.4), (cruix(0.4, 20, 900, 6000) * k * 0.5, s * 1.4))
+    else: x = suma(sord(0.4, 50, 350 * f, 0.08), ferro(196 * f, 1.2, 0.3) * 0.6, ferro(287 * f * rng.uniform(0.94, 1.06), 1.0, 0.2) * 0.3, (ferro(236 * f, 0.7, 0.12) * k * 0.5, s), (sord(0.2, 80, 500, 0.04) * k, s))
     return sala(x, 1.1, 0.45)
 def xap(): return sala(suma(sord(0.3, 60, 500, 0.07), band(soroll(0.9), 500, 5500) * env(0.9, 0.012, 0.2) * 0.9, *[(osc(np.linspace(f, f * 1.7, int(SR * 0.05)), 0.05) * env(0.05, 0.002, 0.015) * 0.4, s) for f, s in zip(rng.uniform(400, 1300, 14), rng.uniform(0.08, 0.7, 14))]), 0.9, 0.4)
 # --- La maquinària ---
@@ -83,6 +92,11 @@ def reixa(): return sala(suma(*[(ferro(380 + rng.uniform(-30, 30), 0.12, 0.025) 
 def motor_bucle(): d = 2.5; return bucle(band(osc(62, d, 'saw'), 50, 420) * (0.8 + 0.2 * np.sin(2 * np.pi * 8 * t(d))) + band(soroll(d), 300, 1800) * 0.12 + band(osc(311, d, 'saw'), 400, 1500) * 0.07)
 def aigua_bucle(): d = 3.3; l = band(soroll(d), None, 7); l = 0.8 + 0.2 * l / np.std(l); return bucle(band(soroll(d), 120, 1400) * l + band(soroll(d), 1200, 5200) * 0.35 * l)
 def gravetat(): d = 1.1; return sala(osc(rampa(58, 210, d, 2), d) * env(d, 0.3, None, 0.25) * 0.8 + band(soroll(d), 250, 1800) * env(d, 0.6, None, 0.3) * 0.35 + osc(rampa(440, 220, d), d) * env(d, 0.2, None, 0.4) * 0.12, 1.2, 0.5)
+def gir():
+    """L'estrebada de la gravetat: un cop molt greu que s'enfonsa, l'aire que ho segueix i el ferro de l'estació que es queixa."""
+    d = 1.3
+    return sala(suma(osc(rampa(135, 34, d, 0.45), d) * env(d, 0.004, 0.32) * 1.2, sord(0.35, 35, 260, 0.08) * 0.9, (band(soroll(0.8), 180, 1500) * env(0.8, 0.22, None, 0.45) * 0.45, 0.03),
+        (band(osc(rampa(92, 71, 0.8), 0.8, 'saw'), 250, 1300) * env(0.8, 0.12, None, 0.5) * 0.1, 0.12), (ferro(148, 0.9, 0.2) * 0.16, 0.16)), 1.0, 0.3)
 def espurna(): return sala(suma(*[(band(soroll(0.03), 2500, 11000) * env(0.03, 0.0005, 0.006), s) for s in np.sort(rng.uniform(0, 0.22, 9))], band(osc(100, 0.24, 'square'), 400, 4000) * env(0.24, 0.002, 0.1) * 0.25), 0.4, 0.2)
 def vapor(): d = 1.6; return sala(band(soroll(d), 1500, 8000) * env(d, 0.05, 0.6, 0.5), 0.5, 0.2)
 def brunzit(): d = 0.5; return band(osc(100, d, 'square'), 180, 3200) * (np.sin(2 * np.pi * 13 * t(d)) > 0) * env(d, 0.004, None, 0.1)
@@ -107,7 +121,8 @@ def clau(): return sala(suma(*[y for k in range(4) for y in ((roba(0.12, 1.5) * 
 
 SONS = {**{f'pas_{m}_{i}': (lambda m=m, i=i: pas(m, i)) for m in ('pedra', 'fusta', 'ferro') for i in range(4)},
         **{f'arrossega_{m}_bucle': (lambda m=m: arrossega(m)) for m in ('fusta', 'pedra', 'metall')}, **{f'cop_{m}': (lambda m=m: cop(m)) for m in ('fusta', 'pedra', 'metall')},
-        **{f.__name__: f for f in (salt, enfila, terra, terra_fort, xap, roda, palanca, reixa, motor_bucle, aigua_bucle, gravetat, espurna, vapor, brunzit, vista, ofega, enrere_bucle, surt, canvi, xiula, taralleja, clau)}}
+        **{f'cop_{m}_{i}': (lambda m=m, i=i: cop(m, i)) for m in ('fusta', 'pedra', 'metall') for i in (1, 2, 3)}, **{f'terra_{i}': terra_altre for i in (1, 2, 3)},
+        **{f.__name__: f for f in (salt, enfila, terra, terra_fort, xap, roda, palanca, reixa, motor_bucle, aigua_bucle, gravetat, gir, espurna, vapor, brunzit, vista, ofega, enrere_bucle, surt, canvi, xiula, taralleja, clau)}}
 
 
 def escriu(nom, x):

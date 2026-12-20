@@ -78,10 +78,10 @@ function passa(s: string, quant = 0, bloc = -1): void {
   else if (s === 'ajup') so.toca('enfila', 0.25, x, 0.8);
   else if (s === 'penja') so.toca('enfila', 0.4, x, 1.25);
   else if (s === 'enfila') so.toca('enfila', 0.45, x);
-  else if (s === 'terra') { so.toca(quant > 1.15 ? 'terra_fort' : 'terra', Math.min(0.75, 0.2 + quant * 0.25), x); vista.polseguera(x, mon.mon(e.y, 0), Math.min(1, quant * 0.4), 0.2); if (quant > 1.6) vista.cop(0.3); }
+  else if (s === 'terra') { so.varia(quant > 1.15 ? 'terra_fort' : 'terra', Math.min(0.75, 0.2 + quant * 0.25), x); vista.polseguera(x, mon.mon(e.y, 0), Math.min(1, quant * 0.4), 0.2); if (quant > 1.6) vista.cop(0.3); }
   else if (s === 'cop') {
     const b = e.blocs[bloc], m = MATERIALS[b.material], n = mon.aigua(b.x + 0.5, b.y), f = Math.min(1, (quant * m.pes) / 12);
-    if (n !== null && n > b.y + 0.2) so.toca('xap', 0.35 + f * 0.4, b.x); else { so.toca(b.material === 'fusta' ? 'cop_fusta' : b.material === 'pedra' ? 'cop_pedra' : 'cop_metall', 0.35 + f * 0.6, b.x); vista.polseguera(b.x + 0.5, mon.mon(b.y, 0), f, 0.5); vista.cop(0.2 + f * 0.6); }
+    if (n !== null && n > b.y + 0.2) so.toca('xap', 0.35 + f * 0.4, b.x); else { so.varia(b.material === 'fusta' ? 'cop_fusta' : b.material === 'pedra' ? 'cop_pedra' : 'cop_metall', 0.35 + f * 0.6, b.x); vista.polseguera(b.x + 0.5, mon.mon(b.y, 0), f, 0.5); vista.cop(0.2 + f * 0.6); }
   } else if (s === 'empeny') { so.anima(); vista.polseguera(x + e.cara * 0.3, mon.mon(e.y, 0), 0.1, 0.2); }
   else if (s === 'porta') { so.toca('reixa', 0.5, mon.reixes[0]?.x ?? x, 1, 0.5); vista.cop(0.5); }
   else if (s === 'copia') { so.toca('palanca', 0.14, e.blocs[mon.carros[quant].parts[0].i].x, 1.9); vista.haCopiat(quant, true); }
@@ -95,7 +95,7 @@ function passa(s: string, quant = 0, bloc = -1): void {
     const f = mon.comandaments.find((c) => Math.abs(c.x + 0.5 - x) < 1), p = f && mon.sala.peces[f.lletra];
     const pica = p?.tipus === 'roda' && p.vidre; if (pica) { so.toca('cop_fusta', 0.4, x, 1.9); so.toca('roda', 0.4, x + 2, 1.1, 0.4); vista.hanPicat(); }
     if (f) vista.haTocat(f.x, f.y); if (s !== 'fusible' && !pica) so.toca(s, 0.55, x); so.anima();
-    if (p?.tipus === 'palanca' && p.gravetat) { so.toca('gravetat', 0.6); vista.cop(0.4); }
+    if (p?.tipus === 'palanca' && p.gravetat) { so.gira(0.7); vista.cop(0.4); }
   }
 }
 /** Els sons que duren: caixes que s'arrosseguen, màquines i aigua. */
@@ -117,7 +117,7 @@ async function obre(n: number, torna = false): Promise<void> {
   quieta = 0; anantHi = false; aPorta = 0; trobades = false; ensenyar = sales[n].ensenya ? 0 : -1;
   avisa(null); $('mal').hidden = true; demanada++; mostraPista(); $('nom').textContent = `${numero(n)} · ${sales[n].nom} · ${quines(n)}`;
   vista.munta(mon, numero(n) - 1); document.body.classList.toggle('dues', !!mon.e.altra); document.body.classList.toggle('barres', mon.barres.length > 0); document.body.classList.toggle('juntes', !!mon.sala.juntes); $('a-usa').textContent = mon.e.juana ? T.ajuda.usa_juana : mon.caixes.length ? T.ajuda.usa_fusible : T.ajuda.usa;
-  mon.succeeix = passa; so.posaMusica(amb); mode = 'joc'; document.body.classList.add('joc'); vista.mida();
+  mon.succeeix = passa; so.posaMusica(amb); so.espai(amb); mode = 'joc'; document.body.classList.add('joc'); vista.mida();
   if (!torna) { if (CAPITOLS[capDe(n) - 1].fet) partida.sala = ID[n]; desa(); if (sales[n].frases && !demo) void diu(sales[n].frases!); else calla(); }
   for (const c of mon.cossos()) {
     const p = vista.persones[c.qui]!, jo = () => mon.cossos().find((o) => o.qui === c.qui) ?? c;
@@ -206,6 +206,8 @@ async function seguent(): Promise<void> {
   // (si s'ha publicat una versió nova, aquest és bon moment per carregar-la: la pantalla és fosca i la sala següent ja és desada)
   if (hiHaNova() && !demo && !provada && !ultima && capDe(num + 1) === cap) { partida.sala = ID[num + 1]; desa(); recarrega(true); return; }
   if (!demo && (ultima || capDe(num + 1) !== cap) && CAPITOLS[cap - 1].fet) { await tancaCapitol(cap); return; }
+  // (abans d'una sala gran, `silenci`: uns segons a les fosques i sense música, i la música torna a poc a poc)
+  const calla1 = ultima || demo ? 0 : (sales[num + 1] as { silenci?: number }).silenci ?? 0; if (calla1) { so.baixa(0.25, calla1 + 2.5, 1.6); await new Promise((ok) => setTimeout(ok, calla1 * 1000)); }
   if (!ultima) { await obre(num + 1); await entra(); return; }
   acaba(T.fi.prou, T.fi.prou_text, false); void fosc(false);
 }
@@ -213,7 +215,7 @@ async function seguent(): Promise<void> {
 // --- La portada, les escenes i el final de capítol ---
 function acaba(titol: string, text: string, mes: boolean): void { $('fi-titol').textContent = titol; $('fi-text').textContent = text; $('b-mes').hidden = !mes; $('fi').hidden = false; $('b-fi').focus({ preventScroll: true }); }
 function aPortada(iri = true, vet = true): void {
-  vista.portada.comesta(); mode = 'portada'; canviant = true; premut.clear(); calla(); document.body.classList.remove('joc'); vista.portada.entra(false, iri, vet); so.posaMusica('poble');
+  vista.portada.comesta(); mode = 'portada'; canviant = true; premut.clear(); calla(); document.body.classList.remove('joc'); vista.portada.entra(false, iri, vet); so.posaMusica('poble'); so.espai(null);
 }
 function portada(): void {
   aPortada(); vista.portada.mira('portada', true); $('fi').hidden = $('salta').hidden = $('mostrada').hidden = true; $('portada').classList.add('hi');
@@ -255,7 +257,7 @@ let prouEscenes = false;      // (Esc: cap a la llista)
 /** Les escenes del joc: la que obre cada capítol (la de l'1 és l'inici; les altres venen del capítol d'abans) i la del final. */
 const ACTES: { id: string; nom: NomActe; cap: number; musica: string }[] = [{ id: 'inici', nom: 'inici', cap: 1, musica: 'galeries' }, { id: '1-2', nom: 'reixes', cap: 2, musica: 'galeries' }, { id: '2-3', nom: 'cop', cap: 3, musica: 'bombes' }, { id: '3-4', nom: 'celler', cap: 4, musica: 'poble' }, { id: '4-5', nom: 'teulada', cap: 5, musica: 'nucli' }, { id: '5-6', nom: 'planol', cap: 6, musica: 'maquines' }, { id: '6-7', nom: 'moll', cap: 7, musica: 'bombes' }, { id: '7-8', nom: 'espelma', cap: 8, musica: 'poble' }, { id: '8-9', nom: 'encalla', cap: 9, musica: 'poble_sec' }, { id: 'fi', nom: 'alba', cap: 0, musica: 'alba' }];
 /** Una escena nova, a la portada buida i amb la seva música; comença a les fosques i les aclareix. */
-async function actua({ nom, musica }: { nom: NomActe; musica: string }): Promise<void> { aPortada(false, false); so.posaMusica(musica); const fi = representa(nom); void fosc(false); await fi; }
+async function actua({ nom, musica }: { nom: NomActe; musica: string }): Promise<void> { aPortada(false, false); so.posaMusica(musica); so.espai(null); const fi = representa(nom); void fosc(false); await fi; }
 async function veuActe({ id, nom, cap, musica }: (typeof ACTES)[0]): Promise<void> {
   prouEscenes = false; so.desperta(); (document.activeElement as HTMLElement | null)?.blur();
   await fosc(true); $('sales').hidden = true; $('portada').classList.remove('hi'); $('quina').textContent = T.escenes.actes[nom].nom; $('quina').hidden = false;

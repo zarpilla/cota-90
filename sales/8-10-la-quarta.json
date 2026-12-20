@@ -3,6 +3,7 @@
   "qui": "iri+vet",
   "juntes": true,
   "ambient": "poble_sec",
+  "silenci": 1.4,
   "valoracio": { "dificultat": 4, "originalitat": 4, "sorpresa": 5, "claredat": 3, "imatge": 5, "relat": 5 },
   "davant": [
     { "que": "arrel", "de": [8.1, 11.7], "llarg": 5.5, "z": 4 },

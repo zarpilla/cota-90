@@ -41,7 +41,7 @@ començar), M (so), Esc (portada).
 - `src/vida.ts`: el que es mou sol a cada sala (peixos, vapor, una rata...). Cada sala diu què hi ha, a `vida`.
 - Les escenes del joc (`src/main.ts`, `ACTES`): cada capítol comença amb la que hi porta, i el 9 acaba amb el final; totes es veuen també a `?escenes`. Fitxers: `src/acte.ts`, el que tenen en comú; `src/inici.ts`, l'inici (`?escenes=inici`: entren, i el rètol diu 214); `src/reixes.ts`, de l'1 al 2 (cauen les reixes i el rètol torna a zero); `src/cop.ts`, del 2 al 3 (l'Eruga topa amb la presa); `src/celler.ts`, del 3 al 4 (el muntacàrregues cau i l'Iri arriba a un celler del poble); `src/teulada.ts`, del 4 al 5 (l'Eruga arrenca una teulada); `src/planol.ts`, del 5 al 6 (la Vet agafa el plànol i queda tancada); `src/moll.ts`, del 6 al 7 (podrien marxar, i tornen a entrar); `src/espelma.ts`, del 7 al 8 (la Kessel talla l'aire i la Juana encén una espelma); `src/encalla.ts`, del 8 al 9 (l'aigua baixa i l'Eruga s'encalla al fang); `src/alba.ts`, el final (`?escenes=fi`: el pantà es buida, se'n van amb la Cantimplora i el rètol es queda a zero). `src/soterrani.ts`: el túnel i el celler de sota el poble. `src/eruga.ts`: l'Eruga en volum. `src/alarma.ts`: el rètol i els focus de la Kessel.
 - `src/estadistiques.ts`: els avisos anònims al panell de Mala Herba Soft (partides, temps i, de cada sala, qui hi entra, qui demana una pista i qui se'n surt). Ni en local, ni amb `?demo`, `?sala` o `?escenes`.
-- `src/so.ts`: el so. Els fitxers són a `public/so`, tots sintetitzats amb `eines/sons.py` i `eines/musica.py`.
+- `src/so.ts`: el so. Els fitxers són a `public/so`, tots sintetitzats amb `eines/sons.py` i `eines/musica.py`. Cada lloc ressona a la seva manera (`ESPAIS`; a l'Orbital Aqua, segons la mida de la sala; les escenes no, que ja porten el seu ressò), els cops i les caigudes tenen quatre versions (`varia`) i, en girar la gravetat, la música s'enfonsa un instant abans de l'estrebada (`gira`).
 - `src/cerca.ts`: prova tot el que es pot fer. El fan servir el comprovador i l'avís de quan et quedes atrapat.
 
 ## Idiomes
@@ -95,6 +95,7 @@ En català i en anglès. S'obre en l'idioma triat al menú o, si no, en el del n
   prop és (3 a 7). Només es veuen sobre una part amb llum. `comprova` avisa si tapen res que s'hagi de veure.
 - `juntes`: s'hi poden agenollar (vegeu «Agenollar-se»). Cal en totes les sales a partir de la 61.
 - `pistes`: surten una a una amb el botó.
+- `silenci` (opcional): segons a les fosques i sense música abans d'entrar-hi. Només a les sales grans (la 60, la 80 i la 90).
 - `sense_caigudes`: en aquesta sala ningú no es fa mal en caure (les de gravetat).
 - `sense_solucio_si_falta`: les peces imprescindibles. Si la sala es pot resoldre sense, `comprova` ho diu: hi ha una drecera.
 
