@@ -6,8 +6,28 @@ Joc de puzles de pantalla fixa al món d'Aigua Verne i Vesper: 2D per jugar, dio
 separat en una presa de la Kessel ([guio/argument.md](guio/argument.md)). Són 90 sales en nou capítols, i entre l'un i
 l'altre, una escena muda a la portada.
 
+**Es juga gratis al navegador: [malaherbasoft.cat/cota-90](https://malaherbasoft.cat/cota-90/)**
+
+![Portada de Cota 90: una presa tallada pel mig, de vespre, amb un poble sota l'aigua, la Vet al moll de dalt i l'Iri a baix, a la claveguera](captures/cota90-portada.webp)
+
+| | |
+|---|---|
+| ![Sala 28: l'Iri, penjada d'una canonada sobre un dipòsit d'aigua que fa passar el corrent, i la Vet, al pis de sota](captures/cota90-joc.webp) | ![Sala 9: l'Iri en una cisterna de pedra que s'omple d'aigua, amb les caixes que suren](captures/cota90-joc2.webp) |
+
+## Orbital Aqua
+
 Al mateix repo, a [orbita-aqua/](orbita-aqua/README.md), hi ha l'**Orbital Aqua**, el joc que la segueix (de costat, amb la
-gravetat que es gira). Cada joc té el seu `package.json`, la seva build i les seves regles; comparteixen el que es veu i se
+gravetat que es gira).
+
+![Portada d'Orbital Aqua: una estació tallada pel mig, amb la Vet a l'entrada i, a sota, el planeta Aqua](captures/orbitalaqua-portada.webp)
+
+| | |
+|---|---|
+| ![Sala 11: la Vet camina cap per avall pel sostre i empeny una caixa](captures/orbitalaqua-joc.webp) | ![Sala 39: l'Iri empeny una caixa cap a tres raigs vermells, amb la Vet al darrere](captures/orbitalaqua-joc2.webp) |
+
+## Desenvolupament
+
+Cada joc té el seu `package.json`, la seva build i les seves regles; comparteixen el que es veu i se
 sent ([src/comu.ts](src/comu.ts): la persona, el so, la marca, la tecla Tab...). El que encara no és comú i ho hauria de ser és a
 [IGUALS.md](IGUALS.md): si en fas una a un joc, fes-la per als dos. La CI només publica la 90, i només quan canvia la 90: un canvi que
 només toca `orbita-aqua/` no la torna a publicar.
