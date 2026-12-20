@@ -2,7 +2,7 @@
   "nom": "Per dalt",
   "qui": "iri",
   "ambient": "bombes",
-  "valoracio": { "dificultat": 4, "originalitat": 3, "sorpresa": 3, "claredat": 3, "imatge": 3, "relat": 2 },
+  "valoracio": { "dificultat": 3, "originalitat": 3, "sorpresa": 3, "claredat": 3, "imatge": 3, "relat": 2 },
   "davant": [
     { "que": "engranatge", "de": [2.9, 8.6], "radi": 1.5, "z": 4 }
   ],
@@ -17,7 +17,7 @@
     "#..............G...#",
     "#..............G#..#",
     "#............P.G#..#",
-    "#S.Q..##B.K.#####.X#",
+    "#S.Q..##B#K.#####.X#",
     "####################"
   ],
   "peces": {
@@ -36,10 +36,9 @@
   "pistes": [
     "Per terra, la pedra no passa el graó. Gira la palanca i porta-la pel sostre.",
     "Al sostre hi ha un forat just a sobre del graó. Deixa-hi caure la pedra: quan tornis a girar-ho tot, caurà damunt del graó, al costat de la placa.",
-    "Llavors la pedra, damunt del graó, és massa alta per saltar-la, i tu ets a la banda de la placa. Baixa la fusta del replà de la dreta: et farà d'esglaó.",
-    "Des de dalt del graó, empeny la pedra a la placa. D'allà ja no marxa: cada cop que gires la gravetat, hi torna.",
-    "Per sortir, la fusta ha de tornar al replà, i per terra no hi puja. Gira la gravetat i empeny-la pel sostre fins al forat de sobre del replà.",
-    "Gira-ho tot un altre cop: la fusta cau al replà. Empeny-la fins a la reixa i enfila-t'hi per sortir."
+    "Llavors la pedra, damunt del graó, és massa alta per saltar-la des del terra. Puja al graó petit, entre la placa i la palanca, i salta des d'allà a sobre de la pedra.",
+    "Passa a l'altra banda de la pedra i empeny-la a la placa: la reixa s'obre i ja no es tanca.",
+    "Per sortir, empeny la fusta del replà fins a la reixa i enfila-t'hi."
   ],
   "sense_caigudes": true,
   "sense_solucio_si_falta": ["P", "Q", "B"]
