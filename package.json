@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "comprova": "tsx eines/comprova.ts",
     "prova": "tsx eines/prova.ts",
+    "prova:entrades": "tsx eines/entrades.ts",
     "textos": "tsx eines/textos.ts"
   },
   "dependencies": { "three": "0.185.0" },

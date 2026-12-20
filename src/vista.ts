@@ -932,7 +932,7 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
     for (const q of senyals(m)) if (q.on) this.feSenyal(...q.on); for (const p of Object.values(this.persones)) p.realca(this.amb.realca ?? 0);
     this.ajunta(); this.davant.munta(m, this.sala, this.amb.boira);
     if (this.juana) this.escena.remove(this.juana.p.grup); this.juana = null;
-    if (m.sala.casa) { const p = this.persones.juana!, c = m.sala.casa, x = c.x0 + (c.x1 - c.x0) * 0.46 + 2.2; this.escena.add(p.grup); p.trepitja = p.sona = p.calla = () => {}; this.juana = { p, x, meta: x, casa: c, volta: 4, feina: 0, tapa: this.feFacana(c), vista: false }; p.teletransporta(this.gestJuana()); }
+    if (m.sala.casa) { const p = this.persones.juana!, c = m.sala.casa, x = c.x0 + (c.x1 - c.x0) * 0.46 + 2.2; this.escena.add(p.grup); p.grup.visible = true; p.trepitja = p.sona = p.calla = () => {}; this.juana = { p, x, meta: x, casa: c, volta: 4, feina: 0, tapa: this.feFacana(c), vista: false }; p.teletransporta(this.gestJuana()); }
     for (const b of m.sala.basses) {
       const g = new THREE.BoxGeometry(b.x1 - b.x0 - 0.01, 1, FONS + DAVANT - 0.03); g.translate(0, 0.5, 0);
       const u = { t: { value: 0 }, nivell: { value: 0 }, fons: { value: 0 }, mou: { value: 0 } };
@@ -944,7 +944,7 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
       this.raigs.push({ nucli: fa(0.95), halo: fa(0.2) });
     }
     for (const q of this.elles) this.escena.remove(q.suport);
-    this.elles = m.cossos().map((c) => { const suport = new THREE.Group(), jo = this.persones[c.qui]!; suport.add(jo.grup); this.escena.add(suport); return { jo, suport, fons: m.e.penja ? ZB : 0, bloc: -1, sota: -1, vy: 0, baixa: 0, resta: 0, aparta: 0 }; });
+    this.elles = m.cossos().map((c) => { const suport = new THREE.Group(), jo = this.persones[c.qui]!; jo.grup.visible = true; suport.add(jo.grup); this.escena.add(suport); return { jo, suport, fons: m.e.penja ? ZB : 0, bloc: -1, sota: -1, vy: 0, baixa: 0, resta: 0, aparta: 0 }; });
     this.capgirada = 0; this.gest = 0; this.toca = null; this.marca.k = m.e.altra ? 2.5 : 0; for (const b of this.bufs) b.k = 1;
     this.posades(m);
     this.r.shadowMap.needsUpdate = true;

@@ -54,7 +54,7 @@ export abstract class Acte {
     this.pas(0);
   }
   surt(): void {
-    if (!this.viva) return; const { e, llum } = this; this.viva = false; this.desmunta(); e.iri.grup.removeFromParent(); e.vet.grup.removeFromParent();
+    if (!this.viva) return; const { e, llum } = this; this.viva = false; this.desmunta(); for (const q of [e.iri, e.vet, e.juana]) { q.grup.removeFromParent(); q.grup.visible = true; }      // (són les mateixes persones que a les sales: si l'escena les amagava, que no s'hi quedin)
     e.tub.emissiveIntensity = llum.tub; e.llumGaleria.intensity = llum.galeria; e.tub.emissive.copy(llum.cTub); e.llumGaleria.color.copy(llum.cGaleria); this.veu.diu(null);
   }
   pas(dt: number): void {
