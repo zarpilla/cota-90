@@ -2,5 +2,5 @@
 import { perduda } from './perduda.ts';
 import type { Estat, Sala } from './sim.ts';
 
-const MAXIM = 30000;          // estats: si n'hi ha més, no se sap, i no es diu res
-self.onmessage = (ev: MessageEvent<{ id: number; sala: Sala; e: Estat }>) => { const { id, sala, e } = ev.data; self.postMessage({ id, perduda: perduda(sala, e, MAXIM) }); };
+// (maxim, estats: si n'hi ha més, no se sap, i no es diu res. En un aparell tàctil, menys: la cerca escalfa, i frena el joc)
+self.onmessage = (ev: MessageEvent<{ id: number; sala: Sala; e: Estat; maxim: number }>) => { const { id, sala, e, maxim } = ev.data; self.postMessage({ id, perduda: perduda(sala, e, maxim) }); };

@@ -3,13 +3,15 @@ import { DT, Mon, NOTES, type Entrada, type Estat, type Sala } from './sim.ts';
 import { Vista } from './vista.ts';
 import type { NomActe } from './portada.ts';
 import { So } from './so.ts';
-import { TECLES as COMUNES, botoTactil, llegint, mouMenu, posaHistoria, preparaMobil, type Accio } from './comu.ts';
+import { TECLES as COMUNES, botoTactil, llegint, mouMenu, posaHistoria, preparaMobil, tactil, type Accio } from './comu.ts';
 import { MATERIALS, type Cos } from './sim.ts';
 import { CAPITOLS, Escena, calla, cartell, diu } from './historia.ts';
 import { comodins, nComodins, ofereix } from './comodi.ts';
 import { statsFeta, statsJuga, statsSala } from './estadistiques.ts';
 import { hiHaNova, recarrega, veDeRecarrega, vigila } from './versio.ts';
 import { Vigila } from './vigila.ts';
+import { Mesura } from './mesura.ts';
+import { GRAONS, Qualitat } from './qualitat.ts';
 import { ALTRE, IDIOMA, T, canviaIdioma, compta, omple, posaText, posaTextos, salaEn } from './text.ts';
 
 const llegides = Object.entries(import.meta.glob<Sala>('../sales/*.json', { eager: true, import: 'default' })).sort(([a], [b]) => a.localeCompare(b));
@@ -19,6 +21,8 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 const vista = new Vista($<HTMLCanvasElement>('c'));
 const so = new So();
 const params = new URLSearchParams(location.search);
+/** Als mòbils i les tauletes es comença un graó per sota de tot, que gairebé no es nota. */
+const qualitat = new Qualitat('resclosa.qualitat', tactil ? 3 : 4, (g) => vista.qualitat(g)); let provat: number | null = null;      // (provat: el graó que mira ara `?fps`)
 
 /** El nom del fitxer diu quina sala és: «1-03-la-caixa» és la tercera del capítol 1. Cada capítol en tindrà deu. */
 const ID = fitxers.map((f) => f.slice(0, 4)), capDe = (n: number) => Number(ID[n][0]), NOM = fitxers.map((f) => f.replace('.json', '')), numero = (n: number) => (capDe(n) - 1) * 10 + Number(ID[n].slice(2));
@@ -44,11 +48,11 @@ let trobades = false;                                 // ja s'han dit el que s'h
 let ensenyar = 0;                                     // segons de joc sense fer l'acció que ensenya la sala (`ensenya`); -1, ja feta
 let quieta = 0;                                       // passos que fa que no es mou res: al cap d'un segon, mira si està atrapada
 /** La sala encara té solució? Ho mira un altre fil (src/sortida.ts) cada cop que canvia alguna cosa, i ho diu de seguida (src/vigila.ts). */
-const vigia = new Vigila<{ sala: Sala; e: Estat }>(() => new Worker(new URL('./sortida.ts', import.meta.url), { type: 'module' }), () => { if (mode === 'joc') avisa('perduda'); });
+const vigia = new Vigila<{ sala: Sala; e: Estat; maxim: number }>(() => new Worker(new URL('./sortida.ts', import.meta.url), { type: 'module' }), () => { if (mode === 'joc') avisa('perduda'); });
 function miraSortida(): void {
   const e = mon.e, r = Math.round, qui = [e, e.altra, e.juana].filter((o) => !!o);
   const coses = [e.blocs.map((b) => (b.material === 'plat' ? '' : `${r(b.x)},${r(b.y)}`)), e.fases, e.obertes, e.girat, e.apagats, e.fusibles.map(Number), e.buidades, e.claus, e.plats.map(r), e.carros, qui.map((o) => `${o.fusible ? 'f' : ''}${r(o.y)}`)].join('|');
-  vigia.mira(coses, e.qui + qui.map((o) => r(o.x * 2)).join(), quieta >= 60, () => { const c = mon.copia(); c.vx = 0; return { sala: sales[num], e: c }; });      // (si camina, com si s'aturés aquí)
+  vigia.mira(coses, e.qui + qui.map((o) => r(o.x * 2)).join(), quieta >= 60, () => { const c = mon.copia(); c.vx = 0; return { sala: sales[num], e: c, maxim: tactil ? 8000 : 30000 }; });      // (si camina, com si s'aturés aquí)
 }
 /** L'avís del mig: atrapada (no es pot moure d'on és) o perduda (es pot moure, però la sala ja no té solució). */
 const avisa = (com: 'atrapada' | 'perduda' | null) => { $('avis').hidden = !com; $('avis').classList.toggle('perduda', com === 'perduda'); };
@@ -107,7 +111,7 @@ function sonsLlargs(): void {
 let mou: number[] = [];
 
 async function obre(n: number, torna = false): Promise<void> {
-  guio = null; mostrant = ajudada = false; $('mostrada').hidden = true;
+  qualitat.decideix(); guio = null; mostrant = ajudada = false; $('mostrada').hidden = true;
   const amb = params.get('ambient') ?? sales[n].ambient;
   canviant = true; await vista.vesteix(amb, !!sales[n].casa); canviant = false;
   num = n; mon = new Mon(sales[n]); passat = []; darrera = ''; passos = 0; mal = 0; tornant = false; pista = -1; espera = true; salta = ajup = 0; usa = canvia = false;      // (una tecla que ja estava premuda no compta fins que es deixa anar)
@@ -165,7 +169,9 @@ addEventListener('contextmenu', (ev) => ev.preventDefault());
 for (const [id, a] of [['t-esq', 'esq'], ['t-dre', 'dre'], ['t-salt', 'salt'], ['t-usa', 'usa'], ['t-enr', 'enr'], ['t-canvia', 'canvia'], ['t-ajup', 'baixa']]) {
   botoTactil($(id), () => prem(a), () => premut.delete(a));      // (com a l'Orbital Aqua: src/control.ts)
 }
-posaSo(); $('m-so').onclick = silenci; $('b-so').onclick = () => { silenci(); $('b-so').blur(); };
+const posaQualitat = () => { $('m-qualitat').textContent = T.menu.qualitat[qualitat.mode]; };
+$('m-qualitat').onclick = () => { qualitat.canvia(); posaQualitat(); };
+posaSo(); posaQualitat(); $('m-so').onclick = silenci; $('b-so').onclick = () => { silenci(); $('b-so').blur(); };
 $('b-torna').onclick = () => { if (!canviant) void obre(num, true); $('b-torna').blur(); };
 /** La pista que toca, o cap si ja s'han vist totes (o si és -1). */
 function mostraPista(): void {
@@ -383,18 +389,20 @@ let abans = performance.now(), deute = 0;
 function volta(ara: number): void {
   requestAnimationFrame(volta);
   if (aturat) return;
-  const dt = Math.min(0.1, (ara - abans) / 1000); abans = ara;
-  if (mode !== 'joc') { sonsLlargs(); so.dura('aigua_bucle', 0.1); so.anima(); so.passa(dt, false); vista.pintaPortada(dt); return; }
+  const real = (ara - abans) / 1000, dt = Math.min(0.1, real), t0 = performance.now(); abans = ara; if (!canviant || mode !== 'joc') qualitat.mesura(real);
+  if (mode !== 'joc') { sonsLlargs(); so.dura('aigua_bucle', 0.1); so.anima(); so.passa(dt, false); const t1 = performance.now(); vista.pintaPortada(dt); mesura?.pren(real * 1000, t1 - t0, performance.now() - t1); return; }
   deute += dt; if (!canviant) { partida.segons += dt; partida.total += dt; }
   if (ensenyar >= 0 && !canviant && !guio && !document.body.classList.contains('parlen') && (ensenyar += dt) > 12) { ensenyar = -1; if (pista < 0) { pista = 0; mostraPista(); } }      // (fa estona que no ho prova: la primera pista)
   while (deute >= DT) { pas(); deute -= DT; }
   $('enrere').style.opacity = tornant || (premut.has('enr') && !canviant) ? '1' : '0';
   sonsLlargs(); so.passa(dt, tornant || (premut.has('enr') && !canviant));
-  vista.pinta(mon, dt);
+  const t1 = performance.now(); vista.pinta(mon, dt); mesura?.pren(real * 1000, t1 - t0, performance.now() - t1);
 }
 await vista.prepara();
 await Promise.all(['400 20px "Saira Stencil One"', '700 20px "Saira Condensed"', '500 20px "Saira Condensed"'].map((f) => document.fonts.load(f)));
 await vista.portada.prepara(vista.pbr);
+qualitat.posa();
+const mesura = params.has('fps') ? new Mesura(() => ({ lloc: mode === 'joc' ? `sala ${numero(num)}` : mode, grao: provat ?? qualitat.ara, ...vista.cost() }), (g) => { provat = g; if (g === null) qualitat.posa(); else vista.qualitat(GRAONS[g]); }) : null;
 const segueix = !provada && !demo && veDeRecarrega() && ID.includes(partida.sala);       // (ve d'una recarrega per versió nova)
 if (segueix) num = ID.indexOf(partida.sala);
 if (provada || demo || segueix) await obre(num); else portada();

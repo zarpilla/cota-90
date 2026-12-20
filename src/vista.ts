@@ -12,6 +12,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import ambients from '../dades/ambients.json' with { type: 'json' };
 import { ALT, AMPLE, BARRA, H, MANS, MATERIALS, W, type Bloc, type Cos, type Mon } from './sim.ts';
+import { GRAONS, type Grao } from './qualitat.ts';
 import { Persona, feFusible, type Gest } from './persona.ts';
 import { Vida, type Sona } from './vida.ts';
 import { Portada } from './portada.ts';
@@ -118,6 +119,7 @@ export class Vista {
   persones: Partial<Record<'iri' | 'vet' | 'juana', Persona>> = {};
   private canonades: Std[] = []; private juana: { p: Persona; x: number; meta: number; casa: NonNullable<Mon['sala']['casa']>; volta: number; feina: number; tapa: (Std | THREE.MeshBasicMaterial)[]; vista: boolean } | null = null;      // (les canonades, en l'ordre de les claus de pas)
   private elles: Ella[] = []; private capgirada = 0;
+  private q: Grao = GRAONS[GRAONS.length - 1]; private nf = 0; private darrera: THREE.Scene | null = null;      // (la qualitat: vegeu `qualitat`)
   private enlluerna = 0;                 // quant cable hi ha encès (vegeu `halos`)
   private t = 0; private gir = 0; private mal = 0; private sacseja = 0; private d = 30;
   lupa = 0;                              // (per a les proves: la càmera, a aquesta distància de la jugadora)
@@ -188,7 +190,7 @@ export class Vista {
   /** La portada, en lloc de la sala. */
   pintaPortada(dt: number): void {
     const p = this.portada; this.t += dt; this.halos(0); for (const q of Object.values(this.persones)) q.realca(0); p.pinta(dt, innerWidth / innerHeight); this.pase.scene = p.escena; this.pase.camera = p.cam;
-    this.grau.uniforms.t.value = this.t % 10; this.grau.uniforms.mal.value = this.mal = 0; this.comp.render(dt);
+    this.grau.uniforms.t.value = this.t % 10; this.grau.uniforms.mal.value = this.mal = 0; this.dibuixa(dt);
   }
 
   /** Les textures d'un ambient: es baixen el primer cop que surt. */
@@ -208,12 +210,37 @@ export class Vista {
     return a;
   }
 
+  /** Com de bé es pinta (els graons de qualitat.ts). */
+  qualitat(q: Grao): void {
+    this.q = q; this.bloom.enabled = q.halo > 0; if (this.pols) this.pols.visible = q.pols;
+    for (const t of [this.comp.renderTarget1, this.comp.renderTarget2]) if (t.samples !== q.mostres) { t.samples = q.mostres; t.dispose(); }
+    for (const e of [this.escena, this.portada?.escena]) e?.traverse((o) => {
+      if (!(o instanceof THREE.SpotLight) || !o.castShadow) return; const s = o.shadow, sencera: number = (o.userData.ombra ??= s.mapSize.x), n = Math.min(sencera, q.ombra);
+      if (s.mapSize.x !== n) { s.mapSize.set(n, n); s.map?.dispose(); s.map = null; }
+    });
+    this.darrera = null; this.tria(); this.mida();
+  }
+  /** Als graons baixos, només els llums de bombeta que més il·luminen. */
+  private tria(): void {
+    const ls: THREE.PointLight[] = []; this.sala.traverse((o) => { if (o instanceof THREE.PointLight) ls.push(o); });
+    ls.sort((a, b) => b.intensity * b.distance - a.intensity * a.distance).forEach((l, i) => { l.visible = i < this.q.llums; });
+  }
+  /** El que costa, per a `?fps`. */
+  cost(): { mida: string; gpu: string; crides: number; triangles: number; llums: number } {
+    const gl = this.r.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'), c = this.r.domElement, { calls, triangles } = this.r.info.render; let llums = 0; this.pase.scene.traverseVisible((o) => { if ((o as THREE.Light).isLight) llums++; });
+    return { mida: `${c.width}×${c.height}`, gpu: String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER)), crides: calls, triangles, llums };
+  }
+  private dibuixa(dt: number): void {
+    const nova = this.pase.scene !== this.darrera; this.darrera = this.pase.scene; this.r.shadowMap.autoUpdate = false; if (nova || this.nf++ % this.q.cada === 0) this.r.shadowMap.needsUpdate = true;
+    this.r.info.autoReset = false; this.r.info.reset(); this.comp.render(dt);
+  }
+
   /** La mida de tot plegat. Amb botons a la pantalla, la sala s'hi acosta tant com pot, però sota els botons i la barra de dalt només
    *  hi pot quedar paret massissa: res on es camini, es toqui o que s'hagi de veure. */
   mida(): void {
     const w = innerWidth, h = innerHeight, dit = matchMedia('(pointer:coarse)').matches;
-    const pr = Math.min(devicePixelRatio, dit ? 1.5 : 2);
-    this.r.setPixelRatio(pr); this.r.setSize(w, h, false); this.comp.setPixelRatio(pr); this.comp.setSize(w, h); this.bloom.setSize(w * pr * 0.5, h * pr * 0.5);
+    const pr = Math.min(devicePixelRatio, dit ? 1.5 : 2, this.q.pr), halo = pr * (this.q.halo || 0.25);
+    this.r.setPixelRatio(pr); this.r.setSize(w, h, false); this.comp.setPixelRatio(pr); this.comp.setSize(w, h); this.bloom.setSize(w * halo, h * halo);
     this.cam.aspect = w / h;
     this.marc = { ...quadre(this.cam.aspect), ox: 0, oy: 0 };
     if (dit && this.ara) { const q = enquadra(this.ara, w, h); if (q) this.marc = q; }
@@ -946,8 +973,8 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
     for (const q of this.elles) this.escena.remove(q.suport);
     this.elles = m.cossos().map((c) => { const suport = new THREE.Group(), jo = this.persones[c.qui]!; jo.grup.visible = true; suport.add(jo.grup); this.escena.add(suport); return { jo, suport, fons: m.e.penja ? ZB : 0, bloc: -1, sota: -1, vy: 0, baixa: 0, resta: 0, aparta: 0 }; });
     this.capgirada = 0; this.gest = 0; this.toca = null; this.marca.k = m.e.altra ? 2.5 : 0; for (const b of this.bufs) b.k = 1;
-    this.posades(m);
-    this.r.shadowMap.needsUpdate = true;
+    this.posades(m); this.tria();
+    this.darrera = null;
   }
 
   /** La façana de la casa, que la tapa fins que algú arriba al vidre: de fora només es veu que hi ha llum. */
@@ -1213,7 +1240,7 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
     this.davant.pinta(this.t); this.ombreja(m);
     if (this.lupa) { this.cam.updateProjectionMatrix(); this.cam.position.set(e.x, m.mon(e.y, 0.9) + 0.75, this.lupa); this.cam.lookAt(e.x, m.mon(e.y, 0.9) + 0.55, 0); }
     this.mal += ((e.mal ? 1 : 0) - this.mal) * (1 - Math.exp(-dt * 9)); this.grau.uniforms.t.value = this.t % 10; this.grau.uniforms.mal.value = this.mal;
-    this.comp.render(dt);
+    this.dibuixa(dt);
   }
 }
 

@@ -21,6 +21,7 @@
     "sales": "Sales",
     "so_si": "So: sí",
     "so_no": "So: no",
+    "qualitat": { "auto": "Qualitat: automàtica", "alta": "Qualitat: alta", "baixa": "Qualitat: baixa" },
     "salta": "Salta-ho"
   },
   "botons": {

@@ -21,6 +21,7 @@
     "sales": "Rooms",
     "so_si": "Sound: on",
     "so_no": "Sound: off",
+    "qualitat": { "auto": "Quality: automatic", "alta": "Quality: high", "baixa": "Quality: low" },
     "salta": "Skip"
   },
   "botons": {
