@@ -1,5 +1,5 @@
 /**
- * El que Resclosa 90 comparteix amb l'Orbital Aqua (orbita-aqua/, al mateix repo, que ho importa d'aquí): la persona (l'Iri i la Vet, amb tots els
+ * El que Cota 90 comparteix amb l'Orbital Aqua (orbita-aqua/, al mateix repo, que ho importa d'aquí): la persona (l'Iri i la Vet, amb tots els
  * seus moviments), el so (també el dels passos: de pedra), l'activador de la gravetat, la marca de qui es porta, les tecles i els botons tàctils, el mòbil (pantalla completa, girar-lo), les estadístiques, l'avís de versió nova i els ginys de paret que es mouen sols (ginys.ts). Les regles de cada joc, no: són massa diferents.
  *
  * El que encara no és comú i ho hauria de ser (tecles, mòbil, menús, avisos...): IGUALS.md. Si fas una cosa d'aquestes a un joc, fes-la aquí.

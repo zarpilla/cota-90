@@ -1,5 +1,5 @@
 /**
- * Els textos, per idiomes, com a Resclosa 90. El que no és de cap tram (menú, ajuda, avisos) és a textos/<idioma>/joc.json, amb
+ * Els textos, per idiomes, com a Cota 90. El que no és de cap tram (menú, ajuda, avisos) és a textos/<idioma>/joc.json, amb
  * les mateixes claus a tots. Els trams són escrits en català a trams/*.json, i la traducció (textos/en/trams.json) va de frase a
  * frase: «text en català»: «text en anglès». Si una frase catalana canvia, surt en català fins que es torna a traduir. Ho
  * comprova `npm run textos`.

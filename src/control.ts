@@ -1,5 +1,5 @@
 /**
- * Les tecles i els botons tàctils, iguals a Resclosa 90 i a l'Orbital Aqua (vegeu IGUALS.md). Cada joc decideix què fa cada acció
+ * Les tecles i els botons tàctils, iguals a Cota 90 i a l'Orbital Aqua (vegeu IGUALS.md). Cada joc decideix què fa cada acció
  * (a la 90, ↑ és saltar i ↓ ajupir-se; a l'Orbital, ↑ i ↓ caminen per les parets), però les tecles són les mateixes.
  * Es llegeixen per `ev.code`, que és on és la tecla i no la lletra: WASD va igual amb un teclat AZERTY.
  */

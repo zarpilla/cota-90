@@ -1,5 +1,5 @@
 /**
- * Els ginys de paret que es mouen sols, comuns a Resclosa 90 (vida.ts) i a l'Orbital Aqua (orbita-aqua/src/vida.ts): un ventilador i una
+ * Els ginys de paret que es mouen sols, comuns a Cota 90 (vida.ts) i a l'Orbital Aqua (orbita-aqua/src/vida.ts): un ventilador i una
  * pantalla. Es fan amb el fons a z = 0; qui els fa servir els posa a lloc i en crida `pinta` a cada fotograma.
  */
 import * as THREE from 'three';

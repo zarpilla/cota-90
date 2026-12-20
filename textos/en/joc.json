@@ -1,5 +1,5 @@
 {
-  "titol": "Resclosa 90",
+  "titol": "Cota 90",
   "subtitol": "A Vesper story",
   "empresa": "Kessel Corp.",
   "segell": "Mala Herba Soft",
@@ -248,7 +248,7 @@
       "you went back {n} times"
     ],
     "total": "The whole game: {n}",
-    "credits": "Resclosa 90 · A Vesper story\nMala Herba Soft\nThanks for playing.",
+    "credits": "Cota 90 · A Vesper story\nMala Herba Soft\nThanks for playing.",
     "torna": "Back to the title screen",
     "proves": "Test rooms",
     "prou": "That's all, for now",

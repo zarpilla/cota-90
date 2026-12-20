@@ -1,5 +1,5 @@
 /**
- * Els comodins, comuns a Resclosa 90 i a l'Orbital Aqua: després de l'última pista, el joc ensenya la solució de la sala. N'hi ha un per
+ * Els comodins, comuns a Cota 90 i a l'Orbital Aqua: després de l'última pista, el joc ensenya la solució de la sala. N'hi ha un per
  * començar i un altre cada deu sales passades. La sala queda «vista» (`vistes`) i no feta; si després la fas tu des del principi, el
  * comodí torna. L'aspecte és a comu.css (#pista i #mostrada). (Fora de comu.ts perquè no toca les regles: les solucions desades valen igual.)
  */

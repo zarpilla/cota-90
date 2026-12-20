@@ -1,6 +1,6 @@
 /**
  * La cerca: prova tot el que pot fer qui juga, amb les regles de debò (src/mon.ts). La fan servir el comprovador (eines/comprova.ts)
- * i, en un altre fil (src/sortida.ts), l'avís de «la sala ja no té solució», com a Resclosa 90 (../src/cerca.ts i ../src/sortida.ts).
+ * i, en un altre fil (src/sortida.ts), l'avís de «la sala ja no té solució», com a Cota 90 (../src/cerca.ts i ../src/sortida.ts).
  */
 import { AVALL, COSTAT, type Estat, type Mon } from './mon.ts';
 

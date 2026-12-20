@@ -1,6 +1,6 @@
 /**
  * Mira que no falti cap traducció: noms, frases i pistes de trams sense anglès, traduccions de frases que ja no hi són, i claus de
- * textos/<idioma>/joc.json que no quadren entre idiomes o amb index.html. Com a Resclosa 90.   npm run textos
+ * textos/<idioma>/joc.json que no quadren entre idiomes o amb index.html. Com a Cota 90.   npm run textos
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import type { Dades } from '../src/mon.ts';

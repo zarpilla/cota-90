@@ -1,9 +1,9 @@
-# Resclosa 90
+# Cota 90
 
 *Una història de Vesper.*
 
 Joc de puzles de pantalla fixa al món d'Aigua Verne i Vesper: 2D per jugar, diorama 3D per mirar. L'Iri i la Vet entren per
-separat en una resclosa de la Kessel ([guio/argument.md](guio/argument.md)). Són 90 sales en nou capítols, i entre l'un i
+separat en una presa de la Kessel ([guio/argument.md](guio/argument.md)). Són 90 sales en nou capítols, i entre l'un i
 l'altre, una escena muda a la portada.
 
 Al mateix repo, a [orbita-aqua/](orbita-aqua/README.md), hi ha l'**Orbital Aqua**, el joc que la segueix (de costat, amb la

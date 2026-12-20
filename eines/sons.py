@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Els sons de Resclosa 90, a public/so/ (.ogg, mono). Tot sintetitzat (ones i soroll), sense mostres de fora, i sempre igual.
+Els sons de Cota 90, a public/so/ (.ogg, mono). Tot sintetitzat (ones i soroll), sense mostres de fora, i sempre igual.
 Els que acaben en `_bucle` no s'acaben mai: sonen mentre dura el que fan (arrossegar, l'aigua que puja, anar enrere...).
 
     python3 eines/sons.py [roda salt ...]        (cal numpy i ffmpeg)

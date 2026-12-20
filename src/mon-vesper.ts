@@ -1,5 +1,5 @@
 /**
- * «Història», a la portada: què és el món de Vesper, joc per joc, i de què volen parlar els jocs de Mala Herba Soft. Comú a Resclosa 90 i a
+ * «Història», a la portada: què és el món de Vesper, joc per joc, i de què volen parlar els jocs de Mala Herba Soft. Comú a Cota 90 i a
  * l'Orbital Aqua (vegeu IGUALS.md): el text, en tots dos idiomes, és a textos/mon.json, i l'aspecte, a comu.css (#historia).
  * Compte amb el text: es pot llegir abans de jugar. No hi pot sortir el que cada joc es guarda (la Juana a la 90, què hi ha a l'estació...).
  */
@@ -7,7 +7,7 @@ import textos from '../textos/mon.json' with { type: 'json' };
 
 type Part = { titol: string; joc?: string; text: string[] };
 /** Els jocs que ja es poden jugar des de la web. (L'Orbital Aqua, quan s'hi enllaci: vegeu jocs.ts del web.) */
-const OBERTS = ['aigua-verne', 'resclosa-90', 'vesper'];
+const OBERTS = ['aigua-verne', 'cota-90', 'vesper'];
 
 /** Si s'està llegint (per no recarregar la pàgina a mitja lectura). */
 export const llegint = (): boolean => document.getElementById('historia')?.hidden === false;

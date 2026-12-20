@@ -1,5 +1,5 @@
 /**
- * La portada: la Resclosa 90 tallada pel mig. S'hi arriba de vespre i, si algú s'hi queda mirant, s'hi fa de nit i de dia (src/cel.ts). A l'esquerra, l'embassament amb el poble a sota; al mig, la presa,
+ * La portada: la Cota 90 tallada pel mig. S'hi arriba de vespre i, si algú s'hi queda mirant, s'hi fa de nit i de dia (src/cel.ts). A l'esquerra, l'embassament amb el poble a sota; al mig, la presa,
  * amb el moll de servei a dalt (la Vet) i la claveguera a baix (l'Iri). També és on passen les escenes (src/acte.ts).
  * Les mides són les del joc: una casella = 1. La càmera, com la de les sales (src/camera.ts): a un costat i amunt, sense girar-se; el tall
  * i el títol queden quiets, i tot el que hi ha darrere es desplaça quan la càmera es mou, sola o seguint el ratolí.
@@ -186,7 +186,7 @@ export class Portada {
 
     // --- El títol: el nom a sobre de l'aigua i el subtítol a sota ---
     // (text, lletra, dins de l'aigua, amplada, x, i quant baixa des de la superfície)
-    for (const [text, lletra, dins, AM, X, baixa] of [[T.titol.toUpperCase(), '"Saira Stencil One"', 0, 8.45, -0.85, 0], [T.subtitol, '"Saira Condensed"', 1, 5.2, -0.85, 0.25]] as const) {
+    for (const [text, lletra, dins, AM, X, baixa] of [[T.titol.toUpperCase(), '"Saira Stencil One"', 0, 6.6, -0.85, 0], [T.subtitol, '"Saira Condensed"', 1, 5.2, -0.85, 0.25]] as const) {
       const c = document.createElement('canvas'); c.width = 2048; const x = c.getContext('2d')!; const estil = lletra.includes('Stencil') ? '' : '700 '; x.font = `${estil}400px ${lletra}`; const m0 = x.measureText(text), mida = (400 * 2030) / m0.width; x.font = `${estil}${mida}px ${lletra}`; const m = x.measureText(text), a = m.actualBoundingBoxAscent, b = m.actualBoundingBoxDescent; c.height = Math.ceil(a + b + 24);
       x.font = `${estil}${mida}px ${lletra}`; x.fillStyle = '#fff'; x.fillText(text, 9, a + 12); const tex = new THREE.CanvasTexture(c); tex.anisotropy = 8; const alt = (AM * c.height) / 2048;
       const o = new THREE.Mesh(new THREE.PlaneGeometry(AM, alt), new THREE.ShaderMaterial({ uniforms: { ...this.u, m: { value: tex } }, transparent: true, depthWrite: false, vertexShader: V, fragmentShader: `uniform sampler2D m; uniform float t, vist, dia; varying vec3 p; varying vec2 u;

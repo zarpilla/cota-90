@@ -1,5 +1,5 @@
 /**
- * L'activador de la gravetat, igual a Resclosa 90 i a l'Orbital Aqua (ve de l'Orbital): un disc fosc amb un anell de llum i una
+ * L'activador de la gravetat, igual a Cota 90 i a l'Orbital Aqua (ve de l'Orbital): un disc fosc amb un anell de llum i una
  * fletxa que diu cap on cau tot; a la vora, unes marques ataronjades diuen cap on pot anar. Quan qui juga el té a mà i el pot fer
  * servir, s'encén i batega: el llum va i ve del seu color al blanc, sense cops. A l'Orbital, a més, amb una claror al voltant (`claror`).
  *

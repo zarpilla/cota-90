@@ -1,9 +1,9 @@
-# Compila Resclosa 90 i el puja a malaherbasoft.cat/resclosa-90/ (rsync, com la CI del web, la dels jocs i la de Vesper).
-# La CI del web (repo malaherbasoft) exclou /resclosa-90/ del seu rsync --delete.
+# Compila Cota 90 i el puja a malaherbasoft.cat/cota-90/ (rsync, com la CI del web, la dels jocs i la de Vesper).
+# La CI del web (repo malaherbasoft) exclou /cota-90/ del seu rsync --delete.
 #
 # Secrets del repo (els mateixos que fan servir el web i Vesper): DEPLOY_SSH_KEY, DEPLOY_KNOWN_HOSTS i DEPLOY_TARGET.
 # Cada push a main que toqui el joc el publica. Si el missatge del commit conté [skip deploy], no es publica.
-name: Publica Resclosa 90
+name: Publica Cota 90
 
 on:
   push:
@@ -58,4 +58,4 @@ jobs:
           test -n "$DEPLOY_TARGET" || { echo 'Falta el secret DEPLOY_TARGET'; exit 1; }
           rsync -rlz --delete --delay-updates --checksum --chmod=D755,F644 \
             -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes" \
-            dist/ "$DEPLOY_TARGET:resclosa-90/"
+            dist/ "$DEPLOY_TARGET:cota-90/"

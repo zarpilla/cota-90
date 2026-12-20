@@ -69,12 +69,12 @@ ja la mou): per saber si una caixa cal, cal treure-la i provar-ho. Una placa toc
 
 ## Idiomes
 
-Català i anglès, com a Resclosa 90: `?lang=en`, o el botó de la portada, o el del navegador. El menú, l'ajuda i els avisos són a
+Català i anglès, com a Cota 90: `?lang=en`, o el botó de la portada, o el del navegador. El menú, l'ajuda i els avisos són a
 `textos/<idioma>/joc.json`; els trams s'escriuen en català i `textos/en/trams.json` els tradueix frase a frase. Un tram nou
 o una frase que canvia: `npm run textos` diu què falta.
 
 ## Codi
 
 `src/mon.ts`, les regles, sense dibuix; `src/vista.ts`, el dibuix; `src/main.ts`, tecles i desfer; `eines/comprova.ts`, el
-comprovador, que fa servir les mateixes regles. La persona i el so són de Resclosa 90, al mateix repo (`../src/comu.ts`, que
+comprovador, que fa servir les mateixes regles. La persona i el so són de Cota 90, al mateix repo (`../src/comu.ts`, que
 es fa servir com a `@resclosa/comu.ts`): si s'hi toca res, `npm run prova` a l'arrel del repo. El que la 90 té i aquí encara falta (tecles, mòbil, menús, avisos...): `../IGUALS.md`. Llicències de textures, lletres i sons: `public/LLICENCIES.txt`.

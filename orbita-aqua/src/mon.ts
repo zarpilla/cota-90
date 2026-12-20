@@ -73,7 +73,7 @@ const ACC = 16, ACC_AIRE = 6, GRAV = 30, SALT = 8.3, MAX_V = 15, COIOT = 0.08, A
 export const MANS = 0.98; const VEL_PENJA = 1.7, SALT_PENJA = 6;
 const ENFILA = 1.1, ENFILA_AIRE = 0.6, ENFILA_AIGUA = 0.85, DINS = 0.62;                        // fins on s'enfila; i quant té a dins de l'aigua
 const B = 0.485, E = 1e-4, VEL_ESC = 2, ASC = 3.2;
-const EMPENTA = 2.1, ARRENCA = 5, ESPERA = 0.2, EMPENY_D = 0.2;       // (i a quina distància de la caixa té el cos: on té els palmells, mesurat; és on hi topa)     // empènyer (com a Resclosa 90): la velocitat de la caixa, com arrenca, i quanta estona fa força abans
+const EMPENTA = 2.1, ARRENCA = 5, ESPERA = 0.2, EMPENY_D = 0.2;       // (i a quina distància de la caixa té el cos: on té els palmells, mesurat; és on hi topa)     // empènyer (com a Cota 90): la velocitat de la caixa, com arrenca, i quanta estona fa força abans
 
 type Caixa = [x0: number, x1: number, y0: number, y1: number, b?: Bloc];
 
@@ -477,7 +477,7 @@ export class Mon {
     return b.eix === undefined && !b.v && aguanta && !hiEs && !this.tapat(n[0], n[1]) && !this.e.blocs.some((q) => (q.c[0] === n[0] && q.c[1] === n[1]) || (q.c[0] === sobre[0] && q.c[1] === sobre[1]));
   }
   private arrenca(b: Bloc, s: number, g: 0 | 1 | 2 | 3): void { const R = COSTAT[g]; b.c = [b.c[0] + R[0] * s, b.c[1] + R[1] * s]; b.emp = s; this.fets.push({ que: 'empeny', x: b.x, y: b.y, f: s }); }
-  /** Empenyent (com a Resclosa 90): hi va enganxada fins al final de la casella; si encara empeny i la caixa hi cap, una altra. Torna fals si la deixa. */
+  /** Empenyent (com a Cota 90): hi va enganxada fins al final de la casella; si encara empeny i la caixa hi cap, una altra. Torna fals si la deixa. */
   private segueix(d: number, g: 0 | 1 | 2 | 3, hx: number, hy: number, ja: Set<Bloc>, dt: number): boolean {
     const j = this.e.jo, b = this.e.blocs.find((q) => q.id === j.duu), R = COSTAT[g], s: 1 | -1 = !b ? j.cara : (b.x - j.x) * R[0] + (b.y - j.y) * R[1] > 0 ? 1 : -1;          // (cap on és la caixa, no cap on mira: si es girava, se n'anava a l'altre costat de la caixa, o l'empenyia cap a ella, i hi quedava a dins; en sortia per sobre, travessant el sostre)
     const deixa = () => { j.duu = -1; j.vt = 0; if (b) b.vp = 0; return false; };

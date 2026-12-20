@@ -1,5 +1,5 @@
 /**
- * El dibuix: l'estació tallada, com les sales de Resclosa 90, i a fora l'espai. Es construeix sola a partir dels trams, cadascun
+ * El dibuix: l'estació tallada, com les sales de Cota 90, i a fora l'espai. Es construeix sola a partir dels trams, cadascun
  * al lloc on és de debò.
  *
  * - La càmera no gira mai quan gira la gravetat: es gira ella. Només es desplaça una mica cap a la banda que per a ella és
@@ -7,7 +7,7 @@
  * - Cap on cau tot es veu en cinc llocs: la fletxa de les palanques, els llums que pengen, la pols, la ratlla de llum de les
  *   cares que fan de terra i l'aigua.
  * - `mapa` (tecla V) allunya la càmera fins que hi cap l'estació sencera. No és un dibuix a part: és la mateixa escena.
- * - `portada`: com la de Resclosa 90, la mateixa escena: l'estació tallada a la dreta, amb la Vet a l'entrada, i a l'esquerra l'espai i
+ * - `portada`: com la de Cota 90, la mateixa escena: l'estació tallada a la dreta, amb la Vet a l'entrada, i a l'esquerra l'espai i
  *   Aqua, on va el títol. La càmera va i ve a poc a poc i segueix una mica el ratolí.
  */
 import * as THREE from 'three';
@@ -133,7 +133,7 @@ export class Vista {
     for (const [on, mt] of [['paret', paret], ['tall', tall], ['fons', fons]] as const) { const g = new THREE.BufferGeometry(), [P, N, U] = cares[on]; g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); const o = new THREE.Mesh(g, mt); o.castShadow = on !== 'fons'; o.receiveShadow = true; E.add(o); }
 
     // --- El que porta cada tram ---
-    // (la caixa: un contenidor de càrrega de l'estació, pintat, amb el bastiment de ferro i cantoneres; com les de Resclosa 90, més fondo que ample)
+    // (la caixa: un contenidor de càrrega de l'estació, pintat, amb el bastiment de ferro i cantoneres; com les de Cota 90, més fondo que ample)
     const pintura = new THREE.MeshStandardMaterial({ color: '#e3a43c', map: tall.map, roughnessMap: fragil.roughnessMap, roughness: 0.9, metalness: 0.3, normalMap: caixa.normalMap, normalScale: new THREE.Vector2(0.6, 0.6) }), pinturaF = pintura.clone(); pinturaF.color.set('#b07a2a');
     const placaGroga = llis('#d9a52c', 0.55, 0.3), placa = llis('#d8d2c0', 0.8, 0.1), bastiment = llis('#2b3137', 0.5, 0.8);
     this.caixaN = () => { const g = new THREE.Group(), Z = 0.53, w = 0.445;
@@ -160,11 +160,11 @@ export class Vista {
       for (const z of [-Z, Z]) for (const r of [PI / 4, -PI / 4]) caixaA(1.12, 0.05, 0.04, fragil, 0, 0, z + Math.sign(z) * 0.01, g).rotation.z = r;
       for (const a of [-1, 1]) for (const r of [PI / 4, -PI / 4]) { const o = caixaA(0.04, 1.12, 0.05, fragil, a * 0.43, 0, 0, g); o.rotation.x = r; }      // (creus també de dalt a baix: la gravetat gira)
       const l = caixaA(0.13, 0.13, 0.04, led, 0, 0, Z + 0.05, g); l.castShadow = false; g.userData.led = led; return g; };
-    // (les portes: reixes com les de Resclosa 90, amb la franja de perill groga i negra)
+    // (les portes: reixes com les de Cota 90, amb la franja de perill groga i negra)
     const ratlles = (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 64; const x = c.getContext('2d')!; x.fillStyle = '#d9a21b'; x.fillRect(0, 0, 64, 64); x.fillStyle = '#17191b';
       for (let i = -64; i < 128; i += 32) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 16, 0); x.lineTo(i + 80, 64); x.lineTo(i + 64, 64); x.fill(); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })();
     const avis = (rx: number, ry: number) => { const t = ratlles.clone(); t.repeat.set(rx, ry); t.needsUpdate = true; return new THREE.MeshStandardMaterial({ map: t, roughness: 0.6, metalness: 0.2 }); };
-    /** Una casella de reixa, com les de Resclosa 90: barrots d'acer de davant a darrere, dos travessers, i de cara el muntant amb la franja
+    /** Una casella de reixa, com les de Cota 90: barrots d'acer de davant a darrere, dos travessers, i de cara el muntant amb la franja
      *  de perill i un collaret a cada junta. A la punta (`punta`: cap avall, a la casella), les pues. S'amaga cap amunt (dins la paret). */
     const franja = avis(1, 3), cilindre = new THREE.CylinderGeometry(0.045, 0.045, 1, 10), pua = new THREE.ConeGeometry(0.062, 0.17, 8);
     const reixa = (punta: boolean) => { const g = new THREE.Group(), zf = DAVANT - 0.16;
@@ -303,7 +303,7 @@ export class Vista {
         const vidre = (c: number, f: number) => T.finestres.some(([a, b, w, h]) => c >= a && c < a + w && f >= b && f < b + h);
         for (const dk of [0, 1, -1, 2, -2]) { const c = k0 + dk; if (millor >= 0 || c < 2 || c > T.W - 3 || this.llums.some((l) => l.i === i && abs(l.x - T.ox - c - 0.5) < 2.5)) continue; for (let f = 2; f < T.H - 2; f++) { const net = !vidre(c, f) && [-1, 0, 1].every((a) => [-1, 0, 1].every((b) => T.mapa[f + b][c + a] === '.')); let sota = 0; while (f + sota + 1 < T.H && [-1, 0, 1].every((b) => T.mapa[f + sota + 1][c + b] !== '#')) sota++; if (net && !vidre(c, f + 1) && !vidre(c, f - 1) && sota >= 3 && min(sota, 5) > nota) { nota = min(sota, 5); millor = f; k = c; } } } if (millor < 0) continue;
         const o = new THREE.Group(), x = T.ox + k + 0.5, y = fila(millor) - 0.5; caixaA(0.025, 0.8, 0.025, fosc, 0, -0.4, 0, o).castShadow = false; const p = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.16, 18, 1, true), llis('#2b343b')); p.position.y = -0.82; const b = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 8), llum('#ffc98a', 5)); b.position.y = -0.9; const h = brilla('#ffb668', 1.3, 0.45); h.position.y = -0.9; o.add(p, b, h); caixaA(0.09, 0.09, -FONS - 1.6, fosc, 0, 0, (FONS + 1.6) / 2, o).castShadow = false; o.position.set(x, y, -1.6); E.add(o); this.llums.push({ o, i, a: 0, v: 0, x, y, bomba: b.material, halo: h.material, e: 1, aire: 0 }); }
-      // (el número de la sala, pintat a la paret del fons com a Resclosa 90: on es llegeixi sencer, sense res al davant; si no hi cap, més petit)
+      // (el número de la sala, pintat a la paret del fons com a Cota 90: on es llegeixi sencer, sense res al davant; si no hi cap, més petit)
       if (T.num && !T.d.fora) { const penjats = this.llums.filter((l) => l.i === i), lliure = (x0: number, x1: number, y0: number, y1: number, ml = 1.2) => {
           for (let y = Math.floor(y0 - 0.4); y < y1 + 0.4; y++) for (let x = Math.floor(x0 - 0.4); x < x1 + 0.4; x++) { if (x < T.ox + 1 || x > T.ox + T.W - 2 || y < T.oy + 1 || y > T.oy + T.H - 2 || m.lletra(x, y) !== '.') return false; }
           if (T.finestres.some(([a, b, w, h]) => x1 > T.ox + a - 0.3 && x0 < T.ox + a + w + 0.3 && y1 > fila(b + h) - 0.3 && y0 < fila(b) + 0.3)) return false;      // (ni sobre el marc d'una finestra)

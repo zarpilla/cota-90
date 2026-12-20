@@ -1,4 +1,4 @@
-# El que ha de ser igual a Resclosa 90 i a l'Orbital Aqua
+# El que ha de ser igual a Cota 90 i a l'Orbital Aqua
 
 Els dos jocs són al mateix repo perquè el que no són regles (com es mou la persona, el so, les tecles, el mòbil, els menús, els avisos...)
 **es faci un sol cop**. Les regles i els trencaclosques, no: `src/sim.ts` i `orbita-aqua/src/mon.ts` són diferents a posta.
@@ -6,7 +6,7 @@ Els dos jocs són al mateix repo perquè el que no són regles (com es mou la pe
 **Regla:** si afegeixes o canvies una cosa d'aquestes a un joc, posa-la a `src/comu.ts` (o a un mòdul que s'hi exporti) i fes-la servir
 als dos. Si de moment només va a un, apunta-la aquí a «Per fer».
 
-R = Resclosa 90 (`src/`), O = Orbital Aqua (`orbita-aqua/src/`). Llista feta el 2026-12-18 llegint el codi; cal comprovar cada punt abans de fer-lo.
+R = Cota 90 (`src/`), O = Orbital Aqua (`orbita-aqua/src/`). Llista feta el 2026-12-18 llegint el codi; cal comprovar cada punt abans de fer-lo.
 
 ## Ja comú
 

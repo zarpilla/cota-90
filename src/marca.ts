@@ -1,5 +1,5 @@
 /**
- * La marca de qui es porta quan són dues, igual a Resclosa 90 i a l'Orbital Aqua (ve de la 90): un triangle clar a sobre del cap,
+ * La marca de qui es porta quan són dues, igual a Cota 90 i a l'Orbital Aqua (ve de la 90): un triangle clar a sobre del cap,
  * de punta cap a ella, que gira a poc a poc i balla una mica. En canviar s'encén i creix, i després es queda tènue.
  */
 import * as THREE from 'three';

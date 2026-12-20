@@ -98,7 +98,7 @@ function juga(dt: number): void {
   const j = m.e.jo, quiets = m.quiet() && (j.manera === 'terra' || j.manera === 'neda' || j.manera === 'flota' || j.manera === 'escala' || j.manera === 'penja'); calma = quiets ? calma + dt : 0;
   if (calma > 0.15 && Math.hypot(j.x - estable.e.jo.x, j.y - estable.e.jo.y) > 0.25) { const abans = estable; estable = desat(); if (JSON.stringify(abans.e.blocs.map((b) => b.c)) !== JSON.stringify(estable.e.blocs.map((b) => b.c)) || abans.e.jo.qui !== estable.e.jo.qui) desa(abans); else if (Math.hypot(j.x - ultim.x, j.y - ultim.y) > 2.2) desa(estable); }
   document.body.classList.toggle('escena', enEscena()); const c = cami[cami.length - 1]; if (!acabat && j.manera !== 'fora' && (!c || Math.hypot(c.x - j.x, c.y - j.y) > 0.33)) cami.push({ x: j.x, y: j.y });
-  const emp = m.e.blocs.find((b) => b.emp && b.vp > 0.1); so.dura('arrossega_metall_bucle', emp ? 0.18 + emp.vp * 0.12 : 0, emp ? 0.75 + emp.vp * 0.18 : 1); const tornant = rellotge < enrereFins; $('enrere').style.opacity = tornant ? '1' : '0'; so.passa(dt, tornant);      // (com a Resclosa 90)
+  const emp = m.e.blocs.find((b) => b.emp && b.vp > 0.1); so.dura('arrossega_metall_bucle', emp ? 0.18 + emp.vp * 0.12 : 0, emp ? 0.75 + emp.vp * 0.18 : 1); const tornant = rellotge < enrereFins; $('enrere').style.opacity = tornant ? '1' : '0'; so.passa(dt, tornant);      // (com a Cota 90)
   so.dura('aigua_bucle', m.cossos().some((q) => q.manera === 'neda') ? 0.3 : m.e.aigua.some((a) => Math.abs(a.v) > 1) ? 0.9 : enEscena() ? 0.35 : 0);
   const t = acabat || vista.mapa || j.manera === 'aire' ? '' : m.endollAMa() >= 0 ? (j.fus ? TX.pista_posa : TX.pista_treu) : m.rodaAMa() ? (j.roda === undefined ? TX.pista_roda : '') : m.aMa() ? TX.pista : ''; if ($('ma').textContent !== t) { $('ma').textContent = t; $('ma').classList.toggle('si', !!t); }
   if (enEscena() && vista.aixeta!.t > DURA) acabaEscena(); if (!acabat && m.e.roda) so.dura('arrossega_metall_bucle', 0.35, 0.6);
@@ -206,7 +206,7 @@ function obreSales(): void {
 }
 function tancaSales(): void { $('sales').hidden = true; $('m-sales').focus(); }
 $('m-continua').onclick = () => comenca(llegeix().t); $('m-nova').onclick = () => { if (llegeix().t > 0) Object.assign(partida, { fetes: [], vistes: [], segons: 0, enreres: 0 }); comenca(0); };      /* (de nou: la partida torna a començar) */ $('m-sales').onclick = obreSales; $('s-tanca').onclick = tancaSales; $('m-so').onclick = () => { so.desperta(); so.alterna(); posaSo(); };
-// la botonera de dalt, com a Resclosa 90
+// la botonera de dalt, com a Cota 90
 const boto = (id: string, f: () => void) => { $(id).onclick = () => { so.desperta(); $(id).blur(); if (!enPortada) f(); }; };
 boto('b-so', () => { so.alterna(); posaSo(); }); boto('b-enrere', desfes); boto('b-torna', tornaTram); boto('b-surt', surt);
 $('m-idioma').textContent = ALTRE.nom; $('m-idioma').lang = ALTRE.id; $('m-idioma').onclick = canviaIdioma;

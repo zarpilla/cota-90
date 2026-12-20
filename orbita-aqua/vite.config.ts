@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import { fileURLToPath } from 'node:url';
 
-// `@resclosa/comu.ts`: el mòdul comú amb Resclosa 90 (la persona i el so), a ../src, al mateix repo.
+// `@resclosa/comu.ts`: el mòdul comú amb Cota 90 (la persona i el so), a ../src, al mateix repo.
 // Cada compilació té un identificador, com a la 90: el joc el porta a dins i el publica a `versio.txt` (../src/versio.ts).
 const VERSIO = Date.now().toString(36);
 export default defineConfig({
