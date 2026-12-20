@@ -22,7 +22,9 @@ function pixels(v: Joc['vista'], qui: string): number {
 }
 
 try {
-  localStorage.clear(); marc.src = '/index.html'; await fins('la portada', () => marc.contentWindow && joc()?.mode === 'portada' && el('portada').classList.contains('hi'), 180_000);
+  localStorage.clear();
+  // (una càrrega pot fallar per culpa de l'ordinador; tres seguides, no)
+  for (let k = 1; ; k++) { marc.src = `/index.html?prova=${k}`; try { await fins('la portada', () => marc.contentWindow?.location.search === `?prova=${k}` && joc()?.mode === 'portada' && el('portada').classList.contains('hi'), 90_000); break; } catch (e) { if (k === 3) throw e; } }
   el('m-nova').click(); let abans = '';
   for (;;) {
     // (entre capítols: el botó del capítol següent, i l'escena, que es deixa córrer una mica i se salta)

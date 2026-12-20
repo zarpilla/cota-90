@@ -3,15 +3,11 @@
  * poble que hi va quedar a sota. Només llegeix l'estat de la simulació: aquí no es decideix res.
  */
 import * as THREE from 'three';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import ambients from '../dades/ambients.json' with { type: 'json' };
 import { ALT, AMPLE, BARRA, H, MANS, MATERIALS, W, type Bloc, type Cos, type Mon } from './sim.ts';
+import { Pintor } from './pintor.ts';
 import { GRAONS, type Grao } from './qualitat.ts';
 import { Persona, feFusible, type Gest } from './persona.ts';
 import { Vida, type Sona } from './vida.ts';
@@ -48,22 +44,6 @@ const AMBIENTS = ambients as unknown as Record<string, Ambient>;
 const BOIRA = '#16282d';
 const atzar = (llavor: number) => () => { llavor = (llavor * 1664525 + 1013904223) % 4294967296; return llavor / 4294967296; };
 
-const GRAU = {
-  uniforms: { tDiffuse: { value: null }, t: { value: 0 }, mal: { value: 0 } },
-  vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 0., 1.); }',
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float t, mal; varying vec2 u;
-    float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)) + t) * 43758.5453); }
-    void main(){
-      vec3 c = texture2D(tDiffuse, u).rgb;
-      float l = dot(c, vec3(.3, .59, .11));
-      c = mix(c, c * vec3(.80, 1.02, 1.10), smoothstep(.25, .0, l) * .75);      // ombres fredes, llums càlides
-      c = mix(c, c * vec3(1.06, 1., .93), smoothstep(.2, .9, l));
-      vec2 q = u - .5; c *= 1. - dot(q, q) * 1.05;
-      c = mix(c, vec3(l) * vec3(1.1, .32, .26), mal * .6);
-      c += (h(u * 913.) - .5) * .018;
-      gl_FragColor = vec4(c, 1.);
-    }`,
-};
 /** Cada tauler té un color, i el carro porta un llum del mateix. */
 const colorTauler = (m: Mon, l: string): string => ['#3fb8ff', '#ff5fa8', '#b6ff5a'][Object.keys(m.sala.peces).filter((k) => m.sala.peces[k].tipus === 'tauler').indexOf(l) % 3];
 const AIGUA_V = 'varying vec3 p; varying vec3 n; void main(){ vec4 w = modelMatrix * vec4(position, 1.); p = w.xyz; n = normal; gl_Position = projectionMatrix * viewMatrix * w; }';
@@ -84,7 +64,7 @@ const AIGUA_F = `uniform float t, nivell, fons, mou; varying vec3 p; varying vec
   }`;
 
 export class Vista {
-  private r: THREE.WebGLRenderer; private comp: EffectComposer; private grau: ShaderPass; private bloom: UnrealBloomPass; private pase: RenderPass;
+  private r: THREE.WebGLRenderer; private pintor: Pintor; private es!: THREE.Scene; private ull!: THREE.Camera;      // (es, ull: el que es pinta ara, la sala o la portada)
   portada!: Portada;
   private escena = new THREE.Scene();
   private cam = new THREE.PerspectiveCamera(ANGLE, 1, 1, 120); private on: [number, number] | null = null; private davant = new Davant();      // (on: on és l'ull ara, que segueix a poc a poc qui juga)
@@ -146,10 +126,7 @@ export class Vista {
     this.focus.shadow.camera.near = 8; this.focus.shadow.camera.far = 40;
     this.contra = new THREE.DirectionalLight('#7fd0d6', 0.55); this.contra.position.set(6, 6, -12);
     this.escena.add(this.hemi, this.focus, this.focus.target, this.contra, this.sala);
-    this.comp = new EffectComposer(this.r, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }));
-    this.bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), 0.42, 0.55, 0.9); this.halos(0);
-    this.grau = new ShaderPass(GRAU);
-    this.pase = new RenderPass(this.escena, this.cam); this.comp.addPass(this.pase); this.comp.addPass(this.bloom); this.comp.addPass(new OutputPass()); this.comp.addPass(this.grau);
+    this.pintor = new Pintor(this.r); this.halos(0); this.es = this.escena; this.ull = this.cam;
     addEventListener('resize', () => this.mida()); this.mida();
   }
 
@@ -185,12 +162,12 @@ export class Vista {
   }
 
   /** El halo de cada cosa encesa se suma al de les altres: amb molt cable encès (`k`, de 0 a 1) ha de ser més fluix i més estret, o ho tenyeix tot. */
-  private halos(k: number): void { this.enlluerna = k; this.bloom.strength = 0.42 - 0.23 * k; this.bloom.radius = 0.55 - 0.35 * k; }
+  private halos(k: number): void { this.enlluerna = k; this.pintor.bloom.strength = 0.42 - 0.23 * k; this.pintor.bloom.radius = 0.55 - 0.35 * k; }
 
   /** La portada, en lloc de la sala. */
   pintaPortada(dt: number): void {
-    const p = this.portada; this.t += dt; this.halos(0); for (const q of Object.values(this.persones)) q.realca(0); p.pinta(dt, innerWidth / innerHeight); this.pase.scene = p.escena; this.pase.camera = p.cam;
-    this.grau.uniforms.t.value = this.t % 10; this.grau.uniforms.mal.value = this.mal = 0; this.dibuixa(dt);
+    const p = this.portada; this.t += dt; this.halos(0); for (const q of Object.values(this.persones)) q.realca(0); p.pinta(dt, innerWidth / innerHeight); this.es = p.escena; this.ull = p.cam;
+    this.pintor.u.t.value = this.t % 10; this.pintor.u.mal.value = this.mal = 0; this.dibuixa();
   }
 
   /** Les textures d'un ambient: es baixen el primer cop que surt. */
@@ -212,8 +189,7 @@ export class Vista {
 
   /** Com de bé es pinta (els graons de qualitat.ts). */
   qualitat(q: Grao): void {
-    this.q = q; this.bloom.enabled = q.halo > 0; if (this.pols) this.pols.visible = q.pols;
-    for (const t of [this.comp.renderTarget1, this.comp.renderTarget2]) if (t.samples !== q.mostres) { t.samples = q.mostres; t.dispose(); }
+    this.q = q; this.pintor.ambHalo = q.halo > 0; this.pintor.mostres(q.mostres); if (this.pols) this.pols.visible = q.pols;
     for (const e of [this.escena, this.portada?.escena]) e?.traverse((o) => {
       if (!(o instanceof THREE.SpotLight) || !o.castShadow) return; const s = o.shadow, sencera: number = (o.userData.ombra ??= s.mapSize.x), n = Math.min(sencera, q.ombra);
       if (s.mapSize.x !== n) { s.mapSize.set(n, n); s.map?.dispose(); s.map = null; }
@@ -227,12 +203,12 @@ export class Vista {
   }
   /** El que costa, per a `?fps`. */
   cost(): { mida: string; gpu: string; crides: number; triangles: number; llums: number } {
-    const gl = this.r.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'), c = this.r.domElement, { calls, triangles } = this.r.info.render; let llums = 0; this.pase.scene.traverseVisible((o) => { if ((o as THREE.Light).isLight) llums++; });
+    const gl = this.r.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'), c = this.r.domElement, { calls, triangles } = this.r.info.render; let llums = 0; this.es.traverseVisible((o) => { if ((o as THREE.Light).isLight) llums++; });
     return { mida: `${c.width}×${c.height}`, gpu: String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER)), crides: calls, triangles, llums };
   }
-  private dibuixa(dt: number): void {
-    const nova = this.pase.scene !== this.darrera; this.darrera = this.pase.scene; this.r.shadowMap.autoUpdate = false; if (nova || this.nf++ % this.q.cada === 0) this.r.shadowMap.needsUpdate = true;
-    this.r.info.autoReset = false; this.r.info.reset(); this.comp.render(dt);
+  private dibuixa(): void {
+    const nova = this.es !== this.darrera; this.darrera = this.es; this.r.shadowMap.autoUpdate = false; if (nova || this.nf++ % this.q.cada === 0) this.r.shadowMap.needsUpdate = true;
+    this.r.info.autoReset = false; this.r.info.reset(); this.pintor.pinta(this.es, this.ull);
   }
 
   /** La mida de tot plegat. Amb botons a la pantalla, la sala s'hi acosta tant com pot, però sota els botons i la barra de dalt només
@@ -240,7 +216,7 @@ export class Vista {
   mida(): void {
     const w = innerWidth, h = innerHeight, dit = matchMedia('(pointer:coarse)').matches;
     const pr = Math.min(devicePixelRatio, dit ? 1.5 : 2, this.q.pr), halo = pr * (this.q.halo || 0.25);
-    this.r.setPixelRatio(pr); this.r.setSize(w, h, false); this.comp.setPixelRatio(pr); this.comp.setSize(w, h); this.bloom.setSize(w * halo, h * halo);
+    this.r.setPixelRatio(pr); this.r.setSize(w, h, false); this.pintor.mida(w * pr, h * pr, halo / pr);
     this.cam.aspect = w / h;
     this.marc = { ...quadre(this.cam.aspect), ox: 0, oy: 0 };
     if (dit && this.ara) { const q = enquadra(this.ara, w, h); if (q) this.marc = q; }
@@ -1125,7 +1101,7 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
   cop(q: number): void { this.sacseja = Math.max(this.sacseja, q); }
 
   pinta(m: Mon, dt: number): void {
-    this.pase.scene = this.escena; this.pase.camera = this.cam;
+    this.es = this.escena; this.ull = this.cam;
     const e = m.e; this.t += dt; this.gest = Math.max(0, this.gest - dt);
     const corrent = m.corrent(), raigs = m.raigs(corrent), actives = m.actives(corrent, raigs);
     this.cedeixen(m, dt); const avall = e.girat ? -1 : 1;
@@ -1239,8 +1215,8 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
     this.cam.projectionMatrix.makePerspective((cx - w / 2 - ux) * n, (cx + w / 2 - ux) * n, (cy + h / 2 - uy) * n, (cy - h / 2 - uy) * n, this.cam.near, this.cam.far, this.cam.coordinateSystem); this.cam.projectionMatrixInverse.copy(this.cam.projectionMatrix).invert();
     this.davant.pinta(this.t); this.ombreja(m);
     if (this.lupa) { this.cam.updateProjectionMatrix(); this.cam.position.set(e.x, m.mon(e.y, 0.9) + 0.75, this.lupa); this.cam.lookAt(e.x, m.mon(e.y, 0.9) + 0.55, 0); }
-    this.mal += ((e.mal ? 1 : 0) - this.mal) * (1 - Math.exp(-dt * 9)); this.grau.uniforms.t.value = this.t % 10; this.grau.uniforms.mal.value = this.mal;
-    this.dibuixa(dt);
+    this.mal += ((e.mal ? 1 : 0) - this.mal) * (1 - Math.exp(-dt * 9)); this.pintor.u.t.value = this.t % 10; this.pintor.u.mal.value = this.mal;
+    this.dibuixa();
   }
 }
 

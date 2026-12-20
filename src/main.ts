@@ -3,7 +3,9 @@ import { DT, Mon, NOTES, type Entrada, type Estat, type Sala } from './sim.ts';
 import { Vista } from './vista.ts';
 import type { NomActe } from './portada.ts';
 import { So } from './so.ts';
-import { TECLES as COMUNES, SaltAmbDireccio, botoTactil, llegint, mouMenu, posaHistoria, preparaMobil, tactil, tauleta, zonesTactils, type Accio } from './comu.ts';
+import { TECLES as COMUNES, botoTactil, llegint, mouMenu, posaHistoria, preparaMobil, tactil, type Accio } from './comu.ts';
+import { SaltAmbDireccio, zonesTactils } from './control.ts';      // (no pel comu.ts: si en canvia el text, l'Orbital torna a resoldre totes les sales)
+import { tauleta } from './pantalla.ts';
 import { MATERIALS, type Cos } from './sim.ts';
 import { CAPITOLS, Escena, calla, cartell, diu } from './historia.ts';
 import { comodins, nComodins, ofereix } from './comodi.ts';
@@ -11,7 +13,7 @@ import { statsFeta, statsJuga, statsSala } from './estadistiques.ts';
 import { hiHaNova, recarrega, veDeRecarrega, vigila } from './versio.ts';
 import { Vigila } from './vigila.ts';
 import { Mesura } from './mesura.ts';
-import { GRAONS, Qualitat } from './qualitat.ts';
+import { Qualitat } from './qualitat.ts';
 import { ALTRE, IDIOMA, T, canviaIdioma, compta, omple, posaText, posaTextos, salaEn } from './text.ts';
 
 const llegides = Object.entries(import.meta.glob<Sala>('../sales/*.json', { eager: true, import: 'default' })).sort(([a], [b]) => a.localeCompare(b));
@@ -21,8 +23,8 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 const vista = new Vista($<HTMLCanvasElement>('c'));
 const so = new So();
 const params = new URLSearchParams(location.search);
-/** Si no es tria res, alta: els gràfics van primer (2026-12-20). En automàtic, als mòbils i les tauletes es comença un graó per sota de tot. */
-const qualitat = new Qualitat('resclosa.qualitat.2', tactil ? 3 : 4, (g) => vista.qualitat(g)); let provat: number | null = null;      // (provat: el graó que mira ara `?fps`)
+/** A les tauletes, molts píxels i poca gràfica, es comença pel mig i es puja si hi va sobrat; a la resta, per dalt. */
+const qualitat = new Qualitat('resclosa.qualitat.2', tauleta() ? 2 : 4, (g) => vista.qualitat(g)); let provat: string | null = null;      // (provat: el graó que mira ara `?fps`)
 
 /** El nom del fitxer diu quina sala és: «1-03-la-caixa» és la tercera del capítol 1. Cada capítol en tindrà deu. */
 const ID = fitxers.map((f) => f.slice(0, 4)), capDe = (n: number) => Number(ID[n][0]), NOM = fitxers.map((f) => f.replace('.json', '')), numero = (n: number) => (capDe(n) - 1) * 10 + Number(ID[n].slice(2));
@@ -401,10 +403,10 @@ function volta(ara: number): void {
   const t1 = performance.now(); vista.pinta(mon, dt); mesura?.pren(real * 1000, t1 - t0, performance.now() - t1);
 }
 await vista.prepara();
-await Promise.all(['400 20px "Saira Stencil One"', '700 20px "Saira Condensed"', '500 20px "Saira Condensed"'].map((f) => document.fonts.load(f)));
+await Promise.all(['400 20px "Saira Stencil One"', '700 20px "Saira Condensed"', '500 20px "Saira Condensed"'].map((f) => document.fonts.load(f).catch(() => {})));      // (si una lletra no es pot baixar, es juga amb una altra)
 await vista.portada.prepara(vista.pbr);
 qualitat.posa();
-const mesura = params.has('fps') ? new Mesura(() => ({ lloc: mode === 'joc' ? `sala ${numero(num)}` : mode, grao: provat ?? qualitat.ara, ...vista.cost() }), (g) => { provat = g; if (g === null) qualitat.posa(); else vista.qualitat(GRAONS[g]); }) : null;
+const mesura = params.has('fps') ? new Mesura(() => ({ lloc: mode === 'joc' ? `sala ${numero(num)}` : mode, grao: provat ?? String(qualitat.ara), ...vista.cost() }), (nom, g) => { provat = nom; if (g) vista.qualitat(g); else qualitat.posa(); }) : null;
 const segueix = !provada && !demo && veDeRecarrega() && ID.includes(partida.sala);       // (ve d'una recarrega per versió nova)
 if (segueix) num = ID.indexOf(partida.sala);
 if (provada || demo || segueix) await obre(num); else portada();

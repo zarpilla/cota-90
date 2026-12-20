@@ -23,7 +23,7 @@ function rep(m: Missatge): void {
     if (no.length || !Object.keys(m.qui).length) { mal++; console.log(`✗ ${m.sala}: no es veu ${no.map(([q, n]) => `${q} (${n} píxels)`).join(' ni ') || 'ningú'}`); } else if (process.argv.includes('--tot')) console.log(`✓ ${m.sala}: ${JSON.stringify(m.qui)}`);
   } else acaba(m.error ?? '');
 }
-const servidor = await createServer({ root: ARREL, logLevel: 'error', server: { port: 5297, strictPort: false, hmr: false }, plugins: [{ name: 'resultat', configureServer(s) { s.middlewares.use('/resultat', (q, r) => { let t = ''; q.on('data', (d) => { t += d; }); q.on('end', () => { rep(JSON.parse(t) as Missatge); r.end(); }); }); } }] });
+const servidor = await createServer({ root: ARREL, cacheDir: 'node_modules/.vite-entrades', logLevel: 'error', server: { port: 5297, strictPort: false, hmr: false }, plugins: [{ name: 'resultat', configureServer(s) { s.middlewares.use('/resultat', (q, r) => { let t = ''; q.on('data', (d) => { t += d; }); q.on('end', () => { rep(JSON.parse(t) as Missatge); r.end(); }); }); } }] });
 await servidor.listen();
 const perfil = mkdtempSync(join(tmpdir(), 'cota-entrades-'));
 const p = spawn(chrome, ['--headless=new', '--no-sandbox', '--mute-audio', '--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--window-size=640,360', `--user-data-dir=${perfil}`, servidor.resolvedUrls!.local[0] + 'eines/prova/entrades.html'], { stdio: 'ignore' });
