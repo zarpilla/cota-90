@@ -29,9 +29,9 @@
     "Ho van muntar amb pressa. Hi falta un tros de cable.": "They put this together in a hurry. There's a bit of cable missing.",
     "Ho pots arreglar?": "Can you fix it?",
     "Ho puc fer anar. Arreglar-ho és una altra cosa.": "I can get it going. Fixing it is another matter.",
-    "El cable es talla al forat.": "The cable breaks off at the hole.",
+    "Al cable li falten dues caselles.": "The cable is two squares short.",
     "El metall deixa passar el corrent. La fusta, no.": "Metal lets the current through. Wood doesn't.",
-    "El forat fa dues caixes de fondària.": "The hole is two crates deep."
+    "La fusta, l'última: et cal per arribar al metall de dalt, i després per sortir.": "Wood goes last: you need it to reach the metal up there, and again to get out."
   },
   "1-05": {
     "De cap per avall": "Upside down",
@@ -116,9 +116,9 @@
     "D'aquí en treuen fang. Tones.": "They're taking mud out of here. Tonnes of it.",
     "D'un embassament buit?": "Out of an empty reservoir?",
     "Això mateix.": "Exactly.",
-    "La càmera mira tot el fossat.": "The camera watches the whole trench.",
-    "La caixa també pot viatjar.": "The crate can ride too.",
-    "No deixis mai de tenir la caixa al davant.": "Always keep the crate in front of you."
+    "A cada punta, la vagoneta dona corrent a una reixa diferent.": "At each end, the minecart powers a different gate.",
+    "La caixa de metall ha de viatjar amb tu.": "The metal crate has to ride with you.",
+    "Entre les dues reixes també hi ha una palanca.": "There's a lever between the two gates, too."
   },
   "2-05": {
     "Peus al sostre": "Feet on the ceiling",

@@ -2,22 +2,22 @@
   "nom": "El pont",
   "qui": "vet",
   "ambient": "servei",
-  "valoracio": { "dificultat": 2, "originalitat": 2, "sorpresa": 2, "claredat": 4, "imatge": 3, "relat": 2 },
+  "valoracio": { "dificultat": 3, "originalitat": 3, "sorpresa": 3, "claredat": 4, "imatge": 3, "relat": 2 },
   "davant": [
-    { "que": "cable", "de": [3.4, 11.7], "a": [15.3, 11.7], "cau": 4, "gruix": 0.2, "z": 4.8 },
+    { "que": "cable", "de": [3.4, 11.7], "a": [15.3, 11.7], "cau": 2, "gruix": 0.2, "z": 4.8 },
     { "que": "llum", "de": [12.3, 11.7], "llarg": 5, "z": 3.6 }
   ],
   "vida": ["espurnes", "pantalla"],
   "mapa": [
     "####################",
-    "#..............#...#",
-    "#..............#...#",
-    "#..............#...#",
-    "#....M.........#...#",
-    "#S..###........G...#",
-    "###....F.......G.X.#",
-    "E--------.-----T####",
-    "#########.##########",
+    "##...........#.....#",
+    "##...........#.....#",
+    "##...........#.....#",
+    "##....M......G...X.#",
+    "##...##......G..####",
+    "##SF....N....G..####",
+    "#E-------..--T######",
+    "####################",
     "####################",
     "####################"
   ],
@@ -26,7 +26,8 @@
     "T": { "tipus": "motor", "obre": ["G"] },
     "G": { "tipus": "reixa" },
     "F": { "tipus": "bloc", "material": "fusta" },
-    "M": { "tipus": "bloc", "material": "metall" }
+    "M": { "tipus": "bloc", "material": "metall" },
+    "N": { "tipus": "bloc", "material": "metall" }
   },
   "basses": [],
   "frases": [
@@ -35,9 +36,9 @@
     { "qui": "vet", "diu": "Ho puc fer anar. Arreglar-ho és una altra cosa." }
   ],
   "pistes": [
-    "El cable es talla al forat.",
+    "Al cable li falten dues caselles.",
     "El metall deixa passar el corrent. La fusta, no.",
-    "El forat fa dues caixes de fondària."
+    "La fusta, l'última: et cal per arribar al metall de dalt, i després per sortir."
   ],
-  "sense_solucio_si_falta": ["F", "M"]
+  "sense_solucio_si_falta": ["F", "M", "N"]
 }

@@ -2,30 +2,34 @@
   "nom": "La vagoneta",
   "qui": "vet",
   "ambient": "maquines",
-  "valoracio": { "dificultat": 2, "originalitat": 2, "sorpresa": 2, "claredat": 4, "imatge": 3, "relat": 2 },
+  "valoracio": { "dificultat": 2, "originalitat": 4, "sorpresa": 4, "claredat": 4, "imatge": 4, "relat": 2 },
   "davant": [
-    { "que": "cadena", "de": [15.2, 11.7], "llarg": 5, "z": 3.8 },
-    { "que": "engranatge", "de": [3.6, 9.7], "radi": 1.6, "z": 4 }
+    { "que": "engranatge", "de": [2.6, 9.9], "radi": 1.6, "z": 4 },
+    { "que": "cadena", "de": [5.2, 11.7], "llarg": 4, "z": 3.8 }
   ],
   "vida": ["turbina", "giratori"],
   "mapa": [
+    "----------------####",
+    "-##############-####",
+    "-######--E--###T####",
+    "-......=...=...G.H.#",
+    "-......=...=...G.H.#",
+    "-......=...=...G.H.#",
+    "-S.M...=...=..VGVHX#",
+    "-------.V...=----U##",
+    "#######AA....#######",
     "####################",
-    "#..................#",
-    "#..................#",
-    "#..................#",
-    "#.................X#",
-    "######............##",
-    "#S..F...V....V....C#",
-    "########AA.....#####",
-    "########.......#####",
-    "########.......#####",
     "####################"
   ],
   "peces": {
-    "A": { "tipus": "plataforma", "recorregut": [5, 0] },
+    "E": { "tipus": "font" },
+    "A": { "tipus": "plataforma", "recorregut": [4, 0] },
     "V": { "tipus": "palanca", "mou": ["A"] },
-    "C": { "tipus": "raig", "mena": "camera", "cap": "esquerra" },
-    "F": { "tipus": "bloc", "material": "fusta" }
+    "T": { "tipus": "motor", "obre": ["G"] },
+    "U": { "tipus": "motor", "obre": ["H"] },
+    "G": { "tipus": "reixa" },
+    "H": { "tipus": "reixa" },
+    "M": { "tipus": "bloc", "material": "metall" }
   },
   "basses": [],
   "frases": [
@@ -34,9 +38,9 @@
     { "qui": "vet", "diu": "Això mateix." }
   ],
   "pistes": [
-    "La càmera mira tot el fossat.",
-    "La caixa també pot viatjar.",
-    "No deixis mai de tenir la caixa al davant."
+    "A cada punta, la vagoneta dona corrent a una reixa diferent.",
+    "La caixa de metall ha de viatjar amb tu.",
+    "Entre les dues reixes també hi ha una palanca."
   ],
-  "sense_solucio_si_falta": ["F", "V"]
+  "sense_solucio_si_falta": ["M", "V"]
 }

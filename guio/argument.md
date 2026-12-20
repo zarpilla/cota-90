@@ -113,7 +113,7 @@ Parlen pels comunicadors de canell, com a Aigua Verne. Les frases són a cada sa
 
 - **Obertura.** La Vet al moll i l'Iri a la claveguera. Entraran, agafaran els plànols i sortiran. «Dit així sembla fàcil.»
 - **1 i 2.** Enfilar-se i empènyer; una placa i una reixa. Es discuteixen per qui ha triat porta.
-- **3 i 4.** L'aigua i el corrent, d'un en un. L'Iri veu el poble sota l'aigua: la Kessel jura que l'embassament és buit.
+- **3 i 4.** L'aigua i el corrent, d'un en un. A «El pont» (refeta el 2026-12-20), dues caixes de metall fan de cable i de terra, i la fusta, d'esglaó a totes dues puntes. L'Iri veu el poble sota l'aigua: la Kessel jura que l'embassament és buit.
 - **5. De cap per avall** (Iri). La palanca lila. «No la toquis.» «D'acord.» Era la 13; des del 2026-12-20 és aquí, perquè la idea més vistosa surti aviat.
 - **6 a 8.** La càmera (7) i dues coses alhora. L'Eruga surt a tots els quadres, i al final la Vet en veu passar el llum.
 - **9. La cisterna.** Tot es prepara en sec, i després s'omple.
@@ -133,7 +133,7 @@ Surten al capítol 2, cadascuna en una sala seva; a partir del capítol 6 es nec
 - **11. La canonada** (Iri). Dos fossats i dues barres. Ensenya a penjar-se; si cau, surt pels esglaons i hi torna.
 - **12. El fusible** (Vet). Un sol fusible per a dues reixes, i una caixa per aguantar la que es tancarà. Ensenya a portar-lo.
 - **13. La balança** (Iri). Dos plats que pengen del mateix cable. Era la 7.
-- **14. La vagoneta** (Vet). D'un embassament buit en treuen tones de fang: primera pista del que fa l'Eruga.
+- **14. La vagoneta** (Vet). Refeta el 2026-12-20: la vagoneta porta el metall, i cada punta obre una reixa diferent; entre totes dues, la Vet fa girar el pas. D'un embassament buit en treuen tones de fang: primera pista del que fa l'Eruga.
 - **15. Peus al sostre** (Iri). La palanca lila, ara sí. La pedra va a la placa del sostre, i la fusta encalla la reixa i fa d'esglaó.
 - **16. El vaivé** (Vet). Una plataforma que va i ve tota sola, sense ningú. Ensenya que es pot anar a buscar una cosa a l'altra banda.
 - **17. Per dalt** (Iri). La pedra no arriba a la placa per terra: hi arriba fent un tomb pel sostre.
