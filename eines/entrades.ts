@@ -28,7 +28,7 @@ await servidor.listen();
 const perfil = mkdtempSync(join(tmpdir(), 'cota-entrades-'));
 const p = spawn(chrome, ['--headless=new', '--no-sandbox', '--mute-audio', '--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--window-size=640,360', `--user-data-dir=${perfil}`, servidor.resolvedUrls!.local[0] + 'eines/prova/entrades.html'], { stdio: 'ignore' });
 p.on('exit', () => acaba('el Chrome s\'ha tancat'));
-const temps = setTimeout(() => acaba('massa estona'), 25 * 60_000), error = await final; clearTimeout(temps);
+const temps = setTimeout(() => acaba('massa estona'), 35 * 60_000), error = await final; clearTimeout(temps);
 p.removeAllListeners('exit'); const mort = new Promise((ok) => p.on('exit', ok)); p.kill(); await mort; await servidor.close(); rmSync(perfil, { recursive: true, force: true, maxRetries: 5 });
 
 const falten = SALES.filter((s) => !vistes.includes(s));

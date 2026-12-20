@@ -30,7 +30,7 @@ jobs:
           node-version: 24
           cache: npm
 
-      # Si una sala no té solució, o la persona (el mòdul comú amb l'Orbital Aqua) no es mou com s'havia aprovat, no es publica res
+      # Si una sala no té solució, o la persona (el mòdul comú amb l'Orbital Aqua) no es mou com s'havia aprovat, o a alguna sala no s'hi veu qui hi ha de ser, no es publica res
       - name: Comprova les sales i la persona, i compila
         run: |
           npm ci --no-audit --no-fund
@@ -38,6 +38,12 @@ jobs:
           CHROME=$(command -v google-chrome) npm run prova
           npm run build
           test -s dist/index.html
+
+      # Passa per tot el joc, escenes incloses (uns 15-20 min). Amb [rapid] al missatge del commit, se salta: només per a urgències
+      - name: Comprova que a cada sala s'hi vegi tothom
+        if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[rapid]')
+        timeout-minutes: 40
+        run: CHROME=$(command -v google-chrome) npm run prova:entrades
 
       - name: Configura SSH
         env:
