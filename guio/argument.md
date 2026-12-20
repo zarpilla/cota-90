@@ -14,6 +14,10 @@ li obre la sortida. S'acaben trobant, i fugen juntes amb la Cantimplora.
 La Cota 90 és un embassament de la Kessel fet a sobre d'un poble. Als mapes no té nom, només la cota. El poble es veu per les finestres tota l'estona, sota
 l'aigua. La Kessel hi guarda aigua que diu que no té, per vendre-la més cara. Passa entre Aigua Verne i Vesper.
 
+**L'Iri ja hi ha estat** (decidit per en Jordi el 2026-12-20). Al joc de la Lluna Gris (`tebia/`), que passa just abans, hi va entrar sola i d'amagat, va
+veure els plànols i no se'ls va poder endur. En marxar, la Kessel va omplir l'embassament fins a tapar el poble. Per això a la sala 3 en parla com de
+coneguda. La Juana hi va arribar després: fa setmanes que hi és.
+
 Hi entren a **endur-se els plànols de la Draga** (la nau de Vesper). Pel camí troben l'Eruga, la màquina del fons, i entenen per a
 què és: no és per netejar el fons, és per enfonsar-lo més i tapar el poble per sempre. I al poble hi ha algú: **la Juana** (vegeu «La finestra encesa»). Llavors canvien
 de pla: **obrir les comportes**. Aquest és el punt transformador: entren com a lladres i en surten havent tornat un poble.
@@ -45,7 +49,7 @@ Decidit per en Jordi el 2026-12-14: la llum del poble és de **la Juana**, la ci
 **Què fa ella, cap al final** (decidit per en Jordi el 2026-12-14). Que no sigui només algú per rescatar, i sense que calgui portar-la:
 
 - **Capítol 8, des de la finestra.** A dins de la casa hi té la clau de pas de l'aire i de l'aigua. Quan l'Iri o la Vet piquen al vidre
-  (tecla E, com una roda), ella la gira i el nivell canvia. Ella és qui sap fins on baixa cada comporta: fa anys que ho mesura.
+  (tecla E, com una roda), ella la gira i el nivell canvia. Ella és qui sap fins on baixa cada comporta: fa setmanes que ho mesura.
 - **L'última comporta l'obre ella.** Li falta una cosa que les altres dues li han de fer arribar: el fusible, per la bústia de la porta.
 - **Capítol 9, pujant la torre.** Camina amb elles, i en una o dues sales fa de tercer pes: es posa on li diuen i s'hi espera.
 - **El punt que tanca la història.** Els números mal fets expressament dels plànols són el que fa que l'Eruga s'encalli. Ho va
