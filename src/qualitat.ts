@@ -1,6 +1,6 @@
 /**
  * La qualitat del dibuix, en cinc graons: del 4 (tot) al 0 (el que cal perquè es llegeixi). No canvia res del que passa a la sala, només com es pinta.
- * En automàtic (el que hi ha si no es tria res) es comença per un graó segons l'aparell, es mesuren els fotogrames per segon i, en canviar de
+ * Si no es tria res, alta. En automàtic es comença per un graó segons l'aparell, es mesuren els fotogrames per segon i, en canviar de
  * sala, que és fosc, se'n baixa o se'n puja un. Només si va molt malament es baixa a mitja sala. El graó es desa.
  * Amb l'estalvi de bateria, alguns aparells no passen mai de 30 fotogrames per segon: si baixar no hi fa res, es torna on era.
  */
@@ -15,11 +15,11 @@ export const GRAONS: Grao[] = [
   { pr: 2, mostres: 4, ombra: 2048, cada: 1, halo: 0.5, llums: 99, pols: true },
 ];
 export type Mode = 'auto' | 'alta' | 'baixa';
-const MODES: Mode[] = ['auto', 'alta', 'baixa'], DALT = GRAONS.length - 1;
+const MODES: Mode[] = ['alta', 'auto', 'baixa'], DALT = GRAONS.length - 1;
 const LENT = 45, MOLT_LENT = 28, SOBRAT = 57, MINIM = 3, OBLIDA = 7 * 24 * 3600e3;      // (fotogrames per segon; segons mesurats per decidir; al cap d'una setmana es torna a provar un graó que no anava)
 
 export class Qualitat {
-  mode: Mode = 'auto'; grao: number;
+  mode: Mode = 'alta'; grao: number;
   private falla = DALT + 1; private quan = 0;           // el graó més baix que no ha anat prou bé, i quan es va veure
   private n = 0; private s = 0; private abans: { grao: number; fps: number } | null = null; private limit = false;
   constructor(private clau: string, inicial: number, private aplica: (g: Grao) => void) {

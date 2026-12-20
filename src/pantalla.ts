@@ -22,6 +22,8 @@ const enMarc = (() => { try { return window.self !== window.top; } catch { retur
 export const moviment = (): number => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.15 : 1);
 /** Es juga amb el dit. */
 export const tactil = matchMedia('(pointer: coarse)').matches;
+/** Es juga amb el dit en una pantalla gran: els polzes cauen a mitja alçada, i no a les cantonades (el mateix que diu el CSS). */
+export const tauleta = (): boolean => matchMedia('(pointer: coarse) and (min-height: 520px)').matches;
 const dins = () => !!(d.fullscreenElement ?? d.webkitFullscreenElement);
 /** Si un toc aquí pot posar la pantalla completa. */
 const disponible = () => tactil && !enMarc && !!(el.requestFullscreen ?? el.webkitRequestFullscreen) && d.fullscreenEnabled !== false && d.webkitFullscreenEnabled !== false;

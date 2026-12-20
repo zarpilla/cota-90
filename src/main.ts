@@ -3,7 +3,7 @@ import { DT, Mon, NOTES, type Entrada, type Estat, type Sala } from './sim.ts';
 import { Vista } from './vista.ts';
 import type { NomActe } from './portada.ts';
 import { So } from './so.ts';
-import { TECLES as COMUNES, botoTactil, llegint, mouMenu, posaHistoria, preparaMobil, tactil, type Accio } from './comu.ts';
+import { TECLES as COMUNES, SaltAmbDireccio, botoTactil, llegint, mouMenu, posaHistoria, preparaMobil, tactil, tauleta, zonesTactils, type Accio } from './comu.ts';
 import { MATERIALS, type Cos } from './sim.ts';
 import { CAPITOLS, Escena, calla, cartell, diu } from './historia.ts';
 import { comodins, nComodins, ofereix } from './comodi.ts';
@@ -21,8 +21,8 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 const vista = new Vista($<HTMLCanvasElement>('c'));
 const so = new So();
 const params = new URLSearchParams(location.search);
-/** Als mòbils i les tauletes es comença un graó per sota de tot, que gairebé no es nota. */
-const qualitat = new Qualitat('resclosa.qualitat', tactil ? 3 : 4, (g) => vista.qualitat(g)); let provat: number | null = null;      // (provat: el graó que mira ara `?fps`)
+/** Si no es tria res, alta: els gràfics van primer (2026-12-20). En automàtic, als mòbils i les tauletes es comença un graó per sota de tot. */
+const qualitat = new Qualitat('resclosa.qualitat.2', tactil ? 3 : 4, (g) => vista.qualitat(g)); let provat: number | null = null;      // (provat: el graó que mira ara `?fps`)
 
 /** El nom del fitxer diu quina sala és: «1-03-la-caixa» és la tercera del capítol 1. Cada capítol en tindrà deu. */
 const ID = fitxers.map((f) => f.slice(0, 4)), capDe = (n: number) => Number(ID[n][0]), NOM = fitxers.map((f) => f.replace('.json', '')), numero = (n: number) => (capDe(n) - 1) * 10 + Number(ID[n].slice(2));
@@ -171,6 +171,7 @@ for (const [id, a] of [['t-esq', 'esq'], ['t-dre', 'dre'], ['t-salt', 'salt'], [
 }
 const posaQualitat = () => { $('m-qualitat').textContent = T.menu.qualitat[qualitat.mode]; };
 $('m-qualitat').onclick = () => { qualitat.canvia(); posaQualitat(); };
+zonesTactils($('z-mou'), $('z-salt'), $('t-esq'), $('t-dre'), $('t-salt'), prem, (a) => premut.delete(a)); const saltEndavant = new SaltAmbDireccio();
 posaSo(); posaQualitat(); $('m-so').onclick = silenci; $('b-so').onclick = () => { silenci(); $('b-so').blur(); };
 $('b-torna').onclick = () => { if (!canviant) void obre(num, true); $('b-torna').blur(); };
 /** La pista que toca, o cap si ja s'han vist totes (o si és -1). */
@@ -354,7 +355,8 @@ function pas(): void {
   if (premut.has('enr')) { quieta = 0; vigia.oblida(); $('avis').hidden = true; if (++passos % 2 === 0) enrere(); espera = true; salta = ajup = 0; usa = canvia = false; return; }
   let dir = (premut.has('dre') ? 1 : 0) - (premut.has('esq') ? 1 : 0);
   if (espera) { if (dir === 0) espera = false; else dir = 0; }   // (cal deixar anar la tecla abans de tornar a caminar)
-  let t: Entrada = { dir: dir as Entrada['dir'], salta: salta > 0, usa, canvia, ajup: ajup > 0 };
+  let aguanta = false; if (tauleta() && !espera && !mon.e.penja && !mon.e.puja) { const r = saltEndavant.pas(dir, salta > 0, mon.e.terra, mon.e.prepara > 0, DT); dir = r.dir; aguanta = r.espera; if (aguanta) salta++; }      // (++: que no caduqui mentre s'espera)
+  let t: Entrada = { dir: dir as Entrada['dir'], salta: salta > 0 && !aguanta, usa, canvia, ajup: ajup > 0 };
   if (prova) t = { ...prova };
   if (mostrant && guio) {                              // (el comodí: abans de tocar res, si tot és quiet, un moment aturades, que es vegi què van a fer. El rellotge del món no corre: la solució hi quadra igual)
     const g = guio[0]; if (!g) { agafa(); return; }

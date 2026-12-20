@@ -9,6 +9,8 @@ html,body{touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-user
   #tactil button{position:fixed;width:var(--b);height:var(--b);bottom:var(--s);border-radius:12px;padding:0;font-size:clamp(13px,1.75vw,17px);background:#15171b99;touch-action:none}
   #tactil button.on{background:#e8934a99}
   @media (max-aspect-ratio:8/5){#tactil{--b:76px}#tactil button{font-size:17px}}
+  #z-mou,#z-salt{display:none;position:fixed;top:calc(var(--t) + 60px);bottom:0;touch-action:none}#z-mou{left:0;right:50%}#z-salt{left:50%;right:0}
+  @media (min-height:520px){#z-mou,#z-salt{display:block}#pista,#mal,#fps{z-index:1}#t-usa::after{content:'';position:absolute;inset:-16px 0 -16px -16px}}
 }
 #gira{display:none;position:fixed;inset:0;z-index:7;background:#0b0c0e;place-content:center;justify-items:center;gap:6px;text-align:center;padding:24px}
 #gira i{width:44px;height:76px;border:3px solid #f2e6cc;border-radius:8px;margin-bottom:18px;animation:gira 2.4s ease-in-out infinite}
