@@ -4,11 +4,12 @@
  * Es desa el tram on s'és i el més llunyà on s'ha arribat (Continua i Sales).
  * Anar enrere (Z): es desa abans de cada cosa que no es desfà caminant i, si no, cada cop que és a un lloc nou. R: torna a començar el tram.
  */
-import { Mon, type Dades, type Entrada, type Estat, type Qui } from './mon.ts';
+import { AVALL, Mon, type Dades, type Entrada, type Estat, type Qui } from './mon.ts';
 import { DURA } from './aixeta.ts';
 import { Vista } from './vista.ts';
 import { So, TECLES, accioDe, botoTactil, hiHaNova, llegint, mouMenu, posaHistoria, preparaMobil, recarrega, statsFeta, statsJoc, statsJuga, statsSala, tactil, veDeRecarrega, versioJoc, vigila, type Accio } from '@resclosa/comu.ts';
 import { comodins, nComodins, ofereix } from '@resclosa/comodi.ts';
+import { Vigila } from '@resclosa/vigila.ts';
 import { DT } from './cerca.ts';
 import { demostra, type Pas } from './demostra.ts';
 import { fesPla } from './estacio/pla.ts';
@@ -23,13 +24,13 @@ type Desat = { e: Estat; cami: number };
 let enPortada = true, enrere: Desat[] = [], inici!: Desat, estable!: Desat, acabat = false, rellotge = 0, ultim = { x: 0, y: 0, t: 0 }, vist = -1; const cami: { x: number; y: number }[] = [];
 const desat = (): Desat => ({ e: m.copia(), cami: cami.length });
 function desa(d: Desat): void { if (enrere[enrere.length - 1] === d) return; enrere.push(d); if (enrere.length > 400) enrere.shift(); ultim = { x: d.e.jo.x, y: d.e.jo.y, t: rellotge }; }
-function recupera(d: Desat): void { sola = false; m.posa(d.e); cami.length = Math.min(cami.length, d.cami); estable = d; acabat = false; vista.mapa = false; avis(''); vista.posa(); ultim = { x: m.e.jo.x, y: m.e.jo.y, t: rellotge }; titol(); }
+function recupera(d: Desat): void { vigia.oblida(); sola = false; m.posa(d.e); cami.length = Math.min(cami.length, d.cami); estable = d; acabat = false; vista.mapa = false; avis(''); vista.posa(); ultim = { x: m.e.jo.x, y: m.e.jo.y, t: rellotge }; titol(); }
 /** Ha caigut o l'han tocada: es fa fosc un moment i torna on era. */
 function torna(ms: number): void { const vel = $('vel').style; setTimeout(() => { if (m.fora()) vel.opacity = '1'; }, ms - 300); setTimeout(() => { if (m.fora()) recupera(estable); vel.opacity = ''; }, ms); }
 function desfes(): void { partida.enreres++; enrereFins = rellotge + 0.3;      // (la vora blava i el so, com a la 90: un moment a cada pas, i seguit si es manté la Z)
   const d = enrere.pop(), hi = d && d.e.t === m.e.t; if (!hi) ajudada = false; recupera(hi ? d : inici); }
 function tornaTram(): void { if (acabat) obre(0); else { agafa(); ajudada = false; enrere = []; recupera(inici); } }
-function obre(i: number): void { calla(); guio = null; sola = false; ajudada = false; $('mostrada').hidden = true; $('fi').hidden = true; vista.aixeta?.para(); m.comenca(i); guarda(); enrere = []; cami.length = 0; inici = estable = desat(); vist = -1; acabat = false; avis(''); vista.posa(); vista.sala = 3.5; titol(); }
+function obre(i: number): void { vigia.oblida(); calla(); guio = null; sola = false; ajudada = false; $('mostrada').hidden = true; $('fi').hidden = true; vista.aixeta?.para(); m.comenca(i); guarda(); enrere = []; cami.length = 0; inici = estable = desat(); vist = -1; acabat = false; avis(''); vista.posa(); vista.sala = 3.5; titol(); }
 
 let fraseT = 0, pistaDe = -1, enrereFins = 0;
 function frase(t: string, qui = m.e.jo.qui): void { const e = $('frase'), b = document.createElement('b'); b.textContent = NOM(qui); b.className = qui; e.replaceChildren(b, ' ' + t);      // (el color del nom, comú amb la 90)
@@ -39,7 +40,8 @@ let dir: [string, Qui | undefined][] = [], dirT = 0;
 function parlen(f: [string, Qui | undefined][], segueix: boolean): void { const sona = dirT > 0; dir = segueix && sona ? [...dir, ...f] : f; if (!(segueix && sona)) { clearTimeout(dirT); seguent(); } }
 function seguent(): void { const f = dir.shift(); if (!f || enPortada) { dir = []; dirT = 0; return; } frase(...f); dirT = window.setTimeout(seguent, 1500 + f[0].length * 45); }
 function calla(): void { clearTimeout(dirT); dirT = 0; dir = []; }
-function avis(t: string): void { $('avis').textContent = t; $('avis').classList.toggle('si', !!t); }
+function avis(t: string): void { const a = $('avis'); if (!t && vigia.perduda) posaText(a, tactil ? TX.perduda_dit : TX.perduda_tecla); else a.textContent = t; a.classList.toggle('si', !!t || vigia.perduda); }      // (si la sala ja no té solució, ho torna a dir quan s'acaba l'altre avís)
+const vigia = new Vigila<{ e: Estat }>(() => { const f = new Worker(new URL('./sortida.ts', import.meta.url), { type: 'module' }); f.postMessage({ dades: m.trams.map((T) => T.d) }); return f; }, () => { if (!enPortada && !acabat) avis(''); });
 function titol(): void { const T = m.trams[m.e.t]; if (pistaDe !== m.e.t) { pistaDe = m.e.t; posaPistes(); } $('nom').textContent = T.num ? `${omple(TX.tram, { n: T.num, m: PUZLES })} · ${T.d.nom}` : T.d.nom; if (!enPortada && vist < m.e.t) { vist = m.e.t; const abans = m.trams[m.e.t - 1]; if (T.d.frases?.length) parlen(T.d.frases.map((t, i) => [t, T.d.diuen?.[i] ?? T.d.parla]), !!T.num && !!abans && !abans.num); } so.posaMusica(T.d.musica); so.espai(enPortada ? null : ressona(T)); }
 /** Com ressona un tram: com més gran, més estona; els pous, llargs i metàl·lics; a dins del dipòsit, gran i apagat; a fora, gens. */
 function ressona(T: (typeof m.trams)[number]): [number, number, number] | null { return T.d.fora ? null : T.pes < 1 ? [3.2, 1500, 0.5] : T.W <= 6 ? [2.2, 6000, 0.45] : [Math.round(Math.min(2.2, 0.35 + Math.sqrt(T.W * T.H) * 0.07) * 10) / 10, 4200, 0.36]; }
@@ -113,23 +115,14 @@ function juga(dt: number): void {
   vista.frame(dt, cami);
 }
 
-// --- «Així, la sala ja no té solució»: ho mira un altre fil (src/sortida.ts) quan fa una estona que no es mou res, com a la 90 ---
-let sortida: Worker | null = null, demanada = 0, enCurs = false, mirat = '', perduda = false;
-/** El que importa de l'estat per saber si ha canviat (on són elles, les caixes, la gravetat, els fusibles, el que ha caigut). */
-function firma(): string { const e = m.e, r = (n: number) => Math.round(n * 2); return `${e.t}|${e.jo.qui}${r(e.jo.x)},${r(e.jo.y)}|${e.altra && !e.altra.amb ? `${r(e.altra.x)},${r(e.altra.y)}` : ''}|${e.g[e.t]}|${e.blocs.filter((b) => b.t === e.t).map((b) => b.c).join(';')}|${e.fusibles.map(Number).join('')}|${e.fora}|${e.portes[e.t]}`; }
-function miraSortida(f: string): void {
-  if (enCurs) { sortida?.terminate(); sortida = null; }      // (la d'abans ja no val: que no faci cua)
-  if (!sortida) {
-    sortida = new Worker(new URL('./sortida.ts', import.meta.url), { type: 'module' }); sortida.postMessage({ dades: m.trams.map((T) => T.d) });
-    sortida.onmessage = (ev: MessageEvent<{ id: number; perduda: boolean }>) => { enCurs = false; if (ev.data.id === demanada && ev.data.perduda && !enPortada && !acabat && firma() === f) { perduda = true; const a = $('avis'); posaText(a, tactil ? TX.perduda_dit : TX.perduda_tecla); a.classList.add('si'); } };
-  }
-  enCurs = true; sortida.postMessage({ id: ++demanada, e: m.copia() });
-}
-/** Cada fotograma: si fa un segon que no es mou res i l'estat és nou, ho fa mirar; si es torna a moure, l'avís se'n va. */
+// --- «Així, la sala ja no té solució»: ho mira un altre fil (src/sortida.ts) cada cop que canvia alguna cosa, com a la 90 (../src/vigila.ts) ---
+/** Cada fotograma que tot és quiet: les caixes, la gravetat, els fusibles, l'aigua, les portes i a quina alçada són elles; i, a part, on són. */
 function vigilaSortida(): void {
-  if (perduda && calma === 0) { perduda = false; avis(''); }
-  if (calma < 1 || acabat || vista.mapa || enPortada || !m.trams[m.e.t].num || m.trams[m.e.t].roda) return;
-  const f = firma(); if (f !== mirat) { mirat = f; miraSortida(f); }
+  if (calma < 0.1 || acabat || guio || vista.mapa || enPortada || !m.trams[m.e.t].num || m.trams[m.e.t].roda) return;
+  const e = m.e, t = e.t, r = Math.round, qui = [e.jo, ...(e.altra && !e.altra.amb ? [e.altra] : [])];
+  const alt = (j: Estat['jo']) => { const g = j.g ?? e.g[t]; return g < 0 || (j.manera !== 'terra' && j.manera !== 'penja') ? '' : r(AVALL[g][0] ? j.x : j.y); };
+  const coses = [t, e.g[t], e.blocs.filter((b) => b.t === t).map((b) => b.c).join(';'), e.fusibles.map(Number).join(''), e.fora, e.portes[t], e.asc[t].fet, e.aigua[t]?.r.map(r), qui.map((j) => `${j.fus ? 'f' : ''}${j.g ?? ''}:${alt(j)}`)].join('|');
+  vigia.mira(coses, e.jo.qui + qui.map((j) => `${r(j.x * 2)},${r(j.y * 2)}`).join(), calma >= 1 && Math.hypot(e.jo.vt, e.jo.vn) < 0.05, () => { const c = m.copia(); if (c.jo.manera === 'terra') c.jo.vt = 0; return { e: c }; });      // (si camina, com si s'aturés aquí)
 }
 
 // --- El final i les pistes, com a la 90 ---

@@ -77,7 +77,7 @@ for (const k of ['localStorage', 'sessionStorage']) try { window[k].length; } ca
   #avis .dit{display:none}
   @media (pointer:coarse){#avis .tecla{display:none}#avis .dit{display:inline}}
   #avis:not(.perduda) .p,#avis.perduda .a{display:none!important}
-  #avis.perduda{border-color:#c9a35a}
+  #avis.perduda{border-color:#c9a35a;top:auto;bottom:max(76px,calc(env(safe-area-inset-bottom) + 60px));transform:translateX(-50%);padding:8px 18px;max-width:88vw;box-sizing:border-box;width:max-content}      /* (es queda fins que es torna enrere: a baix, que no tapi la sala) */
   #mal{position:fixed;top:22%;left:50%;transform:translateX(-50%);background:#15171bee;border:1px solid #c95a5a;border-radius:10px;padding:10px 18px;text-align:center;pointer-events:none;max-width:min(90vw,560px)}
   #quina{position:fixed;left:max(16px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));z-index:5;opacity:.8;text-shadow:0 1px 6px #000;pointer-events:none}
   body:not(.dues) #a-canvia,body:not(.barres) #a-deixa,body:not(.juntes) #a-ajup,body.barres.juntes :is(#a-deixa,#a-ajup),body:not(.barres.juntes) #a-tots{display:none}
