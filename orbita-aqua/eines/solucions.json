@@ -1,6 +1,6 @@
 {
  "010-arribar.json": {
-  "clau": "56060e01d1e7e467ea81d0e232c3867c26b9ecb8",
+  "clau": "7f20691dfcd68757dc49498efe891d29ac41948a",
   "cami": [
    "++",
    "salt+",
@@ -22,7 +22,7 @@
   "avisos": []
  },
  "015-escala-vertical.json": {
-  "clau": "cb8d5d1860de9365669b036d6a4785dcf6cc587c",
+  "clau": "1606bbebdd2781aecdb68b9bf27147a3cc510a81",
   "cami": [
    "++",
    "↑",
@@ -42,7 +42,7 @@
   "avisos": []
  },
  "030-la-placa.json": {
-  "clau": "120a68c3ec7b49b82a04f723f6028e3bdd87a5c1",
+  "clau": "37921267073f69ee09724773fe4b53065dd597f2",
   "cami": [
    "--",
    "salt-",
@@ -68,7 +68,7 @@
   "avisos": []
  },
  "040-l-ordre.json": {
-  "clau": "6375ac96d77c050e45c6822b3300a9b6085fb4f5",
+  "clau": "231f7ec61d4369b4174186b0bad9b43f5cd6bc73",
   "cami": [
    "++",
    "salt+",
@@ -91,7 +91,7 @@
   "avisos": []
  },
  "050-cau-a-la-placa.json": {
-  "clau": "68f7e4e3f0537383910e11b19725248c0fb91ad5",
+  "clau": "88e01c09036b220321fc2aebcdc46b28c75ca1e5",
   "cami": [
    "+",
    "++",
@@ -112,7 +112,7 @@
   "avisos": []
  },
  "060-dues-plaques.json": {
-  "clau": "08c5f7e25d7330a02131a632c9b1d8f370e053e0",
+  "clau": "c201614d3212145f68c282c3672531f7a214778f",
   "cami": [
    "+",
    "++",
@@ -139,7 +139,7 @@
   "avisos": []
  },
  "070-cap-amunt.json": {
-  "clau": "f3acf268d7f4b00e07c612478b9b2dc44e04d070",
+  "clau": "73ef1ac5ed22c7ade9aa0ead4a656d4e2923b2ba",
   "cami": [
    "--",
    "--",
@@ -163,7 +163,7 @@
   "avisos": []
  },
  "090-la-caixa-al-sostre.json": {
-  "clau": "8a00192bc708ddcdd37885dcd42325912299e9e9",
+  "clau": "d6fd0ad0d4054231679a9d0b54896f83a64a3a31",
   "cami": [
    "--",
    "-",
@@ -187,7 +187,7 @@
   "avisos": []
  },
  "100-la-xemeneia.json": {
-  "clau": "42a9f385b8e8ae5f67d45ca09e00482d523213f8",
+  "clau": "e4740c8c7aa34642e4ee74948ed9d6b29f568463",
   "cami": [
    "-",
    "--",
@@ -208,7 +208,7 @@
   "avisos": []
  },
  "105-escala.json": {
-  "clau": "98bc2afd59859f8f4bfd34a60ea57ea0f48abd0a",
+  "clau": "ab35bff6017faf2a1142d877061db2ea57fd141f",
   "cami": [
    "--",
    "-",
@@ -218,7 +218,7 @@
   "avisos": []
  },
  "110-pel-sostre.json": {
-  "clau": "90553551e294c3aa352ab806f119a16fa4957c2e",
+  "clau": "fd022ccd31c8786134715d936de828dfc9d34376",
   "cami": [
    "--",
    "E",
@@ -241,7 +241,7 @@
   "avisos": []
  },
  "115-escala.json": {
-  "clau": "1bd0de153c7ec3c5cdd1be7b44520ba6b9ca8b9a",
+  "clau": "348a212e17c0da7b75fa00095bb79c9f08ae070c",
   "cami": [
    "--",
    "--",
@@ -251,7 +251,7 @@
   "avisos": []
  },
  "125-escala.json": {
-  "clau": "0de9f3ac78c0e75a334af2ad1cfbaffd83503124",
+  "clau": "1672aad829570ecb0d22d24f02d6762c7446b89f",
   "cami": [
    "--",
    "salt-"
@@ -260,7 +260,7 @@
   "avisos": []
  },
  "280-la-caixa-al-raig.json": {
-  "clau": "ed65a392726e597068a547ce9e5bb5c96c9c9e4f",
+  "clau": "1c5b896057cf606a565f043edc1b1a7fa74c2c84",
   "cami": [
    "++",
    "E",
@@ -283,7 +283,7 @@
   "avisos": []
  },
  "290-la-butxaca.json": {
-  "clau": "17b12105d5ee6b50132d0d38470410b28e151943",
+  "clau": "c9da89620b7266c11210e87d69f842d5324afdfc",
   "cami": [
    "++",
    "++",
@@ -320,7 +320,7 @@
   "avisos": []
  },
  "390-la-paret.json": {
-  "clau": "a594e82a91a956ffb1bc595886fdf02ad51f7bf4",
+  "clau": "085b68aec5d31e12590a5a219bdfc774aee0c65d",
   "cami": [
    "++",
    "++",
@@ -356,7 +356,7 @@
   "avisos": []
  },
  "450-el-carril.json": {
-  "clau": "4ccb849529a225bb3d0507a03a6024b58f68b414",
+  "clau": "9404782a13ccf4d1850b6d42f48228c1bbeb0e27",
   "cami": [
    "+",
    "++",
@@ -383,7 +383,7 @@
   "avisos": []
  },
  "500-l-aigua.json": {
-  "clau": "784589fcf3027b4090a82bcf771752bbecb0c27b",
+  "clau": "12789f9283237a6b07acb0a66e5802717bd2e122",
   "cami": [
    "--",
    "--",
@@ -414,7 +414,7 @@
   "avisos": []
  },
  "460-la-tapa.json": {
-  "clau": "aabbe4efea233d9d328941ba09b496d8dce6d144",
+  "clau": "895a62a5c75317c11bbb398755c645c22b4fcdde",
   "cami": [
    "--",
    "--",
@@ -464,7 +464,7 @@
   "avisos": []
  },
  "130-encallada-al-sostre.json": {
-  "clau": "563d9547d1cb7969b4af4f133e354a036bdf5652",
+  "clau": "a7197acedfc9cb78145bdec4fd3d4d72891a65de",
   "cami": [
    "--",
    "E",
@@ -496,7 +496,7 @@
   "avisos": []
  },
  "135-escala.json": {
-  "clau": "19e949e0333aa9251f13b90a7b916113cd9a0cd9",
+  "clau": "1680a372955c149af2bec78533c973af5b0d95d1",
   "cami": [
    "salt-",
    "-",
@@ -506,7 +506,7 @@
   "avisos": []
  },
  "140-la-bastida.json": {
-  "clau": "bc560f87abfb3b4b3c2b2d6d394b0bce770706e1",
+  "clau": "ebac27bb045db4954800af127ccf87830ab84abd",
   "cami": [
    "--",
    "--",
@@ -532,7 +532,7 @@
   "avisos": []
  },
  "145-escala.json": {
-  "clau": "56279364cdce220a62ba90795966f5bfa7d1fc01",
+  "clau": "0c94902c33c82054bfd77903085ab5a8043390d2",
   "cami": [
    "salt-",
    "-",
@@ -542,7 +542,7 @@
   "avisos": []
  },
  "150-el-forat.json": {
-  "clau": "ea848beebeee09d90a35c626d6c887d67d6a2817",
+  "clau": "90a58c822fe4b671450e846090f8719c71e88308",
   "cami": [
    "--",
    "--",
@@ -579,7 +579,7 @@
   "avisos": []
  },
  "155-escala-vertical.json": {
-  "clau": "118922062459b5b0d97587f0f661b2039b18db8c",
+  "clau": "f787eff4721e83e500d816ace8084d30f08e6762",
   "cami": [
    "-",
    "↑",
@@ -596,7 +596,7 @@
   "avisos": []
  },
  "160-una-a-dalt-i-una-a-baix.json": {
-  "clau": "4a0aa09fe24d0eb04a446a940e777345bef6340e",
+  "clau": "73e99e8aff1cd5408bd96949e73971b77845c933",
   "cami": [
    "-",
    "--",
@@ -630,7 +630,7 @@
   "avisos": []
  },
  "165-plataforma.json": {
-  "clau": "a2d457e73fa07561beb88add1264a382e0f5aa95",
+  "clau": "9d0d4ecdf1f6c97fe9bc6754235110e9c4585a69",
   "cami": [
    "--",
    "++",
@@ -640,7 +640,7 @@
   "avisos": []
  },
  "170-els-graons.json": {
-  "clau": "a1c6a65ad810b1a90ec214e4ba6fc6b4ce60490e",
+  "clau": "ebe4044c0bbbfff2f46d6fde9844d6baae682e7c",
   "cami": [
    "+",
    "++",
@@ -673,7 +673,7 @@
   "avisos": []
  },
  "175-escala.json": {
-  "clau": "5da21b0ce4103cc45fcef791cf54813b6b12d8a3",
+  "clau": "6943935e099ad987210bba343c946206bbf1faa5",
   "cami": [
    "salt+",
    "+",
@@ -683,7 +683,7 @@
   "avisos": []
  },
  "180-un-grao-al-sostre.json": {
-  "clau": "740fff1068b3b7aa2f0bb0ae287c8b0f83db8fd9",
+  "clau": "0ce643013e05f06e3188f134afd48f4d9a44cd2a",
   "cami": [
    "+",
    "++",
@@ -720,7 +720,7 @@
   "avisos": []
  },
  "185-escala-vertical.json": {
-  "clau": "9b1321703198fbe90e71185f3eae750c8d4d456d",
+  "clau": "ba45a260dd0e0bb8c87d4ebd71114be8e06ddeea",
   "cami": [
    "++",
    "+",
@@ -730,7 +730,7 @@
   "avisos": []
  },
  "190-el-tunel.json": {
-  "clau": "6099081af5816e4a6f9e35041b7803b75c9c438c",
+  "clau": "2634775f83c38f266167b5017ea39476f8a2eba8",
   "cami": [
    "++",
    "salt+",
@@ -790,7 +790,7 @@
   "avisos": []
  },
  "195-escala.json": {
-  "clau": "836c29391aaa3a6bc34e699c0e2e5ad86e2ce17f",
+  "clau": "c2c818f336018cfb101ea16baa50a20926c68023",
   "cami": [
    "salt+",
    "+",
@@ -800,7 +800,7 @@
   "avisos": []
  },
  "200-el-pou-del-sostre.json": {
-  "clau": "6200bc694d69fef4b616030fdd4d491e10146856",
+  "clau": "377ecb8844f11b535e03508e9c0c70daef6bc3c1",
   "cami": [
    "+",
    "++",
@@ -825,7 +825,7 @@
   "avisos": []
  },
  "205-escala.json": {
-  "clau": "e9f608cab4f66bbe667fc0f81e240c20065582ce",
+  "clau": "9220a448fa7f8c622a1d6055b2658520624f5c78",
   "cami": [
    "++",
    "++",
@@ -835,7 +835,7 @@
   "avisos": []
  },
  "210-la-ziga-zaga.json": {
-  "clau": "b6dbc9f497a0b5beb2ef47bc82dc59b4a06168c7",
+  "clau": "299334963c4a799e5adab84f9c03ee95cb47ea4b",
   "cami": [
    "+",
    "salt+",
@@ -860,7 +860,7 @@
   "avisos": []
  },
  "215-escala.json": {
-  "clau": "a0ccb0a3ce80325d0462f35cdc01bc163d3237c0",
+  "clau": "ab12878605d907c4f07fde912965400269c4d214",
   "cami": [
    "++",
    "++",
@@ -870,7 +870,7 @@
   "avisos": []
  },
  "220-el-grao.json": {
-  "clau": "e92d82d66d4710444f40f22ae1e0004043bb57f0",
+  "clau": "2bdccd13054e7c12f52f293a7ebd01b753bd723f",
   "cami": [
    "++",
    "++",
@@ -891,7 +891,7 @@
   "avisos": []
  },
  "225-escala.json": {
-  "clau": "93cce4917177275b474905f0a47babd70879f74a",
+  "clau": "f2878bd61ea50bf07efc9059d57e62c80caf98f5",
   "cami": [
    "++",
    "+",
@@ -901,7 +901,7 @@
   "avisos": []
  },
  "230-el-pou-i-la-trapa.json": {
-  "clau": "72954011da94b40548f29d292d6c6e1d97f97e89",
+  "clau": "a09ff3eb2c84b824b8b8e11587ff5a94bcccd1b8",
   "cami": [
    "+",
    "E",
@@ -939,7 +939,7 @@
   "avisos": []
  },
  "235-plataforma.json": {
-  "clau": "bbf753e4652d46d46464df3728054bd217831f29",
+  "clau": "554cbeb870c2c04ec5d024a1a4bb2a823f94e8d1",
   "cami": [
    "++",
    "salt+"
@@ -948,7 +948,7 @@
   "avisos": []
  },
  "240-la-gran-ziga-zaga.json": {
-  "clau": "0e8f712307f5a36503d7faac7692f5a50640b19f",
+  "clau": "256545bcef1e71f582c42584dc49afece43183c6",
   "cami": [
    "+",
    "salt+",
@@ -985,7 +985,7 @@
   "avisos": []
  },
  "250-el-tap.json": {
-  "clau": "7c39ffbac7531b1909ecb31092938c9196052b62",
+  "clau": "1a57d0e9fe29c9986faa24a64e33ff2ff4395d58",
   "cami": [
    "+",
    "++",
@@ -1008,7 +1008,7 @@
   "avisos": []
  },
  "255-escala.json": {
-  "clau": "b7af89a500685c6894b593ba588f2a6291c758ee",
+  "clau": "dfb260b6493be97623075ced8f4d0a003b55ba9d",
   "cami": [
    "salt+",
    "+",
@@ -1018,7 +1018,7 @@
   "avisos": []
  },
  "260-la-plataforma-i-la-caixa.json": {
-  "clau": "9b3c0b04336b2c1975e029dc67f87296b9036838",
+  "clau": "60ca02f8b94a64f0eacb375de62294c49a2c7c3a",
   "cami": [
    "+",
    "E",
@@ -1049,7 +1049,7 @@
   "avisos": []
  },
  "265-escala.json": {
-  "clau": "d96cf8d19891c3d4dd08c29afa6e98f071eef833",
+  "clau": "4d92dec72ad2fe756c7248b46a6ac0270920e727",
   "cami": [
    "salt+",
    "+",
@@ -1059,7 +1059,7 @@
   "avisos": []
  },
  "270-el-raig.json": {
-  "clau": "6d518fad1799e0053c7904421ae0e18e72925306",
+  "clau": "70f55d7a0d6e5c00095eb1357f94164b0d6dee4e",
   "cami": [
    "++",
    "++",
@@ -1086,7 +1086,7 @@
   "avisos": []
  },
  "275-escala.json": {
-  "clau": "708a0ee247a0f104e6066d11235b9ac93a7c3018",
+  "clau": "98dafe9cf132df3640a43387572e14646a9232c4",
   "cami": [
    "++",
    "salt+"
@@ -1095,7 +1095,7 @@
   "avisos": []
  },
  "285-escala.json": {
-  "clau": "5c39628c9d25b7f0b0801d096a0f1dfc296400ab",
+  "clau": "338ecd546ef7a9acd2997ed50068353b39cd49d7",
   "cami": [
    "+",
    "↑",
@@ -1107,7 +1107,7 @@
   "avisos": []
  },
  "295-esglao.json": {
-  "clau": "a4ca0c7cfdffba4b72933c7a94b5ce4368669e65",
+  "clau": "554142927cf5438fa1521db560b65a81f39c4da0",
   "cami": [
    "salt+",
    "++"
@@ -1116,7 +1116,7 @@
   "avisos": []
  },
  "300-dos-raigs.json": {
-  "clau": "278507efb2a73f2da1e474091226c9682ce9f335",
+  "clau": "8eb611799be082fee9877067a6b03f97ff6d6fd1",
   "cami": [
    "+",
    "++",
@@ -1139,7 +1139,7 @@
   "avisos": []
  },
  "305-pou.json": {
-  "clau": "f861864da39a8450ac3ae02cd334005a36e93d2c",
+  "clau": "e31477526bc034ba73c112af037db686e19087e9",
   "cami": [
    "++",
    "--",
@@ -1149,7 +1149,7 @@
   "avisos": []
  },
  "310-la-resclosa.json": {
-  "clau": "185ca558027ae434c40fd77e1a38e3f00750fbce",
+  "clau": "14b98be3c5914cc92d23f0229237deba91e6017f",
   "cami": [
    "--",
    "--",
@@ -1182,7 +1182,7 @@
   "avisos": []
  },
  "325-escala.json": {
-  "clau": "c3db0b8782de7084f7b0df514d9fb724eb14e76e",
+  "clau": "dc9637b1ca3a6c48c028b97760ff13886823d5b5",
   "cami": [
    "--",
    "-",
@@ -1192,7 +1192,7 @@
   "avisos": []
  },
  "330-la-porta-oberta.json": {
-  "clau": "cb4b07759570d821d0efcfc3472611b65278ea3e",
+  "clau": "06f76e16c51cb3bb1b4d62c0d39419c22f42df3e",
   "cami": [
    "-",
    "--",
@@ -1231,7 +1231,7 @@
   "avisos": []
  },
  "335-escala.json": {
-  "clau": "c4856be7aac35bd6acb32fdb41391686443d6a85",
+  "clau": "61620d4c81f3b5a874e4de50b17a21eea6186dcc",
   "cami": [
    "--",
    "salt-"
@@ -1240,7 +1240,7 @@
   "avisos": []
  },
  "345-escala.json": {
-  "clau": "ef84f831ee1e05633c3e9b3c88828da4497507e8",
+  "clau": "26b1b4adf02daee823849e3cce99bd0fdbfd1dbf",
   "cami": [
    "salt-",
    "-",
@@ -1250,7 +1250,7 @@
   "avisos": []
  },
  "350-el-fusible.json": {
-  "clau": "c1c8926a2e328b2dd7a2d4c7e3591411c73dd165",
+  "clau": "5fdaee27e904963acbc2ce06fd75df11c673e5ae",
   "cami": [
    "--",
    "--",
@@ -1290,7 +1290,7 @@
   "avisos": []
  },
  "355-escala.json": {
-  "clau": "40596945248b69bae62e033ffb7cab60187c2f68",
+  "clau": "6443f4bbeca9b67c114c7b4f39989a636136a1ca",
   "cami": [
    "salt-",
    "-",
@@ -1300,7 +1300,7 @@
   "avisos": []
  },
  "365-escala.json": {
-  "clau": "c3d8c96e034f9437586ec18248c2b7df4eb0a1d3",
+  "clau": "e1f9f8a7f07b8b67e5e7dc2b2aed86af7581381d",
   "cami": [
    "--",
    "salt-"
@@ -1309,7 +1309,7 @@
   "avisos": []
  },
  "370-la-barra-i-el-fusible.json": {
-  "clau": "33b7b582ca20292dc05f9a484f0ea5960c0d7b48",
+  "clau": "ffebb72b31cfa1c76cac44ec67f92af79d36e52d",
   "cami": [
    "--",
    "E",
@@ -1354,7 +1354,7 @@
   "avisos": []
  },
  "385-ascensor.json": {
-  "clau": "f15ad613d5ecabc19120671d034abd4052c1eb59",
+  "clau": "6a4caedf84b22032ef2b6451ece0bafa8e26c9a0",
   "cami": [
    "--",
    "++",
@@ -1364,7 +1364,7 @@
   "avisos": []
  },
  "395-escala-vertical.json": {
-  "clau": "0230700ede806dd81983ab1a32043df5699312db",
+  "clau": "bd2f04ed191a33cf911b233e47e8ce5977681def",
   "cami": [
    "++",
    "↑",
@@ -1383,7 +1383,7 @@
   "avisos": []
  },
  "400-tres-palanques.json": {
-  "clau": "ac10110775fe217e41b356ce0f4cf7055d78e08b",
+  "clau": "0b8b46200417a4e32ba7f7578e9daed6d2783ab5",
   "cami": [
    "--",
    "C",
@@ -1407,7 +1407,7 @@
   "avisos": []
  },
  "410-la-placa-de-la-paret.json": {
-  "clau": "f22ab8cab6379b0793a49d1e2aaef3974a8ae1a0",
+  "clau": "42bb6077b6068eb4652465cf5deeb8b1685ed184",
   "cami": [
    "++",
    "++",
@@ -1436,7 +1436,7 @@
   "avisos": []
  },
  "415-pou.json": {
-  "clau": "f39931bc0dd17dc5ba8731079fac9821cca8cd69",
+  "clau": "edd8a20a8985b941a1e8b1e3e0b44c5f3e4c48b2",
   "cami": [
    "++",
    "--",
@@ -1446,7 +1446,7 @@
   "avisos": []
  },
  "425-escala.json": {
-  "clau": "2236f52565950a2c0188e6b2e7b4e933a7583ee6",
+  "clau": "297a20498caaa27660b90ad89b1a5ea7d3d9098c",
   "cami": [
    "--",
    "++",
@@ -1456,7 +1456,7 @@
   "avisos": []
  },
  "430-la-caixa-de-costat.json": {
-  "clau": "dbc2d64c47d1b16c4514dfee9cb4cc77ab271b96",
+  "clau": "41e7ec810bcdb6282b7245b1eaab5dd8a854859b",
   "cami": [
    "+",
    "++",
@@ -1487,7 +1487,7 @@
   "avisos": []
  },
  "435-escala-vertical.json": {
-  "clau": "7236f12626386cb5d2f81860ce3682e9c57c0d97",
+  "clau": "6e67aff5d8b0f2838155923a0eb58492f2efaa8a",
   "cami": [
    "++",
    "↑",
@@ -1506,7 +1506,7 @@
   "avisos": []
  },
  "445-ascensor.json": {
-  "clau": "25f2f8a55ea5629bf2db3a07316850498680b62c",
+  "clau": "5f9fdab43bc0c4988f05ca30749e36f15e66679b",
   "cami": [
    "--",
    "++",
@@ -1516,7 +1516,7 @@
   "avisos": []
  },
  "465-plataforma.json": {
-  "clau": "cc7f6a002e4206ca42a96e85b7858e23a1609900",
+  "clau": "f3e7fe9755033a7947b8a17941eb450cd4b14ae9",
   "cami": [
    "--",
    "++",
@@ -1526,7 +1526,7 @@
   "avisos": []
  },
  "475-escala-vertical.json": {
-  "clau": "ebfcc747936509bbc5a712d6f698e49374a4b33b",
+  "clau": "bd33e0ef2b57a5446a6e495b967c95b526e897dd",
   "cami": [
    "++",
    "↑",
@@ -1545,7 +1545,7 @@
   "avisos": []
  },
  "480-tap-i-tapa.json": {
-  "clau": "b1a0040cdfa493561a69f89089c30480d91dc1c9",
+  "clau": "159f704459ce4bfe792106709a9b71a9583eda7b",
   "cami": [
    "--",
    "--",
@@ -1574,7 +1574,7 @@
   "avisos": []
  },
  "490-tot-el-carril.json": {
-  "clau": "c415d8977a9e44c68eda3ca956715080f795d5e3",
+  "clau": "bd54eda72e98474f3db2a47cb7a64cc409c536dc",
   "cami": [
    "+",
    "++",
@@ -1617,7 +1617,7 @@
   "avisos": []
  },
  "510-dues-caixes.json": {
-  "clau": "657320d91829176aa7165aee44581a09d1adfac3",
+  "clau": "0f61e22cff26b46f4723dd4e95fdd25092586992",
   "cami": [
    "--",
    "E",
@@ -1647,7 +1647,7 @@
   "avisos": []
  },
  "520-l-aigua-apaga-el-raig.json": {
-  "clau": "500e926eec796d9bdec740492491ad786f2d3d6a",
+  "clau": "02fdb458e012be7979b2b9b9300c2e105952cd21",
   "cami": [
    "--",
    "--",
@@ -1690,7 +1690,7 @@
   "avisos": []
  },
  "525-escala-vertical.json": {
-  "clau": "74f1d731583bab9984b17c5cb32dee209b902be2",
+  "clau": "4f5f7141020042fddc40db12dee322cfb9222538",
   "cami": [
    "--",
    "↑",
@@ -1712,7 +1712,7 @@
   "avisos": []
  },
  "540-el-tap-de-dins.json": {
-  "clau": "a931c699f95331463c541e5331669ad596f39948",
+  "clau": "c6f13a40a91676bc692ffeeea7a0f2c3d88cbdfe",
   "cami": [
    "++",
    "E",
@@ -1752,7 +1752,7 @@
   "avisos": []
  },
  "550-el-carril-del-fons.json": {
-  "clau": "2d810da5f9a56ec599ac1adac1a258c1727abb21",
+  "clau": "c6e9e407046cb9c29da34562e3c2f67703b38aa0",
   "cami": [
    "+",
    "++",
@@ -1793,7 +1793,7 @@
   "avisos": []
  },
  "560-el-fusible-i-el-sostre.json": {
-  "clau": "bd82ebb82bcc8df33a220a44f34ee028f114ab05",
+  "clau": "349031d1cdfecd9c4ad0b5e81cbf0191592b0467",
   "cami": [
    "+",
    "↑",
@@ -1846,7 +1846,7 @@
   "avisos": []
  },
  "570-el-tub.json": {
-  "clau": "218ccb0ee00d6654faec242d2147e6c6d6d0bc56",
+  "clau": "98e80fefdd47382823e8a192dcb65e4668a1545f",
   "cami": [
    "++",
    "E",
@@ -1867,7 +1867,7 @@
   "avisos": []
  },
  "580-la-caixa-pel-tub.json": {
-  "clau": "233f5e5c5c98bf3f0f0c93b328b1faf622ab6655",
+  "clau": "2a4c731a87855bae14edd0eba4ab2a8f59c3239c",
   "cami": [
    "-",
    "--",
@@ -1902,7 +1902,7 @@
   "avisos": []
  },
  "590-el-forat-del-fons.json": {
-  "clau": "7f1c8f897da152a4c9e3c410cdceed772c9886e5",
+  "clau": "35f5fdfb84f92f2f35e5c18505222d9167ad4c30",
   "cami": [
    "--",
    "--",
@@ -1947,7 +1947,7 @@
   "avisos": []
  },
  "600-el-tap-del-tub.json": {
-  "clau": "ac7e1ab028f6bb019ed37bfe29de19079fabd9cb",
+  "clau": "483ec3734657e9c4081ce75b89cc2e47ffec1d38",
   "cami": [
    "-",
    "--",
@@ -1982,7 +1982,7 @@
   "avisos": []
  },
  "610-dos-tubs.json": {
-  "clau": "fd73d29804300db0f461fee4bb8ba489ca5906b0",
+  "clau": "db1f28f5e24ac02997453226857f0e9e17796749",
   "cami": [
    "--",
    "--",
@@ -2014,7 +2014,7 @@
   "avisos": []
  },
  "620-el-fusible-i-el-tub.json": {
-  "clau": "139ab93de9a3d852c0836eddf48d079acdcfb33a",
+  "clau": "1cd3c2109da8d4c091dc6b97bc21821834188e7d",
   "cami": [
    "--",
    "--",
@@ -2051,7 +2051,7 @@
   "avisos": []
  },
  "635-ascensor.json": {
-  "clau": "f272d40ee4e0755a80733585769e6f4f655aefcb",
+  "clau": "956b6ab8887cc4e7e2df14907cdf4ab02a53c8d0",
   "cami": [
    "--",
    "++",
@@ -2061,7 +2061,7 @@
   "avisos": []
  },
  "640-poc-pes.json": {
-  "clau": "5b28081891e8f17c51a119a618aec5e5a21ea281",
+  "clau": "fb9c483eb1102a6b57bdc3ad3c45acafba5830c0",
   "cami": [
    "++",
    "E",
@@ -2080,7 +2080,7 @@
   "avisos": []
  },
  "650-la-caixa-per-saltar.json": {
-  "clau": "2e5821a197a7c9446edb6e1ed232e4de1e8c5bd8",
+  "clau": "5d74f090ccd1f1b0c3404923677e16bc82c9aa27",
   "cami": [
    "++",
    "++",
@@ -2109,7 +2109,7 @@
   "avisos": []
  },
  "660-el-raig-curt.json": {
-  "clau": "78af64338978b03ed5402d41f1a1d2cf82bd1ba7",
+  "clau": "2f8d16f6e0a48a377f96f784548c1877aa9b97ba",
   "cami": [
    "+",
    "--",
@@ -2142,7 +2142,7 @@
   "avisos": []
  },
  "670-el-pou-del-raig.json": {
-  "clau": "b3a046d373d381bff0156c7be167071bb9781687",
+  "clau": "5fc7f3cdd27c1a8600fade2f77bce07444d799bc",
   "cami": [
    "--",
    "salt-",
@@ -2170,7 +2170,7 @@
   "avisos": []
  },
  "675-escala-vertical.json": {
-  "clau": "5fa503f825c3cd50c02ca953aa173e303148052e",
+  "clau": "082fda3f1e4dee97e456c5d08cff9102e8fc7908",
   "cami": [
    "--",
    "↑",
@@ -2194,7 +2194,7 @@
   "avisos": []
  },
  "690-el-fusible-i-el-salt.json": {
-  "clau": "eecfa4d99bb1b8b105305789f004f9eefc101ce4",
+  "clau": "2b504d19198384240e08974ad72a0abfe536d69c",
   "cami": [
    "++",
    "salt+",
@@ -2235,7 +2235,7 @@
   "avisos": []
  },
  "710-una-per-a-cada-una.json": {
-  "clau": "a6a93f442320b79e810bcc40561f12a527c8b702",
+  "clau": "57b2b57c421077f7f360d24effd29fc3f4deb3c5",
   "cami": [
    "+",
    "++",
@@ -2278,7 +2278,7 @@
   "avisos": []
  },
  "725-plataforma.json": {
-  "clau": "99b8d872648e7cd7be63131e225f4005c0e75b79",
+  "clau": "6fd31dd6ff68a406ba88cec09f40d415f252c92d",
   "cami": [
    "++",
    "++",
@@ -2288,7 +2288,7 @@
   "avisos": []
  },
  "730-el-fusible-de-la-paret.json": {
-  "clau": "8352fc083d21afc8c836f69fc5afc178302f52a9",
+  "clau": "2c4915fa6b420904762b0d04200f8263c4a63a8c",
   "cami": [
    "--",
    "salt-",
@@ -2333,7 +2333,7 @@
   "avisos": []
  },
  "740-la-placa-de-la-paret.json": {
-  "clau": "2473f2ad5ed93b4b1c6fb92eeb51264530143b0f",
+  "clau": "c0e3c86c01c27060c71aaf8f33936c582216b637",
   "cami": [
    "-",
    "--",
@@ -2374,7 +2374,7 @@
   "avisos": []
  },
  "745-escala-vertical.json": {
-  "clau": "3afe93c1d1497cb7a3bf0e67536733969ad5da0e",
+  "clau": "c8f11dea9c076b69adb659e1e91d95b6184b71e8",
   "cami": [
    "--",
    "↑",
@@ -2398,7 +2398,7 @@
   "avisos": []
  },
  "760-la-trapa.json": {
-  "clau": "919760910ef3a4db9eb3f65aa84bda13987b5921",
+  "clau": "141083d2cfc3ad1e782dd398ac402b03a208c4b0",
   "cami": [
    "++",
    "E",
@@ -2428,7 +2428,7 @@
   "avisos": []
  },
  "770-la-gabia.json": {
-  "clau": "6a6ed278316bed345f39376a2d1f234b76e6d0f5",
+  "clau": "3a579ee68efa2032552b5ac166e6336c1792bdea",
   "cami": [
    "--",
    "--",
@@ -2473,7 +2473,7 @@
   "avisos": []
  },
  "780-el-tub-tapat.json": {
-  "clau": "da819241d17a2249896538cb7fad10c204499702",
+  "clau": "574de13365bc9bc3865c2c5c1440fba2731224d4",
   "cami": [
    "C",
    "saltet+",
@@ -2505,7 +2505,7 @@
   "avisos": []
  },
  "790-el-fusible-de-la-cella.json": {
-  "clau": "68d3f261427c7cec18ef09893366c31278b97530",
+  "clau": "e1481f91a4cdfa5246d1a93e586522ceefca9e92",
   "cami": [
    "--",
    "--",
@@ -2548,7 +2548,7 @@
   "avisos": []
  },
  "800-la-porta-de-la-cella.json": {
-  "clau": "eefc62214238cdc66ad7f2e61f28906edba857cd",
+  "clau": "e925918f547fc59da6c0deb5506308b6746eccaa",
   "cami": [
    "-",
    "--",
@@ -2580,7 +2580,7 @@
   "avisos": []
  },
  "810-al-diposit.json": {
-  "clau": "219c94c45aa83afb0aed01df8de909bd89aebb8f",
+  "clau": "586d6058f7228e59ab5bc1310a3200a7fff7196e",
   "cami": [
    "--",
    "E",
@@ -2620,7 +2620,7 @@
   "avisos": []
  },
  "825-pou.json": {
-  "clau": "00c6d1ab08e9157747f3c111d615ac8dbbd54060",
+  "clau": "6c37219a785bb8eec185e18f17ababebea2fa87a",
   "cami": [
    "--",
    "++",
@@ -2630,7 +2630,7 @@
   "avisos": []
  },
  "830-el-paquet.json": {
-  "clau": "9b6d4a1e5d7b3f0acecc44ef0a5fd969ffedda75",
+  "clau": "0355fa72d349b16ac543702b289c0c73b4b2ab69",
   "cami": [
    "++",
    "++",
@@ -2668,7 +2668,7 @@
   "avisos": []
  },
  "850-dues-plaques-i-la-caixa.json": {
-  "clau": "5a8f1588d2352ca23cc71ffd5101b0be17ee17ea",
+  "clau": "cb99c38400797aae54e17462db149be505a7c9b7",
   "cami": [
    "++",
    "++",
@@ -2705,7 +2705,7 @@
   "avisos": []
  },
  "870-el-fusible-del-fons.json": {
-  "clau": "af8656d1d8fe58edb821847cdaff6be0c12d2018",
+  "clau": "fb639037a5bf451163288b4d07d849d77cbdd55d",
   "cami": [
    "+",
    "E",
@@ -2734,7 +2734,7 @@
   "avisos": []
  },
  "880-el-tub-i-el-fusible.json": {
-  "clau": "5ed45bb3a664b06171653d881f0a0274decc5bc7",
+  "clau": "01cee19cd8d38fd164102402eb5d72cbdb9d722c",
   "cami": [
    "-",
    "--",
@@ -2766,7 +2766,7 @@
   "avisos": []
  },
  "890-l-escut-del-carril.json": {
-  "clau": "659054d13ed5c2c12e94eaf01352de0b6f98132e",
+  "clau": "69d922e1d0d8f4a2486f561f5fcf6483d3a8a580",
   "cami": [
    "--",
    "--",
@@ -2790,7 +2790,7 @@
   "avisos": []
  },
  "905-comporta.json": {
-  "clau": "be8ba0ce5d775fc726fdf6e85f3227721092c4df",
+  "clau": "51295c4b8d5ed18ec87ba1d2b9cc963fb0955942",
   "cami": [
    "--",
    "++",
@@ -2800,7 +2800,7 @@
   "avisos": []
  },
  "020-ja-no-torna.json": {
-  "clau": "553a64ab8fb264231a054c906945ebc5e6f3891a",
+  "clau": "5fb69596496c3ffa80e4305da1286095eef29410",
   "cami": [
    "--",
    "salt-",
@@ -2823,7 +2823,7 @@
   "avisos": []
  },
  "035-escala.json": {
-  "clau": "78dc369ce01b34ff83f8f0dfd6c555488e9ace67",
+  "clau": "8a3959d1c2e97779dcfa73eb80482a3ac854e076",
   "cami": [
    "-",
    "--",
@@ -2833,7 +2833,7 @@
   "avisos": []
  },
  "065-ascensor.json": {
-  "clau": "888b2a8972ff92f987fc469a3080f85f60a73182",
+  "clau": "491cc6e0609d325f2847bb787587b8bde17c3933",
   "cami": [
    "++",
    "++",
@@ -2843,7 +2843,7 @@
   "avisos": []
  },
  "080-cau-amunt.json": {
-  "clau": "ff0d639160118364fdba8e6129a3d5711227b6f8",
+  "clau": "14251c98804dbfd78d7d03c09024c1d5f5214da8",
   "cami": [
    "--",
    "--",
@@ -2869,7 +2869,7 @@
   "avisos": []
  },
  "120-a-terra-i-al-sostre.json": {
-  "clau": "500fbc93319d74aeaa5609ce0d9d680c2f2e6fa4",
+  "clau": "ffa6819d751f3c0d299673aa6b710b06c0342dd9",
   "cami": [
    "--",
    "--",
@@ -2904,7 +2904,7 @@
   "avisos": []
  },
  "245-escala.json": {
-  "clau": "2dcb6f737ba078448db2cbb2390b5065eefb828b",
+  "clau": "3a0189a401c3d725132de7d662b1333cc12a5ef0",
   "cami": [
    "++",
    "salt+"
@@ -2913,7 +2913,7 @@
   "avisos": []
  },
  "320-per-sobre-del-raig.json": {
-  "clau": "ff7708e7c540d5e5dd8b158f0dc949b0f5fdeb19",
+  "clau": "670edab266f0e2936d9a47fe59921257b5af490f",
   "cami": [
    "-",
    "--",
@@ -2953,7 +2953,7 @@
   "avisos": []
  },
  "340-pel-sostre-penjada.json": {
-  "clau": "7fbc73cef40ef8ee04eeef893f6aa3b0ed0d93c6",
+  "clau": "7d42533d5cd2cd6bfe1696512b2732fd9a4ec703",
   "cami": [
    "salt-",
    "C",
@@ -2988,7 +2988,7 @@
   "avisos": []
  },
  "360-un-fusible-dues-coses.json": {
-  "clau": "8272cb685b35516faaf4d199afab6f514f894b74",
+  "clau": "bac04a9da208602f9fbe8213b82d86d01ff53fc5",
   "cami": [
    "-",
    "--",
@@ -3031,7 +3031,7 @@
   "avisos": []
  },
  "380-el-tallacircuits.json": {
-  "clau": "69451a5339962dd5cbe8f75151b148f92270505a",
+  "clau": "a81f84d59ffa54cc5fda8bebfb0e10caa484a24e",
   "cami": [
    "--",
    "E",
@@ -3068,7 +3068,7 @@
   "avisos": []
  },
  "405-plataforma.json": {
-  "clau": "dc1e1d4b44ee0da8096d02ac6a9ab69b79fde050",
+  "clau": "2f01910d506f9d11d57719d9198160de759b2e38",
   "cami": [
    "--",
    "++",
@@ -3078,7 +3078,7 @@
   "avisos": []
  },
  "420-la-barra-de-la-paret.json": {
-  "clau": "14932569d91ae592b9740c119a4a40811724d575",
+  "clau": "98843407ceeed4608224dc4e957f0ceac1e5745d",
   "cami": [
    "--",
    "--",
@@ -3102,7 +3102,7 @@
   "avisos": []
  },
  "440-el-fusible-i-la-placa.json": {
-  "clau": "0e9ef292c8500416f2357ed9aa948525989f4b8b",
+  "clau": "6d05c73122a89a5e60a2840a185ce00b26ac367e",
   "cami": [
    "--",
    "--",
@@ -3140,7 +3140,7 @@
   "avisos": []
  },
  "455-pou.json": {
-  "clau": "47800996a7938deb072f2d2101800e19cead00b3",
+  "clau": "f26df93645e8cedf5d8d75759d90a117b5b80d0f",
   "cami": [
    "++",
    "--",
@@ -3150,7 +3150,7 @@
   "avisos": []
  },
  "470-el-tap.json": {
-  "clau": "ce87f3dcb0489aac69bf42315b2201cdfe97d593",
+  "clau": "a8b50dd80a3da0e66bababecac9ececf96ca5937",
   "cami": [
    "++",
    "E",
@@ -3183,7 +3183,7 @@
   "avisos": []
  },
  "485-escala.json": {
-  "clau": "bcbd7873693ffe18c7d7416111b0e0a71e5275e9",
+  "clau": "093a295ef6732d5a07e64089ac4948f692d7d06e",
   "cami": [
    "--",
    "++",
@@ -3193,7 +3193,7 @@
   "avisos": []
  },
  "495-ascensor.json": {
-  "clau": "ce34a17ff6ad56d471b9ecc7edb77484f4beaf4c",
+  "clau": "8c4fdd34f762c6fcffa3992169a658cfba5cc532",
   "cami": [
    "++",
    "++",
@@ -3203,7 +3203,7 @@
   "avisos": []
  },
  "530-el-fusible-de-sota-l-aigua.json": {
-  "clau": "bcbc3d296a2941262455054b1a8a951ffe4abe55",
+  "clau": "a3686edcee60cd79b4980b58b611b2409c4122f8",
   "cami": [
    "++",
    "E",
@@ -3245,7 +3245,7 @@
   "avisos": []
  },
  "575-plataforma.json": {
-  "clau": "77b755eb3e2ef4d688fc3e9c28b45342541022ba",
+  "clau": "7b972a7541966f794ba416cf948516b09282d041",
   "cami": [
    "++",
    "++",
@@ -3255,7 +3255,7 @@
   "avisos": []
  },
  "630-un-tub-per-a-cada-cosa.json": {
-  "clau": "78504ea7f2eeb407461539588d381ff6c39b4c4a",
+  "clau": "41aec71d01db82e9b4d75cc8dd1e994926ed4ea0",
   "cami": [
    "+",
    "--",
@@ -3290,7 +3290,7 @@
   "avisos": []
  },
  "655-pou.json": {
-  "clau": "0ecb54dc0f0959fa5a5429742aa21dbcf9392055",
+  "clau": "118e6cebd156ba71f12915e3ec79e71bd867c90d",
   "cami": [
    "++",
    "++",
@@ -3300,7 +3300,7 @@
   "avisos": []
  },
  "680-les-barres-altes.json": {
-  "clau": "f805e0b701e7d674681c169912af9e73c7e7ce45",
+  "clau": "5190bbc54e559c55c2113703e5faa528fd8c13bd",
   "cami": [
    "C",
    "++",
@@ -3324,7 +3324,7 @@
   "avisos": []
  },
  "720-el-tub-i-les-dues-plaques.json": {
-  "clau": "148d856a3e85e7b6a053e1194793f23feb13e216",
+  "clau": "dc7640451ad709c38cd39bb1ed00080843b77a02",
   "cami": [
    "++",
    "E",
@@ -3347,7 +3347,7 @@
   "avisos": []
  },
  "750-la-barra-i-el-sostre.json": {
-  "clau": "f01efcf5c36fe62cacbdbe0ff640aaf1e6a2d021",
+  "clau": "6e71ab9ee0530dabd4aac1e5c381c77693682605",
   "cami": [
    "+",
    "E",
@@ -3382,7 +3382,7 @@
   "avisos": []
  },
  "765-ascensor.json": {
-  "clau": "4e70ef8f399f1313b99707963f4b58e5a936eedc",
+  "clau": "68a228751fcde73dc5f6024041e9ba830f8362d1",
   "cami": [
    "++",
    "++",
@@ -3392,7 +3392,7 @@
   "avisos": []
  },
  "820-la-trapa-de-la-cella.json": {
-  "clau": "8d5cdbc3a658c4a02948541d0b80ddf419558447",
+  "clau": "8b8a1cbe21fe6f41b2a0793a1f2dcaf5ead193f1",
   "cami": [
    "-",
    "--",
@@ -3420,7 +3420,7 @@
   "avisos": []
  },
  "840-tot-pel-sostre.json": {
-  "clau": "c4a9d111db9d2663628c6c68c3cf66270546bec7",
+  "clau": "7cdbc3c9ea8d84a3f54f0847b3f337f16fb09999",
   "cami": [
    "++",
    "E",
@@ -3454,7 +3454,7 @@
   "avisos": []
  },
  "860-l-esglao-i-les-barres.json": {
-  "clau": "d3999183daa640e8970abcd7cc12ba71147e2fa7",
+  "clau": "2e5e2ac70baaafbe8b08eba107f03d3211e9f45c",
   "cami": [
    "++",
    "salt+",
@@ -3490,7 +3490,7 @@
   "avisos": []
  },
  "875-ascensor.json": {
-  "clau": "ee0b28f4e4a3dd46bac449c5938924680e267184",
+  "clau": "c6e44cd99ceb2d5a27bdc514b82210058bbd9e16",
   "cami": [
    "++",
    "++",
@@ -3500,7 +3500,7 @@
   "avisos": []
  },
  "900-l-ultima-porta.json": {
-  "clau": "16e54e71ea973bba4c3fa8aa4faed66539ce52fc",
+  "clau": "90247d74e57c15825e08988e4b6bddbe6b00cbe5",
   "cami": [
    "--",
    "salt-",
@@ -3540,7 +3540,7 @@
   "avisos": []
  },
  "700-el-diposit.json": {
-  "clau": "da3c64907119424938e434717a68e13eb6e6feea",
+  "clau": "99d359c66a4e8fdad14c6b11503e799ed4fc85b2",
   "cami": [
    "++",
    "salt+",
@@ -3623,7 +3623,7 @@
   "avisos": []
  },
  "910-la-llavor.json": {
-  "clau": "34149264c5f6a29c6a63dc936575a852cc95bf9c",
+  "clau": "eb074008753fbfa41e6ad9c2d80359ddd3210b32",
   "cami": [
    "↓",
    "↑",
