@@ -12,30 +12,31 @@
     "####################",
     "#..................#",
     "#..................#",
-    "#..................#",
-    "#................X.#",
-    "#S.V.s.....#########",
-    "######.....#########",
-    "######.F...#########",
-    "####################",
+    "#............W....X#",
+    "#..........#########",
+    "#V.S.s.....#########",
+    "#########..#########",
+    "#########..#########",
+    "#########.F#########",
     "####################",
     "####################"
   ],
   "peces": {
     "V": { "tipus": "volant", "mou": ["a"] },
+    "W": { "tipus": "volant", "mou": ["a"] },
     "F": { "tipus": "bloc", "material": "fusta" }
   },
   "basses": [
-    { "id": "a", "x0": 6, "x1": 11, "fons": 3, "nivells": [3, 4.7] }
+    { "id": "a", "x0": 9, "x1": 11, "fons": 2, "nivells": [2, 5.3] }
   ],
   "frases": [
     { "qui": "iri", "diu": "Amunt, amunt... Prou!" },
     { "qui": "vet", "diu": "Prou no. Si paro, baixa." }
   ],
   "pistes": [
-    "Aquest volant fa pujar l'aigua, i la caixa puja amb ella.",
-    "Amb la caixa a dalt, la que no aguanta el volant pot passar.",
-    "Des de l'altra banda, agenollada a la vora, pot donar la mà a la que s'ha quedat."
+    "Aquest volant fa pujar l'aigua, i la caixa puja amb ella. I qui hi hagi a sobre, també.",
+    "Una baixa a la caixa i l'altra aguanta el volant.",
+    "A dalt hi ha un altre volant, i mou la mateixa aigua."
   ],
-  "sense_solucio_si_falta": ["V", "F"]
+  "sense_solucio_si_falta": ["V", "W", "F"]
 }

@@ -596,10 +596,10 @@
   "7-09": {
     "La paret alta": "The high wall",
     "Aquesta no la pugem ni l'una damunt l'altra.": "We won't get up this one even on each other's shoulders.",
-    "Per això hi ha caixes.": "That's what crates are for.",
-    "La paret és de tres caselles. Amb un esglaó a sota de cadascuna, en queden dues.": "The wall is three squares high. With a step under each of you, that leaves two.",
-    "Calen dues caixes, l'una al costat de l'altra. N'hi ha una a la lleixa.": "You need two crates, side by side. One of them is on the ledge.",
-    "Mentre una aguanta la placa, l'altra passa les caixes a l'altra banda.": "While one holds the plate, the other takes the crates through."
+    "Per això hi ha la caixa.": "That's what the crate is for.",
+    "La paret és de tres caselles. Damunt d'una caixa, l'una s'ajup i l'altra s'hi enfila.": "The wall is three squares high. On a crate, one kneels and the other climbs up on her.",
+    "Només hi ha una caixa, i és a la lleixa. Cal baixar-la i dur-la a la paret.": "There's only one crate, up on the ledge. Bring it down and over to the wall.",
+    "Sense ningú a la placa, la reixa baixa. Però si hi ha algú a sota, torna a pujar.": "With nobody on the plate, the grate comes down. But if someone's underneath, it goes back up."
   },
   "7-10": {
     "A baix de tot": "Right at the bottom",
@@ -622,9 +622,9 @@
     "Tres pams d'aigua": "Knee-deep",
     "Amunt, amunt... Prou!": "Up, up... Stop!",
     "Prou no. Si paro, baixa.": "No stopping. If I stop, it drops.",
-    "Aquest volant fa pujar l'aigua, i la caixa puja amb ella.": "This handwheel raises the water, and the crate rises with it.",
-    "Amb la caixa a dalt, la que no aguanta el volant pot passar.": "With the crate up, whoever isn't holding the handwheel can get across.",
-    "Des de l'altra banda, agenollada a la vora, pot donar la mà a la que s'ha quedat.": "From the far side, kneeling at the edge, she can give a hand to the one left behind."
+    "Aquest volant fa pujar l'aigua, i la caixa puja amb ella. I qui hi hagi a sobre, també.": "This handwheel raises the water, and the crate rises with it. So does whoever's standing on it.",
+    "Una baixa a la caixa i l'altra aguanta el volant.": "One goes down onto the crate, the other holds the handwheel.",
+    "A dalt hi ha un altre volant, i mou la mateixa aigua.": "There's another handwheel up top, and it moves the same water."
   },
   "8-03": {
     "La primera": "The first",

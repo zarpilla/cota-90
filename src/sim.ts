@@ -733,10 +733,10 @@ export class Mon {
     }
     return null;
   }
-  /** Amb l'altra agenollada, arriba a una vora de dues caselles: si és a baix, li fa d'escala; si és a dalt, a la vora, li dona la mà. (Damunt d'una mateixa caixa no hi ha lloc per a totes dues.) */
+  /** Amb l'altra agenollada, arriba a una vora de dues caselles: si és a baix, li fa d'escala; si és a dalt, a la vora, li dona la mà. (També damunt d'una mateixa caixa: l'una s'hi ajup i l'altra s'hi enfila.) */
   voraAmbAjuda(dir: number): { x: number; y: number; bloc: number; xm?: number; ajuda?: boolean } | null {
     const e = this.e, o = e.altra; if (!o?.ajupida || !o.terra || this.engabiada(e) || this.engabiada(o)) return null;
-    const baix = (o.sobre < 0 || o.sobre !== e.sobre) && Math.abs(o.y - e.y) < 0.12 && Math.abs(o.x - e.x) < A_PROP && (o.x - e.x) * dir > -0.3;
+    const baix = Math.abs(o.y - e.y) < 0.12 && Math.abs(o.x - e.x) < A_PROP && (o.x - e.x) * dir > -0.3;
     const des = baix ? Math.max(e.x * dir, o.x * dir) * dir : e.x, cx = Math.floor(des) + dir, px = cx + 0.5, tries: { x: number; y: number; bloc: number }[] = [];
     for (let k = Math.ceil(e.y + ABAST_TERRA - EPS); k <= e.y + ABAST_AJUDA; k++) if (this.massis(cx, k - 1) && !this.tancada(cx, this.mon(k - 1, 1)) && !this.massis(cx, k)) tries.push({ x: dir > 0 ? cx : cx + 1, y: k, bloc: -1 });
     e.blocs.forEach((b, i) => { if (b.desti === null && Math.abs(b.vy) < EPS && px > b.x && px < b.x + 1 && b.y + 1 > e.y + ABAST_TERRA && b.y + 1 < e.y + ABAST_AJUDA && !this.gabies.includes(i)) tries.push({ x: dir > 0 ? b.x : b.x + 1, y: b.y + 1, bloc: i }); });
