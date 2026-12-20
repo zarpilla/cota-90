@@ -17,7 +17,7 @@
     "#..............G...#",
     "#..............G#..#",
     "#............P.G#..#",
-    "#S.Q..##B#K.#####.X#",
+    "#S.Q..##B#K.######X#",
     "####################"
   ],
   "peces": {
@@ -40,6 +40,5 @@
     "Passa a l'altra banda de la pedra i empeny-la a la placa: la reixa s'obre i ja no es tanca.",
     "Per sortir, empeny la fusta del replà fins a la reixa i enfila-t'hi."
   ],
-  "sense_caigudes": true,
   "sense_solucio_si_falta": ["P", "Q", "B"]
 }

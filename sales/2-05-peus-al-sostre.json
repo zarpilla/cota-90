@@ -39,6 +39,5 @@
     "Una reixa no es tanca mentre hi ha alguna cosa al mig.",
     "La caixa que aguanta la reixa també et pot fer d'esglaó."
   ],
-  "sense_caigudes": true,
   "sense_solucio_si_falta": ["P", "Q", "B"]
 }

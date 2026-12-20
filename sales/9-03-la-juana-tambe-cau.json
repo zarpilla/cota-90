@@ -39,6 +39,5 @@
     "Crida la Juana abans de girar: cau recta, a la columna on és.",
     "La sortida és alta: la que s'ajup fa d'esglaó a l'altra."
   ],
-  "sense_caigudes": true,
   "sense_solucio_si_falta": ["B"]
 }

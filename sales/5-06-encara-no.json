@@ -39,6 +39,5 @@
     "Quan la caixa surt de la placa, la reixa es tanca, tret que hi hagi alguna cosa al mig.",
     "L'última vegada que gires, a la reixa ja hi ha d'haver una caixa."
   ],
-  "sense_caigudes": true,
   "sense_solucio_si_falta": ["P", "Q", "B"]
 }

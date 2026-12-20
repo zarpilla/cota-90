@@ -38,6 +38,5 @@
     "En un passadís d'una casella d'alt, girar no et mou de lloc.",
     "La caixa ha de passar la reixa pel sostre i acabar al peu de la sortida."
   ],
-  "sense_caigudes": true,
   "sense_solucio_si_falta": ["B", "P"]
 }

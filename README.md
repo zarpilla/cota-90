@@ -116,11 +116,11 @@ En català i en anglès. S'obre en l'idioma triat al menú o, si no, en el del n
 - `juntes`: s'hi poden agenollar (vegeu «Agenollar-se»). Cal en totes les sales a partir de la 61.
 - `pistes`: surten una a una amb el botó.
 - `silenci` (opcional): segons a les fosques i sense música abans d'entrar-hi. Només a les sales grans (la 60, la 80 i la 90).
-- `sense_caigudes`: en aquesta sala ningú no es fa mal en caure (les de gravetat).
 - `sense_solucio_si_falta`: les peces imprescindibles. Si la sala es pot resoldre sense, `comprova` ho diu: hi ha una drecera.
 
 Mides útils: salta 0,8 caselles amunt i s'enfila a una vora d'una casella; amb embranzida passa un forat de 2, i parada, un
-d'1. Amb més d'una casella d'aigua s'ofega. Una caiguda de 3 li fa mal. Empeny una caixa, no dues ni estira. No hi ha vides:
+d'1. Amb més d'una casella d'aigua s'ofega. Una caiguda de 3 li fa mal, també a les sales de gravetat. Només és suau (a poc a poc, i no fa mal)
+amb la gravetat girada, i la primera després de cada gir, encara que la palanca la trobi en un passadís baix i no caigui fins que en surt. Empeny una caixa, no dues ni estira. No hi ha vides:
 si cau, el joc torna sol a l'últim lloc segur, i amb Z es pot anar enrere tant com es vulgui.
 
 ## Vasos comunicants

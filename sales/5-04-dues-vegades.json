@@ -39,6 +39,5 @@
     "Una caixa pot fer de graó al sostre.",
     "Mira quina columna té la placa i compta des de terra."
   ],
-  "sense_caigudes": true,
   "sense_solucio_si_falta": ["P", "F", "B"]
 }

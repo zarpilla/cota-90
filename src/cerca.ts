@@ -71,7 +71,7 @@ const nou = (m: Mon, e: Estat) => (e.penja ? 'p' : '') + (e.fusible ? 'f' : '') 
 const alTauler = (o: Cos) => (o.tauler >= 0 ? `t${Math.floor(o.x)}` : '');
 const abansDe = (m: Mon, o: Cos) => (m.carros.length ? m.tiles[Math.max(0, Math.round(o.y) - 1)].filter((t, x) => x < o.x && m.sala.peces[t]?.tipus === 'tauler').length : 0);
 const laJuana = (e: Estat) => (e.juana ? `J${Math.round(e.juana.x * 2)},${Math.round(e.juana.y * 4)}` : '');
-const clau = (m: Mon, e: Estat) => [nou(m, e) + laJuana(e), e.altra ? e.qui : '', Math.round(e.x * 4), Math.round(e.y * 4), e.altra ? [Math.round(e.altra.x * 4), Math.round(e.altra.y * 4)] : '', e.fases, e.obertes, e.girat, e.apagats, e.mogudes, e.plats.map((d) => Math.round(d * 4)), ...e.blocs.map((b) => `${Math.round(b.x)},${Math.round(b.y * 4)}`)].join('|');
+const clau = (m: Mon, e: Estat) => [nou(m, e) + laJuana(e) + (e.gir ? 'g' : '') + (e.altra?.gir ? 'G' : ''), e.altra ? e.qui : '', Math.round(e.x * 4), Math.round(e.y * 4), e.altra ? [Math.round(e.altra.x * 4), Math.round(e.altra.y * 4)] : '', e.fases, e.obertes, e.girat, e.apagats, e.mogudes, e.plats.map((d) => Math.round(d * 4)), ...e.blocs.map((b) => `${Math.round(b.x)},${Math.round(b.y * 4)}`)].join('|');
 
 /** Amb dues jugadores, caminar l'una i després l'altra dona el mateix en qualsevol ordre: només val la pena canviar si, des
  *  que porta aquesta, ha canviat alguna cosa de la sala, ha passat a un altre tros, o és a la sortida o damunt d'alguna cosa. */

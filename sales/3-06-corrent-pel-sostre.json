@@ -43,6 +43,5 @@
     "Una reixa no es tanca mentre hi ha una caixa al mig.",
     "Al final, cada caixa fa d'esglaó."
   ],
-  "sense_caigudes": true,
   "sense_solucio_si_falta": ["M", "P"]
 }

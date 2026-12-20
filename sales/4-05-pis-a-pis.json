@@ -39,6 +39,5 @@
     "Una caixa que va al sostre i torna a baixar pot acabar un pis més amunt.",
     "Una reixa no es tanca mentre hi ha una caixa al mig."
   ],
-  "sense_caigudes": true,
   "sense_solucio_si_falta": ["P", "Q", "B"]
 }
