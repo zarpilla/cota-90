@@ -43,14 +43,14 @@
     ]
   ],
   "frases": [
-    "Cinc parets. La caixa ha de fer tot el camí."
+    "Quatre parets. I al final, una plataforma massa alta."
   ],
   "pistes": [
-    "Ja ho has fet abans. Ara és més llarg.",
-    "Les parets que pengen, per sota. Les de terra, per sobre. La caixa, sempre davant teu.",
-    "Abans de cada palanca, deixa la caixa tocant a la paret següent. I no t'aturis a la porta: la placa és una mica abans."
+    "El camí ja el coneixes. Al final, però, hi ha dues plaques i una sola caixa.",
+    "Sota el voladís, la caixa no es mourà encara que giris la gravetat. Per a l'altra placa, mira què hi ha a sobre.",
+    "Deixa la caixa a la placa del voladís i gira la gravetat. Camina pel sostre fins a sobre de la plataforma i torna a girar-la: hi cauràs al damunt. Surt-ne, i caurà a la placa."
   ],
-  "nota": "Com «La ziga-zaga», però més llarg: per sota les parets del sostre i per sobre les de terra, girant la gravetat a cada pas, fins a la placa, que és lluny de la porta (si hi fos tocant, s'hi passaria sense caixa).",
+  "nota": "Com «La ziga-zaga», i al final, dues plaques: la caixa, sota el voladís, i la plataforma, que és massa alta per pujar-hi: s'hi cau a sobre des del sostre, i en deixar-la cau a la placa.",
   "vida": [
     {
       "que": "gotes",
@@ -86,19 +86,19 @@
   ],
   "mapa": [
     "############################",
-    "#......g.#.....g.#......g.D#",
-    "#....#...#...#...#...#....D#",
-    "#....#...#...#...#...#....D#",
-    "#....#...#...#...#...#....D#",
-    "#....#...#...#...#...#....D#",
-    "#....#...#...#...#...#....D#",
-    "#....#...#...#...#...#....D#",
-    "#....#...#...#...#...#....D#",
-    "S.bg.#.....g.#..g....#p...DX",
+    "#......g.#.....g.#.....g..D#",
+    "#....#...#...#...#........D#",
+    "#....#...#...#...#........D#",
+    "#....#...#...#...#........D#",
+    "#....#...#...#...#.....o..D#",
+    "#....#...#...#...#........D#",
+    "#....#...#...#...#........D#",
+    "#....#...#...#...#..#.....D#",
+    "S.bg.#.....g.#.....gp..p..DX",
     "############################"
   ],
   "valoracio": {
-    "dificultat": 2,
-    "punts": "amunt/avall (repetit, compta un cop) + caixa = 3"
+    "dificultat": 3,
+    "punts": "amunt/avall (repetit, compta un cop) + caixa + plataforma + clau (la caixa, sota el voladís) + clau (caure sobre la plataforma) = 5"
   }
 }

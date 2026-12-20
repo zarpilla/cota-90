@@ -27,14 +27,14 @@
     ]
   ],
   "frases": [
-    "Dues caselles d'alçada. Amb un graó n'hi hauria prou."
+    "Dues caselles d'alçada, i una porta tancada."
   ],
   "pistes": [
-    "Et cal un graó al peu de la paret de terra, a la dreta.",
-    "La caixa és en un racó del sostre, i només en surt pel sostre.",
-    "Amunt, empeny-la cap a la dreta fins que toqui la paret que penja. Avall, caurà just on la vols."
+    "Dues caixes, i dues feines: una obre la porta, i l'altra fa de graó.",
+    "La de terra, a la placa: encara que pugi, torna a caure al mateix lloc. La del racó del sostre només en surt pel sostre.",
+    "Amunt, empeny la del racó cap a la dreta fins que toqui la paret que penja. Avall, caurà just on et cal el graó."
   ],
-  "nota": "La caixa del racó del sostre, pel sostre fins a tocar la paret que penja; en tornar avall, cau just al peu de la paret de terra i hi fa de graó.",
+  "nota": "Una caixa es queda a la placa; l'altra, la del racó del sostre, s'empeny fins a tocar la paret que penja i, en tornar avall, fa de graó.",
   "vida": [
     {
       "que": "llum",
@@ -61,19 +61,19 @@
   ],
   "mapa": [
     "##################",
-    "#......b..g.##...#",
-    "#.....###...##...#",
-    "#...........##...#",
-    "#...........##...#",
-    "#...........##...#",
-    "#...........##...#",
-    "#................#",
-    "#...........##...#",
-    "S..g........##...X",
+    "#......b..g.##..D#",
+    "#.....###...##..D#",
+    "#...........##..D#",
+    "#...........##..D#",
+    "#...........##..D#",
+    "#...........##..D#",
+    "#...............D#",
+    "#...........##..D#",
+    "S.bg.p......##..DX",
     "##################"
   ],
   "valoracio": {
-    "dificultat": 2,
-    "punts": "2 palanques + caixa + clau (fins a tocar la paret) = 4"
+    "dificultat": 3,
+    "punts": "2 palanques + 2 caixes + clau (la del racó, fins a la paret que penja) = 5"
   }
 }

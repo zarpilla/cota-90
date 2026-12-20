@@ -27,14 +27,14 @@
     ]
   ],
   "frases": [
-    "Tot el que cau, cau cap on mana la gravetat. També això."
+    "Una placa a terra, i una porta que es passa pel sostre."
   ],
   "pistes": [
-    "Busca la placa: és amagada darrere d'una cosa que ja coneixes.",
-    "La plataforma tapa el pou del sostre. Si es desprèn amb la gravetat amunt, cau cap endins.",
-    "Gira la gravetat, passa per sobre de la plataforma i deixa-la enrere: cau a la placa."
+    "Dues plaques: una és a terra, i l'altra és amagada darrere d'una cosa que ja coneixes.",
+    "La porta es passa pel sostre. La caixa, però, s'ha de quedar a terra: busca-li un sostre baix.",
+    "Empeny la caixa fins a sota del voladís. Gira la gravetat, passa per sobre de la plataforma i deixa-la enrere: cau a la placa."
   ],
-  "nota": "La plataforma tapa el pou del sostre. Si s'hi passa per sobre amb la gravetat amunt, en deixar-la cau amunt, a la placa. Es passa la porta pel sostre.",
+  "nota": "La caixa s'ha de quedar a la placa de terra, sota el voladís, perquè la porta es passa amb la gravetat amunt. La plataforma tapa el pou del sostre: si s'hi passa per sobre, en deixar-la cau amunt, a l'altra placa.",
   "vida": [
     {
       "que": "ventilador",
@@ -62,12 +62,12 @@
     "#..............D..#",
     "#..............D..#",
     "#..............D..#",
-    "#..............D..#",
-    "S...g..........D..X",
+    "#.......#......D..#",
+    "S.b.g...p......D..X",
     "###################"
   ],
   "valoracio": {
-    "dificultat": 2,
-    "punts": "2 palanques + plataforma + clau (passar-hi per sobre amunt) = 4"
+    "dificultat": 4,
+    "punts": "2 palanques + plataforma + caixa + clau (la caixa, sota el voladís) + clau (passar-hi per sobre amunt) = 6"
   }
 }

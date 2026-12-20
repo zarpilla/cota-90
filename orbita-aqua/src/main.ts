@@ -4,7 +4,7 @@
  * Es desa el tram on s'és i el més llunyà on s'ha arribat (Continua i Sales).
  * Anar enrere (Z): es desa abans de cada cosa que no es desfà caminant i, si no, cada cop que és a un lloc nou. R: torna a començar el tram.
  */
-import { Mon, type Dades, type Entrada, type Estat } from './mon.ts';
+import { Mon, type Dades, type Entrada, type Estat, type Qui } from './mon.ts';
 import { DURA } from './aixeta.ts';
 import { Vista } from './vista.ts';
 import { So, TECLES, accioDe, botoTactil, hiHaNova, llegint, mouMenu, posaHistoria, preparaMobil, recarrega, statsFeta, statsJoc, statsJuga, statsSala, tactil, veDeRecarrega, versioJoc, vigila, type Accio } from '@resclosa/comu.ts';
@@ -29,13 +29,18 @@ function torna(ms: number): void { const vel = $('vel').style; setTimeout(() => 
 function desfes(): void { partida.enreres++; enrereFins = rellotge + 0.3;      // (la vora blava i el so, com a la 90: un moment a cada pas, i seguit si es manté la Z)
   const d = enrere.pop(), hi = d && d.e.t === m.e.t; if (!hi) ajudada = false; recupera(hi ? d : inici); }
 function tornaTram(): void { if (acabat) obre(0); else { agafa(); ajudada = false; enrere = []; recupera(inici); } }
-function obre(i: number): void { guio = null; sola = false; ajudada = false; $('mostrada').hidden = true; $('fi').hidden = true; vista.aixeta?.para(); m.comenca(i); guarda(); enrere = []; cami.length = 0; inici = estable = desat(); vist = -1; acabat = false; avis(''); vista.posa(); vista.sala = 3.5; titol(); }
+function obre(i: number): void { calla(); guio = null; sola = false; ajudada = false; $('mostrada').hidden = true; $('fi').hidden = true; vista.aixeta?.para(); m.comenca(i); guarda(); enrere = []; cami.length = 0; inici = estable = desat(); vist = -1; acabat = false; avis(''); vista.posa(); vista.sala = 3.5; titol(); }
 
 let fraseT = 0, pistaDe = -1, enrereFins = 0;
 function frase(t: string, qui = m.e.jo.qui): void { const e = $('frase'), b = document.createElement('b'); b.textContent = NOM(qui); b.className = qui; e.replaceChildren(b, ' ' + t);      // (el color del nom, comú amb la 90)
   e.classList.add('si'); document.body.classList.add('parlen'); clearTimeout(fraseT); fraseT = window.setTimeout(() => { e.classList.remove('si'); document.body.classList.remove('parlen'); }, 4500); }      // (mentre parlen, la barra d'ajuda s'amaga, com a la 90)
+/** Les frases d'un tram, una darrere l'altra. `segueix`: si la conversa del passadís encara dura, primer s'acaba. */
+let dir: [string, Qui | undefined][] = [], dirT = 0;
+function parlen(f: [string, Qui | undefined][], segueix: boolean): void { const sona = dirT > 0; dir = segueix && sona ? [...dir, ...f] : f; if (!(segueix && sona)) { clearTimeout(dirT); seguent(); } }
+function seguent(): void { const f = dir.shift(); if (!f || enPortada) { dir = []; dirT = 0; return; } frase(...f); dirT = window.setTimeout(seguent, 1500 + f[0].length * 45); }
+function calla(): void { clearTimeout(dirT); dirT = 0; dir = []; }
 function avis(t: string): void { $('avis').textContent = t; $('avis').classList.toggle('si', !!t); }
-function titol(): void { const T = m.trams[m.e.t]; if (pistaDe !== m.e.t) { pistaDe = m.e.t; posaPistes(); } $('nom').textContent = T.num ? `${omple(TX.tram, { n: T.num, m: PUZLES })} · ${T.d.nom}` : T.d.nom; if (!enPortada && vist < m.e.t) { vist = m.e.t; if (T.d.frases?.[0]) frase(T.d.frases[0], T.d.parla); } so.posaMusica(T.d.musica); }
+function titol(): void { const T = m.trams[m.e.t]; if (pistaDe !== m.e.t) { pistaDe = m.e.t; posaPistes(); } $('nom').textContent = T.num ? `${omple(TX.tram, { n: T.num, m: PUZLES })} · ${T.d.nom}` : T.d.nom; if (!enPortada && vist < m.e.t) { vist = m.e.t; const abans = m.trams[m.e.t - 1]; if (T.d.frases?.length) parlen(T.d.frases.map((t, i) => [t, T.d.diuen?.[i] ?? T.d.parla]), !!T.num && !!abans && !abans.num); } so.posaMusica(T.d.musica); }
 
 const premudes = new Set<Accio>(); let salta = false, usa = false, canvia = false;
 /** Una acció comuna (de tecla o de botó tàctil). Les fletxes es mantenen premudes; la resta, un cop. Z es pot mantenir (es va repetint). */

@@ -10,7 +10,7 @@ import { AVALL, type G, type Mon } from './mon.ts';
 
 const { sin, min, max, hypot, random, PI } = Math;
 /** `a`: on és, en [columna, fila] del mapa (amb decimals). `k`: la mida, o la llargada del que penja. */
-export interface Cosa { que: 'llum' | 'cable' | 'eina' | 'gotes' | 'vapor' | 'ventilador' | 'pantalla' | 'nau' | 'satellit' | 'gel'; a: [number, number]; k?: number }
+export interface Cosa { que: 'llum' | 'cable' | 'eina' | 'gotes' | 'vapor' | 'ventilador' | 'pantalla' | 'nau' | 'satellit' | 'gel' | 'manega'; a: [number, number]; k?: number }
 export type SoVida = 'espurna' | 'vapor' | 'brunzit';
 interface Eines {
   mats: Record<'ferro' | 'acer' | 'fosc' | 'groc', THREE.Material>; halo: THREE.Texture; fons: number;
@@ -114,6 +114,13 @@ const COSES: Record<Cosa['que'], (e: Eines, pare: THREE.Group, x: number, y: num
       if (px * s > 13 || !o.visible) { o.visible = false; if ((seg -= dt) > 0) return; seg = 9 + random() * 8; s = random() < 0.5 ? 1 : -1; px = -13 * s; py = (random() - 0.5) * 1.2; o.visible = true; o.userData.b = null; }
       px += dt * s * 1.5; const b = (o.userData.b = darrere(ull, x, y, Z, e.fons, o.userData.b)); o.position.set(b[0] + px, b[1] + py + sin(t * 0.4) * 0.08, Z); o.rotation.y = s < 0 ? PI : 0; foc.material.opacity = 0.65 + random() * 0.2; vermell.material.opacity = sin(t * 4) > 0.75 ? 1 : 0.05;
     };
+  },
+  /** La mànega que puja d'Aqua, a tocar del vidre: l'aigua hi passa a glops, cap amunt. `k`, la llargada. */
+  manega(e, pare, x, y, k = 12) {
+    const z = e.fons - 1.1, goma = new THREE.MeshStandardMaterial({ color: '#4a5560', roughness: 0.7, metalness: 0.2 }), blau = new THREE.MeshStandardMaterial({ color: '#7fd6ee', emissive: '#2f9cc4', emissiveIntensity: 1.1, roughness: 0.2 }), n = Math.ceil(k / 1.5), dalt = y + k / 2, baix = y - k / 2;
+    malla(new THREE.CylinderGeometry(0.34, 0.34, k, 18), goma, pare, x, y, z, false); for (let i = 0; i < n; i++) malla(new THREE.TorusGeometry(0.37, 0.06, 8, 22), e.mats.ferro, pare, x, baix + (i + 0.5) * 1.5, z, false).rotation.x = PI / 2;
+    const glops = [...Array(Math.ceil(k / 5))].map((_, i) => { const o = malla(new THREE.SphereGeometry(0.46, 20, 14), blau, pare, x, baix, z, false), h = taca(e.halo, '#6fd2f5', 0.45, 2.6); pare.add(h); return { o, h, d: i * 5 }; }), volta = glops.length * 5;
+    return ({ t }) => { for (const q of glops) { const d = (q.d + t * 1.6) % volta, yy = baix + d; q.o.visible = q.h.visible = yy < dalt; q.o.position.y = yy; q.o.scale.set(1, 1.5 + sin(t * 3 + q.d) * 0.2, 1); q.h.position.set(x, yy, z + 0.5); } };
   },
   /** Un satèl·lit vell que roda sobre si mateix i fa pampallugues amb el sol. */
   satellit(e, pare, x, y, k = 1) {

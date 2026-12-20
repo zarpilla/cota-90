@@ -5,6 +5,18 @@
   "musica": "nucli",
   "palanques": [],
   "finestres": [],
+  "frases": [
+    "I si l'obrim del tot?",
+    "Es perdria. Només que ragi.",
+    "I qui la trobarà, aquí dalt?",
+    "Qui tingui set."
+  ],
+  "diuen": [
+    "vet",
+    "iri",
+    "vet",
+    "iri"
+  ],
   "mapa": [
     "####",
     "#..#",

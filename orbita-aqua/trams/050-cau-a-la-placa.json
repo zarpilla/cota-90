@@ -22,10 +22,10 @@
   ],
   "pistes": [
     "La caixa no passarà a l'altra banda. Però et pot ajudar a pujar.",
-    "La plataforma que no aguanta és just a sobre de la placa.",
-    "Empeny la caixa fins al lleixó, puja-hi, trepitja la plataforma i surt-ne: cau a la placa."
+    "Quan la plataforma cau, ja és una caixa com les altres: es pot empènyer.",
+    "Empeny la caixa fins al lleixó, puja-hi i salta a la plataforma. Quan caigui, baixa pel forat del lleixó i empeny-la fins a la placa."
   ],
-  "nota": "La caixa no pot passar el lleixó: fa de graó per pujar-hi. La plataforma, en deixar-la, cau a la placa.",
+  "nota": "La caixa fa de graó per pujar al lleixó. La plataforma, en deixar-la, cau una casella abans de la placa: cal baixar pel forat que hi ha entre el lleixó i la plataforma i empènyer-la.",
   "vida": [
     {
       "que": "vapor",
@@ -58,13 +58,13 @@
     "#...........D...#",
     "#...........D...#",
     "#...........D...#",
-    "#.......o...D...#",
-    "S.....##....D...#",
-    "#..b..##p...D...X",
+    "#...........D...#",
+    "S....##.o...D...#",
+    "#.b..##..p..D...X",
     "#################"
   ],
   "valoracio": {
-    "dificultat": 1,
-    "punts": "caixa + plataforma = 2"
+    "dificultat": 2,
+    "punts": "caixa + plataforma + clau (caure al forat i empènyer-la des de l'altra banda) = 3"
   }
 }

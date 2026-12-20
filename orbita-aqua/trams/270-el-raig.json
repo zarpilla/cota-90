@@ -21,18 +21,18 @@
     ]
   ],
   "frases": [
-    "Un raig de punta a punta. No el toquis."
+    "Un raig de punta a punta. I la caixa que hi ha aquí, aquí es queda."
   ],
   "pistes": [
     "Al raig no s'hi pot passar, però una caixa el talla.",
     "La caixa puja massa amunt. Mira la llosa petita que hi ha prop del raig.",
     "Salta la caixa i empeny-la cap a l'esquerra, fins a sota de la llosa. Torna a la palanca: en pujar, s'hi quedarà, just al raig.",
-    "Quan caiguis amunt, fes-ho a la dreta de la caixa: allà el raig ja no hi arriba."
+    "Quan caiguis amunt, fes-ho a la dreta de la caixa: allà el raig ja no hi arriba. La porta vol l'altra caixa a la placa."
   ],
-  "nota": "El raig travessa la sala per sobre de la paret. La llosa fa de sostret, però la caixa és una casella massa a la dreta: si es gira la gravetat així, puja fins al sostre i el raig passa. S'ha de saltar per sobre de la caixa, empènyer-la cap a l'esquerra fins a sota la llosa (si s'empeny cap a la dreta, s'encalla a la paret) i tornar a la palanca. Amunt, la caixa tapa el raig d'allà endavant: s'ha de caure amunt a la dreta de la caixa, no abans.",
+  "nota": "La caixa ha d'anar una casella a l'esquerra, a sota la llosa: amunt, hi queda i talla el raig. Es cau amunt a la dreta de la caixa. A l'altra banda, una segona caixa per a la placa.",
   "valoracio": {
-    "dificultat": 2,
-    "punts": "2 palanques + caixa (tornar-la a sota la llosa) + clau (caure a la dreta) = 4"
+    "dificultat": 3,
+    "punts": "2 palanques + 2 caixes + clau (la primera, a sota la llosa) = 5"
   },
   "vida": [
     {
@@ -61,14 +61,14 @@
   ],
   "mapa": [
     "##################",
-    "#..............g.#",
-    "#................#",
-    "#.....#..........#",
-    ">............#...#",
-    "#...##...#.......#",
-    "#........#.......#",
-    "#........#.......#",
-    "S...g..b.#.......X",
+    "#..............gD#",
+    "#...............D#",
+    "#.....#.........D#",
+    ">............#..D#",
+    "#...##...#......D#",
+    "#........#......D#",
+    "#........#......D#",
+    "S...g..b.#.b.p..DX",
     "##################"
   ]
 }

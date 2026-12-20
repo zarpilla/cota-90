@@ -5,6 +5,16 @@
   "musica": "nucli",
   "palanques": [],
   "finestres": [],
+  "frases": [
+    "Al registre hi diu: «Dipòsit: buit».",
+    "De quin dia és?",
+    "D'avui. I de demà també."
+  ],
+  "diuen": [
+    "vet",
+    "iri",
+    "vet"
+  ],
   "mapa": [
     "####",
     "#..#",

@@ -22,7 +22,7 @@ export interface Dades {
   dues?: boolean;
   /** Amb poc pes (a dins del dipòsit, sota l'aigua): la gravetat d'aquest tram, d'1 avall. Se salta més alt i tot cau més a poc a poc. */
   pes?: number;
-  nom: string; /** No és un puzle: un pou o un passadís que lliga dos trams. */ pas?: boolean; /** Girat com en un mirall: s'hi va cap a l'esquerra. */ mirall?: boolean; g: NomG; musica: string; frases?: string[]; /** Qui diu les frases, si ha de ser una de les dues (si no, la que es porta). */ parla?: Qui; /** Les pistes del botó 💡, de menys a més (com a la 90): la primera, una idea; l'última, gairebé la solució. */ pistes?: string[]; nota?: string;
+  nom: string; /** No és un puzle: un pou o un passadís que lliga dos trams. */ pas?: boolean; /** Girat com en un mirall: s'hi va cap a l'esquerra. */ mirall?: boolean; g: NomG; musica: string; frases?: string[]; /** Qui diu les frases, si ha de ser una de les dues (si no, la que es porta). */ parla?: Qui; /** Una conversa: qui diu cada frase, en el mateix ordre. Fins que arriba, l'Iri parla pel comunicador. */ diuen?: Qui[]; /** Les pistes del botó 💡, de menys a més (com a la 90): la primera, una idea; l'última, gairebé la solució. */ pistes?: string[]; nota?: string;
   /** Com és de difícil, de 1 a 5 (només per fer-les anar pujant; el joc no ho fa servir). */ valoracio?: { dificultat: number };
   /** De dalt a baix i d'esquerra a dreta, com al mapa: entre quines dues gravetats canvia cada palanca (`g`). */ palanques: [NomG, NomG][];
   /** Finestres a la paret del fons: [columna, fila, amplada, alçada]. */ finestres?: [number, number, number, number][];

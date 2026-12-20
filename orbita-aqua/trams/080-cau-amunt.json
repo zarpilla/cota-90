@@ -29,9 +29,9 @@
   "pistes": [
     "Al sostre també hi ha una paret. Et caldrà un graó.",
     "Quan la plataforma ja no està enganxada, cau cap on mana la gravetat.",
-    "Trepitja la plataforma perquè es desprengui, torna a la palanca i gira-la: la tindràs al sostre, fent de graó."
+    "Trepitja la plataforma perquè es desprengui i torna a la palanca. Un cop a dalt, empeny-la pel sostre fins a la paret i puja-hi."
   ],
-  "nota": "La plataforma que cau, en girar la gravetat, cau amunt i fa de graó.",
+  "nota": "La plataforma que cau, en girar la gravetat, cau amunt; pel sostre s'empeny fins a la paret i fa de graó.",
   "vida": [
     {
       "que": "vapor",
@@ -56,12 +56,12 @@
     "#................#",
     "#.......##.......#",
     "S..g....##.......#",
-    "#######o##########",
-    "#######.##########",
+    "#####o############",
+    "#####.############",
     "##################"
   ],
   "valoracio": {
-    "dificultat": 1,
-    "punts": "palanca + plataforma = 2"
+    "dificultat": 2,
+    "punts": "palanca + plataforma + clau (empènyer-la pel sostre) = 3"
   }
 }

@@ -62,8 +62,8 @@ i al 9 ja no n'hi ha.
 
 | # | Sales | Capítol | Qui | Ambient | Què passa | Què hi ha de nou |
 |---|---|---|---|---|---|---|
-| 1 | 1–10 | **La reixa** | Iri i Vet, alternes | `galeries` / `servei` | Entren, l'Iri per la claveguera i la Vet pel moll de servei | Caixes, rodes, aigua, plaques, càmeres, corrent |
-| 2 | 11–20 | **Les bombes** | alternes | `bombes` / `maquines` | Aprofundeixen. Per la finestra passa una cosa molt grossa | El que sap fer cadascuna (barres i fusibles), gravetat girada, vagonetes, miralls, ascensors, plataformes que van soles |
+| 1 | 1–10 | **La reixa** | Iri i Vet, alternes | `galeries` / `servei` | Entren, l'Iri per la claveguera i la Vet pel moll de servei | Caixes, rodes, aigua, plaques, la palanca lila (gravetat girada), càmeres, corrent |
+| 2 | 11–20 | **Les bombes** | alternes | `bombes` / `maquines` | Aprofundeixen. Per la finestra passa una cosa molt grossa | El que sap fer cadascuna (barres i fusibles), contrapesos, més gravetat girada, vagonetes, miralls, ascensors, plataformes que van soles |
 | 3 | 21–30 | **Les parets senten** | separades, totes dues a la pantalla | `bombes` / `servei` | Es troben l'una a cada banda d'una paret, i descobreixen que el que fa una ho nota l'altra. La finestra del poble fa pampallugues | Canviar d'una a l'altra; plaques i aigua compartides |
 | 4 | 31–40 | **El poble** | Iri sola; la Vet, de tant en tant | `poble` / `maquines` | L'Iri baixa a les cases inundades. Darrere la finestra encesa hi ha la Juana, i no la pot treure | Vasos comunicants: claus de pas que igualen l'aigua de dos cellers |
 | 5 | 41–50 | **El nucli** | Vet sola; l'Iri, de tant en tant | `nucli` / `poble` | La Vet troba els plànols, fets amb la lletra de la Juana. L'Eruga és per enterrar el poble | Pantògrafs: un terra que copia els teus passos i els fa fer a un carro (proposta) |
@@ -96,8 +96,8 @@ El número del fitxer ja diu el capítol. Tots nou són sencers.
 
 | Capítol | Sales fetes |
 |---|---|
-| 1, sencer | La claveguera, El moll, La caixa, El pont, L'ull, Fusta i pedra, La balança, Tall de llum, La cisterna, La reixa |
-| 2, sencer | La canonada, El fusible, De cap per avall, La vagoneta, Peus al sostre, El vaivé, Per dalt, El reflex, De mà en mà, El quadre elèctric |
+| 1, sencer | La claveguera, El moll, La caixa, El pont, De cap per avall, Fusta i pedra, L'ull, Tall de llum, La cisterna, La reixa |
+| 2, sencer | La canonada, El fusible, La balança, La vagoneta, Peus al sostre, El vaivé, Per dalt, El reflex, De mà en mà, El quadre elèctric |
 | 3, sencer | Una i l'altra, Fes-me ombra, Cops a la paret, Aigua per a tu, Jo també caic, Corrent pel sostre, Passa'm la llum, L'aigua fa de cable, El correu, Les parets senten |
 | 4, sencer | El celler, Baixa amb mi, Tanca la porta, Fer el pont, Pis a pis, La corda d'estendre, Puja'm, Tres cellers, La llum d'algú, La finestra encesa |
 | 5, sencer | El pantògraf, A peu coix, Dos alhora, Dues vegades, El mirall, Encara no, Terra i sostre, El fons, Fes de topall, L'original |
@@ -113,8 +113,9 @@ Parlen pels comunicadors de canell, com a Aigua Verne. Les frases són a cada sa
 
 - **Obertura.** La Vet al moll i l'Iri a la claveguera. Entraran, agafaran els plànols i sortiran. «Dit així sembla fàcil.»
 - **1 i 2.** Enfilar-se i empènyer; una placa i una reixa. Es discuteixen per qui ha triat porta.
-- **3 a 5.** L'aigua, el corrent i la càmera, d'una en una. L'Iri veu el poble sota l'aigua: la Kessel jura que l'embassament és buit.
-- **6 a 8.** Dues coses alhora. L'Eruga surt a tots els quadres, i al final la Vet en veu passar el llum.
+- **3 i 4.** L'aigua i el corrent, d'un en un. L'Iri veu el poble sota l'aigua: la Kessel jura que l'embassament és buit.
+- **5. De cap per avall** (Iri). La palanca lila. «No la toquis.» «D'acord.» Era la 13; des del 2026-12-20 és aquí, perquè la idea més vistosa surti aviat.
+- **6 a 8.** La càmera (7) i dues coses alhora. L'Eruga surt a tots els quadres, i al final la Vet en veu passar el llum.
 - **9. La cisterna.** Tot es prepara en sec, i després s'omple.
 - **10. La reixa.** L'aigua porta el corrent a la reixa i a la càmera alhora.
 - **Final.** Cauen les reixes per on han entrat. «I ara per on sortim?» «De moment, cap avall.» Al fons, una finestra del poble
@@ -131,7 +132,7 @@ Surten al capítol 2, cadascuna en una sala seva; a partir del capítol 6 es nec
 - **Obertura.** Dins de la presa. «Quants pisos té, això?» «Segons el pla d'incendis, sis.» Són al quart, i els plànols, al primer.
 - **11. La canonada** (Iri). Dos fossats i dues barres. Ensenya a penjar-se; si cau, surt pels esglaons i hi torna.
 - **12. El fusible** (Vet). Un sol fusible per a dues reixes, i una caixa per aguantar la que es tancarà. Ensenya a portar-lo.
-- **13. De cap per avall** (Iri). La palanca lila. «No la toquis.» «D'acord.»
+- **13. La balança** (Iri). Dos plats que pengen del mateix cable. Era la 7.
 - **14. La vagoneta** (Vet). D'un embassament buit en treuen tones de fang: primera pista del que fa l'Eruga.
 - **15. Peus al sostre** (Iri). La palanca lila, ara sí. La pedra va a la placa del sostre, i la fusta encalla la reixa i fa d'esglaó.
 - **16. El vaivé** (Vet). Una plataforma que va i ve tota sola, sense ningú. Ensenya que es pot anar a buscar una cosa a l'altra banda.
@@ -194,7 +195,7 @@ els mateixos passos en un altre lloc. Els salts no els copia, i si el carro topa
 - **41. El pantògraf.** Camines i el pont puja. Ensenya la regla, sense res més.
 - **42. A peu coix.** El pont baixa a mesura que t'hi acostes. Ensenya que els salts no es copien.
 - **43. Dos alhora.** Un sol tauler i dos carros. Ensenya que el que topa s'atura i l'altre continua.
-- **44. Dues vegades.** Descans de pantògrafs: la palanca lila. La Vet i l'Iri repeteixen la conversa de la 13, al revés.
+- **44. Dues vegades.** Descans de pantògrafs: la palanca lila. La Vet i l'Iri repeteixen la conversa de la 5, al revés.
 - **45. El mirall.** El carro porta un mirall. Al túnel no s'hi pot saltar: cal deixar la llum just abans d'on ha d'arribar.
 - **46. Encara no.** La palanca lila: la pedra al sostre, i una caixa encallada a la reixa. «Un altre sostre amb petjades.» «Teves?» «Encara no.» (La 47 hi respon: «Són meves.»)
 - **47. Terra i sostre.** La palanca lila, la difícil.

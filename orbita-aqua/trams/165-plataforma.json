@@ -9,8 +9,18 @@
       1,
       1,
       4,
-      10
+      11
     ]
+  ],
+  "frases": [
+    "Em sents? Des d'aquí fora es veu una mànega que puja d'Aqua.",
+    "D'Aqua? Si allà ja no hi queda res.",
+    "Doncs batega."
+  ],
+  "diuen": [
+    "iri",
+    "vet",
+    "iri"
   ],
   "mapa": [
     "######",
@@ -26,5 +36,15 @@
     "#....#",
     "#aaaaS",
     "######"
+  ],
+  "vida": [
+    {
+      "que": "manega",
+      "a": [
+        3.0,
+        6.5
+      ],
+      "k": 13
+    }
   ]
 }

@@ -34,12 +34,14 @@
     "El forat fa dues caixes de fondària.": "The hole is two crates deep."
   },
   "1-05": {
-    "L'ull": "The eye",
-    "Una càmera. Què hi vigilen, en una claveguera?": "A camera. What's there to watch in a sewer?",
-    "Que no en surti res.": "That nothing gets out.",
-    "La càmera no veu a través de les caixes.": "The camera can't see through crates.",
-    "Si la caixa cau al forat, et quedes sense ombra.": "If the crate falls into the hole, you lose your cover.",
-    "Què pot tapar el forat abans?": "What could fill the hole first?"
+    "De cap per avall": "Upside down",
+    "Hi ha una palanca lila.": "There's a purple lever.",
+    "No la toquis.": "Don't touch it.",
+    "D'acord.": "All right.",
+    "Quan gires la palanca, tot cau cap a l'altra banda: el sostre fa de terra.": "When you pull the lever, everything falls the other way: the ceiling becomes the floor.",
+    "La placa és al sostre, i les caixes cauen rectes. Gira la palanca i empeny la pedra pel sostre fins a la placa.": "The plate is on the ceiling, and crates fall straight. Pull the lever and push the stone along the ceiling onto the plate.",
+    "Mentre la pedra és a la placa, la reixa és oberta: passa-hi caminant pel sostre.": "While the stone is on the plate, the gate stays open: walk through it along the ceiling.",
+    "A l'altra banda hi ha una altra palanca. Gira-la: la reixa es tanca, però tu ja hi has passat.": "There's another lever on the other side. Pull it: the gate closes, but you're already through."
   },
   "1-06": {
     "Fusta i pedra": "Wood and stone",
@@ -50,13 +52,12 @@
     "El que tapa un forat també fa de terra.": "Whatever fills a hole is also a floor."
   },
   "1-07": {
-    "La balança": "The scales",
-    "Des d'aquí es veu la torre. Hi han posat un respirador.": "You can see the tower from here. They've put a breather on it.",
-    "I les cases?": "And the houses?",
-    "Amb les persianes abaixades. Com si haguessin de tornar.": "Shutters down. As if they were coming back.",
-    "Els dos plats pengen del mateix cable.": "Both pans hang from the same cable.",
-    "Tu peses menys que una pedra.": "You weigh less than a stone.",
-    "Amb una pedra a cada banda no es mou res. I si en treus una?": "With a stone on each side, nothing moves. What if you take one off?"
+    "L'ull": "The eye",
+    "Una càmera. Què hi vigilen, en una claveguera?": "A camera. What's there to watch in a sewer?",
+    "Que no en surti res.": "That nothing gets out.",
+    "La càmera no veu a través de les caixes.": "The camera can't see through crates.",
+    "Si la caixa cau al forat, et quedes sense ombra.": "If the crate falls into the hole, you lose your cover.",
+    "Què pot tapar el forat abans?": "What could fill the hole first?"
   },
   "1-08": {
     "Tall de llum": "Power cut",
@@ -102,14 +103,13 @@
     "Deixa la caixa de fusta sota la primera reixa abans de treure el fusible.": "Leave the wooden crate under the first gate before you take out the fuse."
   },
   "2-03": {
-    "De cap per avall": "Upside down",
-    "Hi ha una palanca lila.": "There's a purple lever.",
-    "No la toquis.": "Don't touch it.",
-    "D'acord.": "All right.",
-    "Quan gires la palanca, tot cau cap a l'altra banda: el sostre fa de terra.": "When you pull the lever, everything falls the other way: the ceiling becomes the floor.",
-    "La placa és al sostre, i les caixes cauen rectes. Gira la palanca i empeny la pedra pel sostre fins a la placa.": "The plate is on the ceiling, and crates fall straight. Pull the lever and push the stone along the ceiling onto the plate.",
-    "Mentre la pedra és a la placa, la reixa és oberta: passa-hi caminant pel sostre.": "While the stone is on the plate, the gate stays open: walk through it along the ceiling.",
-    "A l'altra banda hi ha una altra palanca. Gira-la: la reixa es tanca, però tu ja hi has passat.": "There's another lever on the other side. Pull it: the gate closes, but you're already through."
+    "La balança": "The scales",
+    "Des d'aquí es veu la torre. Hi han posat un respirador.": "You can see the tower from here. They've put a breather on it.",
+    "I les cases?": "And the houses?",
+    "Amb les persianes abaixades. Com si haguessin de tornar.": "Shutters down. As if they were coming back.",
+    "Els dos plats pengen del mateix cable.": "Both pans hang from the same cable.",
+    "Tu peses menys que una pedra.": "You weigh less than a stone.",
+    "Amb una pedra a cada banda no es mou res. I si en treus una?": "With a stone on each side, nothing moves. What if you take one off?"
   },
   "2-04": {
     "La vagoneta": "The minecart",

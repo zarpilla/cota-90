@@ -27,14 +27,14 @@
     ]
   ],
   "frases": [
-    "Un pou, però cap amunt."
+    "Un pou, però cap amunt. I dues caixes."
   ],
   "pistes": [
-    "Pel sostre hi ha pas, però també un pou.",
-    "Si la caixa cau dins del pou, ja no serà tan fondo.",
-    "Gira la gravetat, empeny la caixa pel sostre fins que caigui al pou i passa-hi per sobre."
+    "La placa és a l'altra banda de la paret, i només s'hi passa pel sostre.",
+    "Una caixa no pot passar per sobre del pou. Si n'hi ha una altra a dins, sí.",
+    "La primera, al pou. La segona, pel sostre fins a sobre de la placa, i no més enllà. Després, la palanca."
   ],
-  "nota": "Per terra, la paret no es pot passar; pel sostre, hi ha un pou. La caixa, empesa pel sostre, hi cau amunt i hi fa de pont.",
+  "nota": "La primera caixa tapa el pou del sostre i la segona hi passa per sobre. S'ha de deixar just a sobre de la placa, abans de la palanca: quan la gravetat torna avall, hi cau.",
   "vida": [
     {
       "que": "cable",
@@ -61,19 +61,19 @@
   ],
   "mapa": [
     "###################",
-    "#########..########",
-    "#########..########",
-    "#............g....#",
-    "#........##.......#",
-    "#........##.......#",
-    "#........##.......#",
-    "#........##.......#",
-    "#........##.......#",
-    "S..b..g..##.......X",
+    "###################",
+    "#########.#########",
+    "#.............g.D.#",
+    "#........##.....D.#",
+    "#........##.....D.#",
+    "#........##.....D.#",
+    "#........##.....D.#",
+    "#........##.....D.#",
+    "S.b.b.g..##.p...D.X",
     "###################"
   ],
   "valoracio": {
-    "dificultat": 2,
-    "punts": "2 palanques + caixa = 3"
+    "dificultat": 3,
+    "punts": "2 palanques + 2 caixes + clau (on es deixa la segona) = 5"
   }
 }

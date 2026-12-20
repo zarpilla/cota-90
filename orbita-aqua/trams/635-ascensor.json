@@ -5,6 +5,18 @@
   "musica": "nucli",
   "palanques": [],
   "finestres": [],
+  "frases": [
+    "Per ser buit, pesa molt.",
+    "Guarden l'aigua fins que valgui més.",
+    "I a qui la vendran?",
+    "Als d'Aqua. Ja la coneixen."
+  ],
+  "diuen": [
+    "vet",
+    "iri",
+    "vet",
+    "iri"
+  ],
   "mapa": [
     "#####",
     "#...#",

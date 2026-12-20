@@ -1,12 +1,11 @@
 {
   "nom": "La balança",
   "qui": "iri",
-  "ambient": "galeries",
+  "ambient": "bombes",
   "valoracio": { "dificultat": 3, "originalitat": 3, "sorpresa": 3, "claredat": 3, "imatge": 3, "relat": 2 },
   "davant": [
-    { "que": "arrel", "de": [1.1, 11.7], "llarg": 5.8, "z": 4.7 },
-    { "que": "arrel", "de": [1.8, 11.7], "llarg": 4.7, "z": 3.9 },
-    { "que": "arrel", "de": [2.6, 11.7], "llarg": 3.9, "z": 3.9 }
+    { "que": "cadena", "de": [0.4, 11.7], "llarg": 4, "z": 4.2 },
+    { "que": "engranatge", "de": [2.6, 10.2], "radi": 1.4, "z": 4 }
   ],
   "vida": ["far", "rata"],
   "mapa": [

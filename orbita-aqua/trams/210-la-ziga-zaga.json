@@ -35,14 +35,14 @@
     ]
   ],
   "frases": [
-    "Parets de terra i parets de sostre. La caixa haurà d'anar per baix i per dalt."
+    "Parets de terra i parets de sostre. I la placa, a mitja alçada."
   ],
   "pistes": [
     "Cada paret deixa un sol pas: unes a dalt, les altres a baix.",
     "Empeny la caixa fins a tocar de la paret i llavors gira la gravetat.",
-    "Sempre igual: la caixa passa la paret, la segueixes, i la palanca del tros següent la porta a l'altre costat. Alterna sostre i terra fins a la placa."
+    "A l'última part, la placa és en una lleixa. Deixa la caixa al sostre, just a sobre de la placa, passa-hi per damunt i gira l'última palanca."
   ],
-  "nota": "Cada paret deixa un pas just: les de terra, a dalt; la del sostre, a baix. La caixa hi passa alternant la gravetat, i ella al darrere.",
+  "nota": "Cada paret deixa un pas just. Al final, la placa és en una lleixa a mitja alçada: la caixa s'hi ha de fer caure des del sostre, just a sobre.",
   "vida": [
     {
       "que": "ventilador",
@@ -62,19 +62,19 @@
   ],
   "mapa": [
     "####################",
-    "#......g.#.....g..D#",
+    "#......g.#.......gD#",
+    "#....#...#...#....D#",
+    "#....#...#...#....D#",
+    "#....#...#...#.p..D#",
+    "#....#...#...#.##.D#",
     "#....#...#...#....D#",
     "#....#...#...#....D#",
     "#....#...#...#....D#",
-    "#....#...#...#....D#",
-    "#....#...#...#....D#",
-    "#....#...#...#....D#",
-    "#....#...#...#....D#",
-    "S.bg.#.....g.#..p.DX",
+    "S.bg.#.....g.#....DX",
     "####################"
   ],
   "valoracio": {
-    "dificultat": 2,
-    "punts": "amunt/avall (repetit, compta un cop) + caixa = 3"
+    "dificultat": 3,
+    "punts": "amunt/avall (repetit, compta un cop) + caixa + clau (la lleixa) + clau (on es deixa) + la palanca, a l'altra banda de la caixa = 5"
   }
 }
