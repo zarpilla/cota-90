@@ -37,6 +37,11 @@ Launch post title: Cota 90 is out: a dam, a drowned village and 90 puzzles
 
 Launch post: devlog-launch.html, with devlog-cover.png.
 
+World post title: The world of Vesper: who keeps the water
+
+World post: devlog-world.html, una sola vegada, al blog de Cota 90 i quan la pàgina ja sigui pública (hi enllaça). El text és el de
+`textos/mon.json`, en anglès.
+
 ## Abans de publicar
 
 - [x] Arrenca dins d'un marc d'un altre domini, també amb el desat bloquejat (2026-12-20, Chrome): llavors la partida no es desa.
