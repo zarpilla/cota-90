@@ -14,8 +14,8 @@
 
 /** Adreça completa: el joc pot ser a malaherbasoft.cat, a itch.io o a l'escriptori. */
 const ENDPOINT = 'https://malaherbasoft.cat/api/e';
-let joc = 'resclosa-90';
-/** Quin joc envia els avisos (per defecte, Cota 90, que hi continua sortint amb el nom d'abans, `resclosa-90`, per no partir el recompte). */
+let joc = 'cota-90';
+/** Quin joc envia els avisos (per defecte, Cota 90). */
 export function statsJoc(id: string): void { joc = id; }
 /** Sense cap tecla, clic ni toc durant aquesta estona, el temps deixa de comptar. */
 const INACTIU_MS = 2 * 60_000;
