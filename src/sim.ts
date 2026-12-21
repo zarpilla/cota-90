@@ -635,12 +635,12 @@ export class Mon {
     });
     // 2 · Els blocs (i qui hi va a sobre)
     this.mouBlocs();
-    for (const o of this.cossos()) if (o.sobre >= 0) { const b = e.blocs[o.sobre]; if (Math.abs(b.x + 0.5 - o.x) < 0.5 + AMPLE / 2) { if (b.y + 1 < o.y && this.xoca(o.x, b.y + 1) === 'mur') o.sobre = -1; else o.y = b.y + 1; } }      // (si baixa i té un peu en una vora, s'hi queda)
+    for (const o of this.cossos()) if (o.sobre >= 0) { const b = e.blocs[o.sobre]; if (Math.abs(b.x + 0.5 - o.x) < 0.5 + AMPLE / 2) { if (b.y + 1 < o.y && this.xoca(o.x, b.y + 1) === 'mur') o.sobre = -1; else o.y = o.cim = b.y + 1; } }      // (si baixa i té un peu en una vora, s'hi queda. I no ha caigut: l'altra, que s'espera, no ha de fer mal quan hi canviem)
     for (const o of this.cossos()) if (o.ajupida && (!o.terra || (this.aigua(o.x, o.y) ?? -1) - o.y > 0.3)) o.ajupida = false;      // (si cau, o si l'aigua li arriba a la cara, s'aixeca)
     for (const o of this.cossos()) if (!o.puja) e.blocs.forEach((b, i) => {
       if (o.sobre === i || o.x + AMPLE / 2 <= b.x + 0.02 || o.x - AMPLE / 2 >= b.x + 0.98) return;
       const puja = b.y + 1 - o.y;
-      if (o.terra && puja > 0.01 && puja < 0.25) { o.y = b.y + 1; o.sobre = i; }                                    // (un plat o una caixa que puja, i hi té un peu a sobre: l'aixeca)
+      if (o.terra && puja > 0.01 && puja < 0.25) { o.y = o.cim = b.y + 1; o.sobre = i; }                                    // (un plat o una caixa que puja, i hi té un peu a sobre: l'aixeca)
       else if (b.vy < -2 && b.y > o.y && b.y < o.y + ALT - 0.1) e.mal = 'caiguda';                                   // (li ha caigut una caixa al cap)
     });
     // 3 · El que obre les reixes (que no es tanquen mentre hi hagi algú a sota)
