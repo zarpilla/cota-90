@@ -120,7 +120,7 @@ En català i en anglès. S'obre en l'idioma triat al menú o, si no, en el del n
 
 Mides útils: salta 0,8 caselles amunt i s'enfila a una vora d'una casella; amb embranzida passa un forat de 2, i parada, un
 d'1. Amb més d'una casella d'aigua s'ofega. Una caiguda de 3 li fa mal, també a les sales de gravetat. Només és suau (a poc a poc, i no fa mal)
-amb la gravetat girada, i la primera després de cada gir, encara que la palanca la trobi en un passadís baix i no caigui fins que en surt. Empeny una caixa, no dues ni estira. No hi ha vides:
+amb la gravetat girada, i la caiguda que fa el gir mateix. Si en girar ja queda de peus a terra (un passadís baix), no se la guarda: la caiguda d'en sortir fa mal com sempre. Empeny una caixa, no dues ni estira. No hi ha vides:
 si cau, el joc torna sol a l'últim lloc segur, i amb Z es pot anar enrere tant com es vulgui.
 
 ## Vasos comunicants

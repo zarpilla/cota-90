@@ -101,7 +101,7 @@ export interface Puja { x0: number; y0: number; x1: number; y1: number; bloc: nu
 export interface Cos {
   qui: Qui; x: number; y: number; vx: number; vy: number; cara: -1 | 1; terra: boolean; sobre: number;   // sobre: el bloc que trepitja, o -1
   coiot: number; cim: number; empeny: number;
-  gir: boolean;                    // ha girat la gravetat i encara no ha caigut: la primera caiguda és a poc a poc i no fa mal (en un passadís baix, girar no la mou, i cau quan en surt)
+  gir: boolean;                    // ha girat la gravetat i encara no ha tocat de peus a terra: aquesta caiguda és a poc a poc i no fa mal (si girar no la mou, la perd: no se la guarda per a després)
   alerta: -1 | 0 | 1;              // ha empès cap aquí i encara no ha deixat anar: no camina més enllà de la vora
   prepara: number; pausa: number; puja: Puja | null; duu: number; penja: boolean; solta: number; fusible: boolean; tauler: number; ferma: number; ajupida: boolean; aguanta: boolean;   // s'ajup per saltar; es refà d'una caiguda; s'enfila; el bloc que empeny, o -1
                                    // penja: és en una barra; solta: s'acaba de deixar anar; fusible: en porta un; tauler: la columna del tauler que trepitja, o -1; ferma: quanta estona fa que toca a terra (fins a FERMA)
@@ -574,7 +574,15 @@ export class Mon {
         // (si és l'aigua o un contrapès que baixa, el segueix; si cau, accelera)
         if (b.y - repos < 0.05 && b.vy > -2) { b.y = repos; b.vy = 0; }
         else { b.vy -= G * DT; b.y += b.vy * DT; if (b.y <= repos) { if (b.vy < -1.5) this.succeeix('cop', -b.vy, i); b.y = repos; b.vy = 0; } }
-      } else { b.y = Math.min(repos, b.y + 2 * DT); b.vy = 0; }
+      } else {
+        // (l'aigua l'empeny amunt, però no a través del sostre, ni d'una caixa de més amunt, ni de qui va a sobre i ja toca el sostre amb el cap)
+        let sostre = H;
+        for (let y = Math.floor(b.y + EPS) + 1; y < H && sostre === H; y++) if (this.massis(Math.floor(b.x + EPS), y) || this.massis(Math.ceil(b.x - EPS), y)) sostre = y;
+        e.blocs.forEach((c, j) => { if (j !== i && Math.abs(c.x - b.x) < 1 - EPS && c.y >= b.y + 1.05) sostre = Math.min(sostre, c.y); });
+        let y = Math.max(b.y, Math.min(repos, b.y + 2 * DT, sostre - 1));
+        if (y > b.y && this.cossos().some((o) => Math.abs(o.x - b.x - 0.5) < 0.5 + AMPLE / 2 && o.y > b.y + 0.75 && o.y < b.y + 1.3 && this.xoca(o.x, o.y + y - b.y) !== null)) y = b.y;
+        b.y = y; b.vy = 0;
+      }
     });
   }
 
@@ -809,7 +817,7 @@ export class Mon {
         if (!abans && alt > 0.15) { this.succeeix('terra', alt); if (alt > 1.15) { e.pausa = ATERRA; e.vx = 0; } else if (alt > 0.5) e.vx *= 0.7; }
         e.vy = 0; e.terra = true; e.sobre = q === 'mur' ? -1 : q;
         if (alt > CAIGUDA && !this.e.girat && !e.gir) e.mal = 'caiguda';
-        if (alt > 1) e.gir = false;
+        e.gir = false;                                                    // (la caiguda suau és només la del gir: si ja toca de peus a terra, la perd)
         e.cim = e.y;
       } else e.vy = 0;
     }

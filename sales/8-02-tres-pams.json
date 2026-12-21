@@ -27,7 +27,7 @@
     "F": { "tipus": "bloc", "material": "fusta" }
   },
   "basses": [
-    { "id": "a", "x0": 9, "x1": 11, "fons": 2, "nivells": [2, 5.3] }
+    { "id": "a", "x0": 9, "x1": 11, "fons": 2, "nivells": [2, 5.1] }
   ],
   "frases": [
     { "qui": "iri", "diu": "Amunt, amunt... Prou!" },
