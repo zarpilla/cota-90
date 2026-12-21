@@ -156,6 +156,12 @@ export class Mon {
   quiet(): boolean { return this.cossos().every((j) => j === this.e.jo || j.manera === 'terra' || j.manera === 'penja' || j.manera === 'escala' || j.manera === 'flota' || (j.manera === 'neda' && Math.abs(j.vn) < 0.3)) && this.e.blocs.every((b) => !b.v && !b.emp) && this.e.aigua.every((a) => !a.v) && this.e.asc.every((a) => !a.v && !(a.k > 0 && !a.fet)); }
   /** És en una escala vertical? */
   escala(x: number, y: number): boolean { return this.lletra(Math.floor(x), Math.floor(y)) === 'H'; }
+  /** La fletxa (dx, dy) és «amunt» per a ella, i amb aquesta fletxa ara salta (com a la 90): no si té una escala o, l'Iri, una barra a l'abast, que amunt hi va. */
+  saltaAmunt(dx: number, dy: number): boolean {
+    const j = this.e.jo, g0 = this.g; if (g0 < 0 || j.manera !== 'terra') return false;
+    const g = g0 as 0 | 1 | 2 | 3, D = AVALL[g]; if (-(dx * D[0] + dy * D[1]) < 0.5) return false;
+    return !this.escala(j.x, j.y) && !(j.qui === 'iri' && !j.solta && this.barraAMa(g, j.x, j.y, 0.6));
+  }
   /** Una casella plena: la paret, una plataforma que encara hi és, una porta tancada, o la comporta que es tanca darrere d'ella. */
   ple(x: number, y: number): boolean {
     const q = this.celles.get(this.clau(x, y)); if (!q) { const T = this.trams[0]; return x === T.entrada[0] - T.cap[0] && (y === T.entrada[1] - T.cap[1] || y === T.entrada[1] + 1 - T.cap[1]); } const { c, t } = q;      // (per on ha entrat, ja és tancat: l'entrada fa dues caselles d'alt)

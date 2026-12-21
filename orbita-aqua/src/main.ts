@@ -51,7 +51,11 @@ const premudes = new Set<Accio>(); let salta = false, usa = false, canvia = fals
 function prem(a: Accio, repeteix = false): void {
   if (enEscena()) { if (!repeteix && a !== 'so') { acabaEscena(); return; } if (a !== 'so') return; }
   if (!$('mostrada').hidden && a !== 'so') return;
-  if (a === 'esq' || a === 'dre' || a === 'amunt' || a === 'avall') { if (guio && !repeteix) agafa(); premudes.add(a); return; }
+  if (a === 'esq' || a === 'dre' || a === 'amunt' || a === 'avall') {
+    if (guio && !repeteix) agafa(); premudes.add(a);
+    if (!repeteix && !enPortada && !guio && m.saltaAmunt(a === 'dre' ? 1 : a === 'esq' ? -1 : 0, a === 'amunt' ? 1 : a === 'avall' ? -1 : 0)) salta = true;      // (la fletxa que per a ella és amunt també fa saltar, com a la 90)
+    return;
+  }
   if (a === 'so') { if (!repeteix) { so.alterna(); posaSo(); } return; }
   if (enPortada) return;
   if (guio) { if (repeteix) return; agafa(); if (a !== 'enr' && a !== 'torna') return; }      // (la tecla que atura la demostració no fa saltar ni tocar res)
