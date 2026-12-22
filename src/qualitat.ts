@@ -26,7 +26,7 @@ export class Qualitat {
     this.grao = inicial;
     try {
       const d = JSON.parse(localStorage.getItem(clau) ?? '{}') as { mode?: Mode; grao?: number; falla?: number; quan?: number };
-      if (d.mode && MODES.includes(d.mode)) this.mode = d.mode;
+      // (el mode desat no es llegeix: el botó del menú és amagat i sempre va en automàtica)
       if (typeof d.grao === 'number' && GRAONS[d.grao]) this.grao = d.grao;
       if (typeof d.falla === 'number' && Date.now() - (d.quan ?? 0) < OBLIDA) { this.falla = d.falla; this.quan = d.quan!; }
     } catch { /* (desat malament: com si no hi fos) */ }
