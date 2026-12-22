@@ -30,7 +30,7 @@ function torna(ms: number): void { const vel = $('vel').style; setTimeout(() => 
 function desfes(): void { partida.enreres++; enrereFins = rellotge + 0.3;      // (la vora blava i el so, com a la 90: un moment a cada pas, i seguit si es manté la Z)
   const d = enrere.pop(), hi = d && d.e.t === m.e.t; if (!hi) ajudada = false; recupera(hi ? d : inici); }
 function tornaTram(): void { if (acabat) obre(0); else { agafa(); ajudada = false; enrere = []; recupera(inici); } }
-function obre(i: number): void { vigia.oblida(); calla(); guio = null; sola = false; ajudada = false; $('mostrada').hidden = true; $('fi').hidden = true; vista.aixeta?.para(); m.comenca(i); guarda(); enrere = []; cami.length = 0; inici = estable = desat(); vist = -1; acabat = false; avis(''); vista.posa(); vista.sala = 3.5; titol(); }
+function obre(i: number): void { vigia.oblida(); calla(); guio = null; sola = false; ajudada = false; $('mostrada').hidden = true; $('fi').hidden = true; vista.mapa = false; vista.aixeta?.para(); m.comenca(i); guarda(); enrere = []; cami.length = 0; inici = estable = desat(); vist = -1; acabat = false; avis(''); vista.posa(); vista.sala = 3.5; titol(); }
 
 let fraseT = 0, pistaDe = -1, enrereFins = 0;
 function frase(t: string, qui = m.e.jo.qui): void { const e = $('frase'), b = document.createElement('b'); b.textContent = NOM(qui); b.className = qui; e.replaceChildren(b, ' ' + t);      // (el color del nom, comú amb la 90)

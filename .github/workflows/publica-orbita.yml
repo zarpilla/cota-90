@@ -1,4 +1,4 @@
-# Compila Orbital Aqua i el puja a malaherbasoft.cat/orbital-aqua/ (sense enllaçar des de la web), com fa publica.yml amb la 90.
+# Compila Orbital Aqua i el puja a malaherbasoft.cat/orbital-aqua/, com fa publica.yml amb la 90.
 # La CI del web (repo malaherbasoft) exclou /orbital-aqua/ del seu rsync --delete.
 #
 # Secrets del repo (els mateixos que publica.yml): DEPLOY_SSH_KEY, DEPLOY_KNOWN_HOSTS i DEPLOY_TARGET.
