@@ -15,6 +15,8 @@ export interface Peces { ferro: THREE.Material; acer: THREE.Material; bronze: TH
   caixa: (w: number, h: number, d: number, m: THREE.Material, x: number, y: number, z: number, pare: THREE.Object3D) => THREE.Mesh; brilla: (c: string, mida: number, op: number) => THREE.Sprite; llum: (c: string, e: number) => THREE.MeshStandardMaterial }
 
 export class Aixeta {
+  /** Els llums: són sempre a l'escena, encara que la resta no hi sigui (el nombre de llums no pot canviar). */ focus: THREE.PointLight[] = [];
+  /** El que es mou. */ get vius(): Set<THREE.Object3D> { return new Set([this.roda, this.nau, this.fn, this.corda, this.aigua]); }
   grup = new THREE.Group(); /** On és la boca de la mànega, i el mig de la roda. */ boca: THREE.Vector3; mig: THREE.Vector3;
   /** Quanta estona fa que ha començat l'escena del final (-1, si no). */ t = -1;
   private roda = new THREE.Group(); private llums: THREE.MeshStandardMaterial[] = []; private halos: THREE.Sprite[] = []; private aigua: THREE.InstancedMesh; private u = { t: { value: 0 } };
@@ -47,7 +49,7 @@ export class Aixeta {
     const b = new THREE.Group(), dir = c.getTangentAt(1); b.position.copy(this.boca); b.rotation.z = Math.atan2(dir.y, dir.x) * 0.6; G.add(b); cil(0.4, 0.36, 0.5, p.bronze, -0.75, 0, 0, 'x', b); anell(0.41, 0.06, p.acer, -0.5, 0, 0, 'x', b); cil(0.6, 0.4, 0.42, p.bronze, -0.26, 0, 0, 'x', b); anell(0.6, 0.065, p.bronze, -0.04, 0, 0, 'x', b); cil(0.5, 0.5, 0.03, p.fosc, -0.05, 0, 0, 'x', b);
     for (const s of [-1, 1]) { const o = p.caixa(0.5, 0.07, 0.16, p.groc, -0.55, s * 0.55, 0, b); o.rotation.z = s * -0.2; }
     for (let k = 0; k < 3; k++) { const a = 0.5 + k * 1.05, l = p.llum('#ff5a3c', 2.5), o = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 8), l); o.position.set(-0.75, cos(a) * 0.4, sin(a) * 0.4); b.add(o); this.llums.push(l); const q = p.brilla('#ff5a3c', 0.7, 0.5); q.position.copy(o.position).multiplyScalar(1.08); b.add(q); this.halos.push(q); }
-    const l1 = new THREE.PointLight('#ffc07a', 22, 9, 1.6); l1.position.set(rx - 1.2, ry + 2.5, 2); G.add(l1);
+    const l1 = new THREE.PointLight('#ffc07a', 22, 9, 1.6); l1.position.set(rx - 1.2, ry + 2.5, 2); G.add(l1); this.focus.push(l1);
     // (el focus de servei que la il·lumina, en un braç)
     p.caixa(0.06, 2.1, 0.06, p.acer, rx - 0.7, ry + 1.5, zp, G); p.caixa(0.5, 0.2, 0.3, p.fosc, rx - 0.85, ry + 2.55, zp + 0.2, G).rotation.z = -0.35; const f = p.caixa(0.4, 0.05, 0.22, p.llum('#ffdca8', 5), rx - 0.81, ry + 2.44, zp + 0.2, G); f.rotation.z = -0.35; f.castShadow = false; const hf = p.brilla('#ffc98a', 2.2, 0.5); hf.position.set(rx - 0.8, ry + 2.35, zp + 0.4); G.add(hf);
 
@@ -60,7 +62,7 @@ export class Aixeta {
     for (const [x, y0] of [[22.5, 3.6], [62.5, 4.4]] as const) { const y = alt(Math.floor(x)); cil(0.03, 0.06, y0, p.acer, T.ox + x, y + y0 / 2, -1.6, 'y', G, 8); for (const k of [0.45, 0.7]) p.caixa(0.9 - k * 0.7, 0.03, 0.03, p.acer, T.ox + x, y + y0 * k, -1.6, G); const q = p.brilla('#ff5436', 1.3, 0.8); q.position.set(T.ox + x, y + y0 + 0.05, -1.5); G.add(q); this.polsos.push(q); }
     for (const [a, z1] of [[-1.35, 0.1], [-1.75, 0.07]]) cil(z1, z1, rx - T.ox - 28, p.fosc, (T.ox + 27 + rx - 1) / 2, terra + 0.22, a, 'x', G, 12);
     // (el llum de la resclosa d'aire, per on surten)
-    const ll = new THREE.PointLight('#ffb86c', 10, 7, 1.5); ll.position.set(T.ox + 2.5, terra - 2.6, 0.2); G.add(ll); const le = p.caixa(0.7, 0.07, 0.1, p.llum('#ffcf95', 4), T.ox + 2.2, terra - 2.12, -1.6, G); le.castShadow = false;
+    const ll = new THREE.PointLight('#ffb86c', 10, 7, 1.5); ll.position.set(T.ox + 2.5, terra - 2.6, 0.2); G.add(ll); this.focus.push(ll); const le = p.caixa(0.7, 0.07, 0.1, p.llum('#ffcf95', 4), T.ox + 2.2, terra - 2.12, -1.6, G); le.castShadow = false;
 
     // --- L'aigua: boles que tremolen, sense gravetat ---
     const g = new THREE.IcosahedronGeometry(1, 12); this.aigua = new THREE.InstancedMesh(g, new THREE.ShaderMaterial({ uniforms: this.u, transparent: true, vertexShader: `uniform float t; varying vec3 n, v, q; varying float mida; void main(){ float f = float(gl_InstanceID) * 2.4; vec3 p = normalize(position); mida = length(instanceMatrix[0].xyz);

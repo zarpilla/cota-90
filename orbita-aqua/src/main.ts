@@ -9,7 +9,10 @@ import { DURA } from './aixeta.ts';
 import { Vista } from './vista.ts';
 import { So, TECLES, accioDe, botoTactil, hiHaNova, llegint, mouMenu, posaHistoria, preparaMobil, recarrega, statsFeta, statsJoc, statsJuga, statsSala, tactil, veDeRecarrega, versioJoc, vigila, type Accio } from '@resclosa/comu.ts';
 import { comodins, nComodins, ofereix } from '@resclosa/comodi.ts';
+import { Mesura } from '@resclosa/mesura.ts';
+import { Qualitat } from '@resclosa/qualitat.ts';
 import { Vigila } from '@resclosa/vigila.ts';
+import { tauleta } from '@resclosa/pantalla.ts';
 import { DT } from './cerca.ts';
 import { demostra, type Pas } from './demostra.ts';
 import { fesPla } from './estacio/pla.ts';
@@ -19,7 +22,9 @@ const $ = (id: string) => document.getElementById(id)!, par = new URLSearchParam
 const PROTO = par.has('prototip'), fitxers = (PROTO ? import.meta.glob('../trams/prototip/*.json', { eager: true, import: 'default' }) : import.meta.glob('../trams/*.json', { eager: true, import: 'default' })) as Record<string, Dades>;
 posaTextos(); posaHistoria('orbital-aqua', IDIOMA); statsJoc('orbital-aqua'); versioJoc('orbital-aqua');      // (les estadístiques i l'avís de versió nova, comuns amb la 90)
 const IDS = Object.keys(fitxers).sort((a, b) => a.localeCompare(b)).map((f) => f.replace(/^.*\/|\.json$/g, ''));      // (el nom del fitxer de cada tram: no canvia si se n'hi afegeixen)
-const m = new Mon(Object.entries(fitxers).sort(([a], [b]) => a.localeCompare(b)).map(([f, d]) => tramEn(f.replace(/^.*\/|\.json$/g, ''), d))), so = new So('orbita.so', ['pas_pedra_0', 'pas_pedra_1', 'pas_pedra_2', 'pas_pedra_3', 'salt', 'enfila', 'terra', 'terra_fort', 'palanca', 'gir', 'cop_metall', 'cop_pedra', 'surt', 'xap', 'reixa', 'canvi', 'enrere_bucle', 'aigua_bucle', 'arrossega_metall_bucle', 'espurna', 'vapor', 'brunzit']), vista = new Vista(), PUZLES = m.trams.filter((T) => T.num).length;
+const m = new Mon(Object.entries(fitxers).sort(([a], [b]) => a.localeCompare(b)).map(([f, d]) => tramEn(f.replace(/^.*\/|\.json$/g, ''), d))), so = new So('orbita.so', () => posaSo(), ['pas_pedra_0', 'pas_pedra_1', 'pas_pedra_2', 'pas_pedra_3', 'salt', 'enfila', 'terra', 'terra_fort', 'palanca', 'gir', 'cop_metall', 'cop_pedra', 'surt', 'xap', 'reixa', 'canvi', 'enrere_bucle', 'aigua_bucle', 'arrossega_metall_bucle', 'espurna', 'vapor', 'brunzit']), vista = new Vista(), PUZLES = m.trams.filter((T) => T.num).length;
+/** La qualitat del dibuix, com a la 90: comença per dalt i, si el joc va lent, es baixa un graó en canviar de sala. */
+const qualitat = new Qualitat('orbita.qualitat', tauleta() ? 2 : 4, (g) => vista.qualitat(g)); let provat: string | null = null;      // (provat: el graó que mira ara `?fps`)
 type Desat = { e: Estat; cami: number };
 let enPortada = true, enrere: Desat[] = [], inici!: Desat, estable!: Desat, acabat = false, rellotge = 0, ultim = { x: 0, y: 0, t: 0 }, vist = -1; const cami: { x: number; y: number }[] = [];
 const desat = (): Desat => ({ e: m.copia(), cami: cami.length });
@@ -30,7 +35,7 @@ function torna(ms: number): void { const vel = $('vel').style; setTimeout(() => 
 function desfes(): void { partida.enreres++; enrereFins = rellotge + 0.3;      // (la vora blava i el so, com a la 90: un moment a cada pas, i seguit si es manté la Z)
   const d = enrere.pop(), hi = d && d.e.t === m.e.t; if (!hi) ajudada = false; recupera(hi ? d : inici); }
 function tornaTram(): void { if (acabat) obre(0); else { agafa(); ajudada = false; enrere = []; recupera(inici); } }
-function obre(i: number): void { vigia.oblida(); calla(); guio = null; sola = false; ajudada = false; $('mostrada').hidden = true; $('fi').hidden = true; vista.mapa = false; vista.aixeta?.para(); m.comenca(i); guarda(); enrere = []; cami.length = 0; inici = estable = desat(); vist = -1; acabat = false; avis(''); vista.posa(); vista.sala = 3.5; titol(); }
+function obre(i: number): void { qualitat.decideix(); vigia.oblida(); calla(); guio = null; sola = false; ajudada = false; $('mostrada').hidden = true; $('fi').hidden = true; vista.mapa = false; vista.aixeta?.para(); m.comenca(i); guarda(); enrere = []; cami.length = 0; inici = estable = desat(); vist = -1; acabat = false; avis(''); vista.posa(); vista.sala = 3.5; titol(); }
 
 let fraseT = 0, pistaDe = -1, enrereFins = 0;
 function frase(t: string, qui = m.e.jo.qui): void { const e = $('frase'), b = document.createElement('b'); b.textContent = NOM(qui); b.className = qui; e.replaceChildren(b, ' ' + t);      // (el color del nom, comú amb la 90)
@@ -86,7 +91,7 @@ function passa(): void {
     if (f.que === 'canvia') { so.toca('canvi', 0.3); frase(TX.ara); vista.haCanviat(); } else if (f.que === 'espera') { if (!guio && m.potAnarSola()) sola = true; else if (!sola) { const a = m.e.altra; if (a) avis(TX.espera[a.qui]); setTimeout(() => avis(''), 2200); } } else if (f.que === 'penja') so.toca('enfila', 0.45); else if (f.que === 'fusible') { desa(estable); so.toca('palanca', 0.7); }
     else if (f.que === 'palanca') { desa(estable); so.toca('palanca'); so.gira(); } else if (f.que === 'salt') so.toca('salt', 0.6); else if (f.que === 'terra') so.varia('terra', Math.min(0.8, 0.2 + f.f * 0.06)); else if (f.que === 'terraFort') so.toca('terra_fort', 0.8); else if (f.que === 'enfila') so.toca('enfila', 0.6); else if (f.que === 'xap') so.toca('xap', 0.7);
     else if (f.que === 'aigua') { so.toca('xap'); so.toca('terra_fort', 0.7); } else if (f.que === 'cop') so.varia('cop_metall', Math.min(0.9, 0.2 + f.f * 0.05)); else if (f.que === 'despren') { desa(estable); so.toca('cop_metall', 0.5); } else if (f.que === 'porta') so.toca('reixa', 0.7); else if (f.que === 'ascensor') so.toca('reixa', 0.5); else if (f.que === 'tub') { so.toca('surt', 0.7); so.toca('cop_metall', 0.3); }
-    else if (f.que === 'tram') { sola = false; const mostrat = !!guio; guio = null; vista.sala = 3.5; so.toca('reixa', 0.4); enrere = []; inici = estable = desat(); titol(); feta(m.e.t - 1); ajudada = false; entra(m.e.t); guarda(); if (mostrat) mostrada(); else if (hiHaNova() && !PROTO) { recarrega(true); return; } }      // (versió nova: es recarrega aquí, entre sala i sala, i continua on era)
+    else if (f.que === 'tram') { qualitat.decideix(); sola = false; const mostrat = !!guio; guio = null; vista.sala = 3.5; so.toca('reixa', 0.4); enrere = []; inici = estable = desat(); titol(); feta(m.e.t - 1); ajudada = false; entra(m.e.t); guarda(); if (mostrat) mostrada(); else if (hiHaNova() && !PROTO) { recarrega(true); return; } }      // (versió nova: es recarrega aquí, entre sala i sala, i continua on era)
     else if (f.que === 'caixa') { avis(TX.caixa); torna(2200); }      // (la caixa li acaba de caure al cap: que es vegi)
     else if (f.que === 'raig') { so.toca('cop_metall', 0.9); avis(TX.raig); torna(1300); }
     else if (f.que === 'fora') { avis(TX.fora); torna(1300); }
@@ -216,9 +221,10 @@ boto('b-so', () => { so.alterna(); posaSo(); }); boto('b-enrere', desfes); boto(
 $('m-idioma').textContent = ALTRE.nom; $('m-idioma').lang = ALTRE.id; $('m-idioma').onclick = canviaIdioma;
 
 let abans = performance.now();
-function bucle(t: number): void { const dt = Math.min(0.05, (t - abans) / 1000); abans = t; juga(dt); requestAnimationFrame(bucle); }
+function bucle(t: number): void { const real = (t - abans) / 1000, t0 = performance.now(); abans = t; if (!enPortada && !vista.mapa && !acabat && !provat) qualitat.mesura(real); juga(Math.max(0, Math.min(0.05, real))); if (mesura) { const tot = performance.now() - t0; mesura.pren(real * 1000, tot - vista.trigat, vista.trigat); } requestAnimationFrame(bucle); }
+const mesura = par.has('fps') ? new Mesura(() => ({ lloc: enPortada ? 'portada' : m.trams[m.e.t].num ? `sala ${m.trams[m.e.t].num}` : `pas ${IDS[m.e.t]}`, grao: provat ?? String(qualitat.ara), ...vista.cost() }), (nom, g) => { provat = nom; if (g) vista.qualitat(g); else qualitat.posa(); }) : null;      // (`?fps`, com a la 90)
 await document.fonts.load('400 40px "Saira Stencil One"'); await document.fonts.load('700 20px "Pixelify Sans"'); await document.fonts.load('700 20px "Saira Condensed"');
 vista.trepitja = (k) => { const j = m.e.jo; if (j.manera !== 'terra') return; so.pas('pedra', k, 10); if (k < 0.7) vista.polseguera(j.x, j.y, 0, 0.1); };      // (i una mica de pols a cada pas, com a la 90)      // (els passos de la 90: els de ferro sonaven malament)
-await vista.carrega(m, PLA); $('carrega').hidden = true; if (par.has('tram')) comenca(Math.max(0, m.trams.findIndex((T) => T.num === Number(par.get('tram'))))); else if (!PROTO && veDeRecarrega()) comenca(partida.t); else { mostraPortada(); vista.deCop = true; } requestAnimationFrame(bucle);
+await vista.carrega(m, PLA); qualitat.posa(); $('carrega').hidden = true; if (par.has('tram')) comenca(Math.max(0, m.trams.findIndex((T) => T.num === Number(par.get('tram'))))); else if (!PROTO && veDeRecarrega()) comenca(partida.t); else { mostraPortada(); vista.deCop = true; } requestAnimationFrame(bucle);
 vigila(() => { if (enPortada && $('sales').hidden && !llegint()) recarrega(); });      // (versió nova: a la portada, es recarrega de seguida; jugant, en passar de sala)
 if (import.meta.env.DEV) (window as unknown as { joc: unknown }).joc = { m, vista, premudes, obre, cami, juga, get guio() { return guio; }, usa: () => (usa = true), comenca, mostraPortada };

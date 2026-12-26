@@ -1,6 +1,7 @@
 /**
  * El so. Els fitxers són a public/so (els fan eines/sons.py i eines/musica.py). El navegador no en deixa sonar cap fins que
- * qui juga toca una tecla o la pantalla: ho fa `desperta()`. La M, o el botó, l'apaga i l'encén, i es recorda.
+ * qui juga toca una tecla o la pantalla: ho fa `desperta()`. La M, o el botó, l'apaga i l'encén, i es recorda, també a les
+ * altres pestanyes obertes del mateix joc. Cada joc ho desa pel seu compte.
  * La música de cada ambient són dues capes alhora: el fons hi és sempre; el tema entra quan la sala es posa en marxa.
  */
 const CLAU = 'resclosa.so';
@@ -24,8 +25,14 @@ export class So {
   private bucles = new Map<string, Capa>(); private ambient = ''; private pista: { fons: Capa; tema: Capa; nom: string } | null = null;
   private viu = 0; private ultims = new Map<string, number>(); private llargs = new Map<string, Capa>();
   apagat: boolean; private solts: string[];
-  /** `clau`: on es recorda si està apagat; `solts`: els sons que es carreguen en despertar (l'Orbital Aqua en fa servir menys). */
-  constructor(private clau = CLAU, solts: readonly string[] = SOLTS) { this.solts = solts.flatMap((n) => [n, ...Array.from({ length: (VERSIONS[n] ?? 1) - 1 }, (_, i) => `${n}_${i + 1}`)]); this.apagat = localStorage.getItem(clau) === '0'; }
+  /** `clau`: on es recorda si està apagat; `canviat`: s'ha apagat o encès des d'una altra pestanya; `solts`: els sons que es carreguen en despertar (l'Orbital Aqua en fa servir menys). */
+  constructor(private clau = CLAU, canviat: () => void = () => {}, solts: readonly string[] = SOLTS) { this.solts = solts.flatMap((n) => [n, ...Array.from({ length: (VERSIONS[n] ?? 1) - 1 }, (_, i) => `${n}_${i + 1}`)]); this.apagat = this.desat();
+    const rellegeix = () => { if (this.senseDesar) return; const a = this.desat(); if (a !== this.apagat) { this.apagat = a; this.volum(); canviat(); } };
+    addEventListener('storage', rellegeix); addEventListener('pageshow', rellegeix); document.addEventListener('visibilitychange', () => { if (!document.hidden) rellegeix(); });
+  }
+  private senseDesar = false;      // (si no s'ha pogut desar, mana el que hi ha a la memòria)
+  private desat(): boolean { try { return localStorage.getItem(this.clau) === '0'; } catch { return false; } }
+  private volum(): void { if (this.ctx) this.sortida.gain.setTargetAtTime(this.apagat ? 0 : 1, this.ctx.currentTime, 0.05); }
 
   desperta(): void {
     if (!this.ctx) {
@@ -40,7 +47,7 @@ export class So {
     if (this.ctx.state === 'suspended' && !document.hidden) void this.ctx.resume();
   }
   dorm(si: boolean): void { if (this.ctx) void (si ? this.ctx.suspend() : this.ctx.resume()); }
-  alterna(): boolean { this.apagat = !this.apagat; localStorage.setItem(this.clau, this.apagat ? '0' : '1'); if (this.ctx) this.sortida.gain.setTargetAtTime(this.apagat ? 0 : 1, this.ctx.currentTime, 0.05); return this.apagat; }
+  alterna(): boolean { this.apagat = !this.apagat; try { localStorage.setItem(this.clau, this.apagat ? '0' : '1'); this.senseDesar = false; } catch { this.senseDesar = true; } this.volum(); return this.apagat; }
 
   private carrega(nom: string): Promise<AudioBuffer | null> {
     let p = this.bufers.get(nom);

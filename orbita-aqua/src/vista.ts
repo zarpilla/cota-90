@@ -12,12 +12,13 @@
  */
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Persona, tactil, animaActivador, animaMarca, encenMarca, fesActivador, fesMarca, moviment, type Activador, type Gest, type Marca } from '@resclosa/comu.ts';
+import { GRAONS, type Grao } from '@resclosa/qualitat.ts';
 import { AVALL, COSTAT, MANS, Mon, RX, RY, es_emissor, type Fet, type G, type Jo, type Manera, type Palanca, type Qui } from './mon.ts';
 import { Aixeta } from './aixeta.ts';
 import type { Pla } from './estacio/pla.ts';
 import { T as TX } from './text.ts';
+import { Trossos, ajunta } from './trossos.ts';
 import { Vida, type SoVida } from './vida.ts';
 
 const { sin, cos, min, max, abs, PI } = Math;
@@ -91,11 +92,26 @@ export class Vista {
   private ascs: { i: number; o: THREE.Group; cables: THREE.Mesh[]; dalt: number; hor: number }[] = []; private portesT: { o: THREE.Object3D; l: THREE.Mesh; i: number; x: number; y: number; vert: boolean; k: number }[] = []; private fantasma: THREE.Object3D[] = []; private caixaN: () => THREE.Group = () => new THREE.Group(); private fragilN: () => THREE.Group = () => new THREE.Group(); private plataformaN: (eix: 0 | 1) => THREE.Group = () => new THREE.Group();
 
   constructor() {
-    const r = this.renderer; r.setPixelRatio(min(2, devicePixelRatio)); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.1; document.body.prepend(r.domElement);
+    const r = this.renderer; r.setPixelRatio(this.punts()); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.1; document.body.prepend(r.domElement);
     this.escena.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture; this.escena.environmentIntensity = 0.2; this.escena.background = new THREE.Color('#03050b');
     const mida = () => { r.setSize(innerWidth, innerHeight); this.cam.aspect = innerWidth / innerHeight; }; addEventListener('resize', mida); mida();
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') this.ratoli = [(e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2]; });
   }
+
+  private q: Grao = GRAONS[GRAONS.length - 1]; private nf = 0;
+  /** Píxels per punt: amb el dit, com a Cota 90, 1,5 com a molt. */
+  private punts(): number { return min(devicePixelRatio, tactil ? 1.5 : 2, this.q.pr); }
+  /** Com de bé es pinta (els graons de qualitat.ts, comuns amb la 90): la resolució, i la mida de l'ombra i cada quants fotogrames es refà. */
+  qualitat(q: Grao): void {
+    this.q = q; this.nf = 0; const o = this.sol.shadow; if (o.mapSize.x !== q.ombra) { o.mapSize.set(q.ombra, q.ombra); o.map?.dispose(); o.map = null; }
+    this.renderer.setPixelRatio(this.punts());
+  }
+  /** El que costa, per a `?fps`. */
+  cost(): { mida: string; gpu: string; crides: number; triangles: number; llums: number } {
+    const gl = this.renderer.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'), c = this.renderer.domElement, { calls, triangles } = this.renderer.info.render; let llums = 0; this.escena.traverseVisible((o) => { if (o instanceof THREE.Light) llums++; });
+    return { mida: `${c.width}×${c.height}`, gpu: String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER)), crides: calls, triangles, llums };
+  }
+  private trossos!: Trossos; /** El que es mou o s'amaga (i no es pot fondre amb la resta), i a quin tram és el que canvia de lloc. */ private vius = new Set<THREE.Object3D>(); private llocs = new Map<THREE.Object3D, readonly [number, number, number, number]>();
 
   /** `pla`: el plànol de l'estació sencera; el que encara no s'ha fet hi surt en fantasma, al mapa. */
   async carrega(m: Mon, pla: Pla | null = null): Promise<void> {
@@ -121,10 +137,10 @@ export class Vista {
     const caixaA = (w: number, h: number, d: number, mt: THREE.Material, x: number, y: number, z: number, pare: THREE.Object3D = E) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mt); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; pare.add(o); return o; };
 
     // --- Les parets: les cares que es veuen, i el tall ---
-    const cares = { paret: [[], [], []] as number[][], tall: [[], [], []] as number[][], fons: [[], [], []] as number[][] };
+    const net = () => ({ paret: [[], [], []] as number[][], tall: [[], [], []] as number[][], fons: [[], [], []] as number[][] }); let cares = net();      // (una malla per tram: les que no es veuen no es pinten)
     const quad = (on: keyof typeof cares, v: number[][], n: number[], uv: (p: number[]) => [number, number]) => { const [P, N, U] = cares[on]; for (const k of [0, 1, 2, 0, 2, 3]) { P.push(...v[k]); N.push(...n); U.push(...uv(v[k])); } };
     const buit = (c: string) => c !== '#' && !es_emissor(c);
-    for (const T of m.trams) for (let y = T.oy; y < T.oy + T.H; y++) for (let x = T.ox; x < T.ox + T.W; x++) {
+    for (const T of m.trams) { cares = net(); for (let y = T.oy; y < T.oy + T.H; y++) for (let x = T.ox; x < T.ox + T.W; x++) {
       const c = m.lletra(x, y);
       if (!buit(c)) {
         quad('tall', [[x, y, DAVANT], [x + 1, y, DAVANT], [x + 1, y + 1, DAVANT], [x, y + 1, DAVANT]], [0, 0, 1], (p) => [p[0] * 0.2, p[1] * 0.2]); const a = FONS, b = DAVANT;
@@ -137,7 +153,7 @@ export class Vista {
         if (!trencat && !finestra && f >= (T.d.fora ?? 0)) quad('fons', [[x, y, FONS], [x + 1, y, FONS], [x + 1, y + 1, FONS], [x, y + 1, FONS]], [0, 0, 1], (p) => [p[0] * 0.25, p[1] * 0.25]);
       }
     }
-    for (const [on, mt] of [['paret', paret], ['tall', tall], ['fons', fons]] as const) { const g = new THREE.BufferGeometry(), [P, N, U] = cares[on]; g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); const o = new THREE.Mesh(g, mt); o.castShadow = on !== 'fons'; o.receiveShadow = true; E.add(o); }
+    for (const [on, mt] of [['paret', paret], ['tall', tall], ['fons', fons]] as const) { const g = new THREE.BufferGeometry(), [P, N, U] = cares[on]; if (!P.length) continue; g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); const o = new THREE.Mesh(g, mt); o.castShadow = on !== 'fons'; o.receiveShadow = true; E.add(o); } }
 
     // --- El que porta cada tram ---
     // (la caixa: un contenidor de càrrega de l'estació, pintat, amb el bastiment de ferro i cantoneres; com les de Cota 90, més fondo que ample)
@@ -193,6 +209,7 @@ export class Vista {
     const motor = (x: number, y: number, rot: number) => { const g = new THREE.Group(); g.position.set(x, y, DAVANT + 0.04); g.rotation.z = rot; caixaA(0.56, 0.4, 0.14, ferro, 0, 0, 0, g); caixaA(0.4, 0.05, 0.03, fosc, 0, -0.12, 0.08, g); const l = caixaA(0.24, 0.07, 0.04, this.mats.llumP.clone(), 0, 0.06, 0.08, g); l.castShadow = false; for (const k of [-0.22, 0.22]) caixaA(0.035, 0.035, 0.03, this.mats.ferroC, k, 0.13, 0.08, g); E.add(g); return l; };
     const marc = new THREE.Group(); E.add(marc); const vidre = new THREE.MeshBasicMaterial({ color: '#5fa8d8', transparent: true, opacity: 0.07, depthWrite: false });
     m.trams.forEach((T, i) => {
+      const lloc = [T.ox - 1, T.ox + T.W + 1, T.oy - 1, T.oy + T.H + 1] as const;      // (on pot ser el que va d'una banda a l'altra de la sala)
       const cx = T.ox + T.W / 2, cy = T.oy + T.H / 2, fila = (f: number) => T.oy + T.H - f;
       for (const [c, f, w, h] of T.finestres) { const x = T.ox + c + w / 2, y = fila(f) - h / 2; for (const s of [-1, 1]) { caixaA(w + 0.24, 0.12, 0.2, fosc, x, y + (s * h) / 2, FONS, marc); caixaA(0.12, h + 0.24, 0.2, fosc, x + (s * w) / 2, y, FONS, marc); } for (let k = 1; k < w; k++) if (k % 2 === 0) caixaA(0.06, h, 0.08, fosc, x - w / 2 + k, y, FONS, marc); const v = new THREE.Mesh(new THREE.PlaneGeometry(w, h), vidre); v.position.set(x, y, FONS); v.renderOrder = 1; E.add(v); }
       for (const p of T.palanques) {
@@ -206,7 +223,7 @@ export class Vista {
         for (const z of RAIG_Z) { const l = llum('#ff2a1a', 4); lents.push(l); caixaA(0.06, 0.2, 0.2, l, 0.06, 0, z, o).castShadow = false;
           const n = new THREE.Mesh(this.raigG, new THREE.MeshBasicMaterial({ color: '#ff3a24', toneMapped: false })), h = new THREE.Mesh(this.raigG, new THREE.MeshBasicMaterial({ color: '#ff2a12', transparent: true, opacity: 0.25, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
           n.scale.set(0.022, 1, 0.022); h.scale.set(0.09, 1, 0.09); n.renderOrder = h.renderOrder = 7; E.add(n, h); nuclis.push(n); halos.push(h); }
-        const punta = brilla('#ff6a3a', 0.9, 0.7); E.add(punta); for (const o of [punta, ...nuclis, ...halos]) o.visible = false; this.raigsV.push({ i, k: T.emissors.indexOf(q), nuclis, halos, punta, lents }); }      // (amagats fins que s'hi és a prop i se'ls posa a lloc: si no, tots els de l'estació s'apilaven al punt (0, 0), a la porta d'entrada, i s'hi veia una bola de foc)
+        const punta = brilla('#ff6a3a', 0.9, 0.7); E.add(punta); for (const o of [punta, ...nuclis, ...halos]) { o.visible = false; this.vius.add(o); this.llocs.set(o, lloc); } this.raigsV.push({ i, k: T.emissors.indexOf(q), nuclis, halos, punta, lents }); }      // (amagats fins que s'hi és a prop i se'ls posa a lloc: si no, tots els de l'estació s'apilaven al punt (0, 0), a la porta d'entrada, i s'hi veia una bola de foc)
       // (les barres de l'Iri: un tub d'acer de casella a casella, a l'altura de les mans, amb un suport fins a la paret del fons)
       for (let f = 0; f < T.H; f++) for (let k = 0; k < T.W; k++) { if (T.mapa[f][k] !== '=') continue; const x = T.ox + k + 0.5, y = fila(f) - 0.5, hor = T.mapa[f][k - 1] === '=' || T.mapa[f][k + 1] === '=' || !(T.mapa[f - 1]?.[k] === '=' || T.mapa[f + 1]?.[k] === '=');
         const b = new THREE.Mesh(cilindre, this.mats.ferroC); b.scale.set(1.5, 1.02, 1.5); b.position.set(x, y, -0.12); if (hor) b.rotation.z = PI / 2; b.castShadow = true; marc.add(b);
@@ -215,7 +232,7 @@ export class Vista {
       m.endolls.forEach((q, k) => { if (q.t !== i) return; const x = q.x + 0.5, y = q.y + 0.5, o = new THREE.Group(); o.position.set(x, y, ENDOLL); E.add(o);
         const brac = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, ENDOLL - FONS, 10), ferro); brac.rotation.x = PI / 2; brac.position.z = (FONS - ENDOLL) / 2; o.add(brac);
         caixaA(0.56, 0.7, 0.16, bastiment, 0, 0, 0, o); caixaA(0.46, 0.6, 0.04, fosc, 0, 0, 0.09, o).castShadow = false;
-        const fu = new THREE.Group(); const cos = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.34, 14), llis('#3d6fd8', 0.35, 0.1)); fu.add(cos); for (const s2 of [-1, 1]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.07, 14), llis('#c8803c', 0.3, 0.9)); c.position.y = s2 * 0.19; fu.add(c); } fu.position.z = 0.16; o.add(fu);
+        const fu = new THREE.Group(); const cos = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.34, 14), llis('#3d6fd8', 0.35, 0.1)); fu.add(cos); for (const s2 of [-1, 1]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.07, 14), llis('#c8803c', 0.3, 0.9)); c.position.y = s2 * 0.19; fu.add(c); } fu.position.z = 0.16; o.add(fu); this.vius.add(fu);
         const led = llum('#ff5a3c', 2); caixaA(0.12, 0.06, 0.03, led, 0, 0.42, 0.06, o).castShadow = false;
         const T2 = m.trams[i]; for (const n of [...q.raigs, ...q.apaga]) { const em = T2.emissors[n]; if (!em) continue; const ex2 = em.x + 0.5, ey2 = em.y + 0.5, z = FONS + 0.03, fl = llis('#3b3128', 0.5, 0.3);
           // (de costat i amunt, sense passar per davant de cap vidre: la volta més curta, per una altra fila o una altra columna)
@@ -224,7 +241,7 @@ export class Vista {
           const ruta = [[[x, y], [ex2, y], [ex2, ey2]] as [number, number][], ...rutes].filter((q) => q.slice(1).every((p, n) => !talla(...q[n], ...p))).sort((p, q) => llarg(p) - llarg(q))[0] ?? [[x, y], [ex2, y], [ex2, ey2]];
           for (let n = 1; n < ruta.length; n++) { const [p, q] = [ruta[n - 1], ruta[n]], w = abs(p[0] - q[0]), h = abs(p[1] - q[1]); if (w + h > 0.01) caixaA(w + 0.05, h + 0.05, 0.03, fl, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2, z, E).castShadow = false; } }
         this.endollsV.push({ k, fu, led }); });
-      const rodona = (x: number, y: number, z: number, gir: number): THREE.Group => { const o = new THREE.Group(), tanca = new THREE.Group(); o.position.set(x, y, z); o.rotation.y = gir; E.add(o); o.add(tanca);      // (una resclosa d'aire: una tapa rodona a la paret)
+      const rodona = (x: number, y: number, z: number, gir: number): THREE.Group => { const o = new THREE.Group(), tanca = new THREE.Group(); o.position.set(x, y, z); o.rotation.y = gir; E.add(o); o.add(tanca); this.vius.add(tanca);      // (una resclosa d'aire: una tapa rodona a la paret)
         const anell = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.09, 10, 32), this.mats.ferroC); anell.position.z = -0.02; o.add(anell); const tapa = new THREE.Mesh(new THREE.CircleGeometry(0.56, 32), llis('#8fa6ad', 0.5, 0.45)); tanca.add(tapa); for (let r2 = 0; r2 < 8; r2++) caixaA(0.06, 0.06, 0.05, this.mats.ferroC, Math.cos(r2 * PI / 4) * 0.62, Math.sin(r2 * PI / 4) * 0.62, 0.02, o).castShadow = false;
         const vol = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.035, 8, 20), this.mats.ferroC); vol.position.z = 0.06; tanca.add(vol); const lv = llum('#5dffa0', 3); caixaA(0.1, 0.1, 0.04, lv, 0, 0.8, 0, o).castShadow = false; return tanca; };
       if (T.iri) { const [ix, iy] = T.iri, sd = this.paretIri(T); rodona(ix + 0.5 + sd * 0.5, iy + 0.95, (DAVANT + FONS) / 2, (sd * PI) / 2); }      // (per on ha entrat l'Iri)
@@ -241,7 +258,7 @@ export class Vista {
         const vel = new THREE.Mesh(new THREE.PlaneGeometry(T.W - 0.02, T.H - 0.02), new THREE.MeshBasicMaterial({ color: '#2b8fb0', transparent: true, opacity: 0.16, depthWrite: false })); vel.position.set(T.ox + T.W / 2, T.oy + T.H / 2, DAVANT - 0.03); vel.renderOrder = 5; E.add(vel);
         const bmat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: 'varying vec3 n; void main(){ n = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',          // (una bombolla: gairebé només se'n veu la vora, i un punt de llum a dalt)
           fragmentShader: 'varying vec3 n; void main(){ float v = pow(1. - abs(n.z), 2.2), l = smoothstep(.93, .99, dot(n, normalize(vec3(-.45, .6, .66)))); gl_FragColor = vec4(vec3(.62, .88, .96), v * .8 + l * .9 + .05); }' }), bg = new THREE.SphereGeometry(1, 20, 14);
-        for (let k = 0; k < 44; k++) { const b = new THREE.Mesh(bg, bmat), x = T.ox + 1 + ((Math.floor(k / 4) * 0.618 + (k % 4) * 0.011) % 1) * (T.W - 2), r = 0.015 + ((k * 0.37) % 1) ** 2 * 0.055, z = FONS + 0.4 + ((k * 0.73) % 1) * (DAVANT - FONS - 0.8), v = 0.3 + r * 9, f = (Math.floor(k / 4) * 0.29 + (k % 4) * 0.023) % 1; b.scale.setScalar(r); E.add(b);
+        for (let k = 0; k < 44; k++) { const b = new THREE.Mesh(bg, bmat), x = T.ox + 1 + ((Math.floor(k / 4) * 0.618 + (k % 4) * 0.011) % 1) * (T.W - 2), r = 0.015 + ((k * 0.37) % 1) ** 2 * 0.055, z = FONS + 0.4 + ((k * 0.73) % 1) * (DAVANT - FONS - 0.8), v = 0.3 + r * 9, f = (Math.floor(k / 4) * 0.29 + (k % 4) * 0.023) % 1; b.scale.setScalar(r); E.add(b); this.vius.add(b); this.llocs.set(b, lloc);
           this.mous.push((t) => { const q = (f + t * v / T.H) % 1; b.position.set(x + sin(t * 1.3 + k) * 0.12, T.oy + 1 + q * (T.H - 2), z); }); }
       }
       T.tubs.forEach(({ de, a }, k) => {          // (els tubs pneumàtics: una boca d'acer a cada punta, la que xucla amb un ventilador i llum blava, la que treu amb llum taronja; i el tub pel fons)
@@ -253,13 +270,13 @@ export class Vista {
           for (const sx of [-1, 1]) caixaA(0.07, 0.96, fondo, tub, sx * 0.47, 0, zm, o).castShadow = false;
           caixaA(0.16, 1.0, 0.1, this.mats.ferroC, -0.47, 0, DAVANT, o); caixaA(0.16, 1.0, 0.1, this.mats.ferroC, 0.47, 0, DAVANT, o); caixaA(1.1, 0.07, 0.07, llum(color, 2.4), 0, 0.47, DAVANT + 0.02, o).castShadow = false;
           if (m.lletra(x - dx, y - dy) === ' ') { caixaA(0.98, 0.98, fondo + 0.04, tub, 0, -1.01, zm, o); for (const q of [-0.62, -1.4]) caixaA(1.04, 0.1, fondo + 0.1, this.mats.ferroC, 0, q, zm, o); }          // (la boca dona a fora: la caixa del ventilador, per la banda de l'espai)
-          const fletxa = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.2, 3), llum(color, 1.6)); fletxa.position.set(0, xucla ? 0.1 : -0.05, DAVANT + 0.02); fletxa.rotation.z = xucla ? PI : 0; o.add(fletxa);
+          const fletxa = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.2, 3), llum(color, 1.6)); fletxa.position.set(0, xucla ? 0.1 : -0.05, DAVANT + 0.02); fletxa.rotation.z = xucla ? PI : 0; o.add(fletxa); this.vius.add(fletxa);
           this.mous.push((t) => { fletxa.position.y = xucla ? 0.15 - ((t * 0.9) % 1) * 0.45 : -0.2 + ((t * 0.9) % 1) * 0.45; (fletxa.material as Std).emissiveIntensity = 1.6 * sin(((t * 0.9) % 1) * PI); });
           
         }
         const p0: [number, number] = [de[0] + 0.5 - m.boca(...de)[0] * 0.45, de[1] + 0.5 - m.boca(...de)[1] * 0.45], p1: [number, number] = [a[0] + 0.5 - m.boca(...a)[0] * 0.45, a[1] + 0.5 - m.boca(...a)[1] * 0.45], mig: [number, number] = [p1[0], p0[1]];
         for (const [q0, q1] of [[p0, mig], [mig, p1]]) { const l = abs(q1[0] - q0[0]) + abs(q1[1] - q0[1]); if (l < 0.01) continue; const c = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, l + 0.4, 14), tub); c.position.set((q0[0] + q1[0]) / 2, (q0[1] + q1[1]) / 2, zt); if (q1[1] === q0[1]) c.rotation.z = PI / 2; E.add(c); }
-        const llumT = brilla('#9fe8ff', 2.6, 0); llumT.visible = false; E.add(llumT); this.tubsV.push({ i, k, punts: [p0, mig, p1], llum: llumT }); });
+        const llumT = brilla('#9fe8ff', 2.6, 0); llumT.visible = false; E.add(llumT); this.llocs.set(llumT, lloc); this.tubsV.push({ i, k, punts: [p0, mig, p1], llum: llumT }); });
       if (this.ajaguda(T.portes)) {          // (una trapa: la mateixa porta, ajaguda; es plega cap a la dreta)
         const xs = T.portes.map((p) => p[0]), x0 = min(...xs), n = max(...xs) + 1 - x0, y = T.portes[0][1], o = new THREE.Group(); o.position.set(x0, y + 0.5, 0); o.rotation.z = -PI / 2;
         for (let k = 0; k < n; k++) { const c = reixa(k === 0); c.position.y = k + 0.5; c.userData = { y: k + 0.5, d: n - k }; o.add(c); } motor(x0 + n + 0.72, y + 0.5, -PI / 2); E.add(o); this.portes.push({ o, i }); }
@@ -272,7 +289,7 @@ export class Vista {
         const pl = llum('#ff8a3c', 2); let tapa: THREE.Object3D | null = null;
         for (const [a, b] of AVALL) if (m.lletra(x + a, y + b) === '#') {
           const o = new THREE.Group(); o.position.set(x + 0.5, y + 0.5, -0.05); o.rotation.z = Math.atan2(a, -b); E.add(o);
-          caixaA(0.96, 0.03, 0.98, bastiment, 0, -0.485, 0, o); const t = new THREE.Group(); t.position.y = -0.44; o.add(t); tapa = t;
+          caixaA(0.96, 0.03, 0.98, bastiment, 0, -0.485, 0, o); const t = new THREE.Group(); t.position.y = -0.44; o.add(t); tapa = t; this.vius.add(t);
           caixaA(0.84, 0.06, 0.86, placaGroga, 0, 0, 0, t); for (const z of [-0.2, 0, 0.2]) caixaA(0.7, 0.012, 0.05, bastiment, 0, 0.032, z, t);
           caixaA(0.56, 0.026, 0.02, pl, 0, 0, 0.435, t).castShadow = false;
         }
@@ -285,7 +302,7 @@ export class Vista {
         caixaA(0.3, 0.3, 0.14, bastiment, xa, yc, FONS + 0.08, E).castShadow = false; caixaA(0.16, 0.05, 0.02, pl, xa, yc + 0.07, FONS + 0.16, E).castShadow = false;      // (la caixa d'empalmar, sobre la placa, amb el seu llum)
         caixaA(0.26, 0.36, 0.14, bastiment, xb - sg * 0.32, yc, FONS + 0.08, E).castShadow = false; for (const q of [-0.1, 0.1]) caixaA(0.03, 0.03, 0.03, this.mats.ferroC, xb - sg * 0.32, yc + q, FONS + 0.16, E).castShadow = false;
         const halos: THREE.Sprite[] = []; for (let d = 0.25; d < L; d += 0.5) { const h = brilla('#ffb13d', 0.55, 0); h.position.set(xa + sg * d, yc, zc + 0.05); E.add(h); halos.push(h); }
-        const pols = [0, 1, 2].map(() => { const h = brilla('#ffe2a8', 0.5, 0); h.position.set(xa, yc, zc + 0.06); E.add(h); return h; });
+        const pols = [0, 1, 2].map(() => { const h = brilla('#ffe2a8', 0.5, 0); h.position.set(xa, yc, zc + 0.06); E.add(h); this.llocs.set(h, lloc); return h; });
         this.plaques.push({ m: pl, i, tapa, x, y, fil, halos, pols, xa, xb, k: 0 });
       }
       // (escales verticals; l'ascensor)
@@ -354,7 +371,7 @@ export class Vista {
           o.position.set(0, 0, (DAVANT + FONS) / 2); o.renderOrder = 5; peces.push(o); }
         for (const o of peces) { o.frustumCulled = false; E.add(o); } this.aigues.push({ i, peces, u }); }
       // (el número, pintat al tall)
-      const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512; const q = cv.getContext('2d')!; q.textAlign = 'center'; q.fillStyle = '#ffe2b8'; q.shadowColor = '#000'; q.shadowBlur = 24; if (T.num) { q.font = '280px "Saira Stencil One"'; q.fillText(String(T.num), 512, 280); } if (T.num) { q.font = '700 92px "Saira Condensed"'; q.fillText(T.d.nom, 512, 420, 1000); }
+      const cv = document.createElement('canvas'), ke = tactil ? 0.375 : 1; cv.width = 1024 * ke; cv.height = 512 * ke; const q = cv.getContext('2d')!; q.scale(ke, ke);      /* (n'hi ha una per tram: al mòbil, més petites, que si no són 300 MB) */ q.textAlign = 'center'; q.fillStyle = '#ffe2b8'; q.shadowColor = '#000'; q.shadowBlur = 24 * ke; if (T.num) { q.font = '280px "Saira Stencil One"'; q.fillText(String(T.num), 512, 280); } if (T.num) { q.font = '700 92px "Saira Condensed"'; q.fillText(T.d.nom, 512, 420, 1000); }
       const et = new THREE.CanvasTexture(cv); et.colorSpace = THREE.SRGBColorSpace; const k = min(T.W * 0.9, T.H * 1.6, 11), o = new THREE.Mesh(new THREE.PlaneGeometry(k, k / 2), new THREE.MeshBasicMaterial({ map: et, transparent: true, depthTest: false, toneMapped: false })); o.position.set(cx, cy, DAVANT + 0.3); o.renderOrder = 12; E.add(o); this.etiquetes.push({ o, i });
     });
 
@@ -365,7 +382,7 @@ export class Vista {
     for (let i = 0; i < 26; i++) { const T = m.trams[Math.floor(r() * m.trams.length)], sd = r() < 0.5, w = 0.5 + r() * 1.6, y = r() < 0.5 ? T.oy - 0.15 : T.oy + T.H + 0.15; if (sd) { const px = T.ox + 1 + r() * (T.W - 2), py = y; if (m.lletra(Math.floor(px), Math.floor(py)) === ' ' && m.lletra(Math.floor(px + w / 2), Math.floor(py)) === ' ' && m.lletra(Math.floor(px - w / 2), Math.floor(py)) === ' ') caixaA(w, 0.3, 1 + r(), fosc, px, py, -0.9 - r(), marc); } }
     { const T = m.trams[m.trams.length - 1], dalt = T.oy + T.H; if (!pla) caixaA(0.12, 3.2, 0.12, ferro, T.ox + 4, dalt + 1.6, -1.5, marc); const p = new THREE.Mesh(new THREE.SphereGeometry(1.3, 24, 10, 0, PI * 2, 0, 0.9), llis('#9aa6b0', 0.5, 0.6)); (p.material as Std).side = THREE.DoubleSide; p.position.set(T.ox + 4, dalt + 2.4, -1.5); p.rotation.set(2.6, 0, 0.6); if (!pla) marc.add(p); const v = brilla('#ff5436', pla ? 0.01 : 1.2, 0.8); v.position.set(T.ox + 4, dalt + 3.3, -1.4); E.add(v); this.mous.push((t) => { (v.material as THREE.SpriteMaterial).opacity = max(0, sin(t * 1.7)) ** 2; });
       const nau = new THREE.Group(), blanc = llis('#c9c2b2', 0.55, 0.3), tar = llis('#c8622a', 0.5, 0.3), cos1 = new THREE.Mesh(new THREE.CapsuleGeometry(1.15, 3.4, 8, 24), blanc); cos1.rotation.z = PI / 2; cos1.castShadow = true; nau.add(cos1); const franja = new THREE.Mesh(new THREE.CylinderGeometry(1.17, 1.17, 0.5, 28), tar); franja.rotation.z = PI / 2; franja.position.x = 0.9; nau.add(franja); for (const s of [-1, 1]) { const o = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.55, 1.6, 16), fosc); o.rotation.z = -PI / 2; o.position.set(2.6, s * 0.75, 0); nau.add(o); caixaA(1.3, 0.12, 1.4, tar, 1.9, s * 1.25, 0, nau); } const vi = new THREE.Mesh(new THREE.SphereGeometry(0.62, 20, 14), llum('#ffc064', 1.4)); vi.position.set(-2.05, 0.25, 0.55); vi.scale.set(0.8, 0.6, 0.7); nau.add(vi);
-      const [sx, sy] = pla ? m.trams[0].entrada : T.sortida, cx4 = pla ? -1 : T.cap[0]; nau.position.set(sx + 0.5 + cx4 * 6.2, sy + 0.5, -0.9); if (cx4 < 0) nau.rotation.y = PI; E.add(nau); this.mous.push((t) => { nau.visible = !this.portada && this.portK < 0.5;      /* (a la portada, mai: ni al primer fotograma, quan portK encara és 0) */ nau.position.y = sy + 0.5 + sin(t * 0.5) * 0.12; nau.rotation.x = sin(t * 0.37) * 0.04; }); }
+      const [sx, sy] = pla ? m.trams[0].entrada : T.sortida, cx4 = pla ? -1 : T.cap[0]; nau.position.set(sx + 0.5 + cx4 * 6.2, sy + 0.5, -0.9); if (cx4 < 0) nau.rotation.y = PI; E.add(nau); this.nau = nau; this.mous.push((t) => { nau.visible = !this.portada && this.portK < 0.5;      /* (a la portada, mai: ni al primer fotograma, quan portK encara és 0) */ nau.position.y = sy + 0.5 + sin(t * 0.5) * 0.12; nau.rotation.x = sin(t * 0.37) * 0.04; }); }
     // --- El rètol, pintat al tall de sota l'entrada (com el «90» de la presa) ---
     { const T = m.trams[0], cv = document.createElement('canvas'); cv.width = 1024; cv.height = 128; const q = cv.getContext('2d')!; q.fillStyle = '#e4dcc8'; q.textBaseline = 'middle'; q.font = '96px "Saira Stencil One"'; const nom = TX.titol.toUpperCase(); q.fillText(nom, 8, 70); const w0 = q.measureText(nom + ' ').width; q.font = '700 58px "Saira Condensed"'; q.fillText('· ' + TX.empresa.toUpperCase(), w0 + 10, 72);
       q.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 900; i++) { q.globalAlpha = r() * 0.5; q.beginPath(); q.arc(r() * 1024, r() * 128, r() * 4, 0, 7); q.fill(); }
@@ -397,9 +414,9 @@ export class Vista {
     this.vida = new Vida(m, E, { mats: { ferro, acer: this.mats.ferroC, fosc, groc }, halo, fons: FONS, sona: (q) => this.sona(q), llum: (x, y) => this.llums.reduce((p, q) => (Math.hypot(q.x - x, q.y - y) < Math.hypot(p.x - x, p.y - y) ? q : p)), espurna: (x, y, z, vx, vy, g) => this.espurnes.tira(x, y, z, vx, vy, 0.4 + Math.random() * 0.5, 0.07, g, 6), esquitx: (x, y, z, vx, vy, g) => this.gotes.tira(x, y, z, vx, vy, 0.2 + Math.random() * 0.2, 0.05, g) });
     this.bufs = []; for (let i = 0; i < 24; i++) { const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: halo, color: '#9c968b', transparent: true, opacity: 0, depthWrite: false })); o.visible = false; o.renderOrder = 7; E.add(o); this.bufs.push({ o, vx: 0, vy: 0, k: 1, dura: 1, mida: 0.3, op: 0.2 }); }      // (la pols que aixequen els peus, com a la 90)
     this.cami = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshBasicMaterial({ color: '#ffb04a', toneMapped: false, depthTest: false, transparent: true }), 6000); this.cami.count = 0; this.cami.frustumCulled = false; this.cami.renderOrder = 11; E.add(this.cami);
-    this.ajunta(marc);
     for (const [q, p] of [['vet', persona], ['iri', iri]] as const) { const suport = new THREE.Group(); p.realca(0.9); p.trepitja = (k) => { if (this.m.e.jo.qui === q) this.trepitja(k); }; suport.add(p.grup); E.add(suport); this.cossos[q] = { p, suport, s: 0, ant: { x: 0, y: 0 }, man: 'terra', z: 0, sep: 0, inclina: 0, baixa: 0 }; }
     const TF = m.trams.find((T) => T.roda); if (TF) { this.aixeta = new Aixeta(TF, { ferro: this.mats.ferroC, acer: llis('#6f7b85', 0.42, 0.85), bronze: new THREE.MeshStandardMaterial({ color: '#c9913f', normalMap: ferro.normalMap, normalScale: new THREE.Vector2(0.5, 0.5), roughness: 0.38, metalness: 0.75, emissive: '#5a2c08', emissiveIntensity: 0.35 }), fosc, groc, panell, blanc: llis('#cfd3d2', 0.55, 0.25), caixa: caixaA, brilla, llum }, { vet: persona.grup, iri: iri.grup }); E.add(this.aixeta.grup); }
+    this.parteix(marc, this.nau);
     await this.renderer.compileAsync(E, this.cam);      // (tots els materials, ara: si no, es compilen el primer cop que es veuen i el joc fa una estrebada)
   }
   /** La sala de fora: la mànega, la roda i l'escena del final. */ aixeta: Aixeta | null = null; /** Una gota s'ha desprès, la nau n'ha begut una, o una porta ha topat a sobre d'algú, i els sons del que es mou sol (vida.ts). */ sona: (que: 'gota' | 'xarrup' | 'reixa' | SoVida) => void = () => {}; private foraK = 0;
@@ -407,10 +424,17 @@ export class Vista {
   /** La claror d'on toquen els raigs. Sempre són les mateixes dues (cap sala no té més raigs): si el nombre de llums canvia, Three.js torna a compilar tots els materials i el joc es penja un o dos segons. */ private llumsR: THREE.PointLight[] = [];
   private raigG = new THREE.CylinderGeometry(1, 1, 1, 8); private raigsV: { i: number; k: number; nuclis: THREE.Mesh[]; halos: THREE.Mesh[]; punta: THREE.Sprite; lents: Std[] }[] = [];
   private tot = { x0: 0, x1: 1, y0: 0, y1: 1 }; private mous: ((t: number) => void)[] = [];
-  /** Tot el que no es mou i és del mateix material, en una sola malla. */
-  private ajunta(g: THREE.Group): void {
-    g.updateMatrixWorld(true); const grups = new Map<string, THREE.Mesh[]>(); g.traverse((o) => { if (o instanceof THREE.Mesh) { const k = (o.material as THREE.Material).uuid; grups.set(k, [...(grups.get(k) ?? []), o]); } });
-    for (const os of grups.values()) { const j = new THREE.Mesh(mergeGeometries(os.map((o) => (o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone()).applyMatrix4(o.matrixWorld))), os[0].material); j.castShadow = j.receiveShadow = true; for (const o of os) o.removeFromParent(); this.escena.add(j); }
+  /** Ja és tot construït: es fon el que es pot i, a partir d'ara, el que és lluny surt de l'escena (vegeu trossos.ts). */
+  private parteix(marc: THREE.Group, nau: THREE.Object3D): void {
+    const E = this.escena, V = this.vius; marc.traverse((o) => { if (o instanceof THREE.Mesh) o.castShadow = o.receiveShadow = true; });
+    for (const p of this.pal) { V.add(p.o).add(p.fletxa); for (const o of p.marques) V.add(o); }
+    for (const o of this.fragils.values()) V.add(o); for (const l of this.llums) V.add(l.o); for (const p of this.portes) for (const c of p.o.children) { V.add(c); if (p.o.userData.tapa) V.add(p.o.userData.tapa); }
+    for (const p of this.portesT) for (const c of p.o.children) for (const o of c.children) V.add(o);
+    for (const a of this.ascs) { V.add(a.o); for (const c of a.cables) V.add(c); const T = this.m.trams[a.i]; this.llocs.set(a.o, [T.ox - 1, T.ox + T.W + 1, T.oy - 1, T.oy + T.H + 3]); }
+    // (el que hi és sempre: el cel, les dues, el que les segueix, i la nau del principi)
+    const sempre = new Set<THREE.Object3D>([nau, this.cel, this.prop, this.sol, this.sol.target, this.marca.o, this.motes, this.gotes.punts, this.pols.punts, this.espurnes.punts, this.cami, ...this.fantasma, ...this.bufs.map((b) => b.o), ...Object.values(this.cossos).map((c) => c.suport), ...this.aigues.flatMap((w) => w.peces), ...this.vida.grups, ...(this.aixeta ? [this.aixeta.grup] : [])]);
+    ajunta(E, V, sempre); ajunta(nau); if (this.aixeta) ajunta(this.aixeta.grup, this.aixeta.vius); for (const l of this.aixeta?.focus ?? []) E.attach(l);
+    this.trossos = new Trossos(E, sempre, this.llocs);
   }
 
   /** La sala on és no hi cap sencera amb la càmera de jugar. */
@@ -572,7 +596,7 @@ export class Vista {
     for (const p of this.portesT) { const obre = passant(p) || (p.i === e.t && !this.aLaPorta.length && abs(j.x - p.x) < 1.7 && abs(j.y - p.y) < 1.3); p.k = obre ? min(1, p.k + dt / 0.45) : max(0, p.k - dt / 0.6); const ek = p.k * p.k * (3 - 2 * p.k);      /* (en un temps fix i amb una corba suau: amb l'exponencial, la meitat de baix es passava un o dos segons amb la cara de sobre a ras de terra, i parpellejava) */ for (const c of p.o.children) for (const mt of c.children) { mt.position.y = mt.userData.y + mt.userData.s * ek * (c.userData.h + 0.02); mt.visible = p.k < 1; } (p.l.material as Std).emissive.set(p.k > 0.5 ? '#5dffa0' : '#ff8a3c'); }
     // plataformes i blocs
     for (const [k, o] of this.fragils) { const t = j.trepitja.includes(k); o.visible = !e.fora.includes(k); o.position.y = Math.floor(k % 1000) - 500 + 0.5 - (t ? 0.03 + a() * 0.02 : 0); o.userData.led.emissiveIntensity = t ? (sin(this.t * 14) > 0 ? 4 : 0.3) : 0.5; }
-    const hi = new Set<number>(); for (const b of e.blocs) { hi.add(b.id); let o = this.blocs.get(b.id); if (!o) { o = b.o ? this.fragilN() : b.eix !== undefined ? this.plataformaN(b.eix) : this.caixaN(); if (b.o) o.userData.led.emissiveIntensity = 0; this.escena.add(o); this.blocs.set(b.id, o); } o.position.set(b.x, b.y, -0.05); const p = this.passen.find((q) => q.bloc === b.id); o.visible = true; if (p) { const [es, x, y] = this.pelTub(p, b.x, b.y); o.visible = es; o.position.set(x, y, -0.05); } } for (const [id, o] of this.blocs) if (!hi.has(id)) { o.removeFromParent(); this.blocs.delete(id); }
+    const hi = new Set<number>(); for (const b of e.blocs) { hi.add(b.id); let o = this.blocs.get(b.id); if (!o) { o = b.o ? this.fragilN() : b.eix !== undefined ? this.plataformaN(b.eix) : this.caixaN(); if (b.o) o.userData.led.emissiveIntensity = 0; ajunta(o); this.blocs.set(b.id, o); } if (!this.trossos.aprop(b.x, b.y)) { if (o.parent) o.removeFromParent(); continue; } if (!o.parent) this.escena.add(o); o.position.set(b.x, b.y, -0.05); const p = this.passen.find((q) => q.bloc === b.id); o.visible = true; if (p) { const [es, x, y] = this.pelTub(p, b.x, b.y); o.visible = es; o.position.set(x, y, -0.05); } } for (const [id, o] of this.blocs) if (!hi.has(id)) { o.removeFromParent(); this.blocs.delete(id); }
     for (const q of this.endollsV) { const ple = e.fusibles[q.k], eq = m.endolls[q.k], ara = toc?.fus && toc.t < MA_FINS && abs(toc.x - eq.x - 0.5) + abs(toc.y - eq.y - 0.5) < 0.1; q.fu.visible = ara ? !ple : ple; q.led.emissive.set(ple ? '#5dffa0' : '#ff5a3c'); }
     // els raigs: fins on arriben ara, i una mica de tremolor
     { const vius = new Map<number, ReturnType<Mon['raigs']>>(), tocs: { x: number; y: number; d: number }[] = []; for (const r of this.raigsV) { if (abs(r.i - e.t) > 2) continue; let rs = vius.get(r.i); if (!rs) vius.set(r.i, (rs = m.raigs(r.i))); const q = rs[r.k], L = Math.hypot(q.x1 - q.x0, q.y1 - q.y0), mx = (q.x0 + q.x1) / 2, my = (q.y0 + q.y1) / 2, rot = q.d[0] ? PI / 2 : 0;
@@ -582,7 +606,7 @@ export class Vista {
       if (a() < dt * 9) this.espurnes.tira(q.x1, q.y1, RAIG_Z[Math.floor(a() * 3)], -q.d[0] * a() * 1.5 + (a() - 0.5), -q.d[1] * a() * 1.5 + (a() - 0.5), 0.2 + a() * 0.3, 0.05, g); }
       tocs.sort((p, q) => p.d - q.d); const far = this.aixeta?.far(); this.llumsR.forEach((l, n) => { const q = tocs[n]; if (far && !n) { l.color.set('#ffe2b4'); l.position.copy(far); l.intensity = 26; l.distance = 16; return; } l.color.set('#ff3a20'); l.distance = 3.5; l.intensity = q ? 2 + a() * 0.8 : 0; if (q) l.position.set(q.x, q.y, 0.3); }); }
     // l'aigua
-    for (const w of this.aigues) { const q = m.trams[w.i].tanc!, s = e.aigua[w.i], [x0, x1, y0, y1] = s.r, E2 = 0.01; w.u.r.value.set(x0, x1, y0, y1); w.u.ll.value.set(+(x0 > q.x0 + E2), +(x1 < q.x1 - E2), +(y0 > q.y0 + E2), +(y1 < q.y1 - E2)); w.u.mou.value += (min(1, abs(s.v) / 5) - w.u.mou.value) * pas(s.v ? 6 : 0.9);
+    for (const w of this.aigues) { const hi = this.trossos.toca(m.trams[w.i].tanc!); for (const o of w.peces) o.visible = hi; if (!hi) continue; const q = m.trams[w.i].tanc!, s = e.aigua[w.i], [x0, x1, y0, y1] = s.r, E2 = 0.01; w.u.r.value.set(x0, x1, y0, y1); w.u.ll.value.set(+(x0 > q.x0 + E2), +(x1 < q.x1 - E2), +(y0 > q.y0 + E2), +(y1 < q.y1 - E2)); w.u.mou.value += (min(1, abs(s.v) / 5) - w.u.mou.value) * pas(s.v ? 6 : 0.9);
       if (abs(s.v) > 2) { const g = max(0, e.g[w.i]), [dx, dy] = AVALL[g]; for (let i = 0; i < 5; i++) this.gotes.tira(dx ? (dx > 0 ? x0 : x1) : x0 + a() * (x1 - x0), dy ? (dy > 0 ? y0 : y1) : y0 + a() * (y1 - y0), FONS + a() * 3, dx * s.v * 0.5 + (dx ? 0 : (a() - 0.5) * 1.5), dy * s.v * 0.5 + (dy ? 0 : (a() - 0.5) * 1.5), 0.6, 0.12, e.g[w.i]); } }
     // la pols, cap on cau tot
     { const p = this.motes.geometry.attributes.position, D = g < 0 ? [0, 0] : AVALL[g], nou = this.motesTram !== e.t; this.motesTram = e.t; for (let i = 0; i < p.count; i++) { let x = p.getX(i), y = p.getY(i); if (nou) { x = T.ox + 1 + a() * (T.W - 2); y = T.oy + 1 + a() * (T.H - 2); p.setZ(i, FONS + a() * 2.8); } const v = 0.5 + (i % 7) * 0.16; x += (D[0] * v + sin(t + i) * 0.08) * dt; y += (D[1] * v + cos(t * 0.8 + i) * 0.08) * dt; const w = T.W - 2, h = T.H - 2; x = T.ox + 1 + ((((x - T.ox - 1) % w) + w) % w); y = T.oy + 1 + ((((y - T.oy - 1) % h) + h) % h); p.setX(i, x); p.setY(i, y); } p.needsUpdate = true; }
@@ -610,10 +634,12 @@ export class Vista {
     // el mapa: els números i el camí fet
     const K = this.mapaK; for (const o of this.fantasma) { const mt = (o as THREE.Mesh).material as THREE.MeshBasicMaterial; mt.opacity = K * (o instanceof THREE.LineSegments ? 0.55 : 0.45); o.visible = K > 0.02; }
     for (const et of this.etiquetes) { const mt = et.o.material as THREE.MeshBasicMaterial; mt.opacity = K * (et.i <= e.t ? 1 : 0.28); et.o.visible = K > 0.02; } this.cami.visible = K > 0.02; if (this.cami.visible) { (this.cami.material as THREE.MeshBasicMaterial).opacity = K; const o = new THREE.Object3D(), N = min(6000, cami.length); for (let i = 0; i < N; i++) { const c = cami[cami.length - N + i]; o.position.set(c.x, c.y, DAVANT + 0.1); o.scale.setScalar(0.13 + 0.05 * sin(t * 4 - i * 0.12)); o.updateMatrix(); this.cami.setMatrixAt(i, o.matrix); } this.cami.count = N; this.cami.instanceMatrix.needsUpdate = true; }
-    this.renderer.render(this.escena, this.cam);
+    if (this.aixeta) { const hi = this.mapa || K > 0.02 || this.aixeta.t >= 0 || e.t >= m.trams.length - 3; if (hi !== !!this.aixeta.grup.parent) { if (hi) this.escena.add(this.aixeta.grup); else this.aixeta.grup.removeFromParent(); } }
+    this.trossos.mira(cx, cy, w, h, this.renderer.domElement.height); const sm = this.renderer.shadowMap; sm.autoUpdate = false; if (this.nf++ % this.q.cada === 0) sm.needsUpdate = true;
+    const t0 = performance.now(); this.renderer.render(this.escena, this.cam); this.trigat = performance.now() - t0;
   }
   private marca!: Marca; private dues = false;      // (dues: ja hi havia l'Iri al fotograma d'abans; quan arriba, la marca s'encén)
   /** S'ha passat a moure l'altra: la marca s'encén. */
   haCanviat(): void { this.vora = [Infinity, Infinity];          /* (la vora d'abans era la de l'altra: la càmera hi ha de lliscar, no saltar) */ this.sep = -this.sep; this.sepZ = 0; encenMarca(this.marca); }
-  private prop!: THREE.PointLight;      // (prop: una mica de claror que va amb ella, perquè es trobi de seguida)
+  /** Quant ha trigat a pintar l'últim fotograma (ms de CPU). */ trigat = 0; private nau!: THREE.Object3D; private prop!: THREE.PointLight;      // (prop: una mica de claror que va amb ella, perquè es trobi de seguida)
 }

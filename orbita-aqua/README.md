@@ -78,6 +78,7 @@ o una frase que canvia: `npm run textos` diu què falta.
 
 ## Codi
 
-`src/mon.ts`, les regles, sense dibuix; `src/vista.ts`, el dibuix; `src/main.ts`, tecles i desfer; `eines/comprova.ts`, el
+`src/mon.ts`, les regles, sense dibuix; `src/vista.ts`, el dibuix; `src/trossos.ts`, que fon les peces quietes i treu de l'escena el que és lluny
+(el que es mou o s'amaga s'ha d'apuntar a `vius` de la vista: si no, es fon amb la resta i queda quiet); `?fps` diu què costa pintar-ho; `src/main.ts`, tecles i desfer; `eines/comprova.ts`, el
 comprovador, que fa servir les mateixes regles. La persona i el so són de Cota 90, al mateix repo (`../src/comu.ts`, que
 es fa servir com a `@resclosa/comu.ts`): si s'hi toca res, `npm run prova` a l'arrel del repo. El que la 90 té i aquí encara falta (tecles, mòbil, menús, avisos...): `../IGUALS.md`. Llicències de textures, lletres i sons: `public/LLICENCIES.txt`.

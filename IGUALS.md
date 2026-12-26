@@ -47,7 +47,7 @@ R = Cota 90 (`src/`), O = Orbital Aqua (`orbita-aqua/src/`). Llista feta el 2026
 - [x] **L'avís de per què has de tornar**: cada vegada, als dos (decidit 2026-12-18; R ja no fa servir `partida.mals`).
 - [x] **Avís d'encallada** («sense sortida: mantén Z o prem R»): a O, com a R, un altre fil (`orbita-aqua/src/sortida.ts`) busca una sortida quan fa un segon que no es mou res. La cerca és `orbita-aqua/src/cerca.ts`, la mateixa del comprovador (`eines/comprova.ts`). Com es detecta no pot ser comú: les regles de cada joc són diferents.
 
-- [ ] **Qualitat automàtica i `?fps`** (`qualitat.ts` i `mesura.ts`, a R des del 2026-12-20): són generals, però O encara no els fa servir. Primer, mesurar-ho a la tablet amb R.
+- [x] **Qualitat automàtica i `?fps`** (`qualitat.ts` i `mesura.ts`): a tots dos (2026-12-26). A O no hi ha halos, i el graó només canvia la resolució i l'ombra.
 
 ### Detalls
 - [x] **Ressaltar el que es fa servir** en estirar una palanca (R `vista.haTocat`): a O els polsadors de gravetat ja es tornen liles, i n'hi ha prou (2026-12-18). R no es toca.

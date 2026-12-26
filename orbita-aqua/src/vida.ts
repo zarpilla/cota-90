@@ -139,11 +139,12 @@ const COSES: Record<Cosa['que'], (e: Eines, pare: THREE.Group, x: number, y: num
 
 export class Vida {
   private sales: { i: number; o: THREE.Group; vius: Viu[] }[] = [];
-  constructor(private m: Mon, pare: THREE.Object3D, e: Eines) {
+  /** El que hi ha a cada sala. */ get grups(): THREE.Group[] { return this.sales.map((s) => s.o); }
+  constructor(private m: Mon, private pare: THREE.Object3D, e: Eines) {
     m.trams.forEach((T, i) => { if (!T.d.vida?.length) return; const o = new THREE.Group(); pare.add(o); this.sales.push({ i, o, vius: T.d.vida.map((c) => COSES[c.que](e, o, T.ox + (T.d.mirall ? T.W - c.a[0] : c.a[0]), T.oy + T.H - c.a[1], c.k, m, T.g)) }); });
   }
   /** Només es mou el que hi ha a la sala on és i a les del costat. `viu`: quant es pot moure (menys, si el sistema ho demana). */
   pinta(t: number, dt: number, ull: THREE.Vector3, viu: number): void {
-    const e = this.m.e; for (const s of this.sales) { s.o.visible = Math.abs(s.i - e.t) <= 2; if (!s.o.visible) continue; const g = e.g[s.i], pes = this.m.trams[s.i].pes, D = g < 0 ? [0, 0] : AVALL[g], a: Ara = { t: t * viu, dt: dt * viu, g, aqui: s.i === e.t, ax: D[0] * pes, ay: D[1] * pes, ull }; for (const v of s.vius) v(a); }
+    const e = this.m.e; for (const s of this.sales) { const hi = Math.abs(s.i - e.t) <= 2; if (hi !== !!s.o.parent) { if (hi) this.pare.add(s.o); else s.o.removeFromParent(); } if (!hi) continue; const g = e.g[s.i], pes = this.m.trams[s.i].pes, D = g < 0 ? [0, 0] : AVALL[g], a: Ara = { t: t * viu, dt: dt * viu, g, aqui: s.i === e.t, ax: D[0] * pes, ay: D[1] * pes, ull }; for (const v of s.vius) v(a); }
   }
 }

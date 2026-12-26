@@ -21,7 +21,7 @@ posaTextos(); posaHistoria('cota-90', IDIOMA); preparaMobil();
 const sales = llegides.map(([f, s]) => salaEn(f.split('/').pop()!.slice(0, 4), s)), fitxers = llegides.map(([f]) => f.split('/').pop()!);
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const vista = new Vista($<HTMLCanvasElement>('c'));
-const so = new So();
+const so = new So('resclosa.so', () => posaSo());
 const params = new URLSearchParams(location.search);
 /** A les tauletes, molts píxels i poca gràfica, es comença pel mig i es puja si hi va sobrat; a la resta, per dalt. */
 const qualitat = new Qualitat('resclosa.qualitat.2', tauleta() ? 2 : 4, (g) => vista.qualitat(g)); let provat: string | null = null;      // (provat: el graó que mira ara `?fps`)

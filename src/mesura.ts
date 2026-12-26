@@ -14,7 +14,7 @@ export class Mesura {
   constructor(private dades: () => Dades, private posa: (nom: string | null, g: Grao | null) => void) {
     const d = document.createElement('div'); d.id = 'fps'; d.style.cssText = 'position:fixed;left:8px;top:64px;z-index:50;background:#000c;color:#dfe;padding:8px 10px;border-radius:6px;font:13px/1.35 monospace;max-width:60vw';
     this.text.style.cssText = 'margin:0 0 6px;font:inherit;white-space:pre-wrap;pointer-events:none';
-    const boto = (t: string, fa: (b: HTMLButtonElement) => void) => { const b = document.createElement('button'); b.textContent = t; b.style.cssText = 'font:inherit;padding:8px 10px;margin-right:6px'; b.onclick = () => { b.blur(); fa(b); }; return b; };
+    const boto = (t: string, fa: (b: HTMLButtonElement) => void) => { const b = document.createElement('button'); b.textContent = t; b.style.cssText = 'font:inherit;color:#111;padding:8px 10px;margin-right:6px'; b.onclick = () => { b.blur(); fa(b); }; return b; };
     d.append(this.text, boto('Prova-ho tot', () => void this.tot()), boto('Copia', (b) => this.copia(b))); document.body.append(d);
   }
   /** Un fotograma: els ms des de l'anterior, els de les regles i els del dibuix (a la CPU). */
