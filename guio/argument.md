@@ -14,7 +14,7 @@ li obre la sortida. S'acaben trobant, i fugen juntes amb la Cantimplora.
 La Cota 90 és un embassament de la Kessel fet a sobre d'un poble. Als mapes no té nom, només la cota. El poble es veu per les finestres tota l'estona, sota
 l'aigua. La Kessel hi guarda aigua que diu que no té, per vendre-la més cara. Passa entre Aigua Verne i Vesper.
 
-**L'Iri ja hi ha estat** (decidit per en Jordi el 2026-12-20). Al joc de la Lluna Gris (`tebia/`), que passa just abans, hi va entrar sola i d'amagat, va
+**L'Iri ja hi ha estat** (decidit per en Jordi el 2026-12-20). Al joc de la Lluna Grisa (`tebia/`), que passa just abans, hi va entrar sola i d'amagat, va
 veure els plànols i no se'ls va poder endur. En marxar, la Kessel va omplir l'embassament fins a tapar el poble. Per això a la sala 3 en parla com de
 coneguda. La Juana hi va arribar després: fa setmanes que hi és.
 
