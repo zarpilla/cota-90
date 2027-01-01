@@ -32,7 +32,7 @@ R = Cota 90 (`src/`), O = Orbital Aqua (`orbita-aqua/src/`). Llista feta el 2026
 - Els comodins (`comodi.ts`, `#mostrada` a `comu.css`), des del 2026-12-19: un per començar i un cada deu sales; després de l'última pista, el joc fa la sala sol. Cada joc juga la solució a la seva manera: R té les tecles desades (`eines/solucions.json`); O té accions, i `demostra.ts` les passa a tecles i comprova que encara guanyen.
 - Accessibilitat a O: `aria-live` a `#frase`, `role="status"` a `#avis` i `data-nom` a les sales. O també té una icona pròpia.
 - Quan una ja és a la sortida i a l'altra només li cal caminar pel mateix pla, hi va sola (`vaSola` i `potAnarSola`, a `sim.ts` i a `mon.ts`), a R des del 2026-12-19. Cada joc ho prova amb les seves regles; qualsevol tecla ho atura.
-- La porta que no es pot tancar perquè hi ha algú a sota (`encallada.ts`), des del 2027-01-01: arrenca, s'encalla ben amunt i recula; no baixa mai fins al cap. Només és com es veu: per a les regles continua oberta. R, a més, es posa vermella.
+- La porta que no es pot tancar perquè hi ha algú a sota (`encallada.ts`), des del 2027-01-01: baixa fins a dues persones i mitja per sobre del cap, s'encalla i s'hi queda, provant-ho de tant en tant, fins que no hi ha ningú. Només és com es veu: per a les regles continua oberta. R, a més, es posa vermella.
 
 ## Per fer
 

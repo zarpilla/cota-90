@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import ambients from '../dades/ambients.json' with { type: 'json' };
-import { ALT, AMPLE, BARRA, H, MANS, MATERIALS, W, type Bloc, type Cos, type Mon } from './sim.ts';
+import { ALT, AMPLE, BARRA, H, MANS, MATERIALS, W, type Bloc, type Cos, type Mon, type Raig } from './sim.ts';
 import { Pintor } from './pintor.ts';
 import { GRAONS, type Grao } from './qualitat.ts';
 import { Persona, feFusible, type Gest } from './persona.ts';
@@ -19,14 +19,14 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { animaActivador, fesActivador, type Activador } from './activador.ts';
 import { animaMarca, encenMarca, fesMarca, type Marca } from './marca.ts';
 import { moviment } from './pantalla.ts';
-import { BAIXANT, ENCALLA, quantBaixa, RECULA, sotragada } from './encallada.ts';
+import { encalla, raigDins, type Encallada } from './encallada.ts';
 
 const ZB = -0.34;                       // les barres on es penja, una mica endins
 const PASSADIS = 1.25, MIG = 0.45;       // darrere de cada porta: quant fa de fondo, i mitja amplada del pas
 /** El que una caixa que sura s'aparta d'on la posa la simulació: amunt i avall, i inclinada. Només es veu: no canvia el puzle. */
 interface Sura { y: number; vy: number; a: number; va: number }
 /** Qui hi ha: el bloc que té sota els peus, com queia, i quant la baixa la caixa on va (`resta`: el que falta per igualar-ho). */
-interface VistaReixa { o: THREE.Object3D; lletra: string; x: number; y: number; puja: number; led?: Std; franja: Std; topa: number; fins: number | null }      // topa: segons des que s'ha encallat perquè hi ha algú a sota (-1: no ho ha fet); fins: on s'encalla
+interface VistaReixa { o: THREE.Object3D; lletra: string; x: number; y: number; puja: number; led?: Std; franja: Std }
 interface Ella { jo: Persona; suport: THREE.Group; fons: number; bloc: number; sota: number; vy: number; baixa: number; resta: number; aparta: number }   // aparta: agenollada a la vora, recula perquè hi càpiga la que puja
 const CEDEIX = 0.1, TOMBA = 0.16, TOMBA_MAX = 0.065;   // quant s'enfonsa amb una a sobre, i quant s'inclina segons on trepitja
 const PAS = 3.5, TORN = 0.4;             // creuant una porta: a quina velocitat, i quant triga la segona a passar-hi si és la mateixa
@@ -79,7 +79,7 @@ export class Vista {
   private rodes: { o: THREE.Object3D; lletra: string; mat: Std; tipus: string; x: number; y: number }[] = []; private activadors: (Activador & { x: number; y: number })[] = [];
   private plaques: { o: THREE.Object3D; mat: Std; f: object; y: number; signe: number }[] = [];
   private llums: { mat: Std; f: object; color: string }[] = [];
-  private reixes: VistaReixa[] = [];
+  private reixes: VistaReixa[] = []; private encalles = new Map<string, Encallada>();
   private cables: { m: THREE.Mesh; k: number }[] = [];
   private caps: { mat: Std; lletra: string; lent: THREE.Object3D }[] = [];
   private raigs: { nucli: THREE.Mesh; halo: THREE.Mesh }[] = [];
@@ -711,17 +711,20 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
     let n = 1, gruix = 0; while (hi(s * n)) n++;
     for (let k = f.y + s * n; k >= 0 && k < H && m.tiles[k][f.x] !== ''; k += s) gruix++;
     const prima = f.y + s * (n + gruix) >= 0 && f.y + s * (n + gruix) < H && gruix < quantes;
-    this.reixes.push({ o: g, lletra: f.lletra, x: f.x, y, puja: s * ((prima ? n : quantes) - 0.08), led, franja, topa: -1, fins: null });
+    this.reixes.push({ o: g, lletra: f.lletra, x: f.x, y, puja: s * ((prima ? n : quantes) - 0.08), led, franja });
   }
-  /** Si una reixa s'hauria de tancar i no pot, fins on baixa abans d'encallar-se (encallada.ts), ben lluny del que hi ha a sota. */
-  private finsOn(m: Mon, r: VistaReixa): number | null {
-    if (r.puja <= 0) return null;                    // (les que s'amaguen avall es queden obertes, com sempre)
-    const col = this.reixes.filter((q) => q.lletra === r.lletra && q.x === r.x), baix = Math.min(...col.map((q) => q.y)) - 0.5, dalt = Math.max(...col.map((q) => q.y)) + 0.5;
+  /** Una reixa que s'hauria de tancar i no pot (encallada.ts): totes les caselles de la columna van juntes. Null, si s'amaga avall (es queda oberta, com sempre). */
+  private encallada(m: Mon, r: VistaReixa, raigs: Raig[], dt: number, fetes: Set<string>): Encallada | null {
+    if (r.puja <= 0) return null;
+    const clau = r.lletra + r.x, ja = this.encalles.get(clau) ?? null; if (fetes.has(clau)) return ja;
+    const col = this.reixes.filter((q) => q.lletra === r.lletra && q.x === r.x), sota = col.reduce((a, b) => (b.y < a.y ? b : a)), baix = sota.y - 0.5, dalt = Math.max(...col.map((q) => q.y)) + 0.5;
     let sostre = -Infinity;
     for (const c of m.cossos()) if (Math.abs(c.x - r.x - 0.5) < 0.5 + AMPLE / 2) { const y0 = m.mon(c.y, ALT); if (y0 < dalt && y0 + ALT > baix) sostre = Math.max(sostre, y0 + ALT); }
     for (const b of m.e.blocs) if (Math.abs(b.x - r.x) < 1) { const y0 = m.mon(b.y, 1); if (y0 < dalt && y0 + 1 > baix) sostre = Math.max(sostre, y0 + 1); }
-    if (sostre === -Infinity) return null;
-    const puja = Math.max(...col.map((q) => q.puja)); return Math.min(r.puja, puja - quantBaixa(baix + puja - sostre));      // (les que es pleguen com un telescopi: les de dalt no es mouen fins que les de baix hi arriben)
+    fetes.add(clau); if (sostre === -Infinity) return ja;
+    const [q, cop] = encalla(ja, sota.o.position.y - sota.y, sota.puja, sostre - baix, raigDins(raigs.flatMap((a) => a.trams), r.x + 0.5, baix), dt); this.encalles.set(clau, q);
+    if (cop) { this.sona(cop === 'crac' ? 'encalla' : 'encalla_fluix', r.x + 0.5); if (cop === 'crac') this.cop(0.35); }
+    return q;
   }
   /** Franges de perill, negres i grogues, amb la pintura saltada. Es fa un cop i serveix per a totes les reixes. */
   private pintura: Std | null = null;
@@ -933,7 +936,7 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
     const fixos = new Set<THREE.Material>([...Object.values(this.mats), ...Object.values(this.encesos), ...[...this.pells.values()].flatMap((p) => Object.values(p))]);
     this.sala.traverse((o) => { if (o instanceof THREE.Mesh || o instanceof THREE.Points) { o.geometry.dispose(); for (const x of [o.material].flat() as THREE.Material[]) if (!fixos.has(x)) { (x as Std).map?.image instanceof HTMLCanvasElement && (x as Std).map!.dispose(); x.dispose(); } } });
     this.sala.clear();
-    this.escena.add(this.crit); this.blocs = []; this.aigues = []; this.rodes = []; this.activadors = []; this.plaques = []; this.llums = []; this.reixes = []; this.cables = []; this.caps = []; this.raigs = []; this.cadenes = []; this.penjats = []; this.gotes = []; this.bombetes = []; this.agulles = []; this.herbes = []; this.fulles = []; this.fusibles = []; this.topalls = []; this.taulers = []; this.carros = []; this.fil = null; this.canonades = []; this.passa = null; this.on = null; this.portes = this.onSonLesPortes(m);
+    this.escena.add(this.crit); this.blocs = []; this.aigues = []; this.rodes = []; this.activadors = []; this.plaques = []; this.llums = []; this.reixes = []; this.encalles.clear(); this.cables = []; this.caps = []; this.raigs = []; this.cadenes = []; this.penjats = []; this.gotes = []; this.bombetes = []; this.agulles = []; this.herbes = []; this.fulles = []; this.fusibles = []; this.topalls = []; this.taulers = []; this.carros = []; this.fil = null; this.canonades = []; this.passa = null; this.on = null; this.portes = this.onSonLesPortes(m);
     this.murs(m); this.vidres(m); this.fons(m, num); this.clauJuana = null; this.contrapesos = []; this.comportes = []; if (m.sala.casa) this.feCasa(m.sala.casa); this.peces(m); this.feCanonades(m); this.cablejat(m); m.e.blocs.forEach((b, i) => this.feBloc(b, i, m));
     for (const q of senyals(m)) if (q.on) this.feSenyal(...q.on); for (const p of Object.values(this.persones)) p.realca(this.amb.realca ?? 0);
     this.ajunta(); this.davant.munta(m, this.sala, this.amb.boira);
@@ -1152,16 +1155,13 @@ if (m.comandaments.some((f) => m.sala.peces[f.lletra].tipus === 'comporta' && Ma
     }
     for (const p of this.plaques) p.o.position.y += (p.y - (actives.has(p.f as never) ? 0.055 * p.signe : 0) - p.o.position.y) * suau;
     for (const l of this.llums) { const on = actives.has(l.f as never); l.mat.emissive.set(on ? l.color : '#ff5640'); l.mat.emissiveIntensity = on ? 3 : 0.9; }
-    const tocades = new Set<string>();
+    const tocades = new Set<string>(); for (const k of this.encalles.keys()) if (!m.encallades.has(k[0])) this.encalles.delete(k);
     for (const r of this.reixes) {
       const oberta = e.obertes.includes(r.lletra), encallada = oberta && m.encallades.has(r.lletra), o = r.o.position;
-      if (!encallada) { r.topa = -1; r.fins = null; } else if (r.topa >= 0) r.topa += dt; else r.fins ??= this.finsOn(m, r);
-      if (r.fins !== null && r.topa < 0) {                            // (arrenca, s'encalla ben amunt, es posa vermella i recula)
-        o.y -= dt * BAIXANT;
-        if (o.y <= r.y + r.fins) { o.y = Math.min(r.y + r.fins, o.y + dt * BAIXANT); r.fins = o.y - r.y; r.topa = 0; if (!tocades.has(r.lletra + r.x)) { tocades.add(r.lletra + r.x); this.sona('encalla', r.x + 0.5); this.cop(0.35); } }
-      } else if (r.fins !== null && r.topa < ENCALLA) o.y = r.y + r.fins + sotragada(r.topa);
-      else o.y += (r.y + (oberta ? r.puja : 0) - o.y) * (1 - Math.exp(-dt * RECULA));
-      r.franja.emissiveIntensity = r.topa < 0 ? 0 : 2.6 * Math.exp(-Math.max(0, r.topa - ENCALLA) * 2.2);
+      const q = encallada ? this.encallada(m, r, raigs, dt, tocades) : null;
+      if (q) o.y = r.y + Math.min(r.puja, q.y);                       // (les que es pleguen com un telescopi: les de dalt no es mouen fins que les de baix hi arriben)
+      else o.y += (r.y + (oberta ? r.puja : 0) - o.y) * (1 - Math.exp(-dt * 6));
+      r.franja.emissiveIntensity = !q || q.t < 0 ? 0 : 0.35 + (q.cops > 1 ? 0.9 : 2.3) * Math.exp(-q.t * 2.2);      // (vermella mentre és encallada, i més a cada cop)
       if (r.led) { r.led.emissive.set(oberta && !encallada ? '#8dff9a' : '#ff5640'); r.led.emissiveIntensity = encallada ? (Math.sin(this.t * 9) > 0 ? 4 : 0.4) : oberta ? 3 : 1.3; }      // (mentre no es pot tancar, parpelleja)
     }
     const encesos = new Set<number>(); for (const c of this.cables) { const on = corrent.has(c.k); c.m.material = on ? this.encesos.cableOn : this.encesos.cableOff; if (on) encesos.add(c.k); }
